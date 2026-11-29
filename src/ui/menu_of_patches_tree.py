@@ -20,6 +20,8 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
 )
 
+from core.i18n import t
+
 _COLOR_LABELS = {
     "green": "🟢 License",
     "blue": "🔵 Ads",
@@ -49,7 +51,7 @@ class MenuOfPatchesTreeDialog(QDialog):
         self.findings = findings or []
 
         self.setWindowTitle(
-            f"Menu of Patches (Tree) - {app_name}"
+            t("menu_of_patches_tree.title", name=app_name)
         )
 
         from PyQt6.QtWidgets import QApplication
@@ -100,8 +102,8 @@ class MenuOfPatchesTreeDialog(QDialog):
 
         # Hint
         hint = QLabel(
-            "<i style='color:#6e7681; font-size:10px;'>"
-            "Double-click để chạy action</i>"
+            f"<i style='color:#6e7681; font-size:10px;'>"
+            f"{t('menu_of_patches_tree.hint')}</i>"
         )
         layout.addWidget(hint)
 
@@ -118,7 +120,7 @@ class MenuOfPatchesTreeDialog(QDialog):
         # Close button
         btns = QHBoxLayout()
         btns.addStretch()
-        close = QPushButton("Đóng")
+        close = QPushButton(t("dialog.common.close"))
         close.clicked.connect(self.accept)
         btns.addWidget(close)
         layout.addLayout(btns)
@@ -127,93 +129,108 @@ class MenuOfPatchesTreeDialog(QDialog):
     # TREE
     # ============================================================
     def _build_tree(self) -> None:
-        root = QTreeWidgetItem(self.tree, ["📋 Menu of Patches"])
+        root = QTreeWidgetItem(
+            self.tree, [t("menu_of_patches_tree.root")]
+        )
         root.setExpanded(True)
 
         # === Create Modified APK section ===
         rebuild = QTreeWidgetItem(
-            root, ["🔨 Create Modified APK File"]
+            root, [t("menu_of_patches_tree.create_modified")]
         )
         rebuild.setExpanded(True)
 
         self._add_leaf(
-            rebuild, "📦 Multi-patch (chọn nhiều)",
+            rebuild, t("menu_of_patches_tree.multi_patch"),
             "open_rebuild",
         )
 
         # License submenu
         lic = QTreeWidgetItem(
-            rebuild, ["🔑 APK không có Giấy phép Xác minh"]
+            rebuild, [t("menu_of_patches_tree.license_header")]
         )
         lic.setExpanded(self._has_finding("license"))
-        self._add_leaf(lic, "Chế độ tự động", "license:auto")
-        self._add_leaf(lic, "Chế độ tự động (dex)", "license:dex")
-        self._add_leaf(lic, "Chế độ đảo ngược", "license:reverse")
-        self._add_leaf(lic, "Chế độ cực đoan", "license:extreme")
+        self._add_leaf(
+            lic, t("menu_of_patches_tree.license_auto"), "license:auto"
+        )
+        self._add_leaf(
+            lic, t("menu_of_patches_tree.license_dex"), "license:dex"
+        )
+        self._add_leaf(
+            lic, t("menu_of_patches_tree.license_reverse"), "license:reverse"
+        )
+        self._add_leaf(
+            lic, t("menu_of_patches_tree.license_extreme"), "license:extreme"
+        )
         self._add_leaf(lic, "Amazon Market", "license:amazon")
         self._add_leaf(lic, "Samsung Apps", "license:samsung")
 
         # Ads submenu
         ads = QTreeWidgetItem(
-            rebuild, ["🚫 APK không có Google Ads"]
+            rebuild, [t("menu_of_patches_tree.ads_header")]
         )
         ads.setExpanded(self._has_finding("ads"))
-        self._add_leaf(ads, "Xóa activity quảng cáo", "ads:remove")
-        self._add_leaf(ads, "Offline mode", "ads:offline")
-        self._add_leaf(ads, "Xóa URL quảng cáo", "ads:links")
-        self._add_leaf(ads, "Full offline", "ads:full_offline")
+        self._add_leaf(ads, t("menu_of_patches_tree.ads_remove"), "ads:remove")
+        self._add_leaf(ads, t("menu_of_patches_tree.ads_offline"), "ads:offline")
+        self._add_leaf(ads, t("menu_of_patches_tree.ads_links"), "ads:links")
+        self._add_leaf(
+            ads, t("menu_of_patches_tree.ads_full_offline"), "ads:full_offline"
+        )
 
         # IAP submenu
         iap = QTreeWidgetItem(
-            rebuild, ["💳 Giả lập InApp & LVL"]
+            rebuild, [t("menu_of_patches_tree.iap_header")]
         )
         iap.setExpanded(self._has_finding("iap"))
-        self._add_leaf(iap, "Reassembly Dex", "iap:dex")
-        self._add_leaf(iap, "Proxy Server", "iap:proxy")
-        self._add_leaf(iap, "AIDL Proxy", "aidl_proxy")
+        self._add_leaf(iap, t("menu_of_patches_tree.iap_dex"), "iap:dex")
+        self._add_leaf(iap, t("menu_of_patches_tree.iap_proxy"), "iap:proxy")
+        self._add_leaf(iap, t("menu_of_patches_tree.iap_aidl"), "aidl_proxy")
 
         # Misc
-        misc = QTreeWidgetItem(rebuild, ["⚙️ Khác"])
+        misc = QTreeWidgetItem(rebuild, [t("menu_of_patches_tree.misc")])
         misc.setExpanded(True)
-        self._add_leaf(misc, "Đổi quyền (Permissions)",
-                       "change_perms")
-        self._add_leaf(misc, "Ký lại APK (Resign)", "resign")
-        self._add_leaf(misc, "Custom Patch", "custom")
+        self._add_leaf(
+            misc, t("menu_of_patches_tree.change_perms"), "change_perms"
+        )
+        self._add_leaf(misc, t("menu_of_patches_tree.resign"), "resign")
+        self._add_leaf(misc, t("menu_of_patches_tree.custom"), "custom")
         self._add_leaf(misc, "Sig Disable", "sig_disable")
         self._add_leaf(misc, "Sig Integrity", "sig_integrity")
         self._add_leaf(misc, "Sig Fake Archive", "sig_fake_archive")
 
         # === Direct actions ===
-        layout = QTreeWidgetItem(root, ["🎯 Hành động trực tiếp"])
+        layout = QTreeWidgetItem(
+            root, [t("menu_of_patches_tree.direct_actions")]
+        )
         layout.setExpanded(True)
 
         self._add_leaf(
-            layout, "🔑 Remove License Verification",
+            layout, t("menu_of_patches_tree.remove_license"),
             "remove_license",
         )
         self._add_leaf(
-            layout, "🚫 Remove Google Ads",
+            layout, t("menu_of_patches_tree.remove_ads"),
             "remove_ads",
         )
         self._add_leaf(
-            layout, "💳 IAP Emulation",
+            layout, t("menu_of_patches_tree.iap_emulation"),
             "iap_emulation",
         )
         self._add_leaf(
-            layout, "📄 Apply Custom Patch",
+            layout, t("menu_of_patches_tree.apply_custom_patch"),
             "apply_custom_patch",
         )
         self._add_leaf(
-            layout, "⚙️ Change Permissions",
+            layout, t("menu_of_patches_tree.change_perms"),
             "change_perms",
         )
 
         # === Other ===
-        other = QTreeWidgetItem(root, ["ℹ️ Khác"])
+        other = QTreeWidgetItem(root, [t("menu_of_patches_tree.other")])
         other.setExpanded(True)
-        self._add_leaf(other, "💾 Backup App", "backup")
-        self._add_leaf(other, "▶ Launch App", "launch")
-        self._add_leaf(other, "ℹ App Info", "info")
+        self._add_leaf(other, t("menu_of_patches_tree.backup"), "backup")
+        self._add_leaf(other, t("menu_of_patches_tree.launch"), "launch")
+        self._add_leaf(other, t("menu_of_patches_tree.app_info"), "info")
 
     def _add_leaf(
         self,

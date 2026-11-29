@@ -8,6 +8,8 @@ from datetime import datetime
 
 from PyQt6.QtWidgets import QMessageBox
 
+from core.i18n import t
+
 logger = logging.getLogger(__name__)
 
 
@@ -64,14 +66,12 @@ def install_gui_exception_hook(
                 if QApplication.instance() is not None:
                     msg = QMessageBox()
                     msg.setIcon(QMessageBox.Icon.Critical)
-                    msg.setWindowTitle("Lỗi không mong đợi")
+                    msg.setWindowTitle(t("exception_hook.title"))
                     msg.setText(
                         f"<b>{exc_type.__name__}:</b> {exc_value}"
                     )
                     msg.setInformativeText(
-                        f"Đã ghi log vào:\n{log_path}\n\n"
-                        "Ứng dụng có thể không ổn định. "
-                        "Vui lòng gửi log cho developer."
+                        t("exception_hook.logged_to", path=log_path)
                     )
                     msg.setDetailedText(tb_text[-2000:])
                     msg.setStandardButtons(QMessageBox.StandardButton.Ok)

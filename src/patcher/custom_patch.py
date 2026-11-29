@@ -113,7 +113,7 @@ class CustomPatchParser:
             with open(self.path, encoding="utf-8") as f:
                 lines = f.readlines()
         except OSError as e:
-            logger.error("Không đọc được patch: %s", e)
+            logger.error("Failed to read patch: %s", e)
             return []
 
         for raw in lines:
@@ -210,7 +210,7 @@ class CustomPatchApplier:
             target = instr.get("target_file", "")
             matched = self._find_files(target)
             if not matched:
-                self.log(f"[!] [CustomPatch] Không tìm thấy: {target}")
+                self.log(f"[!] [CustomPatch] Not found: {target}")
                 continue
 
             for path in matched:

@@ -30,13 +30,13 @@ from core.i18n import t
 # COLOR SCHEME
 # ============================================================
 _COLOR_MAP = {
-    "green":  ("🟢 License", "#3fb950"),
-    "yellow": ("🟡 Custom Patch", "#d29922"),
-    "blue":   ("🔵 Ads", "#58a6ff"),
-    "purple": ("🟣 System (Boot)", "#a371f7"),
-    "orange": ("🟠 System App", "#db6d28"),
-    "red":    ("🔴 Protected", "#f85149"),
-    "white":  ("⚪ No special", "#8b949e"),
+    "green":  ("detail.color.green", "#3fb950"),
+    "yellow": ("detail.color.yellow", "#d29922"),
+    "blue":   ("detail.color.blue", "#58a6ff"),
+    "purple": ("detail.color.purple", "#a371f7"),
+    "orange": ("detail.color.orange", "#db6d28"),
+    "red":    ("detail.color.red", "#f85149"),
+    "white":  ("detail.color.white", "#8b949e"),
 }
 
 _ROW_BG = {
@@ -135,26 +135,26 @@ class APKDetailWidget(QWidget):
         # Check if there's selected text
         has_selection = self._has_text_selection()
 
-        copy_action = menu.addAction("📋 Copy")
+        copy_action = menu.addAction(t("detail.ctx_copy"))
         copy_action.triggered.connect(self._copy_selection)
         copy_action.setEnabled(has_selection)
 
-        copy_all_action = menu.addAction("📋 Copy All Details")
+        copy_all_action = menu.addAction(t("detail.ctx_copy_all"))
         copy_all_action.triggered.connect(self._copy_all_details)
 
         menu.addSeparator()
 
         # Copy specific fields
-        copy_pkg_action = menu.addAction("📋 Copy Package Name")
+        copy_pkg_action = menu.addAction(t("detail.ctx_copy_package"))
         copy_pkg_action.triggered.connect(self._copy_package_name)
 
-        copy_name_action = menu.addAction("📋 Copy App Name")
+        copy_name_action = menu.addAction(t("detail.ctx_copy_app_name"))
         copy_name_action.triggered.connect(self._copy_app_name)
 
-        copy_version_action = menu.addAction("📋 Copy Version")
+        copy_version_action = menu.addAction(t("detail.ctx_copy_version"))
         copy_version_action.triggered.connect(self._copy_version)
 
-        copy_sha256_action = menu.addAction("📋 Copy SHA256")
+        copy_sha256_action = menu.addAction(t("detail.ctx_copy_sha256"))
         copy_sha256_action.triggered.connect(self._copy_sha256)
 
         menu.exec(self.mapToGlobal(pos))
@@ -198,9 +198,10 @@ class APKDetailWidget(QWidget):
         from PyQt6.QtWidgets import QApplication
         clipboard = QApplication.clipboard()
         # Find the package label
+        prefix = t("detail.label_package")
         for child in self.content_widget.findChildren(QLabel):
             text = child.text()
-            if text.startswith("Package:") or text.startswith("包名:") or text.startswith("Пакет:") or text.startswith("Nombre del paquete:") or text.startswith("Nome do Pacote:") or text.startswith("Paket Adı:") or text.startswith("Nama Paket:"):
+            if text.startswith(prefix):
                 # Extract package name after the colon
                 parts = text.split(":", 1)
                 if len(parts) > 1:
@@ -221,9 +222,10 @@ class APKDetailWidget(QWidget):
         """Copy version to clipboard."""
         from PyQt6.QtWidgets import QApplication
         clipboard = QApplication.clipboard()
+        prefix = t("detail.label_version")
         for child in self.content_widget.findChildren(QLabel):
             text = child.text()
-            if text.startswith("Version:") or text.startswith("Versión:") or text.startswith("Версия:") or text.startswith("Versão:") or text.startswith("Sürüm:") or text.startswith("Versi:"):
+            if text.startswith(prefix):
                 parts = text.split(":", 1)
                 if len(parts) > 1:
                     clipboard.setText(parts[1].strip().split("|")[0].strip())
@@ -305,14 +307,17 @@ class APKDetailWidget(QWidget):
         package = summary.get("package", "N/A")
         pkg = QLabel()
         pkg.setStyleSheet("color: #8b949e; font-size: 12px;")
-        pkg.setText(f"Package: {self._elide(package, 55)}")
+        pkg.setText(
+            f"{t('detail.label_package')} {self._elide(package, 55)}"
+        )
         pkg.setToolTip(package)
         pkg.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         info.addWidget(pkg)
 
         ver = QLabel(
-            f"Version: {summary.get('version', 'N/A')} | "
-            f"Size: {self._format_size(summary.get('size', 0))}"
+            f"{t('detail.label_version')} {summary.get('version', 'N/A')} | "
+            f"{t('detail.label_size')} "
+            f"{self._format_size(summary.get('size', 0))}"
         )
         ver.setStyleSheet("color: #6e7681; font-size: 11px;")
         ver.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
@@ -321,7 +326,9 @@ class APKDetailWidget(QWidget):
         # SHA256
         sha256 = summary.get("sha256", "")
         if sha256:
-            sha_lbl = QLabel(f"SHA256: {sha256[:64]}...")
+            sha_lbl = QLabel(
+                f"{t('detail.label_sha256')} {sha256[:64]}..."
+            )
             sha_lbl.setStyleSheet("color: #6e7681; font-size: 10px; font-family: monospace;")
             sha_lbl.setToolTip(sha256)
             sha_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
@@ -369,8 +376,8 @@ class APKDetailWidget(QWidget):
         rl.setSpacing(12)
 
         for c in colors:
-            text, clr = _COLOR_MAP.get(c, ("", "#8b949e"))
-            lbl = QLabel(text)
+            key, clr = _COLOR_MAP.get(c, ("", "#8b949e"))
+            lbl = QLabel(t(key) if key else "")
             lbl.setStyleSheet(
                 f"color: {clr}; font-weight: bold; font-size: 12px;"
             )

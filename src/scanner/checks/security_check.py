@@ -501,7 +501,7 @@ def check_lp_detection(
         "color": "red",
         "title": "Lucky Patcher Detected",
         "description": (
-            f"Yes — APK này là Lucky Patcher hoặc clone LP "
+            f"Yes — this APK is Lucky Patcher or an LP clone "
             f"(matched: {matched_display})"
         ),
         "details": list(hits),

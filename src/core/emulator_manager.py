@@ -38,10 +38,10 @@ class EmulatorManager:
 
     def start(self, timeout: int = 120) -> bool:
         if self.is_running():
-            self.log("[i] Emulator đã chạy")
+            self.log("[i] Emulator already running")
             return True
         if not self.emulator:
-            self.log("[!] Không tìm thấy emulator binary")
+            self.log("[!] Emulator binary not found")
             return False
 
         cmd = [self.emulator, "-avd", self.avd_name,
@@ -51,7 +51,7 @@ class EmulatorManager:
                              stdout=subprocess.DEVNULL,
                              stderr=subprocess.DEVNULL)
         except OSError as e:
-            self.log(f"[!] Không khởi động được: {e}")
+            self.log(f"[!] Failed to start: {e}")
             return False
 
         start = time.monotonic()
@@ -63,7 +63,7 @@ class EmulatorManager:
 
     def install_apk(self, apk_path: str) -> bool:
         if not self.is_running():
-            self.log("[!] Emulator chưa chạy")
+            self.log("[!] Emulator not running")
             return False
         try:
             proc = subprocess.run(

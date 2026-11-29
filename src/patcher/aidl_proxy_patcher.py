@@ -83,7 +83,7 @@ class AIDLProxyPatcher:
             return 0
         if not os.path.isdir(self.proxy_source_dir):
             logger.debug(
-                "Proxy source dir không tồn tại: %s",
+                "Proxy source dir does not exist: %s",
                 self.proxy_source_dir,
             )
             return 0
@@ -109,7 +109,7 @@ class AIDLProxyPatcher:
         if copied:
             self.log(
                 f"[*] [AIDLProxy] Copied {copied} smali files "
-                f"từ {self.proxy_source_dir}"
+                f"from {self.proxy_source_dir}"
             )
         return copied
 
@@ -121,25 +121,25 @@ class AIDLProxyPatcher:
             self.decompiled_path, "AndroidManifest.xml"
         )
         if not os.path.exists(manifest):
-            logger.debug("Manifest không tồn tại: %s", manifest)
+            logger.debug("Manifest does not exist: %s", manifest)
             return 0
 
         try:
             with open(manifest, encoding="utf-8") as f:
                 content = f.read()
         except OSError as e:
-            logger.warning("Đọc manifest failed: %s", e)
+            logger.warning("Failed to read manifest: %s", e)
             return 0
 
         # Idempotent — không inject nếu đã có
         if "IInAppBillingServiceProxy" in content:
-            logger.debug("AIDL proxy đã inject sẵn — skip")
+            logger.debug("AIDL proxy already injected — skip")
             return 0
 
         # Cần </application> để chèn trước nó
         if "</application>" not in content:
             logger.debug(
-                "Manifest không có </application> — skip inject"
+                "Manifest has no </application> — skipping inject"
             )
             return 0
 
@@ -153,7 +153,7 @@ class AIDLProxyPatcher:
             with open(manifest, "w", encoding="utf-8") as f:
                 f.write(new_content)
             self.log(
-                "[*] [AIDLProxy] Injected <service> vào manifest"
+                "[*] [AIDLProxy] Injected <service> into manifest"
             )
             return 1
         except OSError as e:

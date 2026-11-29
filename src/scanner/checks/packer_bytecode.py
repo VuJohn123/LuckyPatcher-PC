@@ -150,7 +150,7 @@ _BYTECODE_SIGNATURES: dict[str, dict] = {
         "stub_app_min": None,
         "confidence": "medium",
         "patchable": True,
-        "notes": "DexGuard — string/control-flow obfuscation (không shell)",
+        "notes": "DexGuard — string/control-flow obfuscation (no shell)",
     },
     "DexProtector (Licel)": {
         "stub_classes": [
@@ -206,7 +206,7 @@ _BYTECODE_SIGNATURES: dict[str, dict] = {
         "stub_app_min": None,
         "confidence": "medium",
         "patchable": True,
-        "notes": "Arxan — native code protection (không shell dex)",
+        "notes": "Arxan — native code protection (no shell dex)",
     },
     # ============================================================
     # v3 additions — packer hiếm / ngoài TQ
@@ -241,7 +241,7 @@ _BYTECODE_SIGNATURES: dict[str, dict] = {
         "stub_app_min": None,
         "confidence": "high",
         "patchable": False,
-        "notes": "Promon Shield — RASP, native VM (không shell dex)",
+        "notes": "Promon Shield — RASP, native VM (no shell dex)",
     },
     "AppSealing (Inka)": {
         "stub_classes": [

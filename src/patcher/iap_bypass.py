@@ -67,12 +67,12 @@ class IAPBypass:
         thread.start()
 
         if not self._wait_for_proxy(timeout=10.0):
-            self.log("[!] Proxy server không khởi động kịp")
+            self.log("[!] Proxy server did not start in time")
             return sig_count
 
         # 3. Setup ADB reverse
         if not setup_reverse_port(self.proxy_port, self.proxy_port):
-            self.log("[!] ADB reverse thất bại — proxy có thể không hoạt động")
+            self.log("[!] ADB reverse failed — proxy may not work")
         else:
             self.log(f"[*] ADB reverse: device:{self.proxy_port} → PC:{self.proxy_port}")
 

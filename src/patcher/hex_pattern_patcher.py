@@ -357,7 +357,7 @@ class HexPatternPatcher:
 
         patches = LPPatchParser(text).parse()
         if not patches:
-            self.log("[i] [HexPatcher] Không có patch nào để apply")
+            self.log("[i] [HexPatcher] No patches to apply")
             return result
 
         result.total_files = len(patches)
@@ -428,7 +428,7 @@ class HexPatternPatcher:
 
             if not found:
                 self.log(
-                    f"[i] [HexPatcher] Không tìm thấy entry '{patch.name}'"
+                    f"[i] [HexPatcher] Entry not found '{patch.name}'"
                 )
                 return 0
 

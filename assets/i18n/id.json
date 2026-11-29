@@ -1,6 +1,22 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – Alat Modding Profesional"
+    "title": "LP-PC Suite v5 – Alat Modding Profesional",
+    "startup_log": "LP-PC Suite v{version} dimulai",
+    "ready_log": "Siap menerima APK atau menghubungkan perangkat ADB",
+    "tools_placeholder": "Alat sistem sedang dikembangkan.\nGunakan menu Toolbox (🧰) di toolbar untuk akses cepat.",
+    "system_patch_title": "Patch Sistem",
+    "system_patch_msg": "Patch sistem membutuhkan root + ADB.\nSedang dikembangkan.",
+    "test_patch_log": "[Toolbox] Menjalankan patch uji...",
+    "closing_log": "Menutup LP-PC Suite",
+    "safety_detected": "<b>Terdeteksi <span style='color:#f85149;'>{reason}</span> melebihi ambang {count} kali!</b>",
+    "safety_details": "<b>Detail:</b>",
+    "safety_continue": "naikkan ambang +5% dan lanjutkan",
+    "safety_stop": "hentikan pipeline dengan aman",
+    "download_patch_title": "Unduh Patch Kustom",
+    "download_patch_prompt": "URL patch kustom (.txt / .lpzip):",
+    "download_patch_log": "Akan mengunduh patch kustom: {url}",
+    "safety_choice_log": "[Safety] Pengguna memilih {user_choice}",
+    "tools_title": "<b style='font-size:16px;'>🧰 Alat & Patch Sistem</b>"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -57,7 +73,16 @@
     "context_uninstall": "Hapus",
     "context_open_folder": "Buka Folder",
     "context_copy_package": "Salin Paket",
-    "context_copy_path": "Salin Jalur"
+    "context_copy_path": "Salin Jalur",
+    "patched_by_lppc": "Ditambal oleh LP-PC Suite",
+    "tooltip_colors": "Warna: ",
+    "tooltip_patched": "🍀 Ditambal",
+    "context_open_patches": "🧩  Buka Menu Patch",
+    "context_rebuild": "🔨  Buat APK Termodifikasi",
+    "context_copy_package_name": "📋  Salin Nama Paket",
+    "context_copy_app_name": "📋  Salin Nama Aplikasi",
+    "context_copy_both": "📋  Salin Keduanya (Nama + Paket)",
+    "context_copy_apk_path": "📋  Salin Path APK"
   },
   "detail_panel": {
     "title": "Detail APK",
@@ -248,6 +273,76 @@
     "aidl_proxy": "Proxy AIDL",
     "clone": "Klon Aplikasi"
   },
+  "app_controller": {
+    "detected_bundle": "Bundle terdeteksi: {name}",
+    "converting_bundle": "Mengonversi ke .apk...",
+    "converted": "Dikonversi: {path}",
+    "convert_failed_title": "Konversi gagal",
+    "convert_failed_msg": "Tidak dapat mengonversi bundle:\n{error}",
+    "loaded": "Dimuat: {name}",
+    "selected": "Dipilih: {path}",
+    "analyzing": "Menganalisis...",
+    "analysis_done": "Analisis selesai. Fitur: {features}",
+    "analysis_error": "Kesalahan analisis: {error}",
+    "no_apk_title": "Tidak ada APK dipilih",
+    "no_apk_msg": "Silakan pilih APK terlebih dahulu.",
+    "starting_pipeline": "Memulai pipeline: mode={mode}",
+    "pipeline_success": "Berhasil! Output: {output}",
+    "pipeline_success_status": "Selesai: {output}",
+    "pipeline_failed": "Patch gagal.",
+    "pipeline_failed_status": "Patch gagal",
+    "no_apk_msg_browse": "Silakan pilih APK terlebih dahulu (Jelajahi APK).",
+    "launch_requires_adb": "Jalankan hanya berfungsi dengan ADB + perangkat terhubung.",
+    "unknown_action": "Tindakan tidak dikenal: '{action}'",
+    "rebuild_submit": "Kirim modes='{modes}'",
+    "rebuild_no_mode": "Tidak ada mode dipilih",
+    "rebuild_mix_special": "Mode khusus ({special}) tidak dapat dicampur dengan normal ({normal}). Menjalankan pipeline normal terlebih dahulu.",
+    "rebuild_multi_special": "Hanya satu mode khusus per proses. Dilewati: {skipped}",
+    "rebuild_open_picker": "Membuka Pemilih Izin",
+    "rebuild_open_resign": "Membuka dialog tanda tangan ulang",
+    "rebuild_open_clone": "Membuka dialog klon",
+    "missing_module": "Modul hilang",
+    "load_module_failed": "Gagal memuat {module}:\n{error}",
+    "error_title": "Kesalahan",
+    "picker_loading": "Memuat izin dari APK...",
+    "picker_found": "Ditemukan {count} izin",
+    "picker_cancelled": "Tidak ada izin dipilih",
+    "picker_selected": "{count} izin akan dihapus:",
+    "workspace_title": "Ruang kerja",
+    "workspace_missing": "Folder ruang kerja belum ada:\n{path}",
+    "load_apps_failed": "Tidak dapat memuat aplikasi: {error}",
+    "no_adb_demo": "Tidak ada aplikasi ditemukan via ADB — menggunakan data demo.",
+    "apps_loaded": "Dimuat {count} aplikasi dari perangkat",
+    "demo_loaded": "Dimuat {count} aplikasi demo (perangkat tidak terhubung via ADB)",
+    "download_title": "📥 Unduh APK",
+    "download_header": "Unduh APK dari berbagai sumber",
+    "download_enter_pkg": "Masukkan nama paket atau URL Google Play:",
+    "download_source": "Sumber:",
+    "download_direct_url": "Atau tempel URL langsung (.apk / .xapk):",
+    "download_search": "🔍 Cari",
+    "download_btn": "📥 Unduh",
+    "cancel": "Batal",
+    "download_info": "Nama: {title}\nPaket: {package}\nVersi: {version}\nUkuran: {size}\nInstalasi: {installs}\nPeringkat: {score}\nDeskripsi: {description}",
+    "download_no_info": "Tidak ada info aplikasi ditemukan.",
+    "download_missing_input": "Silakan masukkan nama paket atau URL.",
+    "download_failed_title": "Unduhan gagal",
+    "download_failed_msg": "Tidak dapat mengunduh APK. Silakan coba sumber lain.",
+    "download_error_title": "Kesalahan unduhan",
+    "downloaded": "Diunduh: {name}",
+    "custom_patch_title": "Pilih Patch Kustom",
+    "browse_dialog_title": "Pilih APK / XAPK / APKS",
+    "open_permission_picker": "Membuka dialog pemilih izin",
+    "open_resign": "Membuka dialog tanda tangan ulang",
+    "open_clone": "Membuka dialog klon"
+  },
+  "colors": {
+    "license": "Lisensi",
+    "ads": "Iklan",
+    "custom_patch": "Patch Kustom",
+    "system_boot": "Boot Sistem",
+    "system": "Sistem",
+    "protected": "Dilindungi"
+  },
   "detail": {
     "back": "←  Back",
     "rebuild_btn": "🔨 Create Modified APK (Rebuild)",
@@ -259,7 +354,26 @@
     "action_iap": "💳 Emulate IAP (Rebuild)",
     "action_custom": "📄 Custom Patch",
     "action_perms": "⚙️ Change Permissions",
-    "action_resign": "✍️ Re-sign APK"
+    "action_resign": "✍️ Re-sign APK",
+    "color": {
+      "green": "🟢 Lisensi",
+      "yellow": "🟡 Patch Kustom",
+      "blue": "🔵 Iklan",
+      "purple": "🟣 Sistem (Boot)",
+      "orange": "🟠 Aplikasi Sistem",
+      "red": "🔴 Terlindungi",
+      "white": "⚪ Tanpa khusus"
+    },
+    "ctx_copy": "📋 Salin",
+    "ctx_copy_all": "📋 Salin Semua Detail",
+    "ctx_copy_package": "📋 Salin Nama Paket",
+    "ctx_copy_app_name": "📋 Salin Nama Aplikasi",
+    "ctx_copy_version": "📋 Salin Versi",
+    "ctx_copy_sha256": "📋 Salin SHA256",
+    "label_package": "Paket:",
+    "label_version": "Versi:",
+    "label_size": "Ukuran:",
+    "label_sha256": "SHA256:"
   },
   "switches": {
     "billing": "💰 Billing",
@@ -272,7 +386,8 @@
     "autorepeat_tip": "Auto-repeat saved IAP transactions",
     "save_tip": "Save IAP transactions for later replay",
     "on": "ON",
-    "off": "OFF"
+    "off": "OFF",
+    "reset_tip": "Atur ulang semua sakelar ke default"
   },
   "dialog": {
     "common": {
@@ -344,6 +459,243 @@
       "opt_full_offline": "Full offline (combined)",
       "btn_apply": "Apply",
       "btn_cancel": "Cancel"
+    },
+    "license": {
+      "title": "Hapus Lisensi - {name}",
+      "header": "<b>Pilih mode Lisensi:</b>",
+      "btn_apply": "Terapkan",
+      "opt": {
+        "auto": "Otomatis — patch allow/dontAllow",
+        "dex": "Otomatis Dex — versi minimal",
+        "extreme": "Ekstrem — pola bytecode",
+        "reverse": "Reverse Otomatis — ServerManagedPolicy",
+        "amazon": "Amazon Market",
+        "samsung": "Samsung Apps"
+      }
+    },
+    "iap_mode": {
+      "title": "Mode Emulasi IAP",
+      "header": "<b>Pilih metode IAP:</b>",
+      "btn_ok": "Lanjutkan",
+      "opt": {
+        "dex": "Reassembly Dex — senyap & otomatis",
+        "proxy": "Proxy Server — butuh ADB + proxy PC",
+        "aidl": "AIDL Proxy — menyematkan service ke APK"
+      }
+    },
+    "iap_manager": {
+      "title": "Manajer Transaksi IAP",
+      "refresh": "🔄 Segarkan",
+      "delete": "🗑 Hapus",
+      "repeat": "▶ Ulangi",
+      "repeated": "Diulangi"
     }
+  },
+  "exception_hook": {
+    "title": "Kesalahan Tak Terduga",
+    "logged_to": "Log ditulis ke:\n{path}\n\nAplikasi mungkin tidak stabil. Kirim log ke pengembang."
+  },
+  "menu_of_patches": {
+    "title": "Menu Patch - {name}",
+    "detected": "Terdeteksi:",
+    "other": "Lainnya:",
+    "create_apk": "🔨 Buat APK Termodifikasi",
+    "iap_emulation": "💳 Emulasi IAP",
+    "app_info": "ℹ Info Aplikasi"
+  },
+  "menu_of_patches_tree": {
+    "title": "Menu Patch (Pohon) - {name}",
+    "hint": "Klik dua kali untuk menjalankan",
+    "root": "📋 Menu Patch",
+    "create_modified": "🔨 Buat File APK Termodifikasi",
+    "multi_patch": "📦 Multi-patch (pilih banyak)",
+    "license_header": "🔑 Aplikasi tanpa Verifikasi Lisensi",
+    "license_auto": "Mode otomatis",
+    "license_dex": "Mode otomatis (dex)",
+    "license_reverse": "Mode terbalik",
+    "license_extreme": "Mode ekstrem",
+    "ads_header": "🚫 Aplikasi tanpa Google Ads",
+    "ads_remove": "Hapus aktivitas iklan",
+    "ads_offline": "Mode offline",
+    "ads_links": "Hapus URL iklan",
+    "ads_full_offline": "Offline penuh",
+    "iap_header": "💳 Emulasi InApp & LVL",
+    "iap_dex": "Reassembly Dex",
+    "iap_proxy": "Proxy Server",
+    "iap_aidl": "AIDL Proxy",
+    "misc": "⚙️ Lainnya",
+    "change_perms": "Ubah Izin",
+    "resign": "Tandatangani Ulang APK",
+    "custom": "Patch Kustom",
+    "direct_actions": "🎯 Tindakan Langsung",
+    "remove_license": "🔑 Hapus Verifikasi Lisensi",
+    "remove_ads": "🚫 Hapus Iklan Google",
+    "iap_emulation": "💳 Emulasi IAP",
+    "apply_custom_patch": "📄 Terapkan Patch Kustom",
+    "other": "ℹ️ Lainnya",
+    "backup": "💾 Cadangkan Aplikasi",
+    "launch": "▶ Jalankan Aplikasi",
+    "app_info": "ℹ Info Aplikasi"
+  },
+  "toolbox_menu": {
+    "no_patch_selected": "Tidak ada patch dipilih",
+    "modded_playstore_title": "Play Store Modifikasi",
+    "modded_playstore_msg": "Fitur ini membutuhkan APK Play Store modifikasi.\nSilakan unduh manual dari sumber terpercaya.",
+    "root_title": "Root",
+    "root_ok": "Perangkat sudah memiliki root",
+    "root_missing": "Tidak ada root / ADB hilang"
+  },
+  "preview_dialog": {
+    "title": "Pratinjau Perubahan",
+    "header": "<b>Patch yang akan diterapkan:</b>",
+    "mode_line": "  Mode: {mode}",
+    "build": "Lanjutkan Build",
+    "back": "Kembali"
+  },
+  "permission_picker": {
+    "title": "Kelola Izin - {name}",
+    "found": "<span style='color:#8b949e;'>Ditemukan <b style='color:#58a6ff;'>{count}</b> izin di AndroidManifest.xml. <b>Centang</b> izin yang ingin <b style='color:#f85149;'>DIHAPUS</b>.</span>",
+    "preset_dangerous": "🔴 Hanya Berbahaya",
+    "preset_safe": "🟢 Normal + Signature",
+    "preset_all": "✔️ Pilih semua",
+    "preset_none": "✖️ Batal pilih",
+    "col_permission": "Izin",
+    "col_desc": "Deskripsi",
+    "selected_header": "🗑️ Akan dihapus:",
+    "selected_empty": "(Tidak ada izin dipilih)",
+    "summary": "Dipilih: {count} izin",
+    "warn_internet": "⚠️ INTERNET dipilih untuk dihapus — aplikasi mungkin kehilangan akses jaringan.",
+    "warn_billing": "⚠️ BILLING dipilih untuk dihapus — IAP tidak akan berfungsi.",
+    "no_selection_title": "Tidak Ada Pilihan",
+    "no_selection_msg": "Anda belum memilih izin apa pun untuk dihapus.",
+    "confirm_title": "Konfirmasi Hapus Izin",
+    "confirm_body": "Anda akan MENGHAPUS <b>{count}</b> izin:\n\n{list}",
+    "confirm_warning": "\n\n<b style='color:#f85149;'>⚠️ PERINGATAN:</b> Anda menghapus izin penting: <b>{perms}</b>. Aplikasi mungkin berhenti berfungsi.",
+    "no_desc": "(Tidak ada deskripsi)",
+    "btn_apply": "🗑️ Hapus izin terpilih",
+    "cat": {
+      "dangerous": "🔴 DANGEROUS — Butuh izin runtime",
+      "special": "🟠 SPECIAL — Akses sistem sensitif",
+      "normal": "🟢 NORMAL — Diberikan otomatis saat instal",
+      "signature": "⚙️ SIGNATURE — Butuh tanda tangan sama",
+      "other": "❔ LAINNYA — Tidak ada di database"
+    }
+  },
+  "rebuild_dialog": {
+    "title": "Buat APK Termodifikasi - {name}",
+    "header": "Pilih patch untuk {name}",
+    "extra_header": "<b>Opsi tambahan:</b>",
+    "advanced": "Opsi lanjutan",
+    "key_type": "Jenis kunci tanda tangan:",
+    "forced_pkg": "ID Paket paksa (127=auto):",
+    "config_tip": "Konfigurasi mode",
+    "btn_preview": "🔍 Pratinjau",
+    "btn_build": "🛠 Bangun Ulang",
+    "no_selection_title": "Tidak Ada Pilihan",
+    "no_selection_msg": "Silakan pilih setidaknya 1 patch",
+    "patch": {
+      "license": "🔑 Hapus verifikasi lisensi",
+      "ads": "🚫 Hapus Google Ads",
+      "iap": "💳 Emulasi Pembelian InApp",
+      "change_perms": "⚙️ Ubah izin",
+      "custom": "📄 Patch Kustom (.txt/.lpzip)",
+      "resign": "✍️ Tanda Tangan Ulang APK"
+    },
+    "opt": {
+      "license": {
+        "auto": "Mode otomatis",
+        "dex": "Mode otomatis (dex)",
+        "extreme": "Ekstrem (Pola Bytecode)",
+        "reverse": "Terbalik (Reverse Auto)"
+      },
+      "ads": {
+        "remove": "Hapus Activity iklan",
+        "offline": "Rusak deteksi iklan (Offline)",
+        "links": "Hapus tautan iklan",
+        "full_offline": "Mode offline penuh"
+      },
+      "iap": {
+        "dex": "Reassembly Dex",
+        "proxy": "Proxy Server",
+        "aidl": "AIDL Proxy"
+      }
+    },
+    "extra": {
+      "save_purchase": "💾 Simpan transaksi IAP",
+      "auto_repeat": "🔄 Auto-ulang IAP",
+      "sig_disable": "🔓 Nonaktifkan self-signature",
+      "sig_integrity": "🛡️ Lewati cek integritas",
+      "sig_fake_archive": "📦 Arsip palsu"
+    }
+  },
+  "rebuild_tree": {
+    "title": "Bangun Ulang (Pohon) - {name}",
+    "package_line": "Paket: {package}",
+    "summary": "Dipilih: {count} patch",
+    "advanced": "Opsi lanjutan",
+    "key_type": "Jenis kunci tanda tangan:",
+    "forced_pkg": "ID Paket paksa (127=auto):",
+    "root": "📦 Pilih patch",
+    "btn_preview": "🔍 Pratinjau",
+    "btn_select_all": "✔️ Pilih semua",
+    "btn_deselect": "✖️ Batal pilih",
+    "btn_build": "🛠 Bangun Ulang",
+    "no_selection_title": "Tidak Ada Pilihan",
+    "no_selection_msg": "Silakan pilih setidaknya 1 patch",
+    "group": {
+      "license": "🔑 Lisensi",
+      "ads": "🚫 Iklan",
+      "iap": "💳 IAP",
+      "other": "⚙️ Lainnya"
+    },
+    "license": {
+      "auto": "Mode otomatis",
+      "dex": "Mode otomatis (dex)",
+      "reverse": "Terbalik",
+      "extreme": "Ekstrem",
+      "amazon": "Amazon Market",
+      "samsung": "Samsung Apps"
+    },
+    "ads": {
+      "remove": "Hapus Activity",
+      "offline": "Mode offline",
+      "links": "Hapus URL",
+      "full_offline": "Offline penuh"
+    },
+    "iap": {
+      "dex": "Reassembly Dex",
+      "proxy": "Proxy Server",
+      "aidl": "AIDL Proxy"
+    },
+    "other": {
+      "change_perms": "Ubah izin",
+      "resign": "Tanda Tangan Ulang APK",
+      "custom": "Patch Kustom",
+      "sig_disable": "Sig Disable",
+      "sig_integrity": "Sig Integrity"
+    }
+  },
+  "log_widget": {
+    "ctx_copy": "📋 Salin",
+    "ctx_copy_all": "📋 Salin Semua",
+    "ctx_save": "💾 Simpan Log...",
+    "save_title": "Simpan Log",
+    "save_failed_title": "Gagal Menyimpan",
+    "save_failed_msg": "Gagal menyimpan log: {error}"
+  },
+  "run_gui": {
+    "update_title": "🎉 Pembaruan baru tersedia",
+    "update_open": "Buka halaman unduhan",
+    "update_later": "Nanti"
+  },
+  "lang_names": {
+    "vi": "Bahasa Vietnam",
+    "en": "Bahasa Inggris",
+    "zh": "Bahasa Cina",
+    "ru": "Bahasa Rusia",
+    "es": "Bahasa Spanyol",
+    "pt": "Bahasa Portugis",
+    "tr": "Bahasa Turki",
+    "id": "Bahasa Indonesia"
   }
 }

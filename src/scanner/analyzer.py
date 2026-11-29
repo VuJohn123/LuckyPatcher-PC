@@ -297,9 +297,9 @@ class AppDeepAnalyzer:
 
             if assessment.patchable:
                 f["description"] = (
-                    "APK có packer shell nhưng code ứng dụng vẫn đọc được "
-                    "— patch license/iap/ads thường áp dụng được. "
-                    "Xem Strategy/Rationale để biết cách xử lý."
+                    "APK has a packer shell but app code is still readable "
+                    "— patch license/iap/ads should apply. "
+                    "See Strategy/Rationale for handling."
                 )
             return
 
@@ -433,7 +433,7 @@ class AppDeepAnalyzer:
                     except Exception:
                         continue
         except Exception as e:
-            logger.debug("Không mở được APK: %s", e)
+            logger.debug("Failed to open APK: %s", e)
         self._dex_cache = dex_list
         return dex_list
 
@@ -450,7 +450,7 @@ class AppDeepAnalyzer:
             "color": None,
             "title": "LP-PC Suite Patched",
             "description": (
-                f"Đã vá vào "
+                f"Patched on "
                 f"{tm.strftime('%Y-%m-%d %H:%M', tm.localtime(marker['timestamp']))}"
             ),
             "details": marker.get("patches", []),

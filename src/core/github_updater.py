@@ -45,17 +45,17 @@ class UpdateInfo:
 
     def to_html(self) -> str:
         lines = [
-            f"<b>Phiên bản mới: {self.version}</b>",
-            f"Ngày phát hành: {self.release_date}" if self.release_date else "",
+            f"<b>New version: {self.version}</b>",
+            f"Release date: {self.release_date}" if self.release_date else "",
             "",
         ]
         if self.changelog:
-            lines.append("<b>Thay đổi:</b>")
+            lines.append("<b>Changes:</b>")
             for item in self.changelog:
                 lines.append(f"  • {item}")
         if self.min_python:
             lines.append("")
-            lines.append(f"Yêu cầu Python ≥ {self.min_python}")
+            lines.append(f"Requires Python ≥ {self.min_python}")
         return "<br>".join(
             line for line in lines if line is not None
         )
@@ -108,7 +108,7 @@ class GitHubUpdater:
         try:
             import requests
         except ImportError:
-            logger.warning("requests chưa cài — bỏ qua check update")
+            logger.warning("requests not installed — skipping update check")
             return None
 
         try:
@@ -136,7 +136,7 @@ class GitHubUpdater:
 
         if not _is_newer(remote_version, self.current_version):
             logger.info(
-                "Đã ở phiên bản mới nhất (%s)", self.current_version
+                "Already on latest version (%s)", self.current_version
             )
             return None
 

@@ -177,7 +177,7 @@ def _cleanup_intermediates(
                 continue
             try:
                 os.remove(full)
-                log_callback(f"[i] [Cleanup] Đã xóa {name}")
+                log_callback(f"[i] [Cleanup] Removed {name}")
                 removed_count += 1
             except OSError as e:
                 logger.debug("Cleanup skip %s: %s", full, e)
@@ -233,7 +233,7 @@ def _apply_hex_patch_if_needed(
         return 0
     if not os.path.exists(hex_patch_file):
         log_callback(
-            f"[!] [HexPatcher] Patch file không tồn tại: "
+            f"[!] [HexPatcher] Patch file does not exist: "
             f"{hex_patch_file}"
         )
         return 0
@@ -423,8 +423,8 @@ def _build_safety_guard(config: dict, log_callback, signals=None):
     if limits.max_cpu_pct < 95:
         log_callback(
             f"[!] [Safety] throttle_cpu_pct={limits.max_cpu_pct} <95 — "
-            f"dễ false positive trên Windows (Defender scan APK). "
-            f"Khuyến nghị ≥98 + Defender exclusion."
+            f"prone to false positives on Windows (Defender scans APK). "
+            f"Recommended >=98 + Defender exclusion."
         )
 
     log_callback(
@@ -449,8 +449,8 @@ def _build_safety_guard(config: dict, log_callback, signals=None):
         state["throttle_factor"] = backoff
         state["last_reason"] = reason
         log_callback(
-            f"[!] [Safety] {reason.upper()} vượt ngưỡng "
-            f"→ giảm tải xuống {backoff*100:.0f}%"
+            f"[!] [Safety] {reason.upper()} exceeded threshold "
+            f"→ throttling down to {backoff*100:.0f}%"
         )
 
     def _on_mute(reason: str) -> None:
@@ -458,15 +458,15 @@ def _build_safety_guard(config: dict, log_callback, signals=None):
         state["throttle_factor"] = 1.0
         state["last_reason"] = ""
         log_callback(
-            f"[i] [Safety] Reset throttle — dùng full resources "
+            f"[i] [Safety] Reset throttle — using full resources "
             f"({reason} muted)"
         )
 
     def _on_prompt(reason: str, details: dict, count: int) -> bool:
         if signals is None:
             log_callback(
-                f"[!] [Safety] Không có GUI — auto-continue "
-                f"(vi phạm #{count})"
+                f"[!] [Safety] No GUI — auto-continue "
+                f"(violation #{count})"
             )
             return True
 
@@ -481,12 +481,12 @@ def _build_safety_guard(config: dict, log_callback, signals=None):
         try:
             signals.safety_prompt.emit(reason, details, count, _set_result)
         except Exception as e:
-            log_callback(f"[!] [Safety] Không emit được prompt: {e}")
+            log_callback(f"[!] [Safety] Failed to emit prompt: {e}")
             return True
 
         if not event.wait(timeout=prompt_timeout):
             log_callback(
-                f"[!] [Safety] Không nhận phản hồi sau "
+                f"[!] [Safety] No response after "
                 f"{prompt_timeout:.0f}s → auto-continue"
             )
             return True
@@ -603,11 +603,11 @@ def _run_pipeline_body(
         _log(f"[*] Tune mode: {tune_info.get('mode', '?')}")
 
     # ---- BƯỚC 0: Normalize ----
-    _emit_step(signals, "Chuẩn hóa input...", 2, _log)
+    _emit_step(signals, "Normalizing input...", 2, _log)
     try:
         apk_path = normalize_input(apk_path, config, _log)
     except ValueError as e:
-        _log(f"[!] Input không hợp lệ: {e}")
+        _log(f"[!] Invalid input: {e}")
         logger.error("Input normalization failed: %s", e)
         _record_metric(apk_path, mode, False, time.monotonic() - t0,
                        error=str(e))
@@ -624,7 +624,7 @@ def _run_pipeline_body(
         else [m.strip() for m in mode.split(",") if m.strip()]
     )
     if not modes:
-        _log("[!] Không có mode nào được chọn")
+        _log("[!] No modes selected")
         _record_metric(apk_path, mode, False,
                        time.monotonic() - t0, error="No modes")
         if signals:
@@ -644,7 +644,7 @@ def _run_pipeline_body(
         isinstance(forced_package_id, int)
         and 1 <= forced_package_id <= 127
     ):
-        _log(f"[!] forced_package_id={forced_package_id} không hợp lệ")
+        _log(f"[!] forced_package_id={forced_package_id} invalid")
         forced_package_id = None
 
     # ---- Resolve auto values ----
@@ -678,7 +678,7 @@ def _run_pipeline_body(
     # ============================================================
     # ANALYZE
     # ============================================================
-    _emit_step(signals, "Phân tích APK...", 10, _log)
+    _emit_step(signals, "Analyzing APK...", 10, _log)
     app_name = ""
     package_name = ""
     packer_bypass: dict | None = None
@@ -703,21 +703,21 @@ def _run_pipeline_body(
                 _log(
                     f"[!] Packer detected: {packer.get('name', '?')} "
                     f"({packer.get('confidence', '?')} confidence) — "
-                    f"patch license/iap/ads có thể patch 0 files "
+                    f"patching license/iap/ads may patch 0 files "
                     f"(silent fail)"
                 )
-                strategy = packer.get("strategy")
-                if strategy:
-                    _log(f"[!] Bypass strategy: {strategy}")
+                packer_strategy = packer.get("strategy")
+                if packer_strategy:
+                    _log(f"[!] Bypass strategy: {packer_strategy}")
                 rationale = packer.get("rationale")
                 if rationale:
                     _log(f"[i] {rationale}")
             elif isinstance(packer, dict) and packer.get("name"):
-                strategy = packer.get("strategy")
-                if strategy and strategy != "dex_plaintext":
+                packer_strategy = packer.get("strategy")
+                if packer_strategy and packer_strategy != "dex_plaintext":
                     _log(
                         f"[*] Packer shell: {packer.get('name', '?')} — "
-                        f"strategy {strategy} (code vẫn đọc được)"
+                        f"strategy {packer_strategy} (code still readable)"
                     )
             if isinstance(packer, dict):
                 packer_bypass = {
@@ -726,7 +726,7 @@ def _run_pipeline_body(
                     "real_application": None,
                 }
         except Exception as e:
-            _log(f"[i] Analysis failed (tiếp tục): {e}")
+            _log(f"[i] Analysis failed (continuing): {e}")
             logger.warning("Analysis failed: %s", e)
 
     # ============================================================
@@ -794,13 +794,13 @@ def _run_pipeline_body(
         # ---- GDA ----
         if use_gda:
             _check_safety_abort(guard, _log)
-            _emit_step(signals, "Phân tích GDA...", 5, _log)
+            _emit_step(signals, "Analyzing GDA...", 5, _log)
             with _StageTimer(apk_path, mode, "gda", _log):
                 try:
                     from scanner.gda_analyzer import GDAAnalyzer
                     GDAAnalyzer().analyze(apk_path)
                 except Exception as e:
-                    _log(f"[i] [GDA] Bỏ qua: {e}")
+                    _log(f"[i] [GDA] Skipped: {e}")
                     logger.warning("GDA pre-analysis failed: %s", e)
 
         # ============================================================
@@ -872,7 +872,7 @@ def _run_pipeline_body(
 
         _emit_step(
             signals,
-            f"Đang vá {len(mapped_modes)} mode...",
+            f"Patching {len(mapped_modes)} mode(s)...",
             45, _log,
         )
         with _StageTimer(apk_path, mode, "patch", _log):
@@ -882,13 +882,13 @@ def _run_pipeline_body(
                 strategy=strategy,
             )
 
-        _emit_step(signals, "Ghi thay đổi...", 65, _log)
+        _emit_step(signals, "Writing changes...", 65, _log)
         file_cache.flush(_log)
 
         # ---- Watermark SAU flush ----
         if patches_applied:
             _check_safety_abort(guard, _log)
-            _emit_step(signals, "Thêm watermark...", 70, _log)
+            _emit_step(signals, "Adding watermark...", 70, _log)
             with _StageTimer(apk_path, mode, "watermark", _log):
                 try:
                     Watermarker.add_watermark(
@@ -917,18 +917,18 @@ def _run_pipeline_body(
             except SmaliAssemblyError as smali_err:
                 _log(f"[!] {smali_err}")
                 _log(
-                    "[!] Bỏ retry resources: smali lỗi do patcher, "
-                    "decompile lại không sửa được"
+                    "[!] Skipping resource retry: smali errors come from the "
+                    "patcher, re-decompiling will not fix them"
                 )
                 raise
             except RuntimeError as recompile_err:
                 if use_no_res:
                     _log(
                         f"[!] Recompile failed ({recompile_err}) — "
-                        f"retry với no_res=False"
+                        f"retrying with no_res=False"
                     )
                     _emit_step(
-                        signals, "Retry decompile với resources...",
+                        signals, "Retrying decompile with resources...",
                         60, _log,
                     )
                     with _StageTimer(
@@ -984,7 +984,7 @@ def _run_pipeline_body(
         # ============================================================
         # Sign → Rename → Cleanup
         # ============================================================
-        _emit_step(signals, "Đang ký APK...", 92, _log)
+        _emit_step(signals, "Signing APK...", 92, _log)
         with _StageTimer(apk_path, mode, "sign", _log):
             signed_apk = sign_apk(
                 patched_apk, key_type=key_type, log_callback=_log
@@ -1010,7 +1010,7 @@ def _run_pipeline_body(
         )
 
         # ---- ADB install ----
-        _emit_step(signals, "Cài đặt qua ADB (optional)...", 96, _log)
+        _emit_step(signals, "Installing via ADB (optional)...", 96, _log)
         with _StageTimer(apk_path, mode, "install", _log):
             try:
                 install_apk(final_apk)
@@ -1020,7 +1020,7 @@ def _run_pipeline_body(
                 logger.info("ADB install skipped: %s", e)
 
         # ---- History ----
-        _emit_step(signals, "Lưu lịch sử...", 98, _log)
+        _emit_step(signals, "Saving history...", 98, _log)
         try:
             PatchHistory().add_record(
                 apk_path, mode, True, final_apk, patches_applied,
@@ -1037,10 +1037,10 @@ def _run_pipeline_body(
                 f"{', '.join(patches_applied)}"
             )
         else:
-            summary = "không có patch"
+            summary = "no patches"
 
         _emit_step(
-            signals, f"Hoàn thành trong {elapsed:.1f}s", 100, _log
+            signals, f"Completed in {elapsed:.1f}s", 100, _log
         )
         _log(f"[✔] Output: {final_apk}")
         _log(f"[✔] Done in {elapsed:.1f}s — {summary}")
@@ -1059,7 +1059,7 @@ def _run_pipeline_body(
     except RuntimeError as e:
         elapsed = time.monotonic() - t0
         if "aborted by user" in str(e):
-            _log(f"[!] Pipeline dừng bởi user sau {elapsed:.1f}s")
+            _log(f"[!] Pipeline stopped by user after {elapsed:.1f}s")
         else:
             _log(f"[!] Pipeline failed: {e}")
             logger.exception("Pipeline crashed")
@@ -1149,11 +1149,11 @@ def main() -> int:
     parser.add_argument("--verbose", "-v", action="store_true")
     parser.add_argument(
         "--no-tune", action="store_true",
-        help="Tắt toàn bộ auto_tune (bao gồm safety guard)",
+        help="Disable all auto_tune (including safety guard)",
     )
     parser.add_argument(
         "--no-safety", action="store_true",
-        help="Tắt SafetyGuard (vẫn giữ auto_tune cho jobs/memory)",
+        help="Disable SafetyGuard (auto_tune for jobs/memory is kept)",
     )
     parser.add_argument(
         "--trace-id",
@@ -1162,8 +1162,8 @@ def main() -> int:
     parser.add_argument(
         "--hex-patch", dest="hex_patch_file", default=None,
         help=(
-            "Path tới LP-format hex patch file. Apply sau "
-            "recompile, trước sign. Hỗ trợ wildcard `**`/`??`."
+            "Path to an LP-format hex patch file. Applied after "
+            "recompile, before signing. Supports `**`/`??` wildcards."
         ),
     )
 

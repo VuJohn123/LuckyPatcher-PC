@@ -148,18 +148,18 @@ def decompile_apk(
             if age_days <= cache_ttl_days:
                 log_callback(
                     f"[*] Cache hit (age {age_days:.1f}d ≤ "
-                    f"{cache_ttl_days}d) — dùng cache"
+                    f"{cache_ttl_days}d) — using cache"
                 )
                 try:
                     ok = cache_load(cache_dir, output_dir, log_callback)
                     if ok:
                         return output_dir
-                    log_callback("[i] Cache load skip — decompile lại")
+                    log_callback("[i] Cache load skipped — re-decompiling")
                 except RuntimeError as e:
-                    log_callback(f"[!] Cache corrupt: {e} — decompile lại")
+                    log_callback(f"[!] Cache corrupt: {e} — re-decompiling")
             else:
                 log_callback(
-                    f"[i] Cache cũ ({age_days:.1f}d) — decompile lại"
+                    f"[i] Cache is old ({age_days:.1f}d) — re-decompiling"
                 )
 
     current_jobs, current_mem, use_no_res = jobs, max_memory, no_res
@@ -283,29 +283,29 @@ def _verify_recompiled_apk(
     input_apk_for_delta: str | None = None,
 ) -> None:
     if not os.path.exists(apk_path):
-        raise RuntimeError(f"Output APK không tồn tại: {apk_path}")
+        raise RuntimeError(f"Output APK does not exist: {apk_path}")
 
     size = os.path.getsize(apk_path)
     if size < 100:
-        raise RuntimeError(f"Output APK quá nhỏ ({size} byte) — corrupt")
+        raise RuntimeError(f"Output APK too small ({size} bytes) — corrupt")
 
     try:
         with zipfile.ZipFile(apk_path, "r") as z:
             bad = z.testzip()
             if bad is not None:
-                raise RuntimeError(f"APK có entry corrupt: {bad}")
+                raise RuntimeError(f"APK has corrupt entry: {bad}")
             names = z.namelist()
     except zipfile.BadZipFile as e:
         raise RuntimeError(
-            f"APK không phải ZIP hợp lệ: {e}"
+            f"APK is not a valid ZIP: {e}"
         ) from e
 
     if "AndroidManifest.xml" not in names:
-        raise RuntimeError("APK thiếu AndroidManifest.xml — recompile fail")
+        raise RuntimeError("APK missing AndroidManifest.xml — recompile failed")
 
     dex_count = sum(1 for n in names if n.endswith(".dex"))
     if dex_count == 0:
-        raise RuntimeError("APK không có file .dex — recompile fail")
+        raise RuntimeError("APK has no .dex files — recompile failed")
 
     delta_msg = ""
     if input_apk_for_delta and os.path.exists(input_apk_for_delta):
@@ -316,8 +316,8 @@ def _verify_recompiled_apk(
                 delta_msg = f", delta {ratio:.2f}x vs input"
                 if ratio > 10:
                     log_callback(
-                        f"[!] [Verify] Output lớn bất thường "
-                        f"({ratio:.1f}x input) — kiểm tra lại"
+                        f"[!] [Verify] Output unusually large "
+                        f"({ratio:.1f}x input) — please check"
                     )
         except OSError:
             pass
@@ -366,7 +366,7 @@ def sign_apk(
 
 def _verify_signed_apk(apk_path: str, log_callback) -> None:
     if not os.path.exists(apk_path):
-        raise RuntimeError(f"Signed APK không tồn tại: {apk_path}")
+        raise RuntimeError(f"Signed APK does not exist: {apk_path}")
 
     try:
         with zipfile.ZipFile(apk_path, "r") as z:
@@ -382,7 +382,7 @@ def _verify_signed_apk(apk_path: str, log_callback) -> None:
 
     if not has_v1:
         log_callback(
-            "[!] [Verify] Không thấy v1 signature trong META-INF/"
+            "[!] [Verify] No v1 signature found in META-INF/"
         )
     else:
         log_callback("[✔] [Verify] Signature present (v1 scheme)")
@@ -394,7 +394,7 @@ def _verify_signed_apk(apk_path: str, log_callback) -> None:
 def merge_split_apks(input_dir: str, output_apk: str, log_callback=print) -> str:
     apk_files = sorted(f for f in os.listdir(input_dir) if f.endswith(".apk"))
     if not apk_files:
-        raise ValueError("Không có APK nào trong folder")
+        raise ValueError("No APK files in folder")
 
     base_apk = next(
         (f for f in apk_files if "base" in f.lower() or "master" in f.lower()),
@@ -417,7 +417,7 @@ def merge_split_apks(input_dir: str, output_apk: str, log_callback=print) -> str
                             zout.writestr(item, zin.read(item))
                             existing.add(item)
             except (zipfile.BadZipFile, OSError) as e:
-                log_callback(f"[!] Bỏ qua split lỗi {f}: {e}")
+                log_callback(f"[!] Skipping broken split {f}: {e}")
 
     log_callback(f"[*] Merged {len(apk_files)} split APKs → {output_apk}")
     return output_apk

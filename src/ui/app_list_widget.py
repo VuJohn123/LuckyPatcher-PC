@@ -1,4 +1,4 @@
-"""App list widget — card-style items với màu phân loại + copy-paste support."""
+"""App list widget — card-style items with color coding + copy-paste support."""
 from __future__ import annotations
 
 from PyQt6.QtCore import Qt, pyqtSignal
@@ -14,6 +14,8 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+
+from core.i18n import t
 
 _COLOR_MAP = {
     "green": "#3fb950",
@@ -134,7 +136,7 @@ class _AppItemWidget(QWidget):
 
         if is_patched:
             clover = QLabel("🍀")
-            clover.setToolTip("Đã patch bởi LP-PC Suite")
+            clover.setToolTip(t("app_list.patched_by_lppc"))
             clover.setStyleSheet("font-size: 14px; background: transparent;")
             top.addWidget(clover)
 
@@ -182,10 +184,11 @@ class _AppItemWidget(QWidget):
         tooltip = [f"<b>{name}</b>", package]
         if colors:
             tooltip.append(
-                "Màu: " + ", ".join(c.capitalize() for c in colors)
+                t("app_list.tooltip_colors")
+                + ", ".join(c.capitalize() for c in colors)
             )
         if is_patched:
-            tooltip.append("🍀 Đã patch")
+            tooltip.append(t("app_list.tooltip_patched"))
         self.setToolTip("<br>".join(tooltip))
 
     def _badge(self, text: str, color: str) -> QLabel:
@@ -333,7 +336,7 @@ class AppListWidget(QListWidget):
 
         menu = QMenu(self)
 
-        act_patches = menu.addAction("🧩  Open Menu of Patches")
+        act_patches = menu.addAction(t("app_list.context_open_patches"))
         act_patches.triggered.connect(
             lambda: self.app_context_menu_requested.emit(
                 data["package"], data["name"],
@@ -341,7 +344,7 @@ class AppListWidget(QListWidget):
             )
         )
 
-        act_rebuild = menu.addAction("🔨  Create Modified APK")
+        act_rebuild = menu.addAction(t("app_list.context_rebuild"))
         act_rebuild.triggered.connect(
             lambda: self.app_context_menu_requested.emit(
                 data["package"], data["name"],
@@ -351,24 +354,24 @@ class AppListWidget(QListWidget):
 
         menu.addSeparator()
 
-        act_copy_pkg = menu.addAction("📋  Copy Package Name")
+        act_copy_pkg = menu.addAction(t("app_list.context_copy_package_name"))
         act_copy_pkg.triggered.connect(
             lambda: QApplication.clipboard().setText(data["package"])
         )
 
-        act_copy_name = menu.addAction("📋  Copy App Name")
+        act_copy_name = menu.addAction(t("app_list.context_copy_app_name"))
         act_copy_name.triggered.connect(
             lambda: QApplication.clipboard().setText(data["name"])
         )
 
-        act_copy_both = menu.addAction("📋  Copy Both (Name + Package)")
+        act_copy_both = menu.addAction(t("app_list.context_copy_both"))
         act_copy_both.triggered.connect(
             lambda: QApplication.clipboard().setText(f"Name: {data['name']}\nPackage: {data['package']}")
         )
 
         menu.addSeparator()
 
-        act_copy_path = menu.addAction("📋  Copy APK Path")
+        act_copy_path = menu.addAction(t("app_list.context_copy_apk_path"))
         act_copy_path.triggered.connect(
             lambda: QApplication.clipboard().setText(f"Package: {data['package']}")
         )

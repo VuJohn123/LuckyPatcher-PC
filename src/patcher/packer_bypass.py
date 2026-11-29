@@ -90,14 +90,14 @@ class PackerBypassPatcher(BasePatcher):
     def patch(self) -> int:
         if self.strategy == "dex_plaintext":
             self._log_traced(
-                "[i] [Bypass] dex_plaintext — không cần bypass, "
-                "patch trực tiếp."
+                "[i] [Bypass] dex_plaintext — no bypass needed, "
+                "patch directly."
             )
             return 0
         if self.strategy == "unpack_required":
             self._log_traced(
-                "[!] [Bypass] unpack_required — payload mã hoá, "
-                "cần unpacker ngoài (không sửa gì)."
+                "[!] [Bypass] unpack_required — payload encrypted, "
+                "needs external unpacker (no patch applied)."
             )
             return 0
         if self.strategy == "shell_swap":
@@ -106,7 +106,7 @@ class PackerBypassPatcher(BasePatcher):
             return self._stub_neutralize()
 
         self._log_traced(
-            f"[!] [Bypass] Strategy không hỗ trợ: {self.strategy}"
+            f"[!] [Bypass] Unsupported strategy: {self.strategy}"
         )
         return 0
 
@@ -138,29 +138,29 @@ class PackerBypassPatcher(BasePatcher):
                     )
                     return 1
             self._log_traced(
-                "[!] [Bypass] Không thấy <application android:name>"
+                "[!] [Bypass] No <application android:name> found"
             )
             return 0
 
         real = self.real_application or self._find_real_application(shell)
         if not real:
             self._log_traced(
-                f"[!] [Bypass] Không tìm được Application thật "
-                f"(shell={shell}) — fallback stub_neutralize."
+                f"[!] [Bypass] Could not find real Application "
+                f"(shell={shell}) — falling back to stub_neutralize."
             )
             self.strategy = "stub_neutralize"
             return self._stub_neutralize()
 
         if real == shell:
             self._log_traced(
-                "[i] [Bypass] Manifest đã trỏ Application thật — skip."
+                "[i] [Bypass] Manifest already points to real Application — skip."
             )
             return 0
 
         patched = self._repoint_manifest(content, shell, real)
         if not patched:
             self._log_traced(
-                f"[!] [Bypass] Không sửa được android:name {shell} → {real}"
+                f"[!] [Bypass] Could not patch android:name {shell} → {real}"
             )
             return 0
 
@@ -226,14 +226,14 @@ class PackerBypassPatcher(BasePatcher):
         )
         if not shell:
             self._log_traced(
-                "[!] [Bypass] Không xác định được shell Application."
+                "[!] [Bypass] Could not determine shell Application."
             )
             return 0
 
         smali_path = self._find_smali_for_class(shell)
         if not smali_path:
             self._log_traced(
-                f"[!] [Bypass] Không thấy smali cho {shell}"
+                f"[!] [Bypass] No smali found for {shell}"
             )
             return 0
 
@@ -246,13 +246,13 @@ class PackerBypassPatcher(BasePatcher):
         new_content, changed = self._neutralize_lifecycle(content)
         if not changed:
             self._log_traced(
-                f"[i] [Bypass] {shell} không có lifecycle method để neutralize."
+                f"[i] [Bypass] {shell} has no lifecycle method to neutralize."
             )
             return 0
 
         self._write(smali_path, new_content)
         self._log_traced(
-            f"[✔] [Bypass] Neutralized lifecycle của {shell}"
+            f"[✔] [Bypass] Neutralized lifecycle of {shell}"
         )
         return 1
 

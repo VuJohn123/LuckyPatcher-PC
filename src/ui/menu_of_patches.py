@@ -38,7 +38,7 @@ class MenuOfPatchesDialog(QDialog):
         self.colors = colors or []
         self.findings = findings or []
 
-        self.setWindowTitle(f"Menu of Patches - {app_name}")
+        self.setWindowTitle(t("menu_of_patches.title", name=app_name))
         self.setMinimumSize(520, 620)
 
         from PyQt6.QtWidgets import QApplication
@@ -75,7 +75,8 @@ class MenuOfPatchesDialog(QDialog):
         # Detected features
         if self.findings:
             layout.addWidget(QLabel(
-                "<i style='color:#8b949e;'>Phát hiện:</i>"
+                f"<i style='color:#8b949e;'>"
+                f"{t('menu_of_patches.detected')}</i>"
             ))
             for f in self.findings:
                 desc = f.get("description", "")
@@ -103,37 +104,37 @@ class MenuOfPatchesDialog(QDialog):
 
         # === Primary actions (filtered by current UI mode) ===
         self._add_button(
-            layout, "🔨 Create Modified APK File",
+            layout, t("menu_of_patches.create_apk"),
             "open_rebuild",
         )
 
         self._add_button(
-            layout, "🔑 Remove License Verification",
+            layout, t("actions.remove_license"),
             "remove_license", enabled=has_license,
         )
 
         self._add_button(
-            layout, "🚫 Remove Google Ads",
+            layout, t("actions.remove_ads"),
             "remove_ads", enabled=has_ads,
         )
 
         self._add_button(
-            layout, "💳 IAP Emulation",
+            layout, t("menu_of_patches.iap_emulation"),
             "iap_emulation", enabled=has_iap,
         )
 
         self._add_button(
-            layout, "📄 Custom Patch",
+            layout, t("actions.custom"),
             "apply_custom_patch", enabled=has_custom,
         )
 
         self._add_button(
-            layout, "⚙️ Change Permissions",
+            layout, t("actions.change_perms"),
             "change_perms",   # ← key chuẩn
         )
 
         self._add_button(
-            layout, "✍️ Resign APK",
+            layout, t("actions.resign"),
             "resign",
         )
 
@@ -141,12 +142,13 @@ class MenuOfPatchesDialog(QDialog):
 
         # === Other actions ===
         layout.addWidget(QLabel(
-            "<i style='color:#8b949e;'>Khác:</i>"
+            f"<i style='color:#8b949e;'>"
+            f"{t('menu_of_patches.other')}</i>"
         ))
 
-        self._add_button(layout, "💾 Backup App", "backup")
-        self._add_button(layout, "▶ Launch App", "launch")
-        self._add_button(layout, "ℹ App Info", "info")
+        self._add_button(layout, t("actions.backup"), "backup")
+        self._add_button(layout, t("actions.launch"), "launch")
+        self._add_button(layout, t("menu_of_patches.app_info"), "info")
 
         layout.addStretch()
 
@@ -165,7 +167,7 @@ class MenuOfPatchesDialog(QDialog):
         # Close
         btns = QHBoxLayout()
         btns.addStretch()
-        close = QPushButton("Đóng")
+        close = QPushButton(t("dialog.common.close"))
         close.clicked.connect(self.accept)
         btns.addWidget(close)
         layout.addLayout(btns)

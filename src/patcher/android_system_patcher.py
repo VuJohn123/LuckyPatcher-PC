@@ -88,7 +88,7 @@ class AndroidSystemPatcher:
     def apply_patches(self, features: dict) -> bool:
         """Full pipeline — yêu cầu root."""
         if not self.check_root():
-            self.log("[!] Thiết bị chưa root")
+            self.log("[!] Device not rooted")
             return False
 
         tmp = tempfile.mkdtemp(prefix="system_")
@@ -107,7 +107,7 @@ class AndroidSystemPatcher:
             baksmali = os.path.join(self.tools_dir, "baksmali.jar")
             smali = os.path.join(self.tools_dir, "smali.jar")
             if not (os.path.exists(baksmali) and os.path.exists(smali)):
-                self.log("[i] baksmali/smali không có — chỉ tạo module rỗng")
+                self.log("[i] baksmali/smali not found — creating empty module only")
                 module = self.create_magisk_module(
                     os.path.join(tmp, "module.zip"), jar)
                 if module:

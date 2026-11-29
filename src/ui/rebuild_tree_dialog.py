@@ -1,10 +1,10 @@
 """
-Rebuild dialog dạng cây — tree cho từng patch, checkbox để chọn.
+Rebuild dialog (tree) — tree per patch, checkbox to select.
 
 v3 (2026):
-  - Fix: summary label tạo TRƯỚC _build_tree.
-  - Fix: _update_summary method được định nghĩa.
-  - Signal rebuild_requested(str) — controller intercept.
+  - Fix: summary label created BEFORE _build_tree.
+  - Fix: _update_summary method defined.
+  - Signal rebuild_requested(str) — controller intercepts.
 """
 from __future__ import annotations
 
@@ -23,6 +23,8 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
 )
 
+from core.i18n import t
+
 from .preview_dialog import PreviewDialog
 
 
@@ -32,31 +34,31 @@ class RebuildTreeDialog(QDialog):
     TREE_STRUCTURE: list[
         tuple[str, list[tuple[str, str, str | None]]]
     ] = [
-        ("🔑 License", [
-            ("Chế độ tự động", "license", "auto"),
-            ("Chế độ tự động (dex)", "license", "dex"),
-            ("Đảo ngược", "license", "reverse"),
-            ("Cực đoan", "license", "extreme"),
-            ("Amazon Market", "license", "amazon"),
-            ("Samsung Apps", "license", "samsung"),
+        ("rebuild_tree.group.license", [
+            ("rebuild_tree.license.auto", "license", "auto"),
+            ("rebuild_tree.license.dex", "license", "dex"),
+            ("rebuild_tree.license.reverse", "license", "reverse"),
+            ("rebuild_tree.license.extreme", "license", "extreme"),
+            ("rebuild_tree.license.amazon", "license", "amazon"),
+            ("rebuild_tree.license.samsung", "license", "samsung"),
         ]),
-        ("🚫 Ads", [
-            ("Xóa Activity", "ads", "remove"),
-            ("Offline mode", "ads", "offline"),
-            ("Xóa URL", "ads", "links"),
-            ("Full offline", "ads", "full_offline"),
+        ("rebuild_tree.group.ads", [
+            ("rebuild_tree.ads.remove", "ads", "remove"),
+            ("rebuild_tree.ads.offline", "ads", "offline"),
+            ("rebuild_tree.ads.links", "ads", "links"),
+            ("rebuild_tree.ads.full_offline", "ads", "full_offline"),
         ]),
-        ("💳 IAP", [
-            ("Reassembly Dex", "iap", "dex"),
-            ("Proxy Server", "iap", "proxy"),
-            ("AIDL Proxy", "aidl_proxy", None),
+        ("rebuild_tree.group.iap", [
+            ("rebuild_tree.iap.dex", "iap", "dex"),
+            ("rebuild_tree.iap.proxy", "iap", "proxy"),
+            ("rebuild_tree.iap.aidl", "aidl_proxy", None),
         ]),
-        ("⚙️ Khác", [
-            ("Đổi quyền", "change_perms", None),
-            ("Ký lại APK", "resign", None),
-            ("Custom Patch", "custom", None),
-            ("Sig Disable", "sig_disable", None),
-            ("Sig Integrity", "sig_integrity", None),
+        ("rebuild_tree.group.other", [
+            ("rebuild_tree.other.change_perms", "change_perms", None),
+            ("rebuild_tree.other.resign", "resign", None),
+            ("rebuild_tree.other.custom", "custom", None),
+            ("rebuild_tree.other.sig_disable", "sig_disable", None),
+            ("rebuild_tree.other.sig_integrity", "sig_integrity", None),
         ]),
     ]
 
@@ -73,10 +75,12 @@ class RebuildTreeDialog(QDialog):
         self.preselected = preselected_action
         self.item_map: dict[str, QTreeWidgetItem] = {}
 
-        # Summary label reference (khởi tạo None — set trong _init_ui)
+        # Summary label reference (initialized None — set in _init_ui)
         self.summary_lbl: QLabel | None = None
 
-        self.setWindowTitle(f"Rebuild (Tree) - {app_name}")
+        self.setWindowTitle(
+            t("rebuild_tree.title", name=app_name)
+        )
 
         from PyQt6.QtWidgets import QApplication
         screen = QApplication.primaryScreen()
@@ -102,7 +106,9 @@ class RebuildTreeDialog(QDialog):
         layout.setSpacing(10)
 
         layout.addWidget(QLabel(f"<b>{self.app_name}</b>"))
-        pkg = QLabel(f"Package: {self.package}")
+        pkg = QLabel(
+            t("rebuild_tree.package_line", package=self.package)
+        )
         pkg.setStyleSheet("color:#8b949e; font-size:11px;")
         pkg.setWordWrap(True)
         layout.addWidget(pkg)
@@ -114,13 +120,15 @@ class RebuildTreeDialog(QDialog):
         self.tree.setAnimated(True)
         self.tree.itemChanged.connect(self._on_item_changed)
 
-        # === Summary label TRƯỚC _build_tree ===
-        self.summary_lbl = QLabel("Đã chọn: 0 patch")
+        # === Summary label BEFORE _build_tree ===
+        self.summary_lbl = QLabel(
+            t("rebuild_tree.summary", count=0)
+        )
         self.summary_lbl.setStyleSheet(
             "color:#58a6ff; font-size:11px; font-weight:bold;"
         )
 
-        # Build tree SAU khi có summary_lbl
+        # Build tree AFTER summary_lbl exists
         self._build_tree()
         layout.addWidget(self.tree, 1)
 
@@ -128,12 +136,12 @@ class RebuildTreeDialog(QDialog):
         layout.addWidget(self.summary_lbl)
 
         # Advanced
-        adv = QGroupBox("Tùy chọn nâng cao")
+        adv = QGroupBox(t("rebuild_tree.advanced"))
         adv_layout = QVBoxLayout(adv)
         adv_layout.setSpacing(6)
 
         row1 = QHBoxLayout()
-        row1.addWidget(QLabel("Loại chữ ký:"))
+        row1.addWidget(QLabel(t("rebuild_tree.key_type")))
         self.key_combo = QComboBox()
         self.key_combo.addItems(
             ["testkey", "platform", "media", "shared"]
@@ -143,7 +151,7 @@ class RebuildTreeDialog(QDialog):
         adv_layout.addLayout(row1)
 
         row2 = QHBoxLayout()
-        row2.addWidget(QLabel("Forced Package ID (127=auto):"))
+        row2.addWidget(QLabel(t("rebuild_tree.forced_pkg")))
         self.pkg_spin = QSpinBox()
         self.pkg_spin.setRange(1, 127)
         self.pkg_spin.setValue(127)
@@ -155,21 +163,21 @@ class RebuildTreeDialog(QDialog):
 
         # Buttons
         btns = QHBoxLayout()
-        preview = QPushButton("🔍 Xem trước")
+        preview = QPushButton(t("rebuild_tree.btn_preview"))
         preview.clicked.connect(self._show_preview)
         btns.addWidget(preview)
 
-        select_all = QPushButton("✔️ Chọn tất cả")
+        select_all = QPushButton(t("rebuild_tree.btn_select_all"))
         select_all.clicked.connect(self._select_all)
         btns.addWidget(select_all)
 
-        deselect = QPushButton("✖️ Bỏ chọn")
+        deselect = QPushButton(t("rebuild_tree.btn_deselect"))
         deselect.clicked.connect(self._deselect_all)
         btns.addWidget(deselect)
 
         btns.addStretch()
 
-        build = QPushButton("🛠 Xây dựng lại")
+        build = QPushButton(t("rebuild_tree.btn_build"))
         build.setStyleSheet(
             "background-color:#238636; color:white; font-weight:bold;"
             " padding:8px 20px; border-radius:6px;"
@@ -177,7 +185,7 @@ class RebuildTreeDialog(QDialog):
         build.clicked.connect(self._on_build)
         btns.addWidget(build)
 
-        cancel = QPushButton("Hủy")
+        cancel = QPushButton(t("dialog.common.cancel"))
         cancel.clicked.connect(self.reject)
         btns.addWidget(cancel)
         layout.addLayout(btns)
@@ -188,14 +196,16 @@ class RebuildTreeDialog(QDialog):
     def _build_tree(self) -> None:
         self.tree.blockSignals(True)
 
-        root = QTreeWidgetItem(self.tree, ["📦 Chọn patch"])
+        root = QTreeWidgetItem(
+            self.tree, [t("rebuild_tree.root")]
+        )
         root.setExpanded(True)
         root.setFlags(
             root.flags() & ~Qt.ItemFlag.ItemIsUserCheckable
         )
 
-        for group_label, leaves in self.TREE_STRUCTURE:
-            grp = QTreeWidgetItem(root, [group_label])
+        for group_key, leaves in self.TREE_STRUCTURE:
+            grp = QTreeWidgetItem(root, [t(group_key)])
             grp.setExpanded(True)
             grp.setFlags(
                 grp.flags() | Qt.ItemFlag.ItemIsAutoTristate
@@ -203,11 +213,11 @@ class RebuildTreeDialog(QDialog):
             )
             grp.setCheckState(0, Qt.CheckState.Unchecked)
 
-            for leaf_label, name, mode in leaves:
-                self._add_leaf(grp, leaf_label, name, mode)
+            for leaf_key, name, mode in leaves:
+                self._add_leaf(grp, t(leaf_key), name, mode)
 
         self.tree.blockSignals(False)
-        self._update_summary()   # ← giờ an toàn vì summary_lbl đã có
+        self._update_summary()
 
     def _add_leaf(
         self,
@@ -225,14 +235,16 @@ class RebuildTreeDialog(QDialog):
         self.item_map[key] = item
 
     # ============================================================
-    # SUMMARY — giờ được định nghĩa
+    # SUMMARY
     # ============================================================
     def _update_summary(self) -> None:
-        """Cập nhật label đếm số patch đã chọn."""
+        """Update the label counting selected patches."""
         if self.summary_lbl is None:
             return
         n = len(self._collect_selection())
-        self.summary_lbl.setText(f"Đã chọn: {n} patch")
+        self.summary_lbl.setText(
+            t("rebuild_tree.summary", count=n)
+        )
 
     # ============================================================
     # PRESELECT / SELECTION
@@ -266,7 +278,8 @@ class RebuildTreeDialog(QDialog):
         selected = self._collect_selection()
         if not selected:
             QMessageBox.warning(
-                self, "Chưa chọn", "Vui lòng chọn ít nhất 1 patch"
+                self, t("rebuild_tree.no_selection_title"),
+                t("rebuild_tree.no_selection_msg"),
             )
             return
         items = []
@@ -284,7 +297,8 @@ class RebuildTreeDialog(QDialog):
         selected = self._collect_selection()
         if not selected:
             QMessageBox.warning(
-                self, "Chưa chọn", "Vui lòng chọn ít nhất 1 patch"
+                self, t("rebuild_tree.no_selection_title"),
+                t("rebuild_tree.no_selection_msg"),
             )
             return
         self.rebuild_requested.emit(",".join(selected))

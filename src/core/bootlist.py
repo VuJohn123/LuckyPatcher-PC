@@ -129,11 +129,11 @@ class BootListManager:
     ) -> bool:
         """Add / update entry. Return True nếu added/updated."""
         if not package or not apk_path:
-            self.log("[!] [BootList] package/apk_path không hợp lệ")
+            self.log("[!] [BootList] Invalid package/apk_path")
             return False
 
         if not os.path.exists(apk_path):
-            self.log("[!] [BootList] APK không tồn tại: " + apk_path)
+            self.log("[!] [BootList] APK does not exist: " + apk_path)
             return False
 
         try:
@@ -197,7 +197,7 @@ class BootListManager:
             ]
             after = len(data["entries"])
             if before == after:
-                self.log("[i] [BootList] Không tìm thấy " + package)
+                self.log("[i] [BootList] Not found " + package)
                 return False
             try:
                 self._save_atomic(data)

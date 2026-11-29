@@ -278,7 +278,7 @@ def load_config(
     user_config: dict[str, Any] = {}
     if os.path.exists(path):
         if not YAML_AVAILABLE:
-            logger.warning("PyYAML không cài — dùng defaults")
+            logger.warning("PyYAML not installed — using defaults")
         else:
             try:
                 with open(path, encoding="utf-8") as f:
@@ -288,7 +288,7 @@ def load_config(
                 logger.warning("Load YAML fail (%s): %s", path, e)
     else:
         logger.warning(
-            "Config YAML không tồn tại (%s) — dùng _DEFAULTS", path
+            "Config YAML not found (%s) — using _DEFAULTS", path
         )
 
     # --- 3. Deep merge defaults <- user ---
@@ -301,7 +301,7 @@ def load_config(
         config = _deep_merge(config, presets[preset_name])
         logger.info("Preset applied: %s", preset_name)
     elif preset_name:
-        logger.warning("Preset '%s' không tồn tại", preset_name)
+        logger.warning("Preset '%s' not found", preset_name)
 
     # --- 5. Env var overrides ---
     config = _apply_env_overrides(config)
@@ -473,7 +473,7 @@ def _set_nested(d: dict, key_path: str, raw_value: str) -> None:
 
     # Không khớp → bỏ qua (không tạo key mới)
     logger.debug(
-        "Env override skip: key_path='%s' không khớp trong config",
+        "Env override skip: key_path='%s' does not match any config key",
         key_path,
     )
 

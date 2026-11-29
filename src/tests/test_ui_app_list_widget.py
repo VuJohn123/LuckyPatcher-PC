@@ -366,8 +366,8 @@ class TestAppItemWidget:
     def test_is_patched_shows_clover(self, qtbot):
         w = _AppItemWidget("Name", "com.x", ["green"], is_patched=True)
         qtbot.addWidget(w)
-        # Tooltip chứa "Đã patch"
-        assert "Đã patch" in w.toolTip()
+        # Tooltip chứa "Patched" (default lang = en)
+        assert "Patched" in w.toolTip()
 
     def test_tooltip_has_colors(self, qtbot):
         w = _AppItemWidget("N", "com.x", ["green", "blue"])

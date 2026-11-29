@@ -26,6 +26,8 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
 )
 
+from core.i18n import t
+
 logger = logging.getLogger(__name__)
 
 
@@ -34,91 +36,91 @@ logger = logging.getLogger(__name__)
 # ============================================================
 _PERMISSION_DB: dict[str, tuple[str, str, str]] = {
     # ============ DANGEROUS: LOCATION ============
-    "ACCESS_FINE_LOCATION": ("📍", "dangerous", "Vị trí GPS chính xác"),
-    "ACCESS_COARSE_LOCATION": ("📍", "dangerous", "Vị trí GPS tương đối"),
-    "ACCESS_BACKGROUND_LOCATION": ("📍", "dangerous", "Vị trí khi chạy nền"),
-    "ACCESS_MEDIA_LOCATION": ("📍", "dangerous", "Vị trí từ media metadata"),
+    "ACCESS_FINE_LOCATION": ("📍", "dangerous", "Precise GPS location"),
+    "ACCESS_COARSE_LOCATION": ("📍", "dangerous", "Approximate GPS location"),
+    "ACCESS_BACKGROUND_LOCATION": ("📍", "dangerous", "Background location"),
+    "ACCESS_MEDIA_LOCATION": ("📍", "dangerous", "Location from media metadata"),
 
     # ============ DANGEROUS: STORAGE ============
-    "READ_EXTERNAL_STORAGE": ("📁", "dangerous", "Đọc file bộ nhớ ngoài"),
-    "WRITE_EXTERNAL_STORAGE": ("💾", "dangerous", "Ghi file bộ nhớ ngoài"),
-    "MANAGE_EXTERNAL_STORAGE": ("🗂️", "special", "Quản lý toàn bộ bộ nhớ ngoài"),
-    "READ_MEDIA_IMAGES": ("🖼️", "dangerous", "Đọc ảnh (Android 13+)"),
-    "READ_MEDIA_VIDEO": ("🎬", "dangerous", "Đọc video (Android 13+)"),
-    "READ_MEDIA_AUDIO": ("🎵", "dangerous", "Đọc audio (Android 13+)"),
-    "READ_MEDIA_VISUAL_USER_SELECTED": ("🖼️", "dangerous", "Đọc ảnh user chọn"),
+    "READ_EXTERNAL_STORAGE": ("📁", "dangerous", "Read external storage"),
+    "WRITE_EXTERNAL_STORAGE": ("💾", "dangerous", "Write external storage"),
+    "MANAGE_EXTERNAL_STORAGE": ("🗂️", "special", "Manage all external storage"),
+    "READ_MEDIA_IMAGES": ("🖼️", "dangerous", "Read images (Android 13+)"),
+    "READ_MEDIA_VIDEO": ("🎬", "dangerous", "Read video (Android 13+)"),
+    "READ_MEDIA_AUDIO": ("🎵", "dangerous", "Read audio (Android 13+)"),
+    "READ_MEDIA_VISUAL_USER_SELECTED": ("🖼️", "dangerous", "Read user-selected images"),
 
     # ============ DANGEROUS: CAMERA/MIC ============
-    "CAMERA": ("📷", "dangerous", "Sử dụng camera"),
-    "RECORD_AUDIO": ("🎤", "dangerous", "Ghi âm microphone"),
+    "CAMERA": ("📷", "dangerous", "Use camera"),
+    "RECORD_AUDIO": ("🎤", "dangerous", "Record microphone audio"),
 
     # ============ DANGEROUS: CONTACTS ============
-    "READ_CONTACTS": ("👥", "dangerous", "Đọc danh bạ"),
-    "WRITE_CONTACTS": ("✏️", "dangerous", "Sửa danh bạ"),
-    "GET_ACCOUNTS": ("👤", "dangerous", "Đọc tài khoản thiết bị"),
+    "READ_CONTACTS": ("👥", "dangerous", "Read contacts"),
+    "WRITE_CONTACTS": ("✏️", "dangerous", "Modify contacts"),
+    "GET_ACCOUNTS": ("👤", "dangerous", "Read device accounts"),
 
     # ============ DANGEROUS: PHONE ============
-    "READ_PHONE_STATE": ("📱", "dangerous", "Đọc trạng thái ĐT"),
-    "READ_PHONE_NUMBERS": ("📱", "dangerous", "Đọc số điện thoại"),
-    "CALL_PHONE": ("📞", "dangerous", "Gọi điện trực tiếp"),
-    "ANSWER_PHONE_CALLS": ("📞", "dangerous", "Tự trả lời cuộc gọi"),
-    "READ_CALL_LOG": ("📜", "dangerous", "Đọc lịch sử gọi"),
-    "WRITE_CALL_LOG": ("📝", "dangerous", "Sửa lịch sử gọi"),
-    "ADD_VOICEMAIL": ("📧", "dangerous", "Thêm voicemail"),
-    "USE_SIP": ("☎️", "dangerous", "Gọi VoIP SIP"),
-    "PROCESS_OUTGOING_CALLS": ("📤", "dangerous", "Xử lý cuộc gọi đi"),
-    "ACCEPT_HANDOVER": ("📞", "dangerous", "Chuyển cuộc gọi"),
+    "READ_PHONE_STATE": ("📱", "dangerous", "Read phone state"),
+    "READ_PHONE_NUMBERS": ("📱", "dangerous", "Read phone numbers"),
+    "CALL_PHONE": ("📞", "dangerous", "Make phone calls"),
+    "ANSWER_PHONE_CALLS": ("📞", "dangerous", "Answer phone calls"),
+    "READ_CALL_LOG": ("📜", "dangerous", "Read call history"),
+    "WRITE_CALL_LOG": ("📝", "dangerous", "Modify call history"),
+    "ADD_VOICEMAIL": ("📧", "dangerous", "Add voicemail"),
+    "USE_SIP": ("☎️", "dangerous", "Make SIP VoIP calls"),
+    "PROCESS_OUTGOING_CALLS": ("📤", "dangerous", "Process outgoing calls"),
+    "ACCEPT_HANDOVER": ("📞", "dangerous", "Accept call handover"),
 
     # ============ DANGEROUS: SMS/MMS ============
-    "READ_SMS": ("💬", "dangerous", "Đọc tin nhắn SMS"),
-    "SEND_SMS": ("✉️", "dangerous", "Gửi SMS"),
-    "RECEIVE_SMS": ("📨", "dangerous", "Nhận SMS"),
-    "RECEIVE_MMS": ("📩", "dangerous", "Nhận MMS"),
-    "RECEIVE_WAP_PUSH": ("📬", "dangerous", "Nhận WAP push"),
+    "READ_SMS": ("💬", "dangerous", "Read SMS messages"),
+    "SEND_SMS": ("✉️", "dangerous", "Send SMS"),
+    "RECEIVE_SMS": ("📨", "dangerous", "Receive SMS"),
+    "RECEIVE_MMS": ("📩", "dangerous", "Receive MMS"),
+    "RECEIVE_WAP_PUSH": ("📬", "dangerous", "Receive WAP push"),
 
     # ============ DANGEROUS: CALENDAR ============
-    "READ_CALENDAR": ("📅", "dangerous", "Đọc lịch"),
-    "WRITE_CALENDAR": ("🗓️", "dangerous", "Sửa lịch"),
+    "READ_CALENDAR": ("📅", "dangerous", "Read calendar"),
+    "WRITE_CALENDAR": ("🗓️", "dangerous", "Modify calendar"),
 
     # ============ DANGEROUS: SENSORS ============
-    "BODY_SENSORS": ("❤️", "dangerous", "Cảm biến cơ thể"),
-    "BODY_SENSORS_BACKGROUND": ("❤️", "dangerous", "Cảm biến (nền)"),
-    "ACTIVITY_RECOGNITION": ("🏃", "dangerous", "Nhận diện hoạt động"),
+    "BODY_SENSORS": ("❤️", "dangerous", "Body sensors"),
+    "BODY_SENSORS_BACKGROUND": ("❤️", "dangerous", "Body sensors (background)"),
+    "ACTIVITY_RECOGNITION": ("🏃", "dangerous", "Activity recognition"),
 
     # ============ DANGEROUS: NEARBY / BT ============
-    "BLUETOOTH_CONNECT": ("📶", "dangerous", "Kết nối Bluetooth"),
-    "BLUETOOTH_SCAN": ("🔍", "dangerous", "Quét Bluetooth"),
-    "BLUETOOTH_ADVERTISE": ("📢", "dangerous", "Quảng cáo Bluetooth"),
-    "NEARBY_WIFI_DEVICES": ("📡", "dangerous", "WiFi lân cận"),
-    "UWB_RANGING": ("📡", "dangerous", "Đo khoảng cách UWB"),
+    "BLUETOOTH_CONNECT": ("📶", "dangerous", "Connect Bluetooth"),
+    "BLUETOOTH_SCAN": ("🔍", "dangerous", "Scan Bluetooth"),
+    "BLUETOOTH_ADVERTISE": ("📢", "dangerous", "Advertise Bluetooth"),
+    "NEARBY_WIFI_DEVICES": ("📡", "dangerous", "Nearby WiFi devices"),
+    "UWB_RANGING": ("📡", "dangerous", "UWB ranging"),
 
     # ============ DANGEROUS: NOTIFICATIONS ============
-    "POST_NOTIFICATIONS": ("🔔", "dangerous", "Đăng thông báo (Android 13+)"),
+    "POST_NOTIFICATIONS": ("🔔", "dangerous", "Post notifications (Android 13+)"),
 
     # ============ SPECIAL ============
-    "WRITE_SETTINGS": ("⚙️", "special", "Sửa cài đặt hệ thống"),
-    "SYSTEM_ALERT_WINDOW": ("🪟", "special", "Vẽ overlay trên app khác"),
-    "PACKAGE_USAGE_STATS": ("📊", "special", "Đọc lịch sử dùng app"),
-    "REQUEST_INSTALL_PACKAGES": ("📦", "special", "Yêu cầu cài APK khác"),
-    "REQUEST_DELETE_PACKAGES": ("🗑️", "special", "Yêu cầu xóa APK khác"),
-    "SCHEDULE_EXACT_ALARM": ("⏰", "special", "Báo thức chính xác"),
-    "USE_EXACT_ALARM": ("⏰", "special", "Dùng báo thức chính xác"),
-    "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS": ("🔋", "special", "Bỏ qua tối ưu pin"),
+    "WRITE_SETTINGS": ("⚙️", "special", "Modify system settings"),
+    "SYSTEM_ALERT_WINDOW": ("🪟", "special", "Draw overlay over other apps"),
+    "PACKAGE_USAGE_STATS": ("📊", "special", "Read app usage history"),
+    "REQUEST_INSTALL_PACKAGES": ("📦", "special", "Request installing other APKs"),
+    "REQUEST_DELETE_PACKAGES": ("🗑️", "special", "Request deleting other APKs"),
+    "SCHEDULE_EXACT_ALARM": ("⏰", "special", "Schedule exact alarms"),
+    "USE_EXACT_ALARM": ("⏰", "special", "Use exact alarms"),
+    "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS": ("🔋", "special", "Ignore battery optimizations"),
 
     # ============ NORMAL: NETWORK ============
-    "INTERNET": ("🌐", "normal", "⚠️ Truy cập Internet — xóa có thể hỏng app"),
-    "ACCESS_NETWORK_STATE": ("📶", "normal", "Kiểm tra trạng thái mạng"),
-    "ACCESS_WIFI_STATE": ("📡", "normal", "Kiểm tra trạng thái WiFi"),
-    "CHANGE_WIFI_STATE": ("📡", "normal", "Bật/tắt WiFi"),
-    "CHANGE_NETWORK_STATE": ("🔌", "normal", "Đổi trạng thái mạng"),
+    "INTERNET": ("🌐", "normal", "⚠️ Internet access — removing may break the app"),
+    "ACCESS_NETWORK_STATE": ("📶", "normal", "Check network state"),
+    "ACCESS_WIFI_STATE": ("📡", "normal", "Check WiFi state"),
+    "CHANGE_WIFI_STATE": ("📡", "normal", "Toggle WiFi"),
+    "CHANGE_NETWORK_STATE": ("🔌", "normal", "Change network state"),
     "CHANGE_WIFI_MULTICAST_STATE": ("📡", "normal", "WiFi multicast"),
-    "ACCESS_LOCATION_EXTRA_COMMANDS": ("📍", "normal", "Lệnh vị trí bổ sung"),
+    "ACCESS_LOCATION_EXTRA_COMMANDS": ("📍", "normal", "Extra location commands"),
 
     # ============ NORMAL: SYSTEM ============
-    "VIBRATE": ("📳", "normal", "Rung thiết bị"),
-    "WAKE_LOCK": ("🔓", "normal", "Giữ máy không ngủ"),
-    "RECEIVE_BOOT_COMPLETED": ("🚀", "normal", "Tự chạy khi khởi động"),
-    "FOREGROUND_SERVICE": ("🎯", "normal", "Chạy foreground service"),
+    "VIBRATE": ("📳", "normal", "Vibrate device"),
+    "WAKE_LOCK": ("🔓", "normal", "Keep device awake"),
+    "RECEIVE_BOOT_COMPLETED": ("🚀", "normal", "Run at boot"),
+    "FOREGROUND_SERVICE": ("🎯", "normal", "Run foreground service"),
     "FOREGROUND_SERVICE_DATA_SYNC": ("🔄", "normal", "FG sync data"),
     "FOREGROUND_SERVICE_MEDIA_PLAYBACK": ("▶️", "normal", "FG media"),
     "FOREGROUND_SERVICE_LOCATION": ("📍", "normal", "FG location"),
@@ -127,27 +129,27 @@ _PERMISSION_DB: dict[str, tuple[str, str, str]] = {
     "FOREGROUND_SERVICE_PHONE_CALL": ("📞", "normal", "FG phone call"),
 
     # ============ NORMAL: MISC ============
-    "SET_WALLPAPER": ("🖼️", "normal", "Đặt hình nền"),
-    "SET_WALLPAPER_HINTS": ("🖼️", "normal", "Gợi ý hình nền"),
-    "EXPAND_STATUS_BAR": ("📊", "normal", "Mở rộng status bar"),
-    "KILL_BACKGROUND_PROCESSES": ("🛑", "normal", "Kill tiến trình nền"),
-    "REORDER_TASKS": ("📋", "normal", "Sắp xếp lại task"),
-    "GET_TASKS": ("📋", "normal", "Đọc danh sách task"),
-    "MODIFY_AUDIO_SETTINGS": ("🔊", "normal", "Đổi cài đặt âm thanh"),
-    "NFC": ("📻", "normal", "Sử dụng NFC"),
-    "BLUETOOTH": ("📶", "normal", "Sử dụng Bluetooth"),
-    "BLUETOOTH_ADMIN": ("📶", "normal", "Quản trị Bluetooth"),
-    "FLASHLIGHT": ("🔦", "normal", "Đèn flash"),
-    "INSTALL_SHORTCUT": ("📌", "normal", "Tạo shortcut"),
-    "UNINSTALL_SHORTCUT": ("📌", "normal", "Xóa shortcut"),
-    "DISABLE_KEYGUARD": ("🔓", "normal", "Tắt khóa màn hình"),
-    "QUERY_ALL_PACKAGES": ("📦", "normal", "Đọc ds app đã cài"),
-    "BROADCAST_STICKY": ("📻", "normal", "Broadcast sticky"),
-    "SET_TIME_ZONE": ("⏰", "normal", "Đặt timezone"),
-    "SET_ALARM": ("⏰", "normal", "Đặt alarm"),
-    "WRITE_SYNC_SETTINGS": ("⚙️", "normal", "Sửa sync settings"),
-    "READ_SYNC_SETTINGS": ("⚙️", "normal", "Đọc sync settings"),
-    "READ_SYNC_STATS": ("⚙️", "normal", "Đọc sync stats"),
+    "SET_WALLPAPER": ("🖼️", "normal", "Set wallpaper"),
+    "SET_WALLPAPER_HINTS": ("🖼️", "normal", "Wallpaper hints"),
+    "EXPAND_STATUS_BAR": ("📊", "normal", "Expand status bar"),
+    "KILL_BACKGROUND_PROCESSES": ("🛑", "normal", "Kill background processes"),
+    "REORDER_TASKS": ("📋", "normal", "Reorder tasks"),
+    "GET_TASKS": ("📋", "normal", "Read task list"),
+    "MODIFY_AUDIO_SETTINGS": ("🔊", "normal", "Modify audio settings"),
+    "NFC": ("📻", "normal", "Use NFC"),
+    "BLUETOOTH": ("📶", "normal", "Use Bluetooth"),
+    "BLUETOOTH_ADMIN": ("📶", "normal", "Administer Bluetooth"),
+    "FLASHLIGHT": ("🔦", "normal", "Flashlight"),
+    "INSTALL_SHORTCUT": ("📌", "normal", "Create shortcut"),
+    "UNINSTALL_SHORTCUT": ("📌", "normal", "Remove shortcut"),
+    "DISABLE_KEYGUARD": ("🔓", "normal", "Disable keyguard"),
+    "QUERY_ALL_PACKAGES": ("📦", "normal", "Read installed app list"),
+    "BROADCAST_STICKY": ("📻", "normal", "Sticky broadcast"),
+    "SET_TIME_ZONE": ("⏰", "normal", "Set time zone"),
+    "SET_ALARM": ("⏰", "normal", "Set alarm"),
+    "WRITE_SYNC_SETTINGS": ("⚙️", "normal", "Write sync settings"),
+    "READ_SYNC_SETTINGS": ("⚙️", "normal", "Read sync settings"),
+    "READ_SYNC_STATS": ("⚙️", "normal", "Read sync stats"),
     "USE_FULL_SCREEN_INTENT": ("📺", "normal", "Full screen intent"),
     "BROADCAST_SMS": ("📨", "normal", "Broadcast SMS"),
     "RECEIVE_EMERGENCY_BROADCAST": ("🚨", "normal", "Emergency broadcast"),
@@ -158,40 +160,40 @@ _PERMISSION_DB: dict[str, tuple[str, str, str]] = {
     "ACCESS_ADSERVICES_ATTRIBUTION": ("🎯", "normal", "Ads Services: Attribution"),
     "ACCESS_ADSERVICES_CUSTOM_AUDIENCE": ("🎯", "normal", "Ads: Custom Audience"),
     "ACCESS_ADSERVICES_TOPICS": ("🎯", "normal", "Ads Services: Topics"),
-    "BIND_GET_INSTALL_REFERRER_SERVICE": ("🔗", "normal", "Đọc install referrer"),
+    "BIND_GET_INSTALL_REFERRER_SERVICE": ("🔗", "normal", "Read install referrer"),
     "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION": ("📻", "normal", "Dynamic receiver"),
-    "RECEIVE": ("📨", "normal", "Nhận broadcast (C2DM)"),
+    "RECEIVE": ("📨", "normal", "Receive broadcast (C2DM)"),
     "C2D_MESSAGE": ("📨", "normal", "Cloud to Device Message"),
-    "WRITE_INTERNAL_STORAGE": ("📁", "normal", "Ghi bộ nhớ trong"),
-    "READ_INTERNAL_STORAGE": ("📁", "normal", "Đọc bộ nhớ trong"),
+    "WRITE_INTERNAL_STORAGE": ("📁", "normal", "Write internal storage"),
+    "READ_INTERNAL_STORAGE": ("📁", "normal", "Read internal storage"),
     "ATTEST": ("🔒", "normal", "Attest (safety net)"),
 
     # ============ SIGNATURE ============
-    "BILLING": ("💳", "signature", "Mua hàng trong app (IAP)"),
-    "CHECK_LICENSE": ("🔑", "signature", "Kiểm tra giấy phép Google Play"),
-    "INSTALL_PACKAGES": ("📦", "signature", "Cài đặt APK (system app)"),
-    "DELETE_PACKAGES": ("🗑️", "signature", "Gỡ cài đặt APK (system app)"),
-    "WRITE_SECURE_SETTINGS": ("🔒", "signature", "Sửa settings bảo mật"),
-    "DUMP": ("💾", "signature", "Dump hệ thống"),
-    "READ_LOGS": ("📜", "signature", "Đọc logs hệ thống"),
+    "BILLING": ("💳", "signature", "In-app purchases (IAP)"),
+    "CHECK_LICENSE": ("🔑", "signature", "Check Google Play license"),
+    "INSTALL_PACKAGES": ("📦", "signature", "Install APK (system app)"),
+    "DELETE_PACKAGES": ("🗑️", "signature", "Uninstall APK (system app)"),
+    "WRITE_SECURE_SETTINGS": ("🔒", "signature", "Modify secure settings"),
+    "DUMP": ("💾", "signature", "Dump system state"),
+    "READ_LOGS": ("📜", "signature", "Read system logs"),
     "CAPTURE_AUDIO_OUTPUT": ("🎤", "signature", "Capture audio output"),
     "CAPTURE_VIDEO_OUTPUT": ("🎬", "signature", "Capture video output"),
-    "MODIFY_AUDIO_ROUTING": ("🔊", "signature", "Sửa audio routing"),
-    "CHANGE_CONFIGURATION": ("⚙️", "signature", "Đổi cấu hình"),
-    "DEVICE_POWER": ("🔋", "signature", "Quản lý nguồn"),
-    "REBOOT": ("🔄", "signature", "Khởi động lại"),
-    "SHUTDOWN": ("⏻", "signature", "Tắt máy"),
+    "MODIFY_AUDIO_ROUTING": ("🔊", "signature", "Modify audio routing"),
+    "CHANGE_CONFIGURATION": ("⚙️", "signature", "Change configuration"),
+    "DEVICE_POWER": ("🔋", "signature", "Manage device power"),
+    "REBOOT": ("🔄", "signature", "Reboot"),
+    "SHUTDOWN": ("⏻", "signature", "Shut down"),
     "MASTER_CLEAR": ("💥", "signature", "Wipe data"),
     "MOUNT_FORMAT_FILESYSTEMS": ("💾", "signature", "Format filesystem"),
     "MOUNT_UNMOUNT_FILESYSTEMS": ("💾", "signature", "Mount/unmount FS"),
-    "SET_PREFERRED_APPLICATIONS": ("🎯", "signature", "Đặt app ưu tiên"),
+    "SET_PREFERRED_APPLICATIONS": ("🎯", "signature", "Set preferred apps"),
     "FORCE_BACK": ("⬅️", "signature", "Force back"),
-    "MANAGE_APP_TOKENS": ("🎫", "signature", "Quản lý app tokens"),
+    "MANAGE_APP_TOKENS": ("🎫", "signature", "Manage app tokens"),
     "ACCOUNT_MANAGER": ("👤", "signature", "Account manager"),
-    "WRITE_APN_SETTINGS": ("📶", "signature", "Sửa APN settings"),
-    "MANAGE_USB": ("🔌", "signature", "Quản lý USB"),
-    "MANAGE_USERS": ("👥", "signature", "Quản lý user"),
-    "INTERACT_ACROSS_USERS": ("👥", "signature", "Cross-user"),
+    "WRITE_APN_SETTINGS": ("📶", "signature", "Modify APN settings"),
+    "MANAGE_USB": ("🔌", "signature", "Manage USB"),
+    "MANAGE_USERS": ("👥", "signature", "Manage users"),
+    "INTERACT_ACROSS_USERS": ("👥", "signature", "Cross-user interaction"),
 }
 
 
@@ -225,19 +227,19 @@ def _classify(perm: str) -> tuple[str, str, str]:
     if perm.startswith("com.") or perm.startswith("net."):
         return ("❔", "normal", f"Vendor permission: {short}")
 
-    return ("❔", "other", "(Không có mô tả)")
+    return ("❔", "other", t("permission_picker.no_desc"))
 
 
 _CATEGORY_ORDER = (
     "dangerous", "special", "normal", "signature", "other",
 )
 
-_CATEGORY_LABELS = {
-    "dangerous": "🔴 DANGEROUS — Yêu cầu runtime permission",
-    "special": "🟠 SPECIAL — Truy cập hệ thống nhạy cảm",
-    "normal": "🟢 NORMAL — Cấp tự động khi cài",
-    "signature": "⚙️ SIGNATURE — Yêu cầu cùng chữ ký",
-    "other": "❔ KHÁC — Không có trong database",
+_CATEGORY_KEYS = {
+    "dangerous": "permission_picker.cat.dangerous",
+    "special": "permission_picker.cat.special",
+    "normal": "permission_picker.cat.normal",
+    "signature": "permission_picker.cat.signature",
+    "other": "permission_picker.cat.other",
 }
 
 _CATEGORY_EMOJI = {
@@ -247,6 +249,10 @@ _CATEGORY_EMOJI = {
     "signature": "⚙️",
     "other": "❔",
 }
+
+
+def _category_label(cat: str) -> str:
+    return t(_CATEGORY_KEYS.get(cat, _CATEGORY_KEYS["other"]))
 
 
 # ============================================================
@@ -271,7 +277,10 @@ class PermissionPickerDialog(QDialog):
         self.warn_label: QLabel | None = None
 
         self.setWindowTitle(
-            f"Quản lý Permissions - {app_name or package}"
+            t(
+                "permission_picker.title",
+                name=app_name or package,
+            )
         )
 
         from PyQt6.QtWidgets import QApplication
@@ -301,7 +310,7 @@ class PermissionPickerDialog(QDialog):
             perms = list(apk.get_permissions() or [])
             return sorted(set(perms))
         except Exception as e:
-            logger.warning("Không đọc được permissions: %s", e)
+            logger.warning("Failed to read permissions: %s", e)
             return []
 
     def _debug_log(self) -> None:
@@ -335,31 +344,33 @@ class PermissionPickerDialog(QDialog):
         layout.addWidget(header)
 
         sub = QLabel(
-            f"<span style='color:#8b949e;'>Tìm thấy "
-            f"<b style='color:#58a6ff;'>{len(self.permissions)}"
-            f"</b> permission trong AndroidManifest.xml. "
-            f"<b>Tick</b> các permission muốn "
-            f"<b style='color:#f85149;'>XÓA</b>.</span>"
+            t(
+                "permission_picker.found",
+                count=len(self.permissions),
+            )
         )
         sub.setWordWrap(True)
         layout.addWidget(sub)
 
         # Preset buttons
         preset_row = QHBoxLayout()
-        for label, slot in [
-            ("🔴 Chỉ Dangerous", self._preset_dangerous),
-            ("🟢 Normal + Signature", self._preset_safe),
-            ("✔️ Chọn tất cả", self._preset_all),
-            ("✖️ Bỏ chọn", self._preset_none),
+        for label_key, slot in [
+            ("permission_picker.preset_dangerous", self._preset_dangerous),
+            ("permission_picker.preset_safe", self._preset_safe),
+            ("permission_picker.preset_all", self._preset_all),
+            ("permission_picker.preset_none", self._preset_none),
         ]:
-            btn = QPushButton(label)
+            btn = QPushButton(t(label_key))
             btn.clicked.connect(slot)
             preset_row.addWidget(btn)
         layout.addLayout(preset_row)
 
         # Tree
         self.tree = QTreeWidget()
-        self.tree.setHeaderLabels(["Permission", "Mô tả"])
+        self.tree.setHeaderLabels([
+            t("permission_picker.col_permission"),
+            t("permission_picker.col_desc"),
+        ])
         self.tree.setColumnWidth(0, 340)
         self.tree.setIndentation(16)
         self.tree.setAnimated(True)
@@ -403,12 +414,14 @@ class PermissionPickerDialog(QDialog):
         sel_layout.setSpacing(4)
 
         sel_header = QLabel(
-            "<b style='color:#f0f6fc; font-size:11px;'>"
-            "🗑️ Sẽ bị xóa:</b>"
+            f"<b style='color:#f0f6fc; font-size:11px;'>"
+            f"{t('permission_picker.selected_header')}</b>"
         )
         sel_layout.addWidget(sel_header)
 
-        self.selected_text = QLabel("(Chưa chọn permission nào)")
+        self.selected_text = QLabel(
+            t("permission_picker.selected_empty")
+        )
         self.selected_text.setStyleSheet(
             "color:#8b949e; font-size:11px;"
             "font-family: 'Cascadia Code', Consolas, monospace;"
@@ -418,7 +431,9 @@ class PermissionPickerDialog(QDialog):
         sel_layout.addWidget(self.selected_text)
 
         # Summary
-        self.summary = QLabel("Đã chọn: 0 permission")
+        self.summary = QLabel(
+            t("permission_picker.summary", count=0)
+        )
         self.summary.setStyleSheet(
             "color:#58a6ff; font-size:11px; font-weight:bold;"
         )
@@ -433,11 +448,11 @@ class PermissionPickerDialog(QDialog):
         # Buttons
         btns = QHBoxLayout()
         btns.addStretch()
-        cancel = QPushButton("Hủy")
+        cancel = QPushButton(t("dialog.common.cancel"))
         cancel.clicked.connect(self.reject)
         btns.addWidget(cancel)
 
-        apply_btn = QPushButton("🗑️ Xóa permission đã chọn")
+        apply_btn = QPushButton(t("permission_picker.btn_apply"))
         apply_btn.setStyleSheet(
             "background-color:#da3633; color:white;"
             "font-weight:bold; padding:8px 20px; border-radius:6px;"
@@ -465,7 +480,7 @@ class PermissionPickerDialog(QDialog):
 
             grp = QTreeWidgetItem(
                 self.tree,
-                [_CATEGORY_LABELS[cat], f"({len(items)})"],
+                [_category_label(cat), f"({len(items)})"],
             )
             grp.setExpanded(cat in ("dangerous", "special"))
             font = grp.font(0)
@@ -494,13 +509,15 @@ class PermissionPickerDialog(QDialog):
             return
         selected = self.get_selected_permissions()
         n = len(selected)
-        self.summary.setText(f"Đã chọn: {n} permission")
+        self.summary.setText(
+            t("permission_picker.summary", count=n)
+        )
 
         # Update selected panel
         if hasattr(self, "selected_text"):
             if not selected:
                 self.selected_text.setText(
-                    "(Chưa chọn permission nào)"
+                    t("permission_picker.selected_empty")
                 )
                 self.selected_text.setStyleSheet(
                     "color:#8b949e; font-size:11px;"
@@ -527,14 +544,9 @@ class PermissionPickerDialog(QDialog):
         for perm in selected:
             short = perm.rsplit(".", 1)[-1]
             if short == "INTERNET":
-                warns.append(
-                    "⚠️ Đã chọn xóa INTERNET — app có thể "
-                    "không kết nối mạng."
-                )
+                warns.append(t("permission_picker.warn_internet"))
             elif short == "BILLING":
-                warns.append(
-                    "⚠️ Đã chọn xóa BILLING — IAP sẽ không chạy."
-                )
+                warns.append(t("permission_picker.warn_billing"))
         if warns:
             self.warn_label.setText("\n".join(warns))
             self.warn_label.setVisible(True)
@@ -597,8 +609,8 @@ class PermissionPickerDialog(QDialog):
         selected = self.get_selected_permissions()
         if not selected:
             QMessageBox.information(
-                self, "Chưa chọn",
-                "Bạn chưa chọn permission nào để xóa.",
+                self, t("permission_picker.no_selection_title"),
+                t("permission_picker.no_selection_msg"),
             )
             return
 
@@ -613,21 +625,20 @@ class PermissionPickerDialog(QDialog):
             if short in ("INTERNET", "ACCESS_NETWORK_STATE"):
                 dangerous_selected.append(short)
 
-        msg_text = (
-            f"Bạn sẽ XÓA <b>{len(selected)}</b> permission:\n\n"
-            + "<br>".join(lines)
+        msg_text = t(
+            "permission_picker.confirm_body",
+            count=len(selected),
+            list="<br>".join(lines),
         )
 
         if dangerous_selected:
-            msg_text += (
-                f"\n\n<b style='color:#f85149;'>⚠️ CẢNH BÁO:</b> "
-                f"Bạn đang xóa permission quan trọng: "
-                f"<b>{', '.join(dangerous_selected)}</b>. "
-                f"App có thể ngừng hoạt động."
+            msg_text += t(
+                "permission_picker.confirm_warning",
+                perms=", ".join(dangerous_selected),
             )
 
         reply = QMessageBox.question(
-            self, "Xác nhận xóa permission",
+            self, t("permission_picker.confirm_title"),
             msg_text,
             QMessageBox.StandardButton.Yes
             | QMessageBox.StandardButton.No,

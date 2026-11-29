@@ -4,7 +4,7 @@ i18n — Đa ngôn ngữ cho LP-PC Suite.
 Cơ chế:
   - Load từ `assets/i18n/<lang>.json` (nested dict).
   - Fallback: `en.json` → source string (không dịch).
-  - Env override: `LP_LANG=vi|en|...` (default "vi").
+  - Env override: `LP_LANG=vi|en|...` (default "en").
   - Runtime switch: `set_language("en")` + emit `language_changed`.
 
 Usage:

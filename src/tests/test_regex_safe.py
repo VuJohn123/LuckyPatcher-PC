@@ -46,7 +46,7 @@ class TestIsSafePattern:
     def test_pattern_too_long_rejected(self):
         safe, reason = is_safe_pattern("a" * (_MAX_PATTERN_LEN + 1))
         assert safe is False
-        assert "quá dài" in reason
+        assert "too long" in reason
 
     def test_non_string_rejected(self):
         safe, reason = is_safe_pattern(None)  # type: ignore

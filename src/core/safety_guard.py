@@ -155,7 +155,7 @@ class SafetyGuard:
         try:
             import psutil
         except ImportError:
-            self.log("[i] [SafetyGuard] psutil không có — tắt")
+            self.log("[i] [SafetyGuard] psutil not available — disabled")
             return
 
         self._own_process = psutil.Process(self._own_pid)
@@ -478,7 +478,7 @@ class SafetyGuard:
 
     def _prompt_gui(self, reason: str, details: dict, count: int) -> None:
         self._prompting.add(reason)
-        self.log(f"[!] [SafetyGuard] {count} vi phạm — hỏi user...")
+        self.log(f"[!] [SafetyGuard] {count} violation(s) — asking user...")
         callback = self.on_prompt
         try:
             if callback is None:
@@ -494,7 +494,7 @@ class SafetyGuard:
         if not user_continue:
             with self._abort_lock:
                 self.abort_flag = True
-            self.log("[!] [SafetyGuard] User chọn DỪNG → abort_flag=True")
+            self.log("[!] [SafetyGuard] User chose STOP → abort_flag=True")
             return
 
         self._muted.add(reason)
@@ -506,7 +506,7 @@ class SafetyGuard:
                 self.on_mute(reason)
         self.log(
             f"[i] [SafetyGuard] User continue — mute {reason}, "
-            f"ngưỡng mới {self._get_threshold(reason):.1f}%"
+            f"new threshold {self._get_threshold(reason):.1f}%"
         )
 
     def _cli_fallback(self, reason: str, details: dict, count: int) -> None:
@@ -522,8 +522,8 @@ class SafetyGuard:
             with self._abort_lock:
                 self.abort_flag = True
             self.log(
-                f"[!] [SafetyGuard] CLI mode — ABORT sau {count} vi phạm "
-                f"({reason} hard-abort; bỏ qua cli_mode_action='{action}')"
+                f"[!] [SafetyGuard] CLI mode — ABORT after {count} violation(s) "
+                f"({reason} hard-abort; ignoring cli_mode_action='{action}')"
             )
             return
 
@@ -535,30 +535,30 @@ class SafetyGuard:
                 with contextlib.suppress(Exception):
                     self.on_mute(reason)
             self.log(
-                f"[i] [SafetyGuard] CLI mode — auto-MUTE {reason} sau "
-                f"{count} vi phạm → dùng full resources. "
-                f"(Đổi `auto_tune.safety.cli_mode_action` để thay đổi.)"
+                f"[i] [SafetyGuard] CLI mode — auto-MUTE {reason} after "
+                f"{count} violation(s) → using full resources. "
+                f"(Change `auto_tune.safety.cli_mode_action` to modify.)"
             )
         elif action == "abort":
             with self._abort_lock:
                 self.abort_flag = True
             self.log(
-                f"[!] [SafetyGuard] CLI mode — ABORT sau "
-                f"{count} vi phạm"
+                f"[!] [SafetyGuard] CLI mode — ABORT after "
+                f"{count} violation(s)"
             )
         elif action == "continue":
             self._raise_threshold(reason)
             self._consecutive[reason] = 0
             self._ok_streak[reason] = 0
             self.log(
-                f"[i] [SafetyGuard] CLI mode — nâng ngưỡng {reason} "
+                f"[i] [SafetyGuard] CLI mode — raising threshold {reason} "
                 f"→ {self._get_threshold(reason):.1f}%"
             )
         else:
             self._muted.add(reason)
             self.log(
-                f"[!] [SafetyGuard] cli_mode_action='{action}' không "
-                f"hợp lệ — fallback MUTE {reason}"
+                f"[!] [SafetyGuard] cli_mode_action='{action}' is not "
+                f"valid — falling back to MUTE {reason}"
             )
 
     # ============================================================

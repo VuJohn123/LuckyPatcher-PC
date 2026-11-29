@@ -131,7 +131,7 @@ def aab_to_apk(
 
     bundletool = _find_bundletool_jar()
     if not os.path.exists(bundletool):
-        log_callback("[!] bundletool.jar không có — không convert được AAB")
+        log_callback("[!] bundletool.jar not found — cannot convert AAB")
         return None
 
     if output_dir is None:
@@ -168,7 +168,7 @@ def aab_to_apk(
 
         # Bước 2: extract APK từ bundle
         if not os.path.exists(apks):
-            log_callback("[!] .apks file không được tạo")
+            log_callback("[!] .apks file was not created")
             return None
 
         with zipfile.ZipFile(apks, "r") as z:
@@ -176,7 +176,7 @@ def aab_to_apk(
             candidate = _pick_apk_entry(names, mode)
             if not candidate:
                 log_callback(
-                    "[!] Không tìm thấy APK entry trong bundle "
+                    "[!] APK entry not found in bundle "
                     f"(mode={mode})"
                 )
                 return None
@@ -207,7 +207,7 @@ def extract_apks_to_folder(
     Returns: số APK đã extract (0 nếu fail).
     """
     if not os.path.exists(apks_path):
-        log_callback(f"[!] .apks không tồn tại: {apks_path}")
+        log_callback(f"[!] .apks does not exist: {apks_path}")
         return 0
 
     os.makedirs(out_folder, exist_ok=True)
@@ -252,14 +252,14 @@ def list_apks_entries(
     Returns: list entries (rỗng nếu fail).
     """
     if not os.path.exists(apks_path):
-        log_callback(f"[!] .apks không tồn tại: {apks_path}")
+        log_callback(f"[!] .apks does not exist: {apks_path}")
         return []
 
     try:
         with zipfile.ZipFile(apks_path, "r") as z:
             names = z.namelist()
     except (OSError, zipfile.BadZipFile) as e:
-        log_callback(f"[!] Không đọc được .apks: {e}")
+        log_callback(f"[!] Failed to read .apks: {e}")
         return []
 
     log_callback(

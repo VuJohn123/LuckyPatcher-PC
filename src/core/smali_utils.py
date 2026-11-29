@@ -232,7 +232,7 @@ class FileContentCache:
     def flush(self, log_callback=print) -> tuple[int, int]:
         with self._lock:
             if not self._modified:
-                log_callback("[*] [FileCache] Không có thay đổi để ghi")
+                log_callback("[*] [FileCache] No changes to write")
                 return 0, 0
             pending = self._modified
             self._modified = {}
@@ -252,10 +252,10 @@ class FileContentCache:
 
         if errors:
             log_callback(
-                f"[*] [FileCache] Đã ghi {count} file ({errors} lỗi)"
+                f"[*] [FileCache] Wrote {count} file(s) ({errors} errors)"
             )
         else:
-            log_callback(f"[*] [FileCache] Đã ghi {count} file")
+            log_callback(f"[*] [FileCache] Wrote {count} file(s)")
         return count, errors
 
     # ---------------- INTROSPECTION ----------------

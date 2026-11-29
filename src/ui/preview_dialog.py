@@ -1,4 +1,4 @@
-"""Dialog xem trước các patch sẽ chạy."""
+"""Preview dialog for patches that will be applied."""
 from __future__ import annotations
 
 from PyQt6.QtWidgets import (
@@ -10,15 +10,17 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
 )
 
+from core.i18n import t
+
 
 class PreviewDialog(QDialog):
     def __init__(self, patches: list[dict], parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Xem trước thay đổi")
+        self.setWindowTitle(t("preview_dialog.title"))
         self.setMinimumSize(550, 450)
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel("<b>Các bản vá sẽ được áp dụng:</b>"))
+        layout.addWidget(QLabel(t("preview_dialog.header")))
 
         text = QTextEdit()
         text.setReadOnly(True)
@@ -26,7 +28,9 @@ class PreviewDialog(QDialog):
         for p in patches:
             lines.append(f"• {p.get('label', '?')}")
             if p.get("mode"):
-                lines.append(f"  Mode: {p['mode']}")
+                lines.append(
+                    t("preview_dialog.mode_line", mode=p["mode"])
+                )
             if p.get("description"):
                 lines.append(f"  {p['description']}")
             lines.append("")
@@ -34,9 +38,9 @@ class PreviewDialog(QDialog):
         layout.addWidget(text)
 
         btns = QHBoxLayout()
-        ok = QPushButton("Tiếp tục xây dựng")
+        ok = QPushButton(t("preview_dialog.build"))
         ok.clicked.connect(self.accept)
-        cancel = QPushButton("Quay lại")
+        cancel = QPushButton(t("preview_dialog.back"))
         cancel.clicked.connect(self.reject)
         btns.addStretch()
         btns.addWidget(cancel)

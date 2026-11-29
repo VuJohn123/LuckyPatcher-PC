@@ -62,7 +62,7 @@ class APKSigner:
         log = log_callback or self.log
 
         if key_type not in self.KEY_ALIASES:
-            raise ValueError(f"Key type không hỗ trợ: {key_type}")
+            raise ValueError(f"Unsupported key type: {key_type}")
 
         if not os.path.exists(apk_path):
             raise FileNotFoundError(apk_path)
@@ -71,14 +71,14 @@ class APKSigner:
         pem = os.path.join(self.keys_dir, f"{key_type}.x509.pem")
 
         if not (os.path.exists(pk8) and os.path.exists(pem)):
-            raise FileNotFoundError(f"Thiếu key files: {pk8} / {pem}")
+            raise FileNotFoundError(f"Missing key files: {pk8} / {pem}")
 
         # Convert pk8+pem → p12
         p12 = self._pk8_to_p12(pk8, pem, key_type, log)
 
         # Try apksigner first (v1+v2+v3+v4)
         if self._apksigner:
-            log(f"[*] [Signer] Dùng apksigner: {self._apksigner}")
+            log(f"[*] [Signer] Using apksigner: {self._apksigner}")
             try:
                 return self._sign_with_apksigner(
                     apk_path, p12, key_type, log
@@ -87,8 +87,8 @@ class APKSigner:
                 log(f"[!] [Signer] apksigner fail: {e} — fallback jarsigner")
         else:
             log(
-                "[!] [Signer] apksigner không có — fallback jarsigner "
-                "(chỉ v1, có thể fail trên Android 11+)"
+                "[!] [Signer] apksigner not found — falling back to jarsigner "
+                "(v1 only, may fail on Android 11+)"
             )
 
         # Fallback jarsigner
@@ -102,7 +102,7 @@ class APKSigner:
         signed = apk_path.replace(".apk", "_signed.apk")
         apksigner = self._apksigner
         if apksigner is None:
-            raise RuntimeError("apksigner không khả dụng")
+            raise RuntimeError("apksigner not available")
         cmd = [
             apksigner,
             "sign",
@@ -182,7 +182,7 @@ class APKSigner:
     # ---------------- RUN HELPER ----------------
     def _run(self, cmd: list[str], log, label: str) -> None:
         if shutil.which(cmd[0]) is None:
-            raise RuntimeError(f"Không tìm thấy lệnh: {cmd[0]}")
+            raise RuntimeError(f"Command not found: {cmd[0]}")
         log(f"[*] [Signer] {label}...")
         proc = subprocess.run(cmd, capture_output=True, text=True)
         if proc.returncode != 0:

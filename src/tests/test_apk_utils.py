@@ -157,7 +157,7 @@ def test_merge_split_apks_simple(tmp_path):
 def test_merge_split_apks_no_apk(tmp_path):
     src = tmp_path / "splits"
     src.mkdir()
-    with pytest.raises(ValueError, match="Không có APK"):
+    with pytest.raises(ValueError, match="No APK files"):
         merge_split_apks(
             str(src), str(tmp_path / "out.apk"), lambda *_: None
         )
@@ -178,7 +178,7 @@ def test_merge_split_apks_skips_bad_split(tmp_path):
 
     with zipfile.ZipFile(out, "r") as z:
         assert "main.xml" in z.namelist()
-    assert any("Bỏ qua split lỗi" in line for line in logs)
+    assert any("Skipping broken split" in line for line in logs)
 
 
 # ============================================================

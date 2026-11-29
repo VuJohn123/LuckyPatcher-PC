@@ -34,7 +34,7 @@ class GDAAnalyzer:
         }
 
         if not os.path.exists(self.gda_exe):
-            logger.debug("GDA không tìm thấy: %s", self.gda_exe)
+            logger.debug("GDA not found: %s", self.gda_exe)
             return findings
 
         # --- Safe tempfile: mkstemp tạo unique + fd đã open (atomic) ---

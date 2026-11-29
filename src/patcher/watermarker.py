@@ -29,7 +29,7 @@ class Watermarker:
                     hasher.update(chunk)
             original_hash = hasher.hexdigest()
         except OSError as e:
-            logger.warning("Không hash được APK: %s", e)
+            logger.warning("Failed to hash APK: %s", e)
 
         marker = {
             "tool": "LP-PC Suite",

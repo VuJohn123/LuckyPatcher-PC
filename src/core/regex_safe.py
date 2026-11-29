@@ -44,10 +44,10 @@ def is_safe_pattern(pattern: str) -> tuple[bool, str]:
       - overlapping alternation (a|a)+ (chỉ heuristic)
     """
     if not isinstance(pattern, str):
-        return False, "pattern không phải string"
+        return False, "pattern is not a string"
     if len(pattern) > _MAX_PATTERN_LEN:
         return False, (
-            f"pattern quá dài ({len(pattern)} > {_MAX_PATTERN_LEN})"
+            f"pattern too long ({len(pattern)} > {_MAX_PATTERN_LEN})"
         )
 
     m = _NESTED_QUANT_RE.search(pattern)

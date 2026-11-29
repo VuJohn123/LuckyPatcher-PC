@@ -58,12 +58,12 @@ class TestSelection:
 
 class TestButtons:
     def test_continue_accepts(self, dialog, qtbot):
-        btn = _find_button(dialog, "Tiếp tục")
+        btn = _find_button(dialog, "Continue")
         assert btn is not None
         with qtbot.waitSignal(dialog.accepted, timeout=500):
             btn.click()
 
     def test_cancel_rejects(self, dialog, qtbot):
-        btn = _find_button(dialog, "Hủy")
+        btn = _find_button(dialog, "Cancel")
         with qtbot.waitSignal(dialog.rejected, timeout=500):
             btn.click()

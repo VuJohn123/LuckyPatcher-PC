@@ -1,6 +1,22 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – Professional Modding Tool"
+    "title": "LP-PC Suite v5 – Professional Modding Tool",
+    "startup_log": "LP-PC Suite v{version} started",
+    "ready_log": "Ready for an APK or ADB device connection",
+    "tools_placeholder": "System tools are under development.\nUse the Toolbox menu (🧰) on the toolbar for quick access.",
+    "system_patch_title": "System Patch",
+    "system_patch_msg": "System patch requires root + ADB.\nUnder development.",
+    "test_patch_log": "[Toolbox] Running test patch...",
+    "closing_log": "Closing LP-PC Suite",
+    "safety_detected": "<b>Detected <span style='color:#f85149;'>{reason}</span> exceeding the threshold {count} time(s)!</b>",
+    "safety_details": "<b>Details:</b>",
+    "safety_continue": "raise the threshold by +5% and continue",
+    "safety_stop": "stop the pipeline safely",
+    "download_patch_title": "Download Custom Patch",
+    "download_patch_prompt": "URL of the custom patch (.txt / .lpzip):",
+    "download_patch_log": "Will download custom patch: {url}",
+    "safety_choice_log": "[Safety] User chose {user_choice}",
+    "tools_title": "<b style='font-size:16px;'>🧰 Tools & System Patches</b>"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -57,7 +73,16 @@
     "context_uninstall": "Uninstall",
     "context_open_folder": "Open Folder",
     "context_copy_package": "Copy Package",
-    "context_copy_path": "Copy Path"
+    "context_copy_path": "Copy Path",
+    "patched_by_lppc": "Patched by LP-PC Suite",
+    "tooltip_colors": "Colors: ",
+    "tooltip_patched": "🍀 Patched",
+    "context_open_patches": "🧩  Open Menu of Patches",
+    "context_rebuild": "🔨  Create Modified APK",
+    "context_copy_package_name": "📋  Copy Package Name",
+    "context_copy_app_name": "📋  Copy App Name",
+    "context_copy_both": "📋  Copy Both (Name + Package)",
+    "context_copy_apk_path": "📋  Copy APK Path"
   },
   "detail_panel": {
     "title": "APK Details",
@@ -225,7 +250,26 @@
     "action_iap": "💳 Emulate IAP (Rebuild)",
     "action_custom": "📄 Custom Patch",
     "action_perms": "⚙️ Change Permissions",
-    "action_resign": "✍️ Re-sign APK"
+    "action_resign": "✍️ Re-sign APK",
+    "color": {
+      "green": "🟢 License",
+      "yellow": "🟡 Custom Patch",
+      "blue": "🔵 Ads",
+      "purple": "🟣 System (Boot)",
+      "orange": "🟠 System App",
+      "red": "🔴 Protected",
+      "white": "⚪ No special"
+    },
+    "ctx_copy": "📋 Copy",
+    "ctx_copy_all": "📋 Copy All Details",
+    "ctx_copy_package": "📋 Copy Package Name",
+    "ctx_copy_app_name": "📋 Copy App Name",
+    "ctx_copy_version": "📋 Copy Version",
+    "ctx_copy_sha256": "📋 Copy SHA256",
+    "label_package": "Package:",
+    "label_version": "Version:",
+    "label_size": "Size:",
+    "label_sha256": "SHA256:"
   },
   "switches": {
     "billing": "💰 Billing",
@@ -238,7 +282,8 @@
     "autorepeat_tip": "Auto-repeat saved IAP transactions",
     "save_tip": "Save IAP transactions for later replay",
     "on": "ON",
-    "off": "OFF"
+    "off": "OFF",
+    "reset_tip": "Reset all switches to defaults"
   },
   "dialog": {
     "common": {
@@ -310,7 +355,49 @@
       "opt_full_offline": "Full offline (combined)",
       "btn_apply": "Apply",
       "btn_cancel": "Cancel"
+    },
+    "license": {
+      "title": "Remove License - {name}",
+      "header": "<b>Choose License mode:</b>",
+      "btn_apply": "Apply",
+      "opt": {
+        "auto": "Auto — patch allow/dontAllow",
+        "dex": "Auto Dex — minimal version",
+        "extreme": "Extreme — bytecode pattern",
+        "reverse": "Reverse Auto — ServerManagedPolicy",
+        "amazon": "Amazon Market",
+        "samsung": "Samsung Apps"
+      }
+    },
+    "iap_mode": {
+      "title": "IAP Emulation Mode",
+      "header": "<b>Choose IAP method:</b>",
+      "btn_ok": "Continue",
+      "opt": {
+        "dex": "Reassembly Dex — silent & automatic",
+        "proxy": "Proxy Server — requires ADB + PC proxy",
+        "aidl": "AIDL Proxy — embeds service into APK"
+      }
+    },
+    "iap_manager": {
+      "title": "IAP Transaction Manager",
+      "refresh": "🔄 Refresh",
+      "delete": "🗑 Delete",
+      "repeat": "▶ Repeat",
+      "repeated": "Repeated"
     }
+  },
+  "exception_hook": {
+    "title": "Unexpected Error",
+    "logged_to": "Log written to:\n{path}\n\nThe application may be unstable. Please send the log to the developer."
+  },
+  "toolbox_menu": {
+    "no_patch_selected": "No patch selected",
+    "modded_playstore_title": "Modded Play Store",
+    "modded_playstore_msg": "This feature requires a modded Play Store APK.\nPlease download it manually from a trusted source.",
+    "root_title": "Root",
+    "root_ok": "Device already has root",
+    "root_missing": "No root / ADB missing"
   },
   "ui_mode": {
     "label": "Mode",
@@ -345,5 +432,270 @@
     "sig_fake_archive": "Fake Signature (archive)",
     "aidl_proxy": "AIDL Proxy",
     "clone": "Clone App"
+  },
+  "app_controller": {
+    "detected_bundle": "Detected bundle: {name}",
+    "converting_bundle": "Converting to .apk...",
+    "converted": "Converted: {path}",
+    "convert_failed_title": "Convert Failed",
+    "convert_failed_msg": "Cannot convert bundle:\n{error}",
+    "loaded": "Loaded: {name}",
+    "selected": "Selected: {path}",
+    "analyzing": "Analyzing...",
+    "analysis_done": "Analysis complete. Features: {features}",
+    "analysis_error": "Analysis error: {error}",
+    "no_apk_title": "No APK Selected",
+    "no_apk_msg": "Please select an APK first.",
+    "no_apk_msg_browse": "Please select an APK first (Browse APK).",
+    "starting_pipeline": "Starting pipeline: mode={mode}",
+    "pipeline_success": "Success! Output: {output}",
+    "pipeline_success_status": "Completed: {output}",
+    "pipeline_failed": "Patch failed.",
+    "pipeline_failed_status": "Patch failed",
+    "launch_requires_adb": "Launch only works with ADB + a connected device.",
+    "unknown_action": "Unknown action: '{action}'",
+    "rebuild_submit": "Submit modes='{modes}'",
+    "rebuild_no_mode": "No mode selected",
+    "rebuild_mix_special": "Special modes ({special}) cannot be mixed with normal ({normal}). Running normal pipeline first.",
+    "rebuild_multi_special": "Only one special mode per run. Skipping: {skipped}",
+    "rebuild_open_picker": "Opening Permission Picker",
+    "rebuild_open_resign": "Opening Resign dialog",
+    "rebuild_open_clone": "Opening Clone dialog",
+    "missing_module": "Missing module",
+    "load_module_failed": "Failed to load {module}:\n{error}",
+    "error_title": "Error",
+    "picker_loading": "Loading permissions from APK...",
+    "picker_found": "Found {count} permission(s)",
+    "picker_cancelled": "No permission selected",
+    "picker_selected": "{count} permission(s) will be removed:",
+    "workspace_title": "Workspace",
+    "workspace_missing": "Workspace folder does not exist yet:\n{path}",
+    "load_apps_failed": "Cannot load apps: {error}",
+    "no_adb_demo": "No apps found via ADB — using demo data.",
+    "apps_loaded": "Loaded {count} apps from device",
+    "demo_loaded": "Loaded {count} demo apps (device not connected via ADB)",
+    "download_title": "📥 Download APK",
+    "download_header": "Download APK from multiple sources",
+    "download_enter_pkg": "Enter package name or Google Play URL:",
+    "download_source": "Source:",
+    "download_direct_url": "Or paste a direct URL (.apk / .xapk):",
+    "download_search": "🔍 Search",
+    "download_btn": "📥 Download",
+    "cancel": "Cancel",
+    "download_info": "Name: {title}\nPackage: {package}\nVersion: {version}\nSize: {size}\nInstalls: {installs}\nRating: {score}\nDescription: {description}",
+    "download_no_info": "No app information found.",
+    "download_missing_input": "Please enter a package name or URL.",
+    "download_failed_title": "Download Failed",
+    "download_failed_msg": "Cannot download APK. Please try another source.",
+    "download_error_title": "Download Error",
+    "downloaded": "Downloaded: {name}",
+    "custom_patch_title": "Select Custom Patch",
+    "browse_dialog_title": "Select APK / XAPK / APKS",
+    "open_permission_picker": "Opening Permission Picker dialog",
+    "open_resign": "Opening Resign dialog",
+    "open_clone": "Opening Clone dialog"
+  },
+  "colors": {
+    "license": "License",
+    "ads": "Ads",
+    "custom_patch": "Custom Patch",
+    "system_boot": "System Boot",
+    "system": "System",
+    "protected": "Protected"
+  },
+  "menu_of_patches": {
+    "title": "Menu of Patches - {name}",
+    "detected": "Detected:",
+    "other": "Other:",
+    "create_apk": "🔨 Create Modified APK",
+    "iap_emulation": "💳 IAP Emulation",
+    "app_info": "ℹ App Info"
+  },
+  "menu_of_patches_tree": {
+    "title": "Menu of Patches (Tree) - {name}",
+    "hint": "Double-click to run an action",
+    "root": "📋 Menu of Patches",
+    "create_modified": "🔨 Create Modified APK File",
+    "multi_patch": "📦 Multi-patch (select many)",
+    "license_header": "🔑 App has no License Verification",
+    "license_auto": "Auto mode",
+    "license_dex": "Auto mode (dex)",
+    "license_reverse": "Reverse mode",
+    "license_extreme": "Extreme mode",
+    "ads_header": "🚫 App has no Google Ads",
+    "ads_remove": "Remove ad activity",
+    "ads_offline": "Offline mode",
+    "ads_links": "Remove ad URLs",
+    "ads_full_offline": "Full offline",
+    "iap_header": "💳 Emulate InApp & LVL",
+    "iap_dex": "Reassembly Dex",
+    "iap_proxy": "Proxy Server",
+    "iap_aidl": "AIDL Proxy",
+    "misc": "⚙️ Other",
+    "change_perms": "Change Permissions",
+    "resign": "Resign APK",
+    "custom": "Custom Patch",
+    "direct_actions": "🎯 Direct Actions",
+    "remove_license": "🔑 Remove License Verification",
+    "remove_ads": "🚫 Remove Google Ads",
+    "iap_emulation": "💳 IAP Emulation",
+    "apply_custom_patch": "📄 Apply Custom Patch",
+    "other": "ℹ️ Other",
+    "backup": "💾 Backup App",
+    "launch": "▶ Launch App",
+    "app_info": "ℹ App Info"
+  },
+  "preview_dialog": {
+    "title": "Preview Changes",
+    "header": "<b>Patches to be applied:</b>",
+    "mode_line": "  Mode: {mode}",
+    "build": "Continue Build",
+    "back": "Back"
+  },
+  "permission_picker": {
+    "title": "Manage Permissions - {name}",
+    "found": "<span style='color:#8b949e;'>Found <b style='color:#58a6ff;'>{count}</b> permissions in AndroidManifest.xml. <b>Tick</b> the permissions you want to <b style='color:#f85149;'>REMOVE</b>.</span>",
+    "preset_dangerous": "🔴 Dangerous only",
+    "preset_safe": "🟢 Normal + Signature",
+    "preset_all": "✔️ Select all",
+    "preset_none": "✖️ Deselect all",
+    "col_permission": "Permission",
+    "col_desc": "Description",
+    "selected_header": "🗑️ Will be removed:",
+    "selected_empty": "(No permissions selected)",
+    "summary": "Selected: {count} permission(s)",
+    "warn_internet": "⚠️ INTERNET selected for removal — the app may lose network access.",
+    "warn_billing": "⚠️ BILLING selected for removal — IAP will not work.",
+    "no_selection_title": "Nothing Selected",
+    "no_selection_msg": "You have not selected any permissions to remove.",
+    "confirm_title": "Confirm Permission Removal",
+    "confirm_body": "You will REMOVE <b>{count}</b> permission(s):\n\n{list}",
+    "confirm_warning": "\n\n<b style='color:#f85149;'>⚠️ WARNING:</b> You are removing important permissions: <b>{perms}</b>. The app may stop working.",
+    "no_desc": "(No description)",
+    "btn_apply": "🗑️ Remove selected permissions",
+    "cat": {
+      "dangerous": "🔴 DANGEROUS — Requires runtime permission",
+      "special": "🟠 SPECIAL — Sensitive system access",
+      "normal": "🟢 NORMAL — Granted automatically at install",
+      "signature": "⚙️ SIGNATURE — Requires same signature",
+      "other": "❔ OTHER — Not in database"
+    }
+  },
+  "rebuild_dialog": {
+    "title": "Create Modified APK - {name}",
+    "header": "Choose patches for {name}",
+    "extra_header": "<b>Additional options:</b>",
+    "advanced": "Advanced options",
+    "key_type": "Signature key type:",
+    "forced_pkg": "Forced Package ID (127=auto):",
+    "config_tip": "Configure mode",
+    "btn_preview": "🔍 Preview",
+    "btn_build": "🛠 Rebuild",
+    "no_selection_title": "Nothing Selected",
+    "no_selection_msg": "Please select at least 1 patch",
+    "patch": {
+      "license": "🔑 Remove license verification",
+      "ads": "🚫 Remove Google Ads",
+      "iap": "💳 Emulate InApp Purchase",
+      "change_perms": "⚙️ Change permissions",
+      "custom": "📄 Custom Patch (.txt/.lpzip)",
+      "resign": "✍️ Resign APK"
+    },
+    "opt": {
+      "license": {
+        "auto": "Auto mode",
+        "dex": "Auto mode (dex)",
+        "extreme": "Extreme (Bytecode Pattern)",
+        "reverse": "Reverse (Reverse Auto)"
+      },
+      "ads": {
+        "remove": "Remove ad Activity",
+        "offline": "Break ad detection (Offline)",
+        "links": "Remove ad links",
+        "full_offline": "Full offline mode"
+      },
+      "iap": {
+        "dex": "Reassembly Dex",
+        "proxy": "Proxy Server",
+        "aidl": "AIDL Proxy"
+      }
+    },
+    "extra": {
+      "save_purchase": "💾 Save IAP transactions",
+      "auto_repeat": "🔄 Auto-repeat IAP",
+      "sig_disable": "🔓 Disable self-signature",
+      "sig_integrity": "🛡️ Skip integrity check",
+      "sig_fake_archive": "📦 Fake archive"
+    }
+  },
+  "rebuild_tree": {
+    "title": "Rebuild (Tree) - {name}",
+    "package_line": "Package: {package}",
+    "summary": "Selected: {count} patch(es)",
+    "advanced": "Advanced options",
+    "key_type": "Signature key type:",
+    "forced_pkg": "Forced Package ID (127=auto):",
+    "root": "📦 Select patches",
+    "btn_preview": "🔍 Preview",
+    "btn_select_all": "✔️ Select all",
+    "btn_deselect": "✖️ Deselect all",
+    "btn_build": "🛠 Rebuild",
+    "no_selection_title": "Nothing Selected",
+    "no_selection_msg": "Please select at least 1 patch",
+    "group": {
+      "license": "🔑 License",
+      "ads": "🚫 Ads",
+      "iap": "💳 IAP",
+      "other": "⚙️ Other"
+    },
+    "license": {
+      "auto": "Auto mode",
+      "dex": "Auto mode (dex)",
+      "reverse": "Reverse",
+      "extreme": "Extreme",
+      "amazon": "Amazon Market",
+      "samsung": "Samsung Apps"
+    },
+    "ads": {
+      "remove": "Remove Activity",
+      "offline": "Offline mode",
+      "links": "Remove URLs",
+      "full_offline": "Full offline"
+    },
+    "iap": {
+      "dex": "Reassembly Dex",
+      "proxy": "Proxy Server",
+      "aidl": "AIDL Proxy"
+    },
+    "other": {
+      "change_perms": "Change permissions",
+      "resign": "Resign APK",
+      "custom": "Custom Patch",
+      "sig_disable": "Sig Disable",
+      "sig_integrity": "Sig Integrity"
+    }
+  },
+  "log_widget": {
+    "ctx_copy": "📋 Copy",
+    "ctx_copy_all": "📋 Copy All",
+    "ctx_save": "💾 Save Log...",
+    "save_title": "Save Log",
+    "save_failed_title": "Save Failed",
+    "save_failed_msg": "Failed to save log: {error}"
+  },
+  "run_gui": {
+    "update_title": "🎉 A new update is available",
+    "update_open": "Open download page",
+    "update_later": "Later"
+  },
+  "lang_names": {
+    "vi": "Vietnamese",
+    "en": "English",
+    "zh": "Chinese",
+    "ru": "Russian",
+    "es": "Spanish",
+    "pt": "Portuguese",
+    "tr": "Turkish",
+    "id": "Indonesian"
   }
 }

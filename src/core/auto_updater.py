@@ -69,7 +69,7 @@ class AutoUpdater:
             apk = APK(apk_path)
             package = apk.get_package()
         except Exception as e:
-            logger.warning("Không đọc được package: %s", e)
+            logger.warning("Failed to read package: %s", e)
             return
 
         history = PatchHistory().get_history()
@@ -80,7 +80,7 @@ class AutoUpdater:
                 break
 
         if not mode:
-            self.log(f"[i] Không có lịch sử cho {package}, bỏ qua")
+            self.log(f"[i] No history for {package}, skipping")
             return
 
         try:

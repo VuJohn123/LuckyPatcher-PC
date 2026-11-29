@@ -125,7 +125,7 @@ def run_java_with_heartbeat(
             errors="replace",
         )
     except OSError as e:
-        log_callback(f"[!] [{label}] Không chạy được: {e}")
+        log_callback(f"[!] [{label}] Failed to run: {e}")
         return -1, ""
 
     stop_hb = threading.Event()
@@ -255,7 +255,7 @@ def run_java_with_heartbeat(
         )
     else:
         log_callback(
-            f"[✘] [{label}] Thất bại sau {elapsed:.1f}s (rc={rc})"
+            f"[✘] [{label}] Failed after {elapsed:.1f}s (rc={rc})"
         )
     return rc, "\n".join(output_lines)
 

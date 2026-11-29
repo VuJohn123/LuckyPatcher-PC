@@ -70,7 +70,7 @@ class TestLoad:
         assert dialog.list.count() == 0
 
     def test_refresh_button_triggers_load(self, dialog, qtbot, iap_mock):
-        btn = _find_button(dialog, "Làm mới")
+        btn = _find_button(dialog, "Refresh")
         assert btn is not None
         iap_mock.get_saved_purchases.reset_mock()
         btn.click()
@@ -150,7 +150,7 @@ class TestRepeat:
 
 class TestClose:
     def test_close_button_accepts(self, dialog, qtbot):
-        btn = _find_button(dialog, "Đóng")
+        btn = _find_button(dialog, "Close")
         assert btn is not None
         with qtbot.waitSignal(dialog.accepted, timeout=500):
             btn.click()

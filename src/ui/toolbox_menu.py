@@ -13,6 +13,8 @@ from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtGui import QAction
 from PyQt6.QtWidgets import QMenu, QMessageBox
 
+from core.i18n import t
+
 
 class ToolboxMenu(QMenu):
     patch_requested = pyqtSignal(str, dict)
@@ -139,7 +141,7 @@ class ToolboxMenu(QMenu):
             features["disable_zip_signature_verification"] = True
         if not features:
             QMessageBox.information(
-                self, "Info", "Chưa chọn patch nào"
+                self, t("dialog.common.ok"), t("toolbox_menu.no_patch_selected")
             )
             return
         self.patch_requested.emit("system_patch", features)
@@ -149,9 +151,8 @@ class ToolboxMenu(QMenu):
 
     def _install_modded_playstore(self) -> None:
         QMessageBox.information(
-            self, "Modded Play Store",
-            "Tính năng này cần APK modded Play Store.\n"
-            "Vui lòng tải thủ công từ nguồn tin cậy.",
+            self, t("toolbox_menu.modded_playstore_title"),
+            t("toolbox_menu.modded_playstore_msg"),
         )
 
     def _force_root_check(self) -> None:
@@ -162,11 +163,13 @@ class ToolboxMenu(QMenu):
             ok = False
         if ok:
             QMessageBox.information(
-                self, "Root", "Thiết bị đã có root"
+                self, t("toolbox_menu.root_title"),
+                t("toolbox_menu.root_ok")
             )
         else:
             QMessageBox.warning(
-                self, "Root", "Không có root / thiếu ADB"
+                self, t("toolbox_menu.root_title"),
+                t("toolbox_menu.root_missing")
             )
 
     def _open_iap_manager(self) -> None:

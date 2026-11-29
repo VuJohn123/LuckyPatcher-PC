@@ -99,7 +99,7 @@ class TestSignApkValidation:
     def test_invalid_key_type(self, tmp_path, no_apksigner):
         signer = APKSigner(str(_make_tools_dir(tmp_path)),
                            log_callback=lambda *a: None)
-        with pytest.raises(ValueError, match="Key type"):
+        with pytest.raises(ValueError, match="key type"):
             signer.sign_apk(str(_make_apk(tmp_path)), key_type="bogus")
 
     def test_missing_apk(self, tmp_path, no_apksigner):
@@ -227,7 +227,7 @@ class TestRunHelper:
         signer = APKSigner(str(tmp_path), log_callback=lambda *a: None)
         with (
             patch("core.sign_with_key.shutil.which", return_value=None),
-            pytest.raises(RuntimeError, match="Không tìm thấy"),
+            pytest.raises(RuntimeError, match="Command not found"),
         ):
             signer._run(
                 ["nonexistent_cmd", "arg"], lambda *a: None, "test"

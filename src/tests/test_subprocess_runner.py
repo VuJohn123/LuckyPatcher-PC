@@ -96,7 +96,7 @@ class TestRunJavaWithHeartbeat:
             )
         assert rc == -1
         assert out == ""
-        assert any("Không chạy" in line for line in logs)
+        assert any("Failed to run" in line for line in logs)
 
     def test_timeout_kills_proc(self):
         logs = []

@@ -60,62 +60,62 @@ class TestValidateUrl:
 
     # ---- Invalid: empty / None ----
     def test_rejects_empty(self):
-        with pytest.raises(UnsafeDownloadError, match="rỗng"):
+        with pytest.raises(UnsafeDownloadError, match="Empty or invalid"):
             _validate_url("")
 
     def test_rejects_none(self):
-        with pytest.raises(UnsafeDownloadError, match="rỗng"):
+        with pytest.raises(UnsafeDownloadError, match="Empty or invalid"):
             _validate_url(None)
 
     def test_rejects_non_string(self):
-        with pytest.raises(UnsafeDownloadError, match="rỗng"):
+        with pytest.raises(UnsafeDownloadError, match="Empty or invalid"):
             _validate_url(12345)
 
     # ---- Invalid: no host ----
     def test_rejects_no_host(self):
-        with pytest.raises(UnsafeDownloadError, match="thiếu host"):
+        with pytest.raises(UnsafeDownloadError, match="missing host"):
             _validate_url("https:///path")
 
     # ---- Invalid: blocked host ----
     def test_rejects_localhost(self):
-        with pytest.raises(UnsafeDownloadError, match="Host bị chặn"):
+        with pytest.raises(UnsafeDownloadError, match="Blocked host"):
             _validate_url("http://localhost/app.apk")
 
     def test_rejects_localhost_uppercase(self):
-        with pytest.raises(UnsafeDownloadError, match="Host bị chặn"):
+        with pytest.raises(UnsafeDownloadError, match="Blocked host"):
             _validate_url("http://LOCALHOST/app.apk")
 
     def test_rejects_loopback_ipv4(self):
-        with pytest.raises(UnsafeDownloadError, match="Host bị chặn"):
+        with pytest.raises(UnsafeDownloadError, match="Blocked host"):
             _validate_url("http://127.0.0.1/app.apk")
 
     def test_rejects_zero_ip(self):
-        with pytest.raises(UnsafeDownloadError, match="Host bị chặn"):
+        with pytest.raises(UnsafeDownloadError, match="Blocked host"):
             _validate_url("http://0.0.0.0/app.apk")
 
     def test_rejects_metadata_endpoint(self):
-        with pytest.raises(UnsafeDownloadError, match="Host bị chặn"):
+        with pytest.raises(UnsafeDownloadError, match="Blocked host"):
             _validate_url("http://169.254.169.254/latest/meta-data/")
 
     def test_rejects_ipv6_loopback(self):
-        with pytest.raises(UnsafeDownloadError, match="Host bị chặn"):
+        with pytest.raises(UnsafeDownloadError, match="Blocked host"):
             _validate_url("http://[::1]/app.apk")
 
     # ---- Invalid: private IP ----
     def test_rejects_private_ip_class_a(self):
-        with pytest.raises(UnsafeDownloadError, match="nội bộ"):
+        with pytest.raises(UnsafeDownloadError, match="private IP"):
             _validate_url("http://10.0.0.1/app.apk")
 
     def test_rejects_private_ip_class_b(self):
-        with pytest.raises(UnsafeDownloadError, match="nội bộ"):
+        with pytest.raises(UnsafeDownloadError, match="private IP"):
             _validate_url("http://172.16.0.1/app.apk")
 
     def test_rejects_private_ip_class_c(self):
-        with pytest.raises(UnsafeDownloadError, match="nội bộ"):
+        with pytest.raises(UnsafeDownloadError, match="private IP"):
             _validate_url("http://192.168.1.1/app.apk")
 
     def test_rejects_link_local(self):
-        with pytest.raises(UnsafeDownloadError, match="nội bộ"):
+        with pytest.raises(UnsafeDownloadError, match="private IP"):
             _validate_url("http://169.254.1.1/app.apk")
 
 

@@ -40,7 +40,7 @@ class AdScanner:
     def __init__(self, apk_path: str):
         if APK is None:
             raise RuntimeError(
-                "androguard không được cài đặt — cần thiết cho AdScanner"
+                "androguard not installed — required for AdScanner"
             )
         self.apk = APK(apk_path)
 

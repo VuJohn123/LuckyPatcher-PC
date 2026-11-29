@@ -62,7 +62,7 @@ class TestSelection:
 
 class TestApplySignal:
     def test_apply_emits_license_prefix(self, dialog, qtbot):
-        btn = _find_button(dialog, "Áp dụng")
+        btn = _find_button(dialog, "Apply")
         assert btn is not None
         with qtbot.waitSignal(
             dialog.patch_requested, timeout=500,
@@ -72,7 +72,7 @@ class TestApplySignal:
 
     def test_apply_with_extreme(self, dialog, qtbot):
         dialog._select("extreme")
-        btn = _find_button(dialog, "Áp dụng")
+        btn = _find_button(dialog, "Apply")
         with qtbot.waitSignal(
             dialog.patch_requested, timeout=500,
         ) as blocker:
@@ -80,11 +80,11 @@ class TestApplySignal:
         assert blocker.args == ["license:extreme"]
 
     def test_apply_accepts_dialog(self, dialog, qtbot):
-        btn = _find_button(dialog, "Áp dụng")
+        btn = _find_button(dialog, "Apply")
         with qtbot.waitSignal(dialog.accepted, timeout=500):
             btn.click()
 
     def test_cancel_rejects(self, dialog, qtbot):
-        btn = _find_button(dialog, "Hủy")
+        btn = _find_button(dialog, "Cancel")
         with qtbot.waitSignal(dialog.rejected, timeout=500):
             btn.click()

@@ -138,7 +138,7 @@ class TestRun7zWithProgress:
                 ["7z", "a"], logs.append, "Label", timeout_sec=5,
             )
         assert rc == -1
-        assert any("không chạy" in line for line in logs)
+        assert any("failed to run" in line for line in logs)
 
     def test_success_rc_0(self):
         logs = []
@@ -211,7 +211,7 @@ class TestArchiveVia7z:
                 logs.append,
             )
         assert result is True
-        assert any("Disk còn" in line for line in logs)
+        assert any("Disk has" in line for line in logs)
 
     def test_creates_archive(self, tmp_path):
         src = tmp_path / "src"

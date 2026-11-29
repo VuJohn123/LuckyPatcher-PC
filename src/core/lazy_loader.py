@@ -79,6 +79,6 @@ def get_patcher_class(mode_name: str):
         _cache[mode_name] = cls
         return cls
     except Exception as e:
-        logger.warning("Không load được patcher %s: %s", mode_name, e)
+        logger.warning("Failed to load patcher %s: %s", mode_name, e)
         _cache[mode_name] = None
         return None

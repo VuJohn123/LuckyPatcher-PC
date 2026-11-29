@@ -117,7 +117,7 @@ def parse_ads_blocklist(filepath: str) -> tuple[list[str], list[str]]:
                 elif section == "ALL_STRINGS":
                     strings.append(line)
     except OSError as e:
-        logger.warning("Không đọc được AdsBlockList: %s", e)
+        logger.warning("Failed to read AdsBlockList: %s", e)
 
     return http, strings
 

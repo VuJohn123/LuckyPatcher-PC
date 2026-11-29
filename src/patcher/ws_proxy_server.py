@@ -100,7 +100,7 @@ class WSBillingProxy:
 
     def start(self):
         if not WS_AVAILABLE:
-            self.log("[!] websockets không có — bỏ qua WS proxy")
+            self.log("[!] websockets not available — skipping WS proxy")
             return
         asyncio.run(self._serve())
 

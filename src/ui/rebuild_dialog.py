@@ -1,5 +1,5 @@
 """
-Dialog tạo APK đã sửa — cho phép chọn nhiều patch với cấu hình riêng.
+Rebuild dialog — choose multiple patches with individual configuration.
 """
 from __future__ import annotations
 
@@ -22,6 +22,8 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from core.i18n import t
+
 from .patch_config_dialog import PatchConfigDialog
 from .preview_dialog import PreviewDialog
 
@@ -32,56 +34,56 @@ class RebuildDialog(QDialog):
     PATCHES: list[dict] = [
         {
             "name": "license",
-            "label": "🔑 Gỡ xác minh giấy phép (License)",
+            "label": "rebuild_dialog.patch.license",
             "configurable": True,
             "default_mode": "auto",
             "options": {
-                "auto": "Chế độ tự động",
-                "dex": "Chế độ tự động (dex)",
-                "extreme": "Cực đoan (Bytecode Pattern)",
-                "reverse": "Đảo ngược (Reverse Auto)",
+                "auto": "rebuild_dialog.opt.license.auto",
+                "dex": "rebuild_dialog.opt.license.dex",
+                "extreme": "rebuild_dialog.opt.license.extreme",
+                "reverse": "rebuild_dialog.opt.license.reverse",
             },
         },
         {
             "name": "ads",
-            "label": "🚫 Xóa Google Ads",
+            "label": "rebuild_dialog.patch.ads",
             "configurable": True,
             "default_mode": "remove",
             "options": {
-                "remove": "Xóa Activity quảng cáo",
-                "offline": "Làm hỏng nhận quảng cáo (Offline)",
-                "links": "Xoá liên kết quảng cáo",
-                "full_offline": "Tạo ngoại tuyến đầy đủ",
+                "remove": "rebuild_dialog.opt.ads.remove",
+                "offline": "rebuild_dialog.opt.ads.offline",
+                "links": "rebuild_dialog.opt.ads.links",
+                "full_offline": "rebuild_dialog.opt.ads.full_offline",
             },
         },
         {
             "name": "iap",
-            "label": "💳 Mô phỏng InApp Purchase",
+            "label": "rebuild_dialog.patch.iap",
             "configurable": True,
             "default_mode": "dex",
             "options": {
-                "dex": "Tái cấu trúc Dex",
-                "proxy": "Máy chủ Proxy",
-                "aidl": "AIDL Proxy",
+                "dex": "rebuild_dialog.opt.iap.dex",
+                "proxy": "rebuild_dialog.opt.iap.proxy",
+                "aidl": "rebuild_dialog.opt.iap.aidl",
             },
         },
         {
             "name": "change_perms",
-            "label": "⚙️ Thay đổi quyền (Permissions)",
+            "label": "rebuild_dialog.patch.change_perms",
             "configurable": False,
             "default_mode": None,
             "options": {},
         },
         {
             "name": "custom",
-            "label": "📄 Custom Patch (.txt/.lpzip)",
+            "label": "rebuild_dialog.patch.custom",
             "configurable": False,
             "default_mode": None,
             "options": {},
         },
         {
             "name": "resign",
-            "label": "✍️ Ký lại APK",
+            "label": "rebuild_dialog.patch.resign",
             "configurable": False,
             "default_mode": None,
             "options": {},
@@ -89,11 +91,11 @@ class RebuildDialog(QDialog):
     ]
 
     EXTRA_OPTIONS = [
-        ("save_purchase", "💾 Lưu giao dịch IAP"),
-        ("auto_repeat", "🔄 Tự động lặp lại IAP"),
-        ("sig_disable", "🔓 Vô hiệu hóa self-signature"),
-        ("sig_integrity", "🛡️ Bỏ kiểm tra integrity"),
-        ("sig_fake_archive", "📦 Giả mạo archive"),
+        ("save_purchase", "rebuild_dialog.extra.save_purchase"),
+        ("auto_repeat", "rebuild_dialog.extra.auto_repeat"),
+        ("sig_disable", "rebuild_dialog.extra.sig_disable"),
+        ("sig_integrity", "rebuild_dialog.extra.sig_integrity"),
+        ("sig_fake_archive", "rebuild_dialog.extra.sig_fake_archive"),
     ]
 
     def __init__(self, app_name: str, package: str = "", parent=None):
@@ -103,8 +105,10 @@ class RebuildDialog(QDialog):
         self.patch_widgets: dict[str, dict] = {}
         self.extra_widgets: dict[str, QCheckBox] = {}
 
-        self.setWindowTitle(f"Create Modified APK - {app_name}")
-        # Size hợp lý, không stretch vô hạn
+        self.setWindowTitle(
+            t("rebuild_dialog.title", name=app_name)
+        )
+        # Reasonable size, not infinitely stretchable
         self.resize(640, 700)
         self.setMinimumSize(560, 500)
         self.setMaximumHeight(900)
@@ -118,11 +122,11 @@ class RebuildDialog(QDialog):
 
         title = QLabel(
             f"<b style='font-size:13px;'>"
-            f"Chọn patch cho {self.app_name}</b>"
+            f"{t('rebuild_dialog.header', name=self.app_name)}</b>"
         )
         layout.addWidget(title)
 
-        # Scroll area — chiếm phần lớn, nhưng không stretch dialog
+        # Scroll area — takes most space, but does not stretch the dialog
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -139,18 +143,20 @@ class RebuildDialog(QDialog):
             self.scroll_layout.addWidget(self._create_patch_row(patch))
 
         self.scroll_layout.addSpacing(8)
-        self.scroll_layout.addWidget(QLabel("<b>Tùy chọn bổ sung:</b>"))
-        for key, label in self.EXTRA_OPTIONS:
-            chk = QCheckBox(label)
+        self.scroll_layout.addWidget(
+            QLabel(t("rebuild_dialog.extra_header"))
+        )
+        for key, label_key in self.EXTRA_OPTIONS:
+            chk = QCheckBox(t(label_key))
             self.scroll_layout.addWidget(chk)
             self.extra_widgets[key] = chk
 
         # Advanced
-        adv_group = QGroupBox("Tùy chọn nâng cao")
+        adv_group = QGroupBox(t("rebuild_dialog.advanced"))
         adv_layout = QVBoxLayout(adv_group)
 
         key_row = QHBoxLayout()
-        key_row.addWidget(QLabel("Loại chữ ký:"))
+        key_row.addWidget(QLabel(t("rebuild_dialog.key_type")))
         self.key_combo = QComboBox()
         self.key_combo.addItems(
             ["testkey", "platform", "media", "shared"]
@@ -159,7 +165,7 @@ class RebuildDialog(QDialog):
         adv_layout.addLayout(key_row)
 
         pkg_row = QHBoxLayout()
-        pkg_row.addWidget(QLabel("Forced Package ID (127=auto):"))
+        pkg_row.addWidget(QLabel(t("rebuild_dialog.forced_pkg")))
         self.pkg_spin = QSpinBox()
         self.pkg_spin.setRange(1, 127)
         self.pkg_spin.setValue(127)
@@ -172,15 +178,15 @@ class RebuildDialog(QDialog):
         scroll.setWidget(content)
         layout.addWidget(scroll, 1)
 
-        # Bottom buttons — luôn ở dưới, không bị kéo
+        # Bottom buttons — always at the bottom, not stretched
         btns = QHBoxLayout()
-        preview = QPushButton("🔍 Xem trước")
+        preview = QPushButton(t("rebuild_dialog.btn_preview"))
         preview.clicked.connect(self._show_preview)
         btns.addWidget(preview)
 
         btns.addStretch()
 
-        build = QPushButton("🛠 Xây dựng lại")
+        build = QPushButton(t("rebuild_dialog.btn_build"))
         build.setStyleSheet(
             "background-color:#238636; color:white; "
             "font-weight:bold; padding:8px 20px; border-radius:6px;"
@@ -188,7 +194,7 @@ class RebuildDialog(QDialog):
         build.clicked.connect(self._on_build)
         btns.addWidget(build)
 
-        cancel = QPushButton("Hủy")
+        cancel = QPushButton(t("dialog.common.cancel"))
         cancel.clicked.connect(self.reject)
         btns.addWidget(cancel)
         layout.addLayout(btns)
@@ -206,14 +212,14 @@ class RebuildDialog(QDialog):
         chk = QCheckBox()
         rl.addWidget(chk)
 
-        label = QLabel(patch["label"])
+        label = QLabel(t(patch["label"]))
         label.setFont(QFont("Segoe UI", 10))
         rl.addWidget(label, 1)
 
         if patch["configurable"]:
             btn = QPushButton("⚙️")
             btn.setFixedSize(30, 30)
-            btn.setToolTip("Cấu hình chế độ")
+            btn.setToolTip(t("rebuild_dialog.config_tip"))
             btn.clicked.connect(
                 lambda _=None, p=patch: self._open_config(p)
             )
@@ -227,8 +233,11 @@ class RebuildDialog(QDialog):
 
     def _open_config(self, patch: dict) -> None:
         current = self.patch_widgets[patch["name"]]["mode"]
+        options = {
+            key: t(key_val) for key, key_val in patch["options"].items()
+        }
         dlg = PatchConfigDialog(
-            patch["label"], patch["options"], current, self
+            t(patch["label"]), options, current, self
         )
         if dlg.exec():
             self.patch_widgets[patch["name"]]["mode"] = dlg.get_mode()
@@ -254,7 +263,8 @@ class RebuildDialog(QDialog):
         selected = self._collect_selection()
         if not selected:
             QMessageBox.warning(
-                self, "Chưa chọn", "Vui lòng chọn ít nhất 1 patch"
+                self, t("rebuild_dialog.no_selection_title"),
+                t("rebuild_dialog.no_selection_msg"),
             )
             return
         items = []
@@ -272,7 +282,8 @@ class RebuildDialog(QDialog):
         selected = self._collect_selection()
         if not selected:
             QMessageBox.warning(
-                self, "Chưa chọn", "Vui lòng chọn ít nhất 1 patch"
+                self, t("rebuild_dialog.no_selection_title"),
+                t("rebuild_dialog.no_selection_msg"),
             )
             return
         mode_string = ",".join(selected)

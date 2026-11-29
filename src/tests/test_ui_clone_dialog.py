@@ -73,7 +73,7 @@ class TestValidation:
         with qtbot.assertNotEmitted(dialog.accepted, wait=100):
             dialog._on_ok()
         assert len(no_warning) == 1
-        assert "Package không hợp lệ" in no_warning[0][1]
+        assert "Invalid package" in no_warning[0][1]
 
     def test_invalid_regex_warns(
         self, dialog, no_warning, qtbot,
@@ -82,7 +82,7 @@ class TestValidation:
         with qtbot.assertNotEmitted(dialog.accepted, wait=100):
             dialog._on_ok()
         assert len(no_warning) == 1
-        assert "bắt đầu bằng chữ cái" in no_warning[0][1]
+        assert "must start with letter" in no_warning[0][1]
 
     def test_same_package_warns(
         self, dialog, no_warning, qtbot,
@@ -91,7 +91,7 @@ class TestValidation:
         with qtbot.assertNotEmitted(dialog.accepted, wait=100):
             dialog._on_ok()
         assert len(no_warning) == 1
-        assert "khác package gốc" in no_warning[0][1]
+        assert "differ from original" in no_warning[0][1]
 
     def test_special_chars_warn(
         self, dialog, no_warning, qtbot,

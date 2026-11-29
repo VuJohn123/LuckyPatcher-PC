@@ -69,7 +69,7 @@ class TestSelection:
     def test_radio_click_updates(self, dialog):
         rbs = dialog.findChildren(QRadioButton)
         for rb in rbs:
-            if "Xóa quảng cáo" in rb.text():
+            if "Remove ads" in rb.text():
                 rb.setChecked(True)
                 break
         assert dialog.get_mode() == "ads_full_offline"

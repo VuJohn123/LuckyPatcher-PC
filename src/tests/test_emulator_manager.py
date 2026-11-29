@@ -91,7 +91,7 @@ class TestStart:
         msgs: list[str] = []
         mgr.log = msgs.append
         assert mgr.start() is True
-        assert any("đã chạy" in m for m in msgs)
+        assert any("already running" in m for m in msgs)
 
     def test_no_emulator_binary(self):
         mgr = EmulatorManager(log_callback=lambda *a: None)

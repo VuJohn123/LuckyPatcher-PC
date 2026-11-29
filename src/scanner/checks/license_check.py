@@ -251,7 +251,7 @@ def check_license(
                 "title": "License (PairIP packed)",
                 "description": (
                     f"PairIP license check: {pairip_hit} — "
-                    f"native VM, không patch static được"
+                    f"native VM — not statically patchable"
                 ),
                 "details": [pairip_hit],
                 "action": None,
@@ -301,7 +301,7 @@ def check_license(
                 "title": "License (PairIP packed)",
                 "description": (
                     "PairIP license check — native VM. "
-                    "Patch static có thể không hiệu quả."
+                    "Static patching may not be effective."
                 ),
                 "details": [pairip_hit],
                 "action": None,
@@ -315,7 +315,7 @@ def check_license(
             "title": "License (PairIP packed)",
             "description": (
                 f"PairIP license check: {pairip_hit} — "
-                f"native VM, không patch static được"
+                f"native VM — not statically patchable"
             ),
             "details": [pairip_hit],
             "action": None,

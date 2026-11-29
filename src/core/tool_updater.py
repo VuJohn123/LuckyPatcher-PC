@@ -97,7 +97,7 @@ def check_all_updates(
     cache_path = Path(tools_dir) / ".update_cache.json"
     cached = _load_cache(cache_path)
     if cached is not None:
-        log_callback(f"[i] [ToolUpdater] Dùng cache ({len(cached)} tools)")
+        log_callback(f"[i] [ToolUpdater] Using cache ({len(cached)} tools)")
         return cached
 
     results: list[ToolUpdateInfo] = []

@@ -53,7 +53,7 @@ def set_strategy(strategy: str) -> None:
     if _strategy in ("careful", "paranoid"):
         os.environ["LP_IAP_FULL_SCAN"] = "1"
         logger.info(
-            "Strategy=%s → ép FULL scan cho IAPSmali", _strategy
+            "Strategy=%s → forcing FULL scan for IAPSmali", _strategy
         )
 
 

@@ -1,4 +1,4 @@
-"""Dialog quản lý giao dịch IAP đã lưu."""
+"""Saved IAP transaction manager dialog."""
 from __future__ import annotations
 
 import time
@@ -14,12 +14,14 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
 )
 
+from core.i18n import t
+
 
 class IAPManagerDialog(QDialog):
     def __init__(self, iap_manager, parent=None):
         super().__init__(parent)
         self.iap = iap_manager
-        self.setWindowTitle("Quản lý giao dịch IAP")
+        self.setWindowTitle(t("dialog.iap_manager.title"))
         self.resize(600, 400)
 
         layout = QVBoxLayout(self)
@@ -27,13 +29,13 @@ class IAPManagerDialog(QDialog):
         layout.addWidget(self.list)
 
         btns = QHBoxLayout()
-        refresh = QPushButton("🔄 Làm mới")
+        refresh = QPushButton(t("dialog.iap_manager.refresh"))
         refresh.clicked.connect(self._load)
-        delete = QPushButton("🗑 Xóa")
+        delete = QPushButton(t("dialog.iap_manager.delete"))
         delete.clicked.connect(self._delete)
-        repeat = QPushButton("▶ Lặp lại")
+        repeat = QPushButton(t("dialog.iap_manager.repeat"))
         repeat.clicked.connect(self._repeat)
-        close = QPushButton("Đóng")
+        close = QPushButton(t("dialog.common.close"))
         close.clicked.connect(self.accept)
         btns.addWidget(refresh)
         btns.addWidget(delete)
@@ -50,11 +52,16 @@ class IAPManagerDialog(QDialog):
             transactions = self.iap.get_saved_purchases()
         except Exception:
             transactions = []
-        for t in transactions:
-            ts = time.strftime("%Y-%m-%d %H:%M", time.localtime(t.get("timestamp", 0)))
-            text = f"[{t.get('id')}] {t.get('package')} :: {t.get('product')} ({ts})"
+        for tx in transactions:
+            ts = time.strftime(
+                "%Y-%m-%d %H:%M", time.localtime(tx.get("timestamp", 0))
+            )
+            text = (
+                f"[{tx.get('id')}] {tx.get('package')} :: "
+                f"{tx.get('product')} ({ts})"
+            )
             item = QListWidgetItem(text)
-            item.setData(Qt.ItemDataRole.UserRole, t.get("id"))
+            item.setData(Qt.ItemDataRole.UserRole, tx.get("id"))
             self.list.addItem(item)
 
     def _delete(self) -> None:
@@ -66,15 +73,18 @@ class IAPManagerDialog(QDialog):
             self.iap.delete_purchase(tid)
             self._load()
         except Exception as e:
-            QMessageBox.warning(self, "Lỗi", str(e))
+            QMessageBox.warning(self, t("dialog.common.error"), str(e))
 
     def _repeat(self) -> None:
         item = self.list.currentItem()
         if not item:
             return
         tid = item.data(Qt.ItemDataRole.UserRole)
-        for t in self.iap.get_saved_purchases():
-            if t.get("id") == tid:
-                self.iap.auto_repeat(t.get("package"), t.get("product"))
-                QMessageBox.information(self, "OK", "Đã lặp lại")
+        for tx in self.iap.get_saved_purchases():
+            if tx.get("id") == tid:
+                self.iap.auto_repeat(tx.get("package"), tx.get("product"))
+                QMessageBox.information(
+                    self, t("dialog.common.ok"),
+                    t("dialog.iap_manager.repeated"),
+                )
                 return

@@ -231,7 +231,7 @@ def cache_load(
                 archive_path, output_dir, log_callback
             )
         log_callback(
-            f"[!] [Cache load] Không có 7z.exe để extract "
+            f"[!] [Cache load] No 7z.exe to extract "
             f"{os.path.basename(archive_path)}"
         )
         return False

@@ -51,7 +51,7 @@ class AppCloner:
 
         match = _PKG_RE.search(content)
         if not match:
-            self.log("[!] Không tìm thấy package trong manifest")
+            self.log("[!] Package not found in manifest")
             return None
         old_package = match.group(1)
 

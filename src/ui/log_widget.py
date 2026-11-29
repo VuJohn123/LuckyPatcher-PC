@@ -5,6 +5,8 @@ from PyQt6.QtCore import Qt, pyqtSlot
 from PyQt6.QtGui import QAction, QKeySequence, QTextCursor
 from PyQt6.QtWidgets import QPlainTextEdit
 
+from core.i18n import t
+
 
 class LogWidget(QPlainTextEdit):
     MAX_BLOCKS = 5000
@@ -40,16 +42,16 @@ class LogWidget(QPlainTextEdit):
         menu.addSeparator()
 
         # Copy action
-        copy_action = menu.addAction("📋 Copy")
+        copy_action = menu.addAction(t("log_widget.ctx_copy"))
         copy_action.triggered.connect(self.copy)
         copy_action.setEnabled(self.textCursor().hasSelection())
 
         # Copy all action
-        copy_all_action = menu.addAction("📋 Copy All")
+        copy_all_action = menu.addAction(t("log_widget.ctx_copy_all"))
         copy_all_action.triggered.connect(self._copy_all)
 
         # Save action
-        save_action = menu.addAction("💾 Save Log...")
+        save_action = menu.addAction(t("log_widget.ctx_save"))
         save_action.triggered.connect(self._save_log)
 
         menu.exec(self.mapToGlobal(pos))
@@ -71,7 +73,7 @@ class LogWidget(QPlainTextEdit):
 
         filename, _ = QFileDialog.getSaveFileName(
             self,
-            "Save Log",
+            t("log_widget.save_title"),
             f"lp_log_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt",
             "Text Files (*.txt);;All Files (*)"
         )
@@ -81,7 +83,10 @@ class LogWidget(QPlainTextEdit):
                     f.write(self.toPlainText())
             except Exception as e:
                 from PyQt6.QtWidgets import QMessageBox
-                QMessageBox.warning(self, "Save Failed", f"Failed to save log: {e}")
+                QMessageBox.warning(
+                    self, t("log_widget.save_failed_title"),
+                    t("log_widget.save_failed_msg", error=e),
+                )
 
     @pyqtSlot(str)
     def append_log(self, message: str) -> None:

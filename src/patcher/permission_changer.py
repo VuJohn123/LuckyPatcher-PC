@@ -56,7 +56,7 @@ class PermissionChanger(BasePatcher):
             perms = [p.strip() for p in env_val.split(",") if p.strip()]
             if perms:
                 logger.debug(
-                    "PermissionChanger: dùng %d perm từ env var",
+                    "PermissionChanger: using %d perms from env var",
                     len(perms),
                 )
                 return perms
@@ -89,7 +89,7 @@ class PermissionChanger(BasePatcher):
         if content != original:
             self._write(self.manifest_path, content)
             self.log(
-                f"[✔] [PermissionChanger] Đã xóa {removed} permission"
+                f"[✔] [PermissionChanger] Removed {removed} permission(s)"
             )
             return True
         return False

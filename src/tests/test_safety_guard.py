@@ -370,7 +370,7 @@ class TestCliFallback:
 
         assert g.limits.max_cpu_pct > initial
         assert g._consecutive["cpu"] == 0
-        assert any("nâng ngưỡng" in line for line in logs)
+        assert any("raising threshold" in line for line in logs)
 
     def test_invalid_action_falls_back_to_mute(self):
         logs = []
@@ -380,7 +380,7 @@ class TestCliFallback:
         )
         g._cli_fallback("cpu", {}, 5)
         assert "cpu" in g._muted
-        assert any("không hợp lệ" in line for line in logs)
+        assert any("is not valid" in line for line in logs)
 
     def test_ram_aborts_despite_mute(self):
         logs = []
@@ -508,7 +508,7 @@ class TestPromptGui:
         g._prompt_gui("cpu", {}, 5)
         assert g.abort_flag is True
         assert "cpu" not in g._muted
-        assert any("DỪNG" in line for line in logs)
+        assert any("STOP" in line for line in logs)
 
     def test_prompt_exception_isolated(self):
         def bad(*a, **k):

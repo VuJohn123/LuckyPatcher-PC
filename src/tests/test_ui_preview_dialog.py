@@ -29,7 +29,7 @@ def _find_button(widget, text_substr: str):
 
 class TestConstruction:
     def test_window_title(self, dialog):
-        assert "Xem trước" in dialog.windowTitle()
+        assert "Preview" in dialog.windowTitle()
 
     def test_has_text_edit(self, dialog):
         assert dialog.findChild(QTextEdit) is not None
@@ -52,13 +52,13 @@ class TestConstruction:
 
 class TestSignals:
     def test_accept_on_continue(self, dialog, qtbot):
-        btn = _find_button(dialog, "Tiếp tục")
+        btn = _find_button(dialog, "Continue")
         assert btn is not None
         with qtbot.waitSignal(dialog.accepted, timeout=500):
             btn.click()
 
     def test_reject_on_back(self, dialog, qtbot):
-        btn = _find_button(dialog, "Quay lại")
+        btn = _find_button(dialog, "Back")
         assert btn is not None
         with qtbot.waitSignal(dialog.rejected, timeout=500):
             btn.click()

@@ -37,10 +37,10 @@ class TestStructure:
         assert _find_item(dialog.tree, "Create Modified APK")
 
     def test_has_direct_actions_section(self, dialog):
-        assert _find_item(dialog.tree, "Hành động trực tiếp")
+        assert _find_item(dialog.tree, "Direct Actions")
 
     def test_has_misc_section(self, dialog):
-        assert _find_item(dialog.tree, "Khác")
+        assert _find_item(dialog.tree, "Other")
 
 
 # ============================================================
@@ -48,7 +48,7 @@ class TestStructure:
 # ============================================================
 class TestLeaves:
     def test_license_leaf_present(self, dialog):
-        item = _find_item(dialog.tree, "Chế độ tự động")
+        item = _find_item(dialog.tree, "Auto mode")
         assert item is not None
         assert item.data(0, Qt.ItemDataRole.UserRole) == "license:auto"
 
@@ -58,7 +58,7 @@ class TestLeaves:
         assert item.data(0, Qt.ItemDataRole.UserRole) == "iap:dex"
 
     def test_change_perms_action(self, dialog):
-        item = _find_item(dialog.tree, "Đổi quyền")
+        item = _find_item(dialog.tree, "Change Permissions")
         assert item is not None
         assert item.data(0, Qt.ItemDataRole.UserRole) == "change_perms"
 
@@ -86,7 +86,7 @@ class TestAutoExpand:
             findings=[{"type": "license"}],
         )
         qtbot.addWidget(dlg)
-        lic = _find_item(dlg.tree, "Giấy phép Xác minh")
+        lic = _find_item(dlg.tree, "License Verification")
         assert lic.isExpanded()
 
     def test_license_collapsed_without_finding(self, qtbot):
@@ -94,7 +94,7 @@ class TestAutoExpand:
             "App", "com.test", [], findings=[],
         )
         qtbot.addWidget(dlg)
-        lic = _find_item(dlg.tree, "Giấy phép Xác minh")
+        lic = _find_item(dlg.tree, "License Verification")
         assert not lic.isExpanded()
 
     def test_iap_submenu_expanded_when_finding(self, qtbot):
@@ -103,7 +103,7 @@ class TestAutoExpand:
             findings=[{"type": "iap"}],
         )
         qtbot.addWidget(dlg)
-        iap = _find_item(dlg.tree, "Giả lập InApp")
+        iap = _find_item(dlg.tree, "Emulate InApp")
         assert iap.isExpanded()
 
 
@@ -112,7 +112,7 @@ class TestAutoExpand:
 # ============================================================
 class TestDoubleClick:
     def test_double_click_leaf_emits_signal(self, dialog, qtbot):
-        item = _find_item(dialog.tree, "Chế độ tự động")
+        item = _find_item(dialog.tree, "Auto mode")
         assert item is not None
         with qtbot.waitSignal(
             dialog.action_requested, timeout=1000

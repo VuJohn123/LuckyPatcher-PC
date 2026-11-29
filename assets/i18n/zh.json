@@ -1,6 +1,22 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – 专业修改工具"
+    "title": "LP-PC Suite v5 – 专业修改工具",
+    "startup_log": "LP-PC Suite v{version} 已启动",
+    "ready_log": "准备接收 APK 或连接 ADB 设备",
+    "tools_placeholder": "系统工具正在开发中。\n使用工具栏上的 Toolbox 菜单（🧰）快速访问。",
+    "system_patch_title": "系统补丁",
+    "system_patch_msg": "系统补丁需要 root + ADB。\n开发中。",
+    "test_patch_log": "[Toolbox] 运行测试补丁...",
+    "closing_log": "关闭 LP-PC Suite",
+    "safety_detected": "<b>检测到 <span style='color:#f85149;'>{reason}</span> 超过阈值 {count} 次！</b>",
+    "safety_details": "<b>详情:</b>",
+    "safety_continue": "提高阈值 +5% 并继续",
+    "safety_stop": "安全停止管道",
+    "download_patch_title": "下载自定义补丁",
+    "download_patch_prompt": "自定义补丁的 URL（.txt / .lpzip）:",
+    "download_patch_log": "将下载自定义补丁: {url}",
+    "safety_choice_log": "[Safety] 用户选择 {user_choice}",
+    "tools_title": "<b style='font-size:16px;'>🧰 工具与系统补丁</b>"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -57,7 +73,16 @@
     "context_uninstall": "卸载",
     "context_open_folder": "打开文件夹",
     "context_copy_package": "复制包名",
-    "context_copy_path": "复制路径"
+    "context_copy_path": "复制路径",
+    "patched_by_lppc": "已由 LP-PC Suite 修补",
+    "tooltip_colors": "颜色: ",
+    "tooltip_patched": "🍀 已修补",
+    "context_open_patches": "🧩  打开补丁菜单",
+    "context_rebuild": "🔨  创建已修改的 APK",
+    "context_copy_package_name": "📋  复制包名",
+    "context_copy_app_name": "📋  复制应用名称",
+    "context_copy_both": "📋  复制两者（名称 + 包名）",
+    "context_copy_apk_path": "📋  复制 APK 路径"
   },
   "detail_panel": {
     "title": "APK 详细信息",
@@ -248,6 +273,76 @@
     "aidl_proxy": "AIDL 代理",
     "clone": "克隆应用"
   },
+  "app_controller": {
+    "detected_bundle": "检测到包: {name}",
+    "converting_bundle": "正在转换为 .apk...",
+    "converted": "已转换: {path}",
+    "convert_failed_title": "转换失败",
+    "convert_failed_msg": "无法转换包:\n{error}",
+    "loaded": "已加载: {name}",
+    "selected": "已选择: {path}",
+    "analyzing": "正在分析...",
+    "analysis_done": "分析完成. 特征: {features}",
+    "analysis_error": "分析错误: {error}",
+    "no_apk_title": "未选择 APK",
+    "no_apk_msg": "请先选择 APK.",
+    "starting_pipeline": "开始管道: mode={mode}",
+    "pipeline_success": "成功! 输出: {output}",
+    "pipeline_success_status": "已完成: {output}",
+    "pipeline_failed": "补丁失败.",
+    "pipeline_failed_status": "补丁失败",
+    "no_apk_msg_browse": "请先选择 APK（浏览 APK）。",
+    "launch_requires_adb": "启动仅在连接 ADB + 设备时有效。",
+    "unknown_action": "未知操作: '{action}'",
+    "rebuild_submit": "提交模式='{modes}'",
+    "rebuild_no_mode": "未选择模式",
+    "rebuild_mix_special": "特殊模式 ({special}) 不能与普通模式 ({normal}) 混合。先运行普通管道。",
+    "rebuild_multi_special": "每次只处理一个特殊模式。跳过: {skipped}",
+    "rebuild_open_picker": "打开权限选择器",
+    "rebuild_open_resign": "打开重签名对话框",
+    "rebuild_open_clone": "打开克隆对话框",
+    "missing_module": "缺少模块",
+    "load_module_failed": "无法加载 {module}:\n{error}",
+    "error_title": "错误",
+    "picker_loading": "正在从 APK 加载权限...",
+    "picker_found": "找到 {count} 个权限",
+    "picker_cancelled": "未选择任何权限",
+    "picker_selected": "{count} 个权限将被移除:",
+    "workspace_title": "工作区",
+    "workspace_missing": "工作区文件夹尚不存在:\n{path}",
+    "load_apps_failed": "无法加载应用: {error}",
+    "no_adb_demo": "通过 ADB 未找到应用 — 使用演示数据。",
+    "apps_loaded": "已从设备加载 {count} 个应用",
+    "demo_loaded": "已加载 {count} 个演示应用（设备未通过 ADB 连接）",
+    "download_title": "📥 下载 APK",
+    "download_header": "从多个来源下载 APK",
+    "download_enter_pkg": "输入包名或 Google Play URL:",
+    "download_source": "来源:",
+    "download_direct_url": "或粘贴直接 URL（.apk / .xapk）:",
+    "download_search": "🔍 搜索",
+    "download_btn": "📥 下载",
+    "cancel": "取消",
+    "download_info": "名称: {title}\n包名: {package}\n版本: {version}\n大小: {size}\n安装量: {installs}\n评分: {score}\n描述: {description}",
+    "download_no_info": "未找到应用信息。",
+    "download_missing_input": "请输入包名或 URL。",
+    "download_failed_title": "下载失败",
+    "download_failed_msg": "无法下载 APK。请尝试其他来源。",
+    "download_error_title": "下载错误",
+    "downloaded": "已下载: {name}",
+    "custom_patch_title": "选择自定义补丁",
+    "browse_dialog_title": "选择 APK / XAPK / APKS",
+    "open_permission_picker": "正在打开权限选择器对话框",
+    "open_resign": "正在打开重签名对话框",
+    "open_clone": "正在打开克隆对话框"
+  },
+  "colors": {
+    "license": "许可证",
+    "ads": "广告",
+    "custom_patch": "自定义补丁",
+    "system_boot": "系统启动",
+    "system": "系统",
+    "protected": "受保护"
+  },
   "detail": {
     "back": "←  Back",
     "rebuild_btn": "🔨 Create Modified APK (Rebuild)",
@@ -259,7 +354,26 @@
     "action_iap": "💳 Emulate IAP (Rebuild)",
     "action_custom": "📄 Custom Patch",
     "action_perms": "⚙️ Change Permissions",
-    "action_resign": "✍️ Re-sign APK"
+    "action_resign": "✍️ Re-sign APK",
+    "color": {
+      "green": "🟢 许可证",
+      "yellow": "🟡 自定义补丁",
+      "blue": "🔵 广告",
+      "purple": "🟣 系统 (Boot)",
+      "orange": "🟠 系统应用",
+      "red": "🔴 受保护",
+      "white": "⚪ 无特殊"
+    },
+    "ctx_copy": "📋 复制",
+    "ctx_copy_all": "📋 复制所有详情",
+    "ctx_copy_package": "📋 复制包名",
+    "ctx_copy_app_name": "📋 复制应用名称",
+    "ctx_copy_version": "📋 复制版本",
+    "ctx_copy_sha256": "📋 复制 SHA256",
+    "label_package": "包名:",
+    "label_version": "版本:",
+    "label_size": "大小:",
+    "label_sha256": "SHA256:"
   },
   "switches": {
     "billing": "💰 Billing",
@@ -272,7 +386,8 @@
     "autorepeat_tip": "Auto-repeat saved IAP transactions",
     "save_tip": "Save IAP transactions for later replay",
     "on": "ON",
-    "off": "OFF"
+    "off": "OFF",
+    "reset_tip": "将所有开关重置为默认值"
   },
   "dialog": {
     "common": {
@@ -344,6 +459,243 @@
       "opt_full_offline": "Full offline (combined)",
       "btn_apply": "Apply",
       "btn_cancel": "Cancel"
+    },
+    "license": {
+      "title": "移除许可证 - {name}",
+      "header": "<b>选择许可证模式:</b>",
+      "btn_apply": "应用",
+      "opt": {
+        "auto": "自动 — 修补 allow/dontAllow",
+        "dex": "自动 Dex — 精简版",
+        "extreme": "极限 — 字节码模式",
+        "reverse": "反向自动 — ServerManagedPolicy",
+        "amazon": "Amazon 市场",
+        "samsung": "三星应用"
+      }
+    },
+    "iap_mode": {
+      "title": "IAP 模拟模式",
+      "header": "<b>选择 IAP 方法:</b>",
+      "btn_ok": "继续",
+      "opt": {
+        "dex": "重组 Dex — 静默且自动",
+        "proxy": "代理服务器 — 需要 ADB + PC 代理",
+        "aidl": "AIDL 代理 — 将服务嵌入 APK"
+      }
+    },
+    "iap_manager": {
+      "title": "IAP 交易管理",
+      "refresh": "🔄 刷新",
+      "delete": "🗑 删除",
+      "repeat": "▶ 重复",
+      "repeated": "已重复"
     }
+  },
+  "exception_hook": {
+    "title": "意外错误",
+    "logged_to": "日志已写入:\n{path}\n\n应用可能不稳定。请将日志发送给开发者。"
+  },
+  "menu_of_patches": {
+    "title": "补丁菜单 - {name}",
+    "detected": "检测到:",
+    "other": "其他:",
+    "create_apk": "🔨 创建已修改的 APK",
+    "iap_emulation": "💳 IAP 模拟",
+    "app_info": "ℹ 应用信息"
+  },
+  "menu_of_patches_tree": {
+    "title": "补丁菜单（树形） - {name}",
+    "hint": "双击以运行操作",
+    "root": "📋 补丁菜单",
+    "create_modified": "🔨 创建已修改的 APK 文件",
+    "multi_patch": "📦 多重补丁（多选）",
+    "license_header": "🔑 应用无许可证验证",
+    "license_auto": "自动模式",
+    "license_dex": "自动模式（dex）",
+    "license_reverse": "反向模式",
+    "license_extreme": "极限模式",
+    "ads_header": "🚫 应用无 Google 广告",
+    "ads_remove": "移除广告活动",
+    "ads_offline": "离线模式",
+    "ads_links": "移除广告 URL",
+    "ads_full_offline": "完全离线",
+    "iap_header": "💳 模拟 InApp 和 LVL",
+    "iap_dex": "重组 Dex",
+    "iap_proxy": "代理服务器",
+    "iap_aidl": "AIDL 代理",
+    "misc": "⚙️ 其他",
+    "change_perms": "更改权限",
+    "resign": "重新签名 APK",
+    "custom": "自定义补丁",
+    "direct_actions": "🎯 直接操作",
+    "remove_license": "🔑 移除许可证验证",
+    "remove_ads": "🚫 移除 Google 广告",
+    "iap_emulation": "💳 IAP 模拟",
+    "apply_custom_patch": "📄 应用自定义补丁",
+    "other": "ℹ️ 其他",
+    "backup": "💾 备份应用",
+    "launch": "▶ 启动应用",
+    "app_info": "ℹ 应用信息"
+  },
+  "toolbox_menu": {
+    "no_patch_selected": "未选择补丁",
+    "modded_playstore_title": "修改版 Play 商店",
+    "modded_playstore_msg": "此功能需要修改版 Play Store APK。\n请从可信来源手动下载。",
+    "root_title": "Root",
+    "root_ok": "设备已有 root",
+    "root_missing": "无 root / 缺少 ADB"
+  },
+  "preview_dialog": {
+    "title": "预览更改",
+    "header": "<b>将要应用的补丁:</b>",
+    "mode_line": "  模式: {mode}",
+    "build": "继续构建",
+    "back": "返回"
+  },
+  "permission_picker": {
+    "title": "管理权限 - {name}",
+    "found": "<span style='color:#8b949e;'>在 AndroidManifest.xml 中找到 <b style='color:#58a6ff;'>{count}</b> 个权限。<b>勾选</b>要<b style='color:#f85149;'>移除</b>的权限。</span>",
+    "preset_dangerous": "🔴 仅危险权限",
+    "preset_safe": "🟢 普通 + 签名",
+    "preset_all": "✔️ 全选",
+    "preset_none": "✖️ 取消全选",
+    "col_permission": "权限",
+    "col_desc": "描述",
+    "selected_header": "🗑️ 将被移除:",
+    "selected_empty": "(未选择任何权限)",
+    "summary": "已选择: {count} 个权限",
+    "warn_internet": "⚠️ 已选择移除 INTERNET — 应用可能失去网络访问。",
+    "warn_billing": "⚠️ 已选择移除 BILLING — IAP 将无法工作。",
+    "no_selection_title": "未选择",
+    "no_selection_msg": "您尚未选择任何要移除的权限。",
+    "confirm_title": "确认移除权限",
+    "confirm_body": "您将移除 <b>{count}</b> 个权限:\n\n{list}",
+    "confirm_warning": "\n\n<b style='color:#f85149;'>⚠️ 警告:</b> 您正在移除重要权限: <b>{perms}</b>。应用可能停止工作。",
+    "no_desc": "(无描述)",
+    "btn_apply": "🗑️ 移除所选权限",
+    "cat": {
+      "dangerous": "🔴 DANGEROUS — 需要运行时权限",
+      "special": "🟠 SPECIAL — 敏感系统访问",
+      "normal": "🟢 NORMAL — 安装时自动授予",
+      "signature": "⚙️ SIGNATURE — 需要相同签名",
+      "other": "❔ 其他 — 不在数据库中"
+    }
+  },
+  "rebuild_dialog": {
+    "title": "创建已修改的 APK - {name}",
+    "header": "为 {name} 选择补丁",
+    "extra_header": "<b>附加选项:</b>",
+    "advanced": "高级选项",
+    "key_type": "签名密钥类型:",
+    "forced_pkg": "强制包 ID (127=自动):",
+    "config_tip": "配置模式",
+    "btn_preview": "🔍 预览",
+    "btn_build": "🛠 重新构建",
+    "no_selection_title": "未选择",
+    "no_selection_msg": "请至少选择 1 个补丁",
+    "patch": {
+      "license": "🔑 移除许可证验证",
+      "ads": "🚫 移除 Google 广告",
+      "iap": "💳 模拟应用内购买",
+      "change_perms": "⚙️ 更改权限",
+      "custom": "📄 自定义补丁 (.txt/.lpzip)",
+      "resign": "✍️ 重新签名 APK"
+    },
+    "opt": {
+      "license": {
+        "auto": "自动模式",
+        "dex": "自动模式 (dex)",
+        "extreme": "极限 (字节码模式)",
+        "reverse": "反向 (Reverse Auto)"
+      },
+      "ads": {
+        "remove": "移除广告 Activity",
+        "offline": "破坏广告检测 (离线)",
+        "links": "移除广告链接",
+        "full_offline": "完全离线模式"
+      },
+      "iap": {
+        "dex": "重组 Dex",
+        "proxy": "代理服务器",
+        "aidl": "AIDL 代理"
+      }
+    },
+    "extra": {
+      "save_purchase": "💾 保存 IAP 交易",
+      "auto_repeat": "🔄 自动重复 IAP",
+      "sig_disable": "🔓 禁用自签名",
+      "sig_integrity": "🛡️ 跳过完整性检查",
+      "sig_fake_archive": "📦 伪造归档"
+    }
+  },
+  "rebuild_tree": {
+    "title": "重新构建（树形） - {name}",
+    "package_line": "包名: {package}",
+    "summary": "已选择: {count} 个补丁",
+    "advanced": "高级选项",
+    "key_type": "签名密钥类型:",
+    "forced_pkg": "强制包 ID (127=自动):",
+    "root": "📦 选择补丁",
+    "btn_preview": "🔍 预览",
+    "btn_select_all": "✔️ 全选",
+    "btn_deselect": "✖️ 取消全选",
+    "btn_build": "🛠 重新构建",
+    "no_selection_title": "未选择",
+    "no_selection_msg": "请至少选择 1 个补丁",
+    "group": {
+      "license": "🔑 许可证",
+      "ads": "🚫 广告",
+      "iap": "💳 IAP",
+      "other": "⚙️ 其他"
+    },
+    "license": {
+      "auto": "自动模式",
+      "dex": "自动模式 (dex)",
+      "reverse": "反向",
+      "extreme": "极限",
+      "amazon": "Amazon Market",
+      "samsung": "Samsung Apps"
+    },
+    "ads": {
+      "remove": "移除 Activity",
+      "offline": "离线模式",
+      "links": "移除 URL",
+      "full_offline": "完全离线"
+    },
+    "iap": {
+      "dex": "重组 Dex",
+      "proxy": "代理服务器",
+      "aidl": "AIDL 代理"
+    },
+    "other": {
+      "change_perms": "更改权限",
+      "resign": "重新签名 APK",
+      "custom": "自定义补丁",
+      "sig_disable": "Sig Disable",
+      "sig_integrity": "Sig Integrity"
+    }
+  },
+  "log_widget": {
+    "ctx_copy": "📋 复制",
+    "ctx_copy_all": "📋 全部复制",
+    "ctx_save": "💾 保存日志...",
+    "save_title": "保存日志",
+    "save_failed_title": "保存失败",
+    "save_failed_msg": "无法保存日志: {error}"
+  },
+  "run_gui": {
+    "update_title": "🎉 有新版本可用",
+    "update_open": "打开下载页面",
+    "update_later": "稍后"
+  },
+  "lang_names": {
+    "vi": "越南语",
+    "en": "英语",
+    "zh": "中文",
+    "ru": "俄语",
+    "es": "西班牙语",
+    "pt": "葡萄牙语",
+    "tr": "土耳其语",
+    "id": "印尼语"
   }
 }

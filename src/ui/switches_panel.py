@@ -109,7 +109,7 @@ class SwitchesPanel(QWidget):
         self.btn_reset = QPushButton(t("switches.reset"))
         self.btn_reset.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_reset.setFixedHeight(34)
-        self.btn_reset.setToolTip("Reset tất cả switch về mặc định")
+        self.btn_reset.setToolTip(t("switches.reset_tip"))
         self.btn_reset.setStyleSheet("""
             QPushButton {
                 background-color: transparent;

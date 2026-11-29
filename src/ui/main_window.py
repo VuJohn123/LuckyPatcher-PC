@@ -69,9 +69,9 @@ class MainWindow(QMainWindow):
         self._wire_toolbox()
         self._install_shortcuts()
 
-        self._on_log(f"[i] LP-PC Suite v{VERSION} khởi động")
+        self._on_log(t("main_window.startup_log", version=VERSION))
         self._on_log(
-            "[i] Sẵn sàng nhận APK hoặc kết nối thiết bị ADB"
+            t("main_window.ready_log")
         )
         self.controller.load_device_apps()
 
@@ -241,11 +241,11 @@ class MainWindow(QMainWindow):
         tb.addWidget(self.btn_download)
 
         # Language selector
+        lang_codes = ["vi", "en", "zh", "ru", "es", "pt", "tr", "id"]
         self.lang_combo = QComboBox()
         self.lang_combo.addItems([
-            "Tiếng Việt", "English", "中文", "Русский", "Español", "Português", "Türkçe", "Bahasa Indonesia"
+            t(f"lang_names.{code}") for code in lang_codes
         ])
-        lang_codes = ["vi", "en", "zh", "ru", "es", "pt", "tr", "id"]
         current_lang = self.controller.get_language()
         try:
             idx = lang_codes.index(current_lang)
@@ -371,15 +371,13 @@ class MainWindow(QMainWindow):
         layout.setSpacing(12)
 
         title = QLabel(
-            "<b style='font-size:16px;'>🧰 Tools & System Patches</b>"
+            t("main_window.tools_title")
         )
         title.setStyleSheet("color: #f0f6fc;")
         layout.addWidget(title)
 
         desc = QLabel(
-            "Các công cụ hệ thống đang được phát triển.\n"
-            "Sử dụng menu Toolbox (🧰) trên thanh toolbar "
-            "để truy cập nhanh."
+            t("main_window.tools_placeholder")
         )
         desc.setStyleSheet("color: #8b949e; font-size: 12px;")
         desc.setWordWrap(True)
@@ -618,11 +616,13 @@ class MainWindow(QMainWindow):
     def _on_download_patch(self) -> None:
         from PyQt6.QtWidgets import QInputDialog
         url, ok = QInputDialog.getText(
-            self, "Download Custom Patch",
-            "URL của custom patch (.txt / .lpzip):",
+            self, t("main_window.download_patch_title"),
+            t("main_window.download_patch_prompt"),
         )
         if ok and url.strip():
-            self._on_log(f"[*] Sẽ tải custom patch: {url}")
+            self._on_log(
+                t("main_window.download_patch_log", url=url)
+            )
 
     def _on_system_tool(self, tool_name: str) -> None:
         messages = {
@@ -648,12 +648,11 @@ class MainWindow(QMainWindow):
                 f"[*] [Toolbox] System patch: {', '.join(enabled)}"
             )
             QMessageBox.information(
-                self, "System Patch",
-                "System patch yêu cầu root + ADB.\n"
-                "Đang phát triển.",
+                self, t("main_window.system_patch_title"),
+                t("main_window.system_patch_msg"),
             )
         elif action == "test_patch":
-            self._on_log("[*] [Toolbox] Chạy test patch...")
+            self._on_log(t("main_window.test_patch_log"))
 
     def _filter_apps(self) -> None:
         text = self.search_edit.text().lower()
@@ -703,8 +702,7 @@ class MainWindow(QMainWindow):
         msg.setTextFormat(Qt.TextFormat.RichText)
 
         msg.setText(
-            f"<b>Phát hiện <span style='color:#f85149;'>"
-            f"{reason.upper()}</span> vượt ngưỡng {count} lần!</b>"
+            t("main_window.safety_detected", reason=reason.upper(), count=count)
         )
 
         detail_lines = [
@@ -712,12 +710,14 @@ class MainWindow(QMainWindow):
             for k, v in details.items()
         ]
         msg.setInformativeText(
-            "<b>Chi tiết:</b><br>"
+            t("main_window.safety_details")
+            + "<br>"
             + "<br>".join(detail_lines)
             + "<br><br>"
-            f"<b>{t('dialog.common.continue')}</b>: nâng ngưỡng +5% "
-            f"và tiếp tục<br>"
-            f"<b>{t('dialog.common.stop')}</b>: dừng pipeline an toàn"
+            f"<b>{t('dialog.common.continue')}</b>: "
+            f"{t('main_window.safety_continue')}<br>"
+            f"<b>{t('dialog.common.stop')}</b>: "
+            f"{t('main_window.safety_stop')}"
         )
 
         msg.setStandardButtons(
@@ -736,8 +736,10 @@ class MainWindow(QMainWindow):
         user_continue = msg.exec() == QMessageBox.StandardButton.Yes
 
         self.log.append_log(
-            f"[{'✔' if user_continue else '✘'}] [Safety] User chọn "
-            f"{'CONTINUE' if user_continue else 'STOP'}"
+            t(
+                "main_window.safety_choice_log",
+                user_choice="CONTINUE" if user_continue else "STOP",
+            )
         )
 
         with contextlib.suppress(Exception):
@@ -804,5 +806,5 @@ class MainWindow(QMainWindow):
     # CLOSE
     # ============================================================
     def closeEvent(self, event) -> None:  # noqa: N802
-        self._on_log("[i] Đóng LP-PC Suite")
+        self._on_log(t("main_window.closing_log"))
         event.accept()

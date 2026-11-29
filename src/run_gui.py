@@ -137,8 +137,10 @@ def _show_update_dialog(window: MainWindow, info) -> None:
     from PyQt6.QtGui import QDesktopServices
     from PyQt6.QtWidgets import QMessageBox
 
+    from core.i18n import t
+
     msg = QMessageBox(window)
-    msg.setWindowTitle("🎉 Có bản cập nhật mới")
+    msg.setWindowTitle(t("run_gui.update_title"))
     msg.setTextFormat(Qt.TextFormat.RichText)
     msg.setText(info.to_html())
     msg.setStandardButtons(
@@ -146,10 +148,10 @@ def _show_update_dialog(window: MainWindow, info) -> None:
     )
     open_btn = msg.button(QMessageBox.StandardButton.Open)
     if open_btn is not None:
-        open_btn.setText("Mở trang tải")
+        open_btn.setText(t("run_gui.update_open"))
     close_btn = msg.button(QMessageBox.StandardButton.Close)
     if close_btn is not None:
-        close_btn.setText("Để sau")
+        close_btn.setText(t("run_gui.update_later"))
 
     if msg.exec() == QMessageBox.StandardButton.Open and info.download_url:
         QDesktopServices.openUrl(QUrl(info.download_url))

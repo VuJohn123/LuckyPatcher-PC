@@ -18,7 +18,7 @@ def _adb_available() -> bool:
 def get_installed_apps(third_party_only: bool = True) -> list[dict]:
     """Trả về list [{name, package}]. Rỗng nếu ADB không có."""
     if not _adb_available():
-        logger.info("ADB không có — trả về danh sách rỗng")
+        logger.info("ADB not available — returning empty list")
         return []
 
     cmd = ["adb", "shell", "pm", "list", "packages"]

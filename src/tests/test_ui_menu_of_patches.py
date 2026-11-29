@@ -161,7 +161,7 @@ class TestFindingRendering:
 
 class TestClose:
     def test_close_button_accepts(self, dialog, qtbot):
-        btn = _find_button(dialog, "Đóng")
+        btn = _find_button(dialog, "Close")
         assert btn is not None
         with qtbot.waitSignal(dialog.accepted, timeout=500):
             btn.click()

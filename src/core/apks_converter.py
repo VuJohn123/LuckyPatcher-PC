@@ -68,11 +68,11 @@ def convert_apks_to_apk(
       4. base.apk at root + *    → merge (APKPure apkcube)
     """
     if not os.path.isfile(apks_path):
-        raise APKSConversionError(f"File không tồn tại: {apks_path}")
+        raise APKSConversionError(f"File not found: {apks_path}")
 
     if not is_bundle_zip(apks_path):
         raise APKSConversionError(
-            f"Không phải bundle ZIP hợp lệ (không có .apk bên trong): "
+            f"Invalid bundle ZIP (no .apk inside): "
             f"{apks_path}"
         )
 
@@ -129,7 +129,7 @@ def convert_apks_to_apk(
             )
             if not base_name:
                 raise APKSConversionError(
-                    "Không tìm thấy base split trong splits/"
+                    "Base split not found in splits/"
                 )
             log_callback(
                 f"[*] [APKS] Layout: splits/ — "
@@ -153,7 +153,7 @@ def convert_apks_to_apk(
             base_name = _find_base_split(root_apks)
             if not base_name:
                 raise APKSConversionError(
-                    f"Không tìm thấy base.apk ở root: {root_apks[:5]}..."
+                    f"base.apk not found at root: {root_apks[:5]}..."
                 )
             log_callback(
                 f"[*] [APKS] Layout: root splits — "
@@ -166,8 +166,8 @@ def convert_apks_to_apk(
 
         # --- Không detect được ---
         raise APKSConversionError(
-            "Không nhận diện được layout .apks. "
-            "Cần có: universal.apk | standalones/*.apk | "
+            "Unrecognized .apks layout. "
+            "Expected: universal.apk | standalones/*.apk | "
             "splits/*.apk | base.apk"
         )
 
@@ -176,7 +176,7 @@ def convert_apks_to_apk(
         raise
     except Exception as e:
         _cleanup_failed_output(out_apk)
-        raise APKSConversionError(f"Lỗi convert .apks: {e}") from e
+        raise APKSConversionError(f".apks conversion error: {e}") from e
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
 
@@ -224,7 +224,7 @@ def _merge_apk_files(
                     if info.filename not in merged:
                         merged[info.filename] = z.read(info.filename)
         except (zipfile.BadZipFile, OSError) as e:
-            logger.warning("Bỏ qua split lỗi %s: %s", name, e)
+            logger.warning("Skipping broken split %s: %s", name, e)
 
     return merged
 
@@ -245,7 +245,7 @@ def _safe_extract(zip_file: zipfile.ZipFile, dest_dir: str) -> None:
             or member_path.startswith(dest_real + os.sep)
         ):
             raise APKSConversionError(
-                f"Phát hiện path traversal: {member}"
+                f"Path traversal detected: {member}"
             )
     zip_file.extractall(dest_dir)
 

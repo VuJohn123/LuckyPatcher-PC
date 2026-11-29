@@ -120,7 +120,7 @@ class TestInstallApk:
     def test_no_adb_raises(self, monkeypatch):
         monkeypatch.setattr("core.device_bridge._adb_available",
                            lambda: False)
-        with pytest.raises(RuntimeError, match="adb không có"):
+        with pytest.raises(RuntimeError, match="adb not in PATH"):
             install_apk("/tmp/x.apk")
 
     def test_success(self, monkeypatch):
@@ -195,7 +195,7 @@ class TestInstallApk:
                 returncode=1, stdout="",
                 stderr="INSTALL_FAILED_UPDATE_INCOMPATIBLE",
             )
-            with pytest.raises(RuntimeError, match="Không extract"):
+            with pytest.raises(RuntimeError, match="Could not extract"):
                 install_apk(str(apk))
 
     def test_no_auto_uninstall_when_disabled(

@@ -38,36 +38,36 @@ def _validate_url(url: str) -> str:
       - URL rỗng / không parse được
     """
     if not url or not isinstance(url, str):
-        raise UnsafeDownloadError("URL rỗng hoặc không hợp lệ")
+        raise UnsafeDownloadError("Empty or invalid URL")
 
     parsed = urlparse(url.strip())
 
     if parsed.scheme.lower() not in ALLOWED_SCHEMES:
         raise UnsafeDownloadError(
-            f"Scheme không được phép: {parsed.scheme!r} "
-            f"(chỉ {sorted(ALLOWED_SCHEMES)})"
+            f"Scheme not allowed: {parsed.scheme!r} "
+            f"(allowed: {sorted(ALLOWED_SCHEMES)})"
         )
 
     host = (parsed.hostname or "").lower()
     if not host:
-        raise UnsafeDownloadError("URL thiếu host")
+        raise UnsafeDownloadError("URL is missing host")
 
     # Block hostname đen
     if host in BLOCKED_HOSTS:
-        raise UnsafeDownloadError(f"Host bị chặn: {host}")
+        raise UnsafeDownloadError(f"Blocked host: {host}")
 
     # Block IP private/link-local/loopback nếu host là IP
     try:
         ip = ipaddress.ip_address(host)
         if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:
-            raise UnsafeDownloadError(f"IP nội bộ bị chặn: {host}")
+            raise UnsafeDownloadError(f"Blocked private IP: {host}")
     except ValueError:
         # host là domain, không phải IP → OK
         pass
 
     # Chỉ cho phép ký tự hợp lệ trong hostname
     if not re.match(r"^[a-z0-9.\-]+$", host):
-        raise UnsafeDownloadError(f"Hostname chứa ký tự lạ: {host}")
+        raise UnsafeDownloadError(f"Hostname contains invalid characters: {host}")
 
     return url.strip()
 
@@ -139,7 +139,7 @@ class APKDownloader:
                 "description": (info.get("description", "") or "")[:200] + "...",
             }
         except ImportError:
-            self.log("[!] google-play-scraper chưa cài")
+            self.log("[!] google-play-scraper is not installed")
             return None
         except Exception as e:
             self.log(f"[!] Google Play error: {e}")
@@ -162,7 +162,7 @@ class APKDownloader:
             try:
                 from bs4 import BeautifulSoup, Tag
             except ImportError:
-                self.log("[!] beautifulsoup4 chưa cài")
+                self.log("[!] beautifulsoup4 is not installed")
                 return None
             soup = BeautifulSoup(resp.text, "html.parser")
             link = soup.find("a", {"class": "download-btn"})
@@ -172,7 +172,7 @@ class APKDownloader:
                     href,
                     output_path or self._out_path(package_name, "apkmody"),
                 )
-            self.log("[!] APKMody: không tìm thấy link tải")
+            self.log("[!] APKMody: download link not found")
         except requests.RequestException as e:
             self.log(f"[!] APKMody network error: {e}")
         return None
@@ -206,7 +206,7 @@ class APKDownloader:
         try:
             url = _validate_url(url)
         except UnsafeDownloadError as e:
-            self.log(f"[!] [Security] URL bị từ chối: {e}")
+            self.log(f"[!] [Security] URL rejected: {e}")
             logger.warning("Unsafe URL rejected: %s", e)
             return None
 
@@ -222,8 +222,8 @@ class APKDownloader:
             content_length = int(resp.headers.get("content-length", 0) or 0)
             if content_length > self.max_size:
                 self.log(
-                    f"[!] File quá lớn: {content_length / 1024 / 1024:.1f} MB "
-                    f"(giới hạn {self.max_size / 1024 / 1024:.0f} MB)"
+                    f"[!] File too large: {content_length / 1024 / 1024:.1f} MB "
+                    f"(limit {self.max_size / 1024 / 1024:.0f} MB)"
                 )
                 return None
 
@@ -247,8 +247,8 @@ class APKDownloader:
                         f.close()
                         os.remove(output_path)
                         self.log(
-                            f"[!] Vượt giới hạn dung lượng "
-                            f"({self.max_size / 1024 / 1024:.0f} MB) — hủy"
+                            f"[!] Exceeded size limit "
+                            f"({self.max_size / 1024 / 1024:.0f} MB) — aborted"
                         )
                         return None
 

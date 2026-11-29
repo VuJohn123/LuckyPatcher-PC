@@ -265,15 +265,15 @@ def check_packer(
 
     if patchable:
         warning = (
-            "APK có obfuscation — patch có thể chạy nhưng kết quả "
-            "analyzer có thể kém chính xác."
+            "APK has obfuscation — patch may run but analyzer results "
+            "may be less accurate."
         )
     else:
         warning = (
-            "APK packed bằng protector cứng. Các patch license/iap/ads "
-            "có thể patch 0 files (silent fail) vì logic bảo vệ nằm "
-            "trong native VM (lib*.so). Cân nhắc dùng công cụ unpack "
-            "trước hoặc chấp nhận patch chỉ 1 phần."
+            "APK packed by a hard protector. License/iap/ads patches "
+            "may patch 0 files (silent fail) because the protection logic "
+            "lives in the native VM (lib*.so). Consider using an unpacking "
+            "tool first, or accept partial patching."
         )
 
     details = [f"Confidence: {confidence}"] + primary_evidence
@@ -369,14 +369,14 @@ def _replace_no_packer_finding(
 
     if packable:
         warning = (
-            "APK có obfuscation (detected qua bytecode) — patch có thể "
-            "chạy nhưng kết quả analyzer có thể kém chính xác."
+            "APK has obfuscation (detected via bytecode) — patch may "
+            "run but analyzer results may be less accurate."
         )
     else:
         warning = (
-            "APK packed — phát hiện qua bytecode fallback. Các patch "
-            "license/iap/ads có thể patch 0 files (silent fail) vì "
-            "logic bảo vệ nằm trong native VM."
+            "APK packed — detected via bytecode fallback. License/iap/ads "
+            "patches may patch 0 files (silent fail) because the protection "
+            "logic lives in the native VM."
         )
 
     details = (

@@ -1,4 +1,4 @@
-"""Wizard đơn giản cho người mới."""
+"""Simple wizard dialog for beginners."""
 from __future__ import annotations
 
 from PyQt6.QtWidgets import (
@@ -11,36 +11,38 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
 )
 
+from core.i18n import t
+
 
 class WizardDialog(QDialog):
     OPTIONS = [
-        ("iap_dex", "🎮 Chơi game miễn phí (IAP bypass)"),
-        ("ads_full_offline", "🚫 Xóa quảng cáo"),
-        ("license:extreme", "🔑 Dùng app trả phí miễn phí"),
-        ("multi:license,ads,iap_dex", "⭐ Full patch (tất cả)"),
+        ("iap_dex", "dialog.wizard.opt.iap_dex"),
+        ("ads_full_offline", "dialog.wizard.opt.ads_full_offline"),
+        ("license:extreme", "dialog.wizard.opt.license_extreme"),
+        ("multi:license,ads,iap_dex", "dialog.wizard.opt.multi_full"),
     ]
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("LP-PC Suite Wizard")
+        self.setWindowTitle(t("dialog.wizard.title"))
         self.setMinimumSize(450, 320)
         self._selected = "iap_dex"
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel("<b>Bạn muốn làm gì?</b>"))
+        layout.addWidget(QLabel(f"<b>{t('dialog.wizard.header')}</b>"))
 
         self._group = QButtonGroup(self)
-        for key, label in self.OPTIONS:
-            rb = QRadioButton(label)
+        for key, label_key in self.OPTIONS:
+            rb = QRadioButton(t(label_key))
             rb.setChecked(key == self._selected)
             rb.toggled.connect(lambda on, k=key: self._select(k) if on else None)
             self._group.addButton(rb)
             layout.addWidget(rb)
 
         btns = QHBoxLayout()
-        ok = QPushButton("Bắt đầu")
+        ok = QPushButton(t("dialog.wizard.btn_ok"))
         ok.clicked.connect(self.accept)
-        cancel = QPushButton("Thoát")
+        cancel = QPushButton(t("dialog.wizard.btn_cancel"))
         cancel.clicked.connect(self.reject)
         btns.addStretch()
         btns.addWidget(cancel)

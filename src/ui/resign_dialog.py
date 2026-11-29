@@ -17,13 +17,13 @@ from core.i18n import t
 
 
 class ResignDialog(QDialog):
-    # Backward-compat: giữ KEY_INFO cho test cũ import.
-    # Desc giờ load từ i18n, không hardcode.
+    # Backward-compat: keep KEY_INFO for legacy test imports.
+    # Descriptions are loaded from i18n, not hardcoded here.
     KEY_INFO = {
-        "testkey":  "Key test mặc định — dùng cho hầu hết app",
-        "platform": "Key platform — app hệ thống Android",
-        "media":    "Key media — app media hệ thống",
-        "shared":   "Key shared — library dùng chung",
+        "testkey":  "Default test key — used by most apps",
+        "platform": "Platform key — Android system apps",
+        "media":    "Media key — system media apps",
+        "shared":   "Shared key — shared libraries",
     }
     KEY_ORDER = ("testkey", "platform", "media", "shared")
 

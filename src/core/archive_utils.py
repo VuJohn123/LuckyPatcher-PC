@@ -97,7 +97,7 @@ def run_7z_with_progress(
             bufsize=0,
         )
     except OSError as e:
-        log_callback(f"[!] [{label}] 7z không chạy được: {e}")
+        log_callback(f"[!] [{label}] 7z failed to run: {e}")
         return -1
 
     start = time.monotonic()
@@ -209,7 +209,7 @@ def archive_via_7z(
         free_pct = usage.free * 100 / usage.total
         if free_pct < _DISK_MIN_WRITE_PCT:
             log_callback(
-                f"[i] [{label}] Disk còn {free_pct:.1f}% "
+                f"[i] [{label}] Disk has {free_pct:.1f}% free "
                 f"(<{_DISK_MIN_WRITE_PCT}%) — skip"
             )
             return True

@@ -42,19 +42,19 @@ def test_setup_logging_invalid_path_fallback(tmp_path):
 # normalize_input — validation
 # ============================================================
 def test_normalize_input_rejects_empty():
-    with pytest.raises(ValueError, match="rỗng"):
+    with pytest.raises(ValueError, match="empty"):
         normalize_input("", {}, lambda *_: None)
 
 
 def test_normalize_input_rejects_nonexistent():
-    with pytest.raises(ValueError, match="không tồn tại"):
+    with pytest.raises(ValueError, match="does not exist"):
         normalize_input("/nonexistent/file.apk", {}, lambda *_: None)
 
 
 def test_normalize_input_unsupported_extension(tmp_path):
     f = tmp_path / "test.xyz"
     f.write_bytes(b"fake")
-    with pytest.raises(ValueError, match="Không hỗ trợ"):
+    with pytest.raises(ValueError, match="Unsupported"):
         normalize_input(str(f), {}, lambda *_: None)
 
 
@@ -67,7 +67,7 @@ def test_normalize_input_apk_passthrough(tmp_path):
     logs = []
     result = normalize_input(str(apk), {}, logs.append)
     assert result == str(apk)
-    assert any("bỏ qua conversion" in line for line in logs)
+    assert any("skipping conversion" in line for line in logs)
 
 
 # ============================================================
@@ -105,7 +105,7 @@ def test_normalize_input_xapk_conversion_error(tmp_path):
     with patch(
         "core.xapk_converter.convert_xapk_to_apk",
         side_effect=XAPKConversionError("bad zip"),
-    ), pytest.raises(ValueError, match="thất bại"):
+    ), pytest.raises(ValueError, match="failed"):
         normalize_input(str(xapk), config, lambda *_: None)
 
 
@@ -144,7 +144,7 @@ def test_normalize_input_apks_conversion_error(tmp_path):
     with patch(
         "core.apks_converter.convert_apks_to_apk",
         side_effect=APKSConversionError("bad format"),
-    ), pytest.raises(ValueError, match="thất bại"):
+    ), pytest.raises(ValueError, match="failed"):
         normalize_input(str(apks), config, lambda *_: None)
 
 
@@ -153,7 +153,7 @@ def test_normalize_input_apks_conversion_error(tmp_path):
 # ============================================================
 def test_normalize_input_folder_empty(tmp_path):
     config = {"conversion": {"allow_split_apk": True}}
-    with pytest.raises(ValueError, match="không chứa"):
+    with pytest.raises(ValueError, match="contains no"):
         normalize_input(str(tmp_path), config, lambda *_: None)
 
 

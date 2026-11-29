@@ -419,7 +419,7 @@ __HOOKS_LIST__
 ## Inner classes
 __INNER_CLASSES_LIST__
 
-## Cài đặt
+## Installation
 
 1. Compile smali → DEX:
    `java -jar tools/bin/smali.jar assemble -a 24 -o classes.dex xposed_module/smali`
@@ -427,17 +427,17 @@ __INNER_CLASSES_LIST__
 2. Zip: `classes.dex` + `AndroidManifest.xml` + `assets/xposed_init`
    + `res/values/arrays.xml` → `module.zip`
 
-3. Cài module:
+3. Install module:
    - Copy `module.zip` → `/sdcard/LP_PC_Module.zip`
    - Magisk: Modules → Install from storage
-   - LSPosed: install zip, reboot, enable module trong LSPosed manager
+   - LSPosed: install zip, reboot, enable module in LSPosed manager
 
 4. Reboot device.
 
 ## Warning
-- Yêu cầu Magisk + LSPosed (hoặc Xposed framework).
-- Chỉ hoạt động trên package target: `__TARGET_PACKAGE__`.
-- LP parity: 19+ hooks mirror từ LP 12.10.4 XSupport.
+- Requires Magisk + LSPosed (or Xposed framework).
+- Works only on target package: `__TARGET_PACKAGE__`.
+- LP parity: 19+ hooks mirrored from LP 12.10.4 XSupport.
 """
 
 

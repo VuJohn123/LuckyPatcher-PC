@@ -49,11 +49,11 @@ def convert_xapk_to_apk(
     Returns: đường dẫn .apk đã tạo.
     """
     if not os.path.isfile(xapk_path):
-        raise XAPKConversionError(f"File không tồn tại: {xapk_path}")
+        raise XAPKConversionError(f"File not found: {xapk_path}")
 
     if not is_xapk(xapk_path):
         raise XAPKConversionError(
-            f"Không phải .xapk hợp lệ (thiếu manifest.json): {xapk_path}"
+            f"Invalid .xapk (missing manifest.json): {xapk_path}"
         )
 
     if output_dir is None:
@@ -75,7 +75,7 @@ def convert_xapk_to_apk(
 
         all_apks = [f for f in os.listdir(temp_dir) if f.endswith(".apk")]
         if not all_apks:
-            raise XAPKConversionError("Không có file .apk nào trong .xapk")
+            raise XAPKConversionError("No .apk files found in .xapk")
 
         base_apk = _find_base_apk(all_apks, package_name)
         log_callback(f"[*] [XAPK] Base APK: {base_apk}")
@@ -94,7 +94,7 @@ def convert_xapk_to_apk(
         raise
     except Exception as e:
         _cleanup_failed_output(out_apk)
-        raise XAPKConversionError(f"Lỗi convert .xapk: {e}") from e
+        raise XAPKConversionError(f".xapk conversion error: {e}") from e
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
 
@@ -109,7 +109,7 @@ def _read_package_name(temp_dir: str) -> str | None:
             manifest = json.load(f)
         return manifest.get("package_name")
     except (json.JSONDecodeError, OSError) as e:
-        logger.warning("Không đọc được manifest.json: %s", e)
+        logger.warning("Failed to read manifest.json: %s", e)
         return None
 
 
@@ -151,7 +151,7 @@ def _merge_apk_contents(
                     if info.filename not in merged:
                         merged[info.filename] = z.read(info.filename)
         except (zipfile.BadZipFile, OSError) as e:
-            logger.warning("Bỏ qua split APK lỗi %s: %s", apk_name, e)
+            logger.warning("Skipping broken split APK %s: %s", apk_name, e)
 
     return merged
 
@@ -162,7 +162,7 @@ def _safe_extract(zip_file: zipfile.ZipFile, dest_dir: str) -> None:
     for member in zip_file.namelist():
         member_path = os.path.realpath(os.path.join(dest_real, member))
         if not (member_path == dest_real or member_path.startswith(dest_real + os.sep)):
-            raise XAPKConversionError(f"Phát hiện path traversal: {member}")
+            raise XAPKConversionError(f"Path traversal detected: {member}")
     zip_file.extractall(dest_dir)
 
 

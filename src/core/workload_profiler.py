@@ -104,7 +104,7 @@ def profile_apk(apk_path: str) -> WorkloadProfile:
                 elif lower.startswith("split_config."):
                     has_split = True
     except (zipfile.BadZipFile, OSError) as e:
-        logger.warning("Không đọc được APK: %s", e)
+        logger.warning("Failed to read APK: %s", e)
         return _unknown_profile(apk_path, size_mb, size_class)
 
     # Classify workload type

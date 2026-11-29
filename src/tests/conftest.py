@@ -43,3 +43,17 @@ def _isolate_metrics(tmp_path, monkeypatch):
             os.remove(str(metrics_file))
     except OSError:
         pass
+
+
+# ============================================================
+# LANGUAGE ISOLATION FIXTURE
+# ============================================================
+@pytest.fixture(autouse=True)
+def _isolate_language():
+    """Reset i18n language to the default (en) after every test."""
+    yield
+    try:
+        from core.i18n import set_language
+        set_language("en")
+    except Exception:
+        pass

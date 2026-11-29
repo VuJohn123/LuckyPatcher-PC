@@ -55,15 +55,15 @@ def normalize_input(path: str, config: dict, log) -> str:
       - folder → merge split APK
     """
     if not path:
-        raise ValueError("Đường dẫn input rỗng")
+        raise ValueError("Input path is empty")
     if not os.path.exists(path):
-        raise ValueError(f"Input không tồn tại: {path}")
+        raise ValueError(f"Input does not exist: {path}")
 
     # ============================================================
     # Case 1: .apk
     # ============================================================
     if os.path.isfile(path) and path.lower().endswith(".apk"):
-        log("[*] Input là .apk — bỏ qua conversion")
+        log("[*] Input is .apk — skipping conversion")
         return path
 
     # ============================================================
@@ -78,11 +78,11 @@ def normalize_input(path: str, config: dict, log) -> str:
         path.lower().endswith(".xapk") or is_xapk(path)
     ):
         if not config.get("conversion", {}).get("auto_convert_xapk", True):
-            raise ValueError("Input là .xapk nhưng auto_convert_xapk bị tắt")
+            raise ValueError("Input is .xapk but auto_convert_xapk is disabled")
         try:
             return convert_xapk_to_apk(path, log_callback=log)
         except XAPKConversionError as e:
-            raise ValueError(f"Convert .xapk thất bại: {e}") from e
+            raise ValueError(f".xapk conversion failed: {e}") from e
 
     # ============================================================
     # Case 3: .apks  (bundletool HOẶC APKPure apkcube)
@@ -96,18 +96,18 @@ def normalize_input(path: str, config: dict, log) -> str:
         path.lower().endswith(".apks") or is_bundle_zip(path)
     ):
         if not config.get("conversion", {}).get("auto_convert_apks", True):
-            raise ValueError("Input là .apks nhưng auto_convert_apks bị tắt")
+            raise ValueError("Input is .apks but auto_convert_apks is disabled")
         try:
             return convert_apks_to_apk(path, log_callback=log)
         except APKSConversionError as e:
-            raise ValueError(f"Convert .apks thất bại: {e}") from e
+            raise ValueError(f".apks conversion failed: {e}") from e
 
     # ============================================================
     # Case 4: folder split APK (đã extract sẵn)
     # ============================================================
     if os.path.isdir(path):
         if not config.get("conversion", {}).get("allow_split_apk", True):
-            raise ValueError("Input là folder nhưng allow_split_apk bị tắt")
+            raise ValueError("Input is a folder but allow_split_apk is disabled")
         from core.apk_utils import merge_split_apks
 
         apks = [
@@ -115,10 +115,10 @@ def normalize_input(path: str, config: dict, log) -> str:
             if f.lower().endswith(".apk")
         ]
         if not apks:
-            raise ValueError(f"Folder không chứa .apk: {path}")
+            raise ValueError(f"Folder contains no .apk: {path}")
 
         out = os.path.join(os.path.dirname(path), "merged.apk")
         merge_split_apks(path, out, log)
         return out
 
-    raise ValueError(f"Không hỗ trợ định dạng input: {path}")
+    raise ValueError(f"Unsupported input format: {path}")

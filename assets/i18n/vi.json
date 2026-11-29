@@ -1,6 +1,22 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – Công cụ Modding chuyên nghiệp"
+    "title": "LP-PC Suite v5 – Công cụ Modding chuyên nghiệp",
+    "startup_log": "LP-PC Suite v{version} khởi động",
+    "ready_log": "Sẵn sàng nhận APK hoặc kết nối thiết bị ADB",
+    "tools_placeholder": "Các công cụ hệ thống đang được phát triển.\nSử dụng menu Toolbox (🧰) trên thanh toolbar để truy cập nhanh.",
+    "system_patch_title": "System Patch",
+    "system_patch_msg": "System patch yêu cầu root + ADB.\nĐang phát triển.",
+    "test_patch_log": "[Toolbox] Chạy test patch...",
+    "closing_log": "Đóng LP-PC Suite",
+    "safety_detected": "<b>Phát hiện <span style='color:#f85149;'>{reason}</span> vượt ngưỡng {count} lần!</b>",
+    "safety_details": "<b>Chi tiết:</b>",
+    "safety_continue": "nâng ngưỡng +5% và tiếp tục",
+    "safety_stop": "dừng pipeline an toàn",
+    "download_patch_title": "Tải Custom Patch",
+    "download_patch_prompt": "URL của custom patch (.txt / .lpzip):",
+    "download_patch_log": "Sẽ tải custom patch: {url}",
+    "safety_choice_log": "[Safety] Người dùng chọn {user_choice}",
+    "tools_title": "<b style='font-size:16px;'>🧰 Công cụ & System Patches</b>"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -57,7 +73,16 @@
     "context_uninstall": "Gỡ cài đặt",
     "context_open_folder": "Mở thư mục",
     "context_copy_package": "Sao chép package",
-    "context_copy_path": "Sao chép đường dẫn"
+    "context_copy_path": "Sao chép đường dẫn",
+    "patched_by_lppc": "Đã patch bởi LP-PC Suite",
+    "tooltip_colors": "Màu: ",
+    "tooltip_patched": "🍀 Đã patch",
+    "context_open_patches": "🧩  Mở Menu of Patches",
+    "context_rebuild": "🔨  Tạo APK đã chỉnh sửa",
+    "context_copy_package_name": "📋  Sao chép tên package",
+    "context_copy_app_name": "📋  Sao chép tên app",
+    "context_copy_both": "📋  Sao chép cả hai (Tên + Package)",
+    "context_copy_apk_path": "📋  Sao chép đường dẫn APK"
   },
   "detail_panel": {
     "title": "Chi tiết APK",
@@ -225,7 +250,26 @@
     "action_iap": "💳 Giả lập IAP (Rebuild)",
     "action_custom": "📄 Custom Patch",
     "action_perms": "⚙️ Đổi quyền",
-    "action_resign": "✍️ Ký lại APK"
+    "action_resign": "✍️ Ký lại APK",
+    "color": {
+      "green": "🟢 License",
+      "yellow": "🟡 Custom Patch",
+      "blue": "🔵 Ads",
+      "purple": "🟣 Hệ thống (Boot)",
+      "orange": "🟠 App hệ thống",
+      "red": "🔴 Bảo vệ",
+      "white": "⚪ Không đặc biệt"
+    },
+    "ctx_copy": "📋 Sao chép",
+    "ctx_copy_all": "📋 Sao chép tất cả chi tiết",
+    "ctx_copy_package": "📋 Sao chép tên package",
+    "ctx_copy_app_name": "📋 Sao chép tên app",
+    "ctx_copy_version": "📋 Sao chép phiên bản",
+    "ctx_copy_sha256": "📋 Sao chép SHA256",
+    "label_package": "Package:",
+    "label_version": "Phiên bản:",
+    "label_size": "Kích thước:",
+    "label_sha256": "SHA256:"
   },
   "switches": {
     "billing": "💰 Billing",
@@ -238,7 +282,8 @@
     "autorepeat_tip": "Tự động lặp giao dịch IAP đã lưu",
     "save_tip": "Lưu giao dịch IAP để phục hồi sau",
     "on": "BẬT",
-    "off": "TẮT"
+    "off": "TẮT",
+    "reset_tip": "Reset tất cả switch về mặc định"
   },
   "dialog": {
     "common": {
@@ -310,6 +355,36 @@
       "opt_full_offline": "Full offline (kết hợp)",
       "btn_apply": "Áp dụng",
       "btn_cancel": "Hủy"
+    },
+    "license": {
+      "title": "Xóa License - {name}",
+      "header": "<b>Chọn chế độ License:</b>",
+      "btn_apply": "Áp dụng",
+      "opt": {
+        "auto": "Auto — vá allow/dontAllow",
+        "dex": "Auto Dex — phiên bản tối giản",
+        "extreme": "Extreme — bytecode pattern",
+        "reverse": "Reverse Auto — ServerManagedPolicy",
+        "amazon": "Amazon Market",
+        "samsung": "Samsung Apps"
+      }
+    },
+    "iap_mode": {
+      "title": "Chế độ giả lập IAP",
+      "header": "<b>Chọn phương pháp IAP:</b>",
+      "btn_ok": "Tiếp tục",
+      "opt": {
+        "dex": "Reassembly Dex — im lặng & tự động",
+        "proxy": "Proxy Server — cần ADB + PC proxy",
+        "aidl": "AIDL Proxy — nhúng service vào APK"
+      }
+    },
+    "iap_manager": {
+      "title": "Quản lý giao dịch IAP",
+      "refresh": "🔄 Làm mới",
+      "delete": "🗑 Xóa",
+      "repeat": "▶ Lặp lại",
+      "repeated": "Đã lặp lại"
     }
   },
   "ui_mode": {
@@ -345,5 +420,282 @@
     "sig_fake_archive": "Giả chữ ký (archive)",
     "aidl_proxy": "AIDL proxy",
     "clone": "Nhân bản ứng dụng"
+  },
+  "app_controller": {
+    "detected_bundle": "Phát hiện bundle: {name}",
+    "converting_bundle": "Đang convert sang .apk...",
+    "converted": "Đã convert: {path}",
+    "convert_failed_title": "Convert thất bại",
+    "convert_failed_msg": "Không thể convert bundle:\n{error}",
+    "loaded": "Đã tải: {name}",
+    "selected": "Đã chọn: {path}",
+    "analyzing": "Đang phân tích...",
+    "analysis_done": "Phân tích xong. Đặc điểm: {features}",
+    "analysis_error": "Lỗi phân tích: {error}",
+    "no_apk_title": "Chưa chọn APK",
+    "no_apk_msg": "Vui lòng chọn APK trước.",
+    "starting_pipeline": "Bắt đầu pipeline: mode={mode}",
+    "pipeline_success": "Hoàn thành! Output: {output}",
+    "pipeline_success_status": "Hoàn thành: {output}",
+    "pipeline_failed": "Patch thất bại.",
+    "pipeline_failed_status": "Patch thất bại",
+    "no_apk_msg_browse": "Vui lòng chọn APK trước (Browse APK).",
+    "launch_requires_adb": "Launch chỉ hoạt động khi có ADB + device.",
+    "unknown_action": "Hành động không xác định: '{action}'",
+    "rebuild_submit": "Gửi modes='{modes}'",
+    "rebuild_no_mode": "Không có mode nào",
+    "rebuild_mix_special": "Special modes ({special}) không thể mix với normal ({normal}). Chạy normal pipeline trước.",
+    "rebuild_multi_special": "Chỉ xử lý 1 special mode/lần. Bỏ qua: {skipped}",
+    "rebuild_open_picker": "Mở Permission Picker",
+    "rebuild_open_resign": "Mở Resign dialog",
+    "rebuild_open_clone": "Mở Clone dialog",
+    "missing_module": "Thiếu module",
+    "load_module_failed": "Không load được {module}:\n{error}",
+    "error_title": "Lỗi",
+    "picker_loading": "Đang load permissions từ APK...",
+    "picker_found": "Tìm thấy {count} permission(s)",
+    "picker_cancelled": "Không chọn permission nào",
+    "picker_selected": "{count} permission(s) sẽ bị xóa:",
+    "workspace_title": "Workspace",
+    "workspace_missing": "Thư mục workspace chưa tồn tại:\n{path}",
+    "load_apps_failed": "Không thể load apps: {error}",
+    "no_adb_demo": "Không tìm thấy app qua ADB — dùng demo.",
+    "apps_loaded": "Đã tải {count} ứng dụng từ thiết bị",
+    "demo_loaded": "Đã tải {count} ứng dụng demo (thiết bị chưa kết nối qua ADB)",
+    "download_title": "📥 Tải APK",
+    "download_header": "Tải APK từ nhiều nguồn",
+    "download_enter_pkg": "Nhập package name hoặc URL Google Play:",
+    "download_source": "Nguồn tải:",
+    "download_direct_url": "Hoặc dán URL trực tiếp (.apk / .xapk):",
+    "download_search": "🔍 Tìm kiếm",
+    "download_btn": "📥 Tải xuống",
+    "cancel": "Hủy",
+    "download_info": "Tên: {title}\nPackage: {package}\nPhiên bản: {version}\nKích thước: {size}\nLượt cài: {installs}\nĐánh giá: {score}\nMô tả: {description}",
+    "download_no_info": "Không tìm thấy thông tin ứng dụng.",
+    "download_missing_input": "Vui lòng nhập package name hoặc URL.",
+    "download_failed_title": "Tải thất bại",
+    "download_failed_msg": "Không thể tải APK. Vui lòng thử nguồn khác.",
+    "download_error_title": "Lỗi tải",
+    "downloaded": "Đã tải: {name}",
+    "custom_patch_title": "Chọn Custom Patch",
+    "browse_dialog_title": "Chọn APK / XAPK / APKS",
+    "open_permission_picker": "Mở dialog chọn Permissions",
+    "open_resign": "Mở dialog ký lại APK",
+    "open_clone": "Mở dialog nhân bản APK"
+  },
+  "colors": {
+    "license": "License",
+    "ads": "Quảng cáo",
+    "custom_patch": "Custom Patch",
+    "system_boot": "System Boot",
+    "system": "Hệ thống",
+    "protected": "Được bảo vệ"
+  },
+  "exception_hook": {
+    "title": "Lỗi không mong đợi",
+    "logged_to": "Đã ghi log vào:\n{path}\n\nỨng dụng có thể không ổn định. Vui lòng gửi log cho developer."
+  },
+  "menu_of_patches": {
+    "title": "Menu of Patches - {name}",
+    "detected": "Phát hiện:",
+    "other": "Khác:",
+    "create_apk": "🔨 Tạo APK đã chỉnh sửa",
+    "iap_emulation": "💳 Giả lập IAP",
+    "app_info": "ℹ Thông tin ứng dụng"
+  },
+  "menu_of_patches_tree": {
+    "title": "Menu of Patches (Cây) - {name}",
+    "hint": "Double-click để chạy action",
+    "root": "📋 Menu of Patches",
+    "create_modified": "🔨 Tạo file APK đã chỉnh sửa",
+    "multi_patch": "📦 Đa patch (chọn nhiều)",
+    "license_header": "🔑 APK không có Giấy phép Xác minh",
+    "license_auto": "Chế độ tự động",
+    "license_dex": "Chế độ tự động (dex)",
+    "license_reverse": "Chế độ đảo ngược",
+    "license_extreme": "Chế độ cực đoan",
+    "ads_header": "🚫 APK không có Google Ads",
+    "ads_remove": "Xóa activity quảng cáo",
+    "ads_offline": "Chế độ offline",
+    "ads_links": "Xóa URL quảng cáo",
+    "ads_full_offline": "Full offline",
+    "iap_header": "💳 Giả lập InApp & LVL",
+    "iap_dex": "Reassembly Dex",
+    "iap_proxy": "Proxy Server",
+    "iap_aidl": "AIDL Proxy",
+    "misc": "⚙️ Khác",
+    "change_perms": "Đổi quyền (Permissions)",
+    "resign": "Ký lại APK (Resign)",
+    "custom": "Custom Patch",
+    "direct_actions": "🎯 Hành động trực tiếp",
+    "remove_license": "🔑 Xóa xác minh giấy phép",
+    "remove_ads": "🚫 Xóa quảng cáo Google",
+    "iap_emulation": "💳 Giả lập IAP",
+    "apply_custom_patch": "📄 Áp dụng custom patch",
+    "other": "ℹ️ Khác",
+    "backup": "💾 Sao lưu ứng dụng",
+    "launch": "▶ Mở ứng dụng",
+    "app_info": "ℹ Thông tin ứng dụng"
+  },
+  "toolbox_menu": {
+    "no_patch_selected": "Chưa chọn patch nào",
+    "modded_playstore_title": "Modded Play Store",
+    "modded_playstore_msg": "Tính năng này cần APK modded Play Store.\nVui lòng tải thủ công từ nguồn tin cậy.",
+    "root_title": "Root",
+    "root_ok": "Thiết bị đã có root",
+    "root_missing": "Không có root / thiếu ADB"
+  },
+  "preview_dialog": {
+    "title": "Xem trước thay đổi",
+    "header": "<b>Các bản vá sẽ được áp dụng:</b>",
+    "mode_line": "  Chế độ: {mode}",
+    "build": "Tiếp tục xây dựng",
+    "back": "Quay lại"
+  },
+  "permission_picker": {
+    "title": "Quản lý Permissions - {name}",
+    "found": "<span style='color:#8b949e;'>Tìm thấy <b style='color:#58a6ff;'>{count}</b> permission trong AndroidManifest.xml. <b>Tick</b> các permission muốn <b style='color:#f85149;'>XÓA</b>.</span>",
+    "preset_dangerous": "🔴 Chỉ Dangerous",
+    "preset_safe": "🟢 Normal + Signature",
+    "preset_all": "✔️ Chọn tất cả",
+    "preset_none": "✖️ Bỏ chọn",
+    "col_permission": "Permission",
+    "col_desc": "Mô tả",
+    "selected_header": "🗑️ Sẽ bị xóa:",
+    "selected_empty": "(Chưa chọn permission nào)",
+    "summary": "Đã chọn: {count} permission",
+    "warn_internet": "⚠️ Đã chọn xóa INTERNET — app có thể không kết nối mạng.",
+    "warn_billing": "⚠️ Đã chọn xóa BILLING — IAP sẽ không chạy.",
+    "no_selection_title": "Chưa chọn",
+    "no_selection_msg": "Bạn chưa chọn permission nào để xóa.",
+    "confirm_title": "Xác nhận xóa permission",
+    "confirm_body": "Bạn sẽ XÓA <b>{count}</b> permission:\n\n{list}",
+    "confirm_warning": "\n\n<b style='color:#f85149;'>⚠️ CẢNH BÁO:</b> Bạn đang xóa permission quan trọng: <b>{perms}</b>. App có thể ngừng hoạt động.",
+    "no_desc": "(Không có mô tả)",
+    "btn_apply": "🗑️ Xóa permission đã chọn",
+    "cat": {
+      "dangerous": "🔴 DANGEROUS — Yêu cầu runtime permission",
+      "special": "🟠 SPECIAL — Truy cập hệ thống nhạy cảm",
+      "normal": "🟢 NORMAL — Cấp tự động khi cài",
+      "signature": "⚙️ SIGNATURE — Yêu cầu cùng chữ ký",
+      "other": "❔ KHÁC — Không có trong database"
+    }
+  },
+  "rebuild_dialog": {
+    "title": "Tạo APK đã chỉnh sửa - {name}",
+    "header": "Chọn patch cho {name}",
+    "extra_header": "<b>Tùy chọn bổ sung:</b>",
+    "advanced": "Tùy chọn nâng cao",
+    "key_type": "Loại chữ ký:",
+    "forced_pkg": "Forced Package ID (127=auto):",
+    "config_tip": "Cấu hình chế độ",
+    "btn_preview": "🔍 Xem trước",
+    "btn_build": "🛠 Xây dựng lại",
+    "no_selection_title": "Chưa chọn",
+    "no_selection_msg": "Vui lòng chọn ít nhất 1 patch",
+    "patch": {
+      "license": "🔑 Gỡ xác minh giấy phép (License)",
+      "ads": "🚫 Xóa Google Ads",
+      "iap": "💳 Mô phỏng InApp Purchase",
+      "change_perms": "⚙️ Thay đổi quyền (Permissions)",
+      "custom": "📄 Custom Patch (.txt/.lpzip)",
+      "resign": "✍️ Ký lại APK"
+    },
+    "opt": {
+      "license": {
+        "auto": "Chế độ tự động",
+        "dex": "Chế độ tự động (dex)",
+        "extreme": "Cực đoan (Bytecode Pattern)",
+        "reverse": "Đảo ngược (Reverse Auto)"
+      },
+      "ads": {
+        "remove": "Xóa Activity quảng cáo",
+        "offline": "Làm hỏng nhận quảng cáo (Offline)",
+        "links": "Xoá liên kết quảng cáo",
+        "full_offline": "Tạo ngoại tuyến đầy đủ"
+      },
+      "iap": {
+        "dex": "Tái cấu trúc Dex",
+        "proxy": "Máy chủ Proxy",
+        "aidl": "AIDL Proxy"
+      }
+    },
+    "extra": {
+      "save_purchase": "💾 Lưu giao dịch IAP",
+      "auto_repeat": "🔄 Tự động lặp lại IAP",
+      "sig_disable": "🔓 Vô hiệu hóa self-signature",
+      "sig_integrity": "🛡️ Bỏ kiểm tra integrity",
+      "sig_fake_archive": "📦 Giả mạo archive"
+    }
+  },
+  "rebuild_tree": {
+    "title": "Xây dựng lại (Cây) - {name}",
+    "package_line": "Package: {package}",
+    "summary": "Đã chọn: {count} patch",
+    "advanced": "Tùy chọn nâng cao",
+    "key_type": "Loại chữ ký:",
+    "forced_pkg": "Forced Package ID (127=auto):",
+    "root": "📦 Chọn patch",
+    "btn_preview": "🔍 Xem trước",
+    "btn_select_all": "✔️ Chọn tất cả",
+    "btn_deselect": "✖️ Bỏ chọn",
+    "btn_build": "🛠 Xây dựng lại",
+    "no_selection_title": "Chưa chọn",
+    "no_selection_msg": "Vui lòng chọn ít nhất 1 patch",
+    "group": {
+      "license": "🔑 License",
+      "ads": "🚫 Ads",
+      "iap": "💳 IAP",
+      "other": "⚙️ Khác"
+    },
+    "license": {
+      "auto": "Chế độ tự động",
+      "dex": "Chế độ tự động (dex)",
+      "reverse": "Đảo ngược",
+      "extreme": "Cực đoan",
+      "amazon": "Amazon Market",
+      "samsung": "Samsung Apps"
+    },
+    "ads": {
+      "remove": "Xóa Activity",
+      "offline": "Offline mode",
+      "links": "Xóa URL",
+      "full_offline": "Full offline"
+    },
+    "iap": {
+      "dex": "Reassembly Dex",
+      "proxy": "Proxy Server",
+      "aidl": "AIDL Proxy"
+    },
+    "other": {
+      "change_perms": "Đổi quyền",
+      "resign": "Ký lại APK",
+      "custom": "Custom Patch",
+      "sig_disable": "Sig Disable",
+      "sig_integrity": "Sig Integrity"
+    }
+  },
+  "log_widget": {
+    "ctx_copy": "📋 Sao chép",
+    "ctx_copy_all": "📋 Sao chép tất cả",
+    "ctx_save": "💾 Lưu log...",
+    "save_title": "Lưu log",
+    "save_failed_title": "Lưu thất bại",
+    "save_failed_msg": "Không lưu được log: {error}"
+  },
+  "run_gui": {
+    "update_title": "🎉 Có bản cập nhật mới",
+    "update_open": "Mở trang tải",
+    "update_later": "Để sau"
+  },
+  "lang_names": {
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh": "Tiếng Trung",
+    "ru": "Tiếng Nga",
+    "es": "Tiếng Tây Ban Nha",
+    "pt": "Tiếng Bồ Đào Nha",
+    "tr": "Tiếng Thổ Nhĩ Kỳ",
+    "id": "Tiếng Indonesia"
   }
 }

@@ -179,7 +179,7 @@ def safe_copytree(
         free_pct = usage.free * 100 / usage.total
         if free_pct < min_pct:
             log_callback(
-                f"[i] [{label}] Disk còn {free_pct:.1f}% (<{min_pct}%) "
+                f"[i] [{label}] Disk has {free_pct:.1f}% free (<{min_pct}%) "
                 f"— skip {mode}"
             )
             return False
@@ -240,7 +240,7 @@ def safe_copytree(
 
     if samefile > 0 and failed == 0:
         log_callback(
-            f"[✔] [{label}] {samefile} files đã tồn tại trong "
+            f"[✔] [{label}] {samefile} files already exist in "
             f"{elapsed:.1f}s"
         )
         return True
@@ -254,7 +254,7 @@ def safe_copytree(
         if fail_ratio > fail_tolerance:
             raise RuntimeError(
                 f"[{label}] fail ratio {fail_ratio*100:.2f}% > "
-                f"{fail_tolerance*100:.0f}% — bỏ."
+                f"{fail_tolerance*100:.0f}% — aborting."
             )
 
     log_callback(f"[✔] [{label}] Copied {copied}/{grand} in {elapsed:.1f}s")

@@ -293,7 +293,7 @@ Generated proxy package: `__PACKAGE_NAME__`
 1. Compile smali → classes.dex:
    `java -jar tools/bin/smali.jar assemble aidl_proxy/smali -o classes.dex`
 
-2. Zip thành APK (classes.dex + AndroidManifest.xml).
+2. Zip into APK (classes.dex + AndroidManifest.xml).
 
 3. Sign: `java -jar tools/bin/uber-apk-signer.jar --apks proxy.apk`
 
@@ -306,7 +306,7 @@ Generated proxy package: `__PACKAGE_NAME__`
 __METHODS_LIST__
 
 ## Warning
-- Chỉ dùng trên thiết bị test.
+- For test devices only.
 """
 
 

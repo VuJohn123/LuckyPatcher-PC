@@ -43,7 +43,7 @@ def install_apk(
     (do signature mismatch) và thử lại 1 lần.
     """
     if not _adb_available():
-        raise RuntimeError("adb không có trong PATH")
+        raise RuntimeError("adb not in PATH")
 
     try:
         _do_install(apk_path, timeout)
@@ -55,7 +55,7 @@ def install_apk(
             and "INSTALL_FAILED_UPDATE_INCOMPATIBLE" in msg
         ):
             logger.warning(
-                "Signature mismatch — auto-uninstall app cũ và retry"
+                "Signature mismatch — auto-uninstall old app and retry"
             )
             pkg = _extract_package_from_apk(apk_path)
             if pkg:
@@ -69,7 +69,7 @@ def install_apk(
             else:
                 raise RuntimeError(
                     f"{msg}\n"
-                    f"Không extract được package name để uninstall"
+                    f"Could not extract package name for uninstall"
                 ) from e
         else:
             raise

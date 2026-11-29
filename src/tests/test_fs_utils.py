@@ -343,7 +343,7 @@ class TestSafeCopytree:
                 mode="write",
             )
         assert ok is False
-        assert any("Disk còn" in line for line in logs)
+        assert any("Disk has" in line for line in logs)
 
     def test_fail_tolerance_raise(self, tmp_path):
         """Nếu > fail_tolerance file lỗi → RuntimeError."""

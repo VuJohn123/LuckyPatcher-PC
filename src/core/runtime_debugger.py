@@ -13,19 +13,19 @@ _PATTERNS = {
     "gms_error": (
         re.compile(r"Google Play services.*not available|"
                    r"isGooglePlayServicesAvailable.*error", re.I),
-        "Phát hiện lỗi GMS — thử mode 'gms_spoof'.",
+        "GMS error detected — try mode 'gms_spoof'.",
     ),
     "license_error": (
         re.compile(r"License check.*fail|dontAllow|NOT_LICENSED", re.I),
-        "Phát hiện lỗi License — thử mode 'license:extreme'.",
+        "License error detected — try mode 'license:extreme'.",
     ),
     "billing_error": (
-        re.compile(r"Billing.*error|purchase.*fail|RESPONSE_CODE.*[^0]", re.I),
-        "Phát hiện lỗi Billing — thử mode 'iap:dex'.",
+        re.compile(r"Billing.*error|purchase.*fail|RESPONSE_ERROR.*[^0]", re.I),
+        "Billing error detected — try mode 'iap:dex'.",
     ),
     "signature_error": (
         re.compile(r"Signature.*mismatch|verify.*fail", re.I),
-        "Phát hiện lỗi Signature — thử mode 'sig_disable'.",
+        "Signature error detected — try mode 'sig_disable'.",
     ),
 }
 

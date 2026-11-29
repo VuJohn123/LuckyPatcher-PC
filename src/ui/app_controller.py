@@ -31,7 +31,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
 )
 
-from core.i18n import get_language, set_language
+from core.i18n import get_language, set_language, t
 from core.pipeline_signals import PipelineSignals
 from patcher.iap_manager import IAPManager
 from scanner.installed_apps import get_installed_apps
@@ -86,7 +86,7 @@ class AppController(QObject):
     def browse_apk(self) -> None:
         file, _ = QFileDialog.getOpenFileName(
             self.window,
-            "Chọn APK / XAPK / APKS",
+            t("app_controller.browse_dialog_title"),
             "",
             "Android packages (*.apk *.xapk *.apks);;"
             "APK (*.apk);;XAPK (*.xapk);;APKS (*.apks);;"
@@ -100,22 +100,22 @@ class AppController(QObject):
 
         if file_lower.endswith((".apks", ".xapk")):
             self.log_message.emit(
-                f"[*] Phát hiện bundle: {Path(file).name}"
+                t("app_controller.detected_bundle", name=Path(file).name)
             )
-            self.log_message.emit("[*] Đang convert sang .apk...")
+            self.log_message.emit(t("app_controller.converting_bundle"))
             try:
                 file = self._convert_bundle(file)
-                self.log_message.emit(f"[✔] Đã convert: {file}")
+                self.log_message.emit(t("app_controller.converted", path=file))
             except Exception as e:
                 QMessageBox.critical(
-                    self.window, "Convert thất bại",
-                    f"Không thể convert bundle:\n{e}",
+                    self.window, t("app_controller.convert_failed_title"),
+                    t("app_controller.convert_failed_msg", error=e),
                 )
                 return
 
         self.apk_path = file
-        self.status_message.emit(f"Đã tải: {Path(file).name}")
-        self.log_message.emit(f"[*] Đã chọn: {file}")
+        self.status_message.emit(t("app_controller.loaded", name=Path(file).name))
+        self.log_message.emit(t("app_controller.selected", path=file))
 
         try:
             size = Path(file).stat().st_size
@@ -126,7 +126,7 @@ class AppController(QObject):
             "findings": [],
             "summary": {
                 "app_name": Path(file).stem,
-                "package": "Đang phân tích...",
+                "package": t("app_controller.analyzing"),
                 "version": "",
                 "apk_path": file,
                 "size": size,
@@ -176,15 +176,15 @@ class AppController(QObject):
             self.analysis_ready.emit(result)
 
             color_names = {
-                "green": "License", "blue": "Ads",
-                "yellow": "Custom Patch", "purple": "System Boot",
-                "orange": "System", "red": "Protected",
+                "green": t("colors.license"), "blue": t("colors.ads"),
+                "yellow": t("colors.custom_patch"), "purple": t("colors.system_boot"),
+                "orange": t("colors.system"), "red": t("colors.protected"),
             }
             names = ", ".join(
                 color_names.get(c, c) for c in colors
             )
             self.log_message.emit(
-                f"[✔] Phân tích xong. Đặc điểm: {names}"
+                t("app_controller.analysis_done", features=names)
             )
             for f in findings:
                 self.log_message.emit(
@@ -194,7 +194,7 @@ class AppController(QObject):
 
             self._show_smart_suggestions(findings)
         except Exception as e:
-            self.log_message.emit(f"[!] Lỗi phân tích: {e}")
+            self.log_message.emit(t("app_controller.analysis_error", error=e))
             logger.exception("Analysis failed")
 
     def _show_smart_suggestions(self, findings: list[dict]) -> None:
@@ -217,8 +217,8 @@ class AppController(QObject):
     ) -> None:
         if not self.apk_path:
             QMessageBox.warning(
-                self.window, "Chưa chọn APK",
-                "Vui lòng chọn APK trước.",
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg"),
             )
             return
 
@@ -239,7 +239,7 @@ class AppController(QObject):
             self.safety_prompt_requested.emit
         )
 
-        self.log_message.emit(f"[*] Bắt đầu pipeline: mode={mode}")
+        self.log_message.emit(t("app_controller.starting_pipeline", mode=mode))
         self.show_detail_page.emit()
 
         from main import run_pipeline
@@ -280,12 +280,12 @@ class AppController(QObject):
 
         if success:
             self.log_message.emit(
-                f"[✔] Hoàn thành! Output: {output}"
+                t("app_controller.pipeline_success", output=output)
             )
-            self.status_message.emit(f"Hoàn thành: {output}")
+            self.status_message.emit(t("app_controller.pipeline_success_status", output=output))
         else:
-            self.log_message.emit("[!] Patch thất bại.")
-            self.status_message.emit("Patch thất bại")
+            self.log_message.emit(t("app_controller.pipeline_failed"))
+            self.status_message.emit(t("app_controller.pipeline_failed_status"))
 
     # ============================================================
     # MENU OF PATCHES
@@ -343,20 +343,20 @@ class AppController(QObject):
         # === Special dialogs ===
         if action in ("change_perms", "manage_permissions"):
             self.log_message.emit(
-                "[*] [Menu] → Mở Permission Picker dialog"
+                t("app_controller.open_permission_picker")
             )
             self._open_permission_picker()
             return
 
         if action == "resign":
             self.log_message.emit(
-                "[*] [Menu] → Mở Resign dialog"
+                t("app_controller.open_resign")
             )
             self._open_resign_dialog()
             return
 
         if action == "clone":
-            self.log_message.emit("[*] [Menu] → Mở Clone dialog")
+            self.log_message.emit(t("app_controller.open_clone"))
             self._open_clone_dialog()
             return
 
@@ -385,13 +385,13 @@ class AppController(QObject):
             self._backup_apk()
         elif action == "launch":
             self.log_message.emit(
-                "[i] Launch chỉ hoạt động khi có ADB + device."
+                t("app_controller.launch_requires_adb")
             )
         elif action == "info":
             self.open_rebuild_dialog()
         else:
             self.log_message.emit(
-                f"[!] [Menu] Unknown action: '{action}'"
+                t("app_controller.unknown_action", action=action)
             )
 
     # ============================================================
@@ -406,14 +406,14 @@ class AppController(QObject):
         Ngược lại → chạy pipeline với normal modes.
         """
         self.log_message.emit(
-            f"[*] [Rebuild] Submit modes='{mode_string}'"
+            t("app_controller.rebuild_submit", modes=mode_string)
         )
 
         modes = [
             m.strip() for m in mode_string.split(",") if m.strip()
         ]
         if not modes:
-            self.log_message.emit("[!] [Rebuild] Không có mode nào")
+            self.log_message.emit(t("app_controller.rebuild_no_mode"))
             return
 
         key_type = dlg.get_key_type() if dlg else "testkey"
@@ -433,16 +433,20 @@ class AppController(QObject):
         # Case 2: có special + normal → cảnh báo + chạy normal
         if special and normal:
             self.log_message.emit(
-                f"[!] [Rebuild] Special modes ({special}) "
-                f"không thể mix với normal ({normal}). "
-                f"Chạy normal pipeline trước."
+                t(
+                    "app_controller.rebuild_mix_special",
+                    special=special,
+                    normal=normal,
+                )
             )
 
         # Case 3: nhiều special → cảnh báo
         if len(special) > 1:
             self.log_message.emit(
-                f"[!] [Rebuild] Chỉ xử lý 1 special mode/lần. "
-                f"Bỏ qua: {special[1:]}"
+                t(
+                    "app_controller.rebuild_multi_special",
+                    skipped=special[1:],
+                )
             )
             self._dispatch_special_mode(special[0])
             return
@@ -456,20 +460,20 @@ class AppController(QObject):
             )
 
     def _dispatch_special_mode(self, mode: str) -> None:
-        """Mở dialog tương ứng với special mode."""
+        """Open the dialog corresponding to the special mode."""
         if mode == "change_perms":
             self.log_message.emit(
-                "[*] [Rebuild] → Mở Permission Picker"
+                t("app_controller.rebuild_open_picker")
             )
             self._open_permission_picker()
         elif mode == "resign":
             self.log_message.emit(
-                "[*] [Rebuild] → Mở Resign dialog"
+                t("app_controller.rebuild_open_resign")
             )
             self._open_resign_dialog()
         elif mode == "clone":
             self.log_message.emit(
-                "[*] [Rebuild] → Mở Clone dialog"
+                t("app_controller.rebuild_open_clone")
             )
             self._open_clone_dialog()
 
@@ -479,8 +483,8 @@ class AppController(QObject):
     def _open_permission_picker(self) -> None:
         if not self.apk_path:
             QMessageBox.warning(
-                self.window, "Chưa chọn APK",
-                "Vui lòng chọn APK trước.",
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg"),
             )
             return
 
@@ -490,13 +494,17 @@ class AppController(QObject):
             )
         except ImportError as e:
             QMessageBox.critical(
-                self.window, "Missing module",
-                f"Không load được permission_picker_dialog:\n{e}",
+                self.window, t("app_controller.missing_module"),
+                t(
+                    "app_controller.load_module_failed",
+                    module="permission_picker_dialog",
+                    error=e,
+                ),
             )
             return
 
         self.log_message.emit(
-            "[*] [Picker] Đang load permissions từ APK..."
+            t("app_controller.picker_loading")
         )
 
         try:
@@ -508,24 +516,28 @@ class AppController(QObject):
             )
         except Exception as e:
             QMessageBox.critical(
-                self.window, "Lỗi",
-                f"Không tạo được PermissionPickerDialog:\n{e}",
+                self.window, t("app_controller.error_title"),
+                t(
+                    "app_controller.load_module_failed",
+                    module="PermissionPickerDialog",
+                    error=e,
+                ),
             )
             logger.exception("PermissionPicker init failed")
             return
 
         self.log_message.emit(
-            f"[*] [Picker] Tìm thấy {len(dlg.permissions)} permission(s)"
+            t("app_controller.picker_found", count=len(dlg.permissions))
         )
 
         if not dlg.exec():
-            self.log_message.emit("[i] [Picker] User cancelled")
+            self.log_message.emit(t("app_controller.picker_cancelled"))
             return
 
         selected = dlg.get_selected_permissions()
         if not selected:
             self.log_message.emit(
-                "[i] [Picker] Không chọn permission nào"
+                t("app_controller.picker_cancelled")
             )
             return
 
@@ -534,7 +546,7 @@ class AppController(QObject):
 
         # Log chi tiết từng permission sẽ xóa
         self.log_message.emit(
-            f"[✔] [Picker] {len(selected)} permission(s) sẽ bị xóa:"
+            t("app_controller.picker_selected", count=len(selected))
         )
         for perm in selected:
             short = perm
@@ -547,8 +559,8 @@ class AppController(QObject):
     def _open_resign_dialog(self) -> None:
         if not self.apk_path:
             QMessageBox.warning(
-                self.window, "Chưa chọn APK",
-                "Vui lòng chọn APK trước.",
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg"),
             )
             return
 
@@ -556,8 +568,12 @@ class AppController(QObject):
             from .resign_dialog import ResignDialog
         except ImportError as e:
             QMessageBox.critical(
-                self.window, "Missing module",
-                f"Không load được resign_dialog:\n{e}",
+                self.window, t("app_controller.missing_module"),
+                t(
+                    "app_controller.load_module_failed",
+                    module="resign_dialog",
+                    error=e,
+                ),
             )
             return
 
@@ -576,8 +592,8 @@ class AppController(QObject):
     def _open_clone_dialog(self) -> None:
         if not self.apk_path:
             QMessageBox.warning(
-                self.window, "Chưa chọn APK",
-                "Vui lòng chọn APK trước.",
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg"),
             )
             return
 
@@ -585,8 +601,12 @@ class AppController(QObject):
             from .clone_dialog import CloneDialog
         except ImportError as e:
             QMessageBox.critical(
-                self.window, "Missing module",
-                f"Không load được clone_dialog:\n{e}",
+                self.window, t("app_controller.missing_module"),
+                t(
+                    "app_controller.load_module_failed",
+                    module="clone_dialog",
+                    error=e,
+                ),
             )
             return
 
@@ -605,8 +625,8 @@ class AppController(QObject):
     def _open_rebuild_with_mode(self, mode: str) -> None:
         if not self.apk_path:
             QMessageBox.warning(
-                self.window, "Chưa chọn APK",
-                "Vui lòng chọn APK trước.",
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg"),
             )
             return
         from .rebuild_tree_dialog import RebuildTreeDialog
@@ -626,8 +646,8 @@ class AppController(QObject):
     ) -> None:
         if not self.apk_path:
             QMessageBox.warning(
-                self.window, "Chưa chọn APK",
-                "Vui lòng chọn APK trước (Browse APK).",
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg_browse"),
             )
             return
         from .rebuild_tree_dialog import RebuildTreeDialog
@@ -648,12 +668,12 @@ class AppController(QObject):
     def _apply_custom_patch(self) -> None:
         if not self.apk_path:
             QMessageBox.warning(
-                self.window, "Chưa chọn APK",
-                "Vui lòng chọn APK trước.",
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg"),
             )
             return
         patch_file, _ = QFileDialog.getOpenFileName(
-            self.window, "Chọn Custom Patch", "",
+            self.window, t("app_controller.custom_patch_title"), "",
             "Patch files (*.txt *.lpzip);;All files (*.*)",
         )
         if not patch_file:
@@ -664,8 +684,8 @@ class AppController(QObject):
     def _backup_apk(self) -> None:
         if not self.apk_path:
             QMessageBox.warning(
-                self.window, "Chưa chọn APK",
-                "Vui lòng chọn APK trước.",
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg"),
             )
             return
         import shutil
@@ -693,8 +713,8 @@ class AppController(QObject):
         )
         if not os.path.exists(workspace):
             QMessageBox.information(
-                self.window, "Workspace",
-                f"Thư mục workspace chưa tồn tại:\n{workspace}",
+                self.window, t("app_controller.workspace_title"),
+                t("app_controller.workspace_missing", path=workspace),
             )
             return
         if sys.platform == "win32":
@@ -711,12 +731,12 @@ class AppController(QObject):
         try:
             apps = get_installed_apps()
         except Exception as e:
-            self.log_message.emit(f"[!] Không thể load apps: {e}")
+            self.log_message.emit(t("app_controller.load_apps_failed", error=e))
             apps = []
 
         if not apps:
             self.log_message.emit(
-                "[i] Không tìm thấy app qua ADB — dùng demo."
+                t("app_controller.no_adb_demo")
             )
             self._load_demo_apps()
             return
@@ -728,7 +748,7 @@ class AppController(QObject):
             )
 
         self.log_message.emit(
-            f"[✔] Đã tải {len(apps)} ứng dụng từ thiết bị"
+            t("app_controller.apps_loaded", count=len(apps))
         )
 
     def _quick_classify(self, package: str) -> list[str]:
@@ -763,8 +783,7 @@ class AppController(QObject):
         for name, pkg, colors in demo:
             self.window.app_list.add_app(name, pkg, colors)
         self.log_message.emit(
-            f"[i] Đã tải {len(demo)} ứng dụng demo "
-            f"(thiết bị chưa kết nối qua ADB)"
+            t("app_controller.demo_loaded", count=len(demo))
         )
 
     # ============================================================
@@ -772,31 +791,32 @@ class AppController(QObject):
     # ============================================================
     def download_apk_dialog(self) -> None:
         dlg = QDialog(self.window)
-        dlg.setWindowTitle("📥 Tải APK")
+        dlg.setWindowTitle(t("app_controller.download_title"))
         dlg.setMinimumSize(540, 460)
         layout = QVBoxLayout(dlg)
         layout.setSpacing(10)
         layout.setContentsMargins(20, 20, 20, 20)
 
         layout.addWidget(QLabel(
-            "<b style='font-size:14px;'>Tải APK từ nhiều nguồn</b>"
+            f"<b style='font-size:14px;'>"
+            f"{t('app_controller.download_header')}</b>"
         ))
         layout.addWidget(QLabel(
-            "Nhập package name hoặc URL Google Play:"
+            t("app_controller.download_enter_pkg")
         ))
 
         pkg_row = QHBoxLayout()
         pkg_input = QLineEdit()
         pkg_input.setPlaceholderText("com.example.app")
         pkg_row.addWidget(pkg_input)
-        btn_search = QPushButton("🔍 Tìm kiếm")
+        btn_search = QPushButton(t("app_controller.download_search"))
         btn_search.clicked.connect(
             lambda: self._search_google_play(dlg, pkg_input)
         )
         pkg_row.addWidget(btn_search)
         layout.addLayout(pkg_row)
 
-        layout.addWidget(QLabel("Nguồn tải:"))
+        layout.addWidget(QLabel(t("app_controller.download_source")))
         source_combo = QComboBox()
         source_combo.addItems([
             "APKPure", "APKMody", "Uptodown",
@@ -805,7 +825,7 @@ class AppController(QObject):
         layout.addWidget(source_combo)
 
         layout.addWidget(QLabel(
-            "Hoặc dán URL trực tiếp (.apk / .xapk):"
+            t("app_controller.download_direct_url")
         ))
         url_input = QLineEdit()
         url_input.setPlaceholderText("https://example.com/app.apk")
@@ -819,7 +839,7 @@ class AppController(QObject):
         layout.addWidget(info_text)
 
         btn_row = QHBoxLayout()
-        btn_download = QPushButton("📥 Tải xuống")
+        btn_download = QPushButton(t("app_controller.download_btn"))
         btn_download.clicked.connect(lambda: self._execute_download(
             dlg, pkg_input.text().strip(),
             url_input.text().strip(), source_combo.currentText(),
@@ -828,7 +848,7 @@ class AppController(QObject):
             "background-color: #238636; color: white; "
             "font-weight: bold; padding: 8px 20px; border-radius: 6px;"
         )
-        btn_cancel = QPushButton("Hủy")
+        btn_cancel = QPushButton(t("app_controller.cancel"))
         btn_cancel.clicked.connect(dlg.reject)
         btn_row.addStretch()
         btn_row.addWidget(btn_cancel)
@@ -854,16 +874,19 @@ class AppController(QObject):
         info_text.setVisible(True)
         if info:
             info_text.setText(
-                f"Tên: {info.get('title', 'N/A')}\n"
-                f"Package: {info.get('package', 'N/A')}\n"
-                f"Phiên bản: {info.get('version', 'N/A')}\n"
-                f"Kích thước: {info.get('size', 'N/A')}\n"
-                f"Lượt cài: {info.get('installs', 'N/A')}\n"
-                f"Đánh giá: {info.get('score', 'N/A')}\n"
-                f"Mô tả: {info.get('description', 'N/A')}"
+                t(
+                    "app_controller.download_info",
+                    title=info.get("title", "N/A"),
+                    package=info.get("package", "N/A"),
+                    version=info.get("version", "N/A"),
+                    size=info.get("size", "N/A"),
+                    installs=info.get("installs", "N/A"),
+                    score=info.get("score", "N/A"),
+                    description=info.get("description", "N/A"),
+                )
             )
         else:
-            info_text.setText("Không tìm thấy thông tin ứng dụng.")
+            info_text.setText(t("app_controller.download_no_info"))
 
     def _execute_download(
         self, dialog: QDialog, package: str,
@@ -871,8 +894,8 @@ class AppController(QObject):
     ) -> None:
         if not package and not direct_url:
             QMessageBox.warning(
-                self.window, "Lỗi",
-                "Vui lòng nhập package name hoặc URL.",
+                self.window, t("app_controller.error_title"),
+                t("app_controller.download_missing_input"),
             )
             return
 
@@ -900,15 +923,17 @@ class AppController(QObject):
 
                 if apk_path:
                     self.status_message.emit(
-                        f"Đã tải: {Path(apk_path).name}"
+                        t("app_controller.downloaded", name=Path(apk_path).name)
                     )
                     self.load_apk(apk_path)
                 else:
                     QMessageBox.warning(
-                        self.window, "Tải thất bại",
-                        "Không thể tải APK. Vui lòng thử nguồn khác.",
+                        self.window, t("app_controller.download_failed_title"),
+                        t("app_controller.download_failed_msg"),
                     )
             except Exception as e:
-                QMessageBox.critical(self.window, "Lỗi tải", str(e))
+                QMessageBox.critical(
+                    self.window, t("app_controller.download_error_title"), str(e)
+                )
 
         threading.Thread(target=_worker, daemon=True).start()
