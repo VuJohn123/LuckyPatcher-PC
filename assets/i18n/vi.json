@@ -16,7 +16,9 @@
     "download_patch_prompt": "URL của custom patch (.txt / .lpzip):",
     "download_patch_log": "Sẽ tải custom patch: {url}",
     "safety_choice_log": "[Safety] Người dùng chọn {user_choice}",
-    "tools_title": "<b style='font-size:16px;'>🧰 Công cụ & System Patches</b>"
+    "tools_title": "<b style='font-size:16px;'>🧰 Công cụ & System Patches</b>",
+    "patch_file_filter": "Tệp bản vá (*.txt *.lpzip);;Tất cả (*.*)",
+    "lpzip_selected_log": "Đã chọn tệp bản vá: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -82,7 +84,8 @@
     "context_copy_package_name": "📋  Sao chép tên package",
     "context_copy_app_name": "📋  Sao chép tên app",
     "context_copy_both": "📋  Sao chép cả hai (Tên + Package)",
-    "context_copy_apk_path": "📋  Sao chép đường dẫn APK"
+    "context_copy_apk_path": "📋  Sao chép đường dẫn APK",
+    "odex_changed": "Đã đổi ODEX"
   },
   "detail_panel": {
     "title": "Chi tiết APK",
@@ -567,7 +570,14 @@
     "clone_app": "📱 Nhân bản ứng dụng",
     "disable_billing": "⚙️ Tắt mô phỏng Google Billing",
     "change_directory": "📂 Đổi thư mục",
-    "download_patches": "🌐 Tải bản vá tùy chỉnh"
+    "download_patches": "🌐 Tải bản vá tùy chỉnh",
+    "tool_ok": "✅ {tool} hoàn tất",
+    "tool_failed_title": "Công cụ hệ thống",
+    "tool_failed": "{tool} không thể chạy:\n{reason}",
+    "import_lpzip": "📥 Nhập bản vá tùy chỉnh (.lpzip)",
+    "bootlist_manager": "🔁 Quản lý BootList",
+    "bootlist_empty": "BootList trống.",
+    "bootlist_count": "Số mục BootList: {count}"
   },
   "preview_dialog": {
     "title": "Xem trước thay đổi",

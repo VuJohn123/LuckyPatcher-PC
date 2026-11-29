@@ -16,7 +16,9 @@
     "download_patch_prompt": "URL del parche personalizado (.txt / .lpzip):",
     "download_patch_log": "Se descargará el parche personalizado: {url}",
     "safety_choice_log": "[Safety] El usuario eligió {user_choice}",
-    "tools_title": "<b style='font-size:16px;'>🧰 Herramientas y parches del sistema</b>"
+    "tools_title": "<b style='font-size:16px;'>🧰 Herramientas y parches del sistema</b>",
+    "patch_file_filter": "Archivos de parche (*.txt *.lpzip);;Todos (*.*)",
+    "lpzip_selected_log": "Archivo de parche seleccionado: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -82,7 +84,8 @@
     "context_copy_package_name": "📋  Copiar nombre del paquete",
     "context_copy_app_name": "📋  Copiar nombre de la app",
     "context_copy_both": "📋  Copiar ambos (nombre + paquete)",
-    "context_copy_apk_path": "📋  Copiar ruta del APK"
+    "context_copy_apk_path": "📋  Copiar ruta del APK",
+    "odex_changed": "ODEX modificado"
   },
   "detail_panel": {
     "title": "Detalles APK",
@@ -567,7 +570,14 @@
     "clone_app": "📱 Clonar aplicación",
     "disable_billing": "⚙️ Desactivar emulación de Google Billing",
     "change_directory": "📂 Cambiar directorio",
-    "download_patches": "🌐 Descargar parches personalizados"
+    "download_patches": "🌐 Descargar parches personalizados",
+    "tool_ok": "✅ {tool} finalizado",
+    "tool_failed_title": "Herramienta del sistema",
+    "tool_failed": "{tool} no se pudo ejecutar:\n{reason}",
+    "import_lpzip": "📥 Importar parche personalizado (.lpzip)",
+    "bootlist_manager": "🔁 Gestor de BootList",
+    "bootlist_empty": "BootList está vacío.",
+    "bootlist_count": "Entradas de BootList: {count}"
   },
   "preview_dialog": {
     "title": "Vista previa de cambios",

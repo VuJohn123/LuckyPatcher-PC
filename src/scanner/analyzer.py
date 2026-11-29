@@ -34,10 +34,12 @@ from core.smali_utils import APKCache
 from patcher.watermarker import Watermarker
 from scanner.checks.ads_check import check_ads
 from scanner.checks.iap_check import check_iap
+from scanner.checks.integrity_check import check_integrity
 from scanner.checks.license_check import (
     _LICENSE_METHOD_NAMES,
     check_license,
 )
+from scanner.checks.native_check import check_native
 from scanner.checks.packer_check import check_packer_with_fallback
 from scanner.checks.security_check import (
     _ROOT_METHOD_EXACT as ROOT_METHOD_EXACT,
@@ -77,7 +79,7 @@ logger = logging.getLogger(__name__)
 #   v11 — license evidence requirement (adjust LicenseData, pairip label)
 #   v12 — packer precision fusion (patchable theo dex readability)
 # Dòng ~50
-_ANALYZER_CACHE_VERSION = 12   # was 11
+_ANALYZER_CACHE_VERSION = 14   # was 13 (integrity/repack check)
 
 
 class AppDeepAnalyzer:
@@ -192,6 +194,20 @@ class AppDeepAnalyzer:
         self._check_system_app()
         self._check_dangerous_permissions()
         self._count_components()
+        # Native .so triage — closes the biggest detection blind spot.
+        try:
+            check_native(
+                self.apk_path, self.findings, self.available_patches
+            )
+        except Exception as e:
+            logger.debug("Native check failed: %s", e)
+        # Repack / signing-scheme integrity.
+        try:
+            check_integrity(
+                self.apk_path, self.findings, self.available_patches
+            )
+        except Exception as e:
+            logger.debug("Integrity check failed: %s", e)
         logger.debug(
             "[analyzer] misc: %.2fs", time.monotonic() - t_misc,
         )

@@ -5,7 +5,10 @@ Cơ chế:
   - Load từ `assets/i18n/<lang>.json` (nested dict).
   - Fallback: `en.json` → source string (không dịch).
   - Env override: `LP_LANG=vi|en|...` (default "en").
-  - Runtime switch: `set_language("en")` + emit `language_changed`.
+  - Runtime switch: `set_language("en")`.
+  - Persistence: lựa chọn ngôn ngữ được lưu vào
+    `<project_root>/workspace/language.json` và khôi phục ở lần chạy sau
+    (env `LP_LANG` vẫn ưu tiên cao nhất).
 
 Usage:
     from core.i18n import t, set_language, get_language
@@ -24,18 +27,73 @@ from __future__ import annotations
 import json
 import logging
 import os
+import sys
 from pathlib import Path
 from threading import RLock
 
 logger = logging.getLogger(__name__)
 
+# Persistence is a runtime convenience; keep it inert under pytest so the
+# default-language contract and the repo workspace stay untouched in tests.
+_UNDER_PYTEST = "pytest" in sys.modules
+
 _LANG_DIR = Path(__file__).resolve().parent.parent.parent / "assets" / "i18n"
 _DEFAULT_LANG = "en"
 _FALLBACK_LANG = "en"
 
+# Canonical language codes shipped with the app. Single source of truth so the
+# UI never has to hardcode the list in multiple places.
+SUPPORTED_LANGUAGES: tuple[str, ...] = (
+    "vi", "en", "zh", "ru", "es", "pt", "tr", "id",
+)
+
+# Where the user's language choice is persisted across restarts.
+_PREFS_PATH = (
+    Path(__file__).resolve().parent.parent.parent
+    / "workspace" / "language.json"
+)
+
 _current_lang: str = os.environ.get("LP_LANG", _DEFAULT_LANG)
 _translations: dict[str, dict] = {}
 _lock = RLock()
+
+
+# ============================================================
+# PERSISTENCE
+# ============================================================
+def _read_persisted_lang() -> str | None:
+    """Return the persisted language code, or None if unavailable."""
+    if _UNDER_PYTEST:
+        return None
+    try:
+        with open(_PREFS_PATH, encoding="utf-8") as f:
+            data = json.load(f)
+        lang = data.get("language") if isinstance(data, dict) else None
+        if isinstance(lang, str) and lang in SUPPORTED_LANGUAGES:
+            return lang
+    except (OSError, json.JSONDecodeError):
+        pass
+    return None
+
+
+def _write_persisted_lang(lang: str) -> None:
+    """Persist language choice; never raise on I/O failure."""
+    if _UNDER_PYTEST:
+        return
+    try:
+        _PREFS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with open(_PREFS_PATH, "w", encoding="utf-8") as f:
+            json.dump({"language": lang}, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    except OSError as e:
+        logger.debug("Could not persist language %s: %s", lang, e)
+
+
+# Resolve initial language: env LP_LANG wins, else persisted, else default.
+if "LP_LANG" not in os.environ:
+    _persisted = _read_persisted_lang()
+    if _persisted:
+        _current_lang = _persisted
 
 
 # ============================================================
@@ -73,17 +131,19 @@ def set_language(lang: str) -> None:
     with _lock:
         _current_lang = lang
         _ensure_loaded(lang)
+    _write_persisted_lang(lang)
     logger.info("Language set to: %s", lang)
 
 
 def available_languages() -> list[str]:
-    """Return list of lang codes có file JSON."""
+    """Return list of lang codes có file JSON (canonical order first)."""
     if not _LANG_DIR.exists():
-        return ["vi", "en"]
-    codes = sorted(
-        p.stem for p in _LANG_DIR.glob("*.json")
-    )
-    return codes or ["vi", "en"]
+        return list(SUPPORTED_LANGUAGES)
+    present = {p.stem for p in _LANG_DIR.glob("*.json")}
+    ordered = [c for c in SUPPORTED_LANGUAGES if c in present]
+    # Include any extra JSON not in the canonical list (sorted) at the end.
+    ordered += sorted(present - set(SUPPORTED_LANGUAGES))
+    return ordered or list(SUPPORTED_LANGUAGES)
 
 
 def t(key: str, **fmt) -> str:

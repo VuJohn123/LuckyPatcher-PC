@@ -16,7 +16,9 @@
     "download_patch_prompt": "URL patch kustom (.txt / .lpzip):",
     "download_patch_log": "Akan mengunduh patch kustom: {url}",
     "safety_choice_log": "[Safety] Pengguna memilih {user_choice}",
-    "tools_title": "<b style='font-size:16px;'>🧰 Alat & Patch Sistem</b>"
+    "tools_title": "<b style='font-size:16px;'>🧰 Alat & Patch Sistem</b>",
+    "patch_file_filter": "File patch (*.txt *.lpzip);;Semua file (*.*)",
+    "lpzip_selected_log": "File patch dipilih: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -82,7 +84,8 @@
     "context_copy_package_name": "📋  Salin Nama Paket",
     "context_copy_app_name": "📋  Salin Nama Aplikasi",
     "context_copy_both": "📋  Salin Keduanya (Nama + Paket)",
-    "context_copy_apk_path": "📋  Salin Path APK"
+    "context_copy_apk_path": "📋  Salin Path APK",
+    "odex_changed": "ODEX diubah"
   },
   "detail_panel": {
     "title": "Detail APK",
@@ -567,7 +570,14 @@
     "clone_app": "📱 Kloning Aplikasi",
     "disable_billing": "⚙️ Nonaktifkan Emulasi Google Billing",
     "change_directory": "📂 Ubah Direktori",
-    "download_patches": "🌐 Unduh Patch Kustom"
+    "download_patches": "🌐 Unduh Patch Kustom",
+    "tool_ok": "✅ {tool} selesai",
+    "tool_failed_title": "Alat Sistem",
+    "tool_failed": "{tool} tidak dapat dijalankan:\n{reason}",
+    "import_lpzip": "📥 Impor Patch Kustom (.lpzip)",
+    "bootlist_manager": "🔁 Pengelola BootList",
+    "bootlist_empty": "BootList kosong.",
+    "bootlist_count": "Entri BootList: {count}"
   },
   "preview_dialog": {
     "title": "Pratinjau Perubahan",

@@ -32,7 +32,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from core.i18n import t
+from core.i18n import SUPPORTED_LANGUAGES, t
 from core.version import VERSION
 
 from .apk_detail_widget import APKDetailWidget
@@ -241,7 +241,7 @@ class MainWindow(QMainWindow):
         tb.addWidget(self.btn_download)
 
         # Language selector
-        lang_codes = ["vi", "en", "zh", "ru", "es", "pt", "tr", "id"]
+        lang_codes = list(SUPPORTED_LANGUAGES)
         self.lang_combo = QComboBox()
         self.lang_combo.addItems([
             t(f"lang_names.{code}") for code in lang_codes
@@ -511,7 +511,7 @@ class MainWindow(QMainWindow):
         self.controller.download_apk_dialog()
 
     def _on_language_changed(self, index: int) -> None:
-        lang_codes = ["vi", "en", "zh", "ru", "es", "pt", "tr", "id"]
+        lang_codes = list(SUPPORTED_LANGUAGES)
         lang = lang_codes[index]
         self.controller.set_language(lang)
         # Update UI text
@@ -626,19 +626,68 @@ class MainWindow(QMainWindow):
             )
 
     def _on_system_tool(self, tool_name: str) -> None:
-        messages = {
-            "xposed_iap": "Xposed: Support IAP & LVL Emulation",
-            "xposed_enable": "Xposed: Enable module",
-            "backup": "Backup selected APK",
-            "install_supersu": "Install SuperSU",
-            "install_busybox": "Install/Update BusyBox",
-            "clear_dalvik": "Clear Dalvik Cache",
-            "move_system": "Move App to /system/app/",
-            "disable_billing": "Disable Google Billing Emulation",
-            "change_dir": "Change working directory",
-        }
-        msg = messages.get(tool_name, tool_name)
-        self._on_log(f"[i] [Toolbox] {msg}")
+        # Non-ADB toolbox actions handled directly.
+        if tool_name == "import_lpzip":
+            self._on_import_lpzip()
+            return
+        if tool_name == "bootlist":
+            self._on_bootlist_manager()
+            return
+
+        # Real ADB-backed execution with honest degradation (replaces the old
+        # log-only stub). Never fakes success.
+        from core.system_tools import execute as run_system_tool
+
+        self._on_log(f"[i] [Toolbox] Running tool: {tool_name}")
+        result = run_system_tool(tool_name)
+        if result.success:
+            self._on_log(f"[+] [Toolbox] {tool_name}: {result.message}")
+            self.status_bar.showMessage(
+                t("toolbox_menu.tool_ok", tool=tool_name)
+            )
+        else:
+            self._on_log(f"[!] [Toolbox] {tool_name}: {result.message}")
+            QMessageBox.warning(
+                self,
+                t("toolbox_menu.tool_failed_title"),
+                t("toolbox_menu.tool_failed", tool=tool_name, reason=result.message),
+            )
+
+    def _on_import_lpzip(self) -> None:
+        from PyQt6.QtWidgets import QFileDialog
+
+        path, _ = QFileDialog.getOpenFileName(
+            self,
+            t("toolbox_menu.import_lpzip"),
+            "",
+            t("main_window.patch_file_filter"),
+        )
+        if path:
+            self._on_log(t("main_window.lpzip_selected_log", path=path))
+            self.controller.load_apk(path)
+
+    def _on_bootlist_manager(self) -> None:
+        from core.bootlist import get_bootlist
+
+        entries = get_bootlist(log_callback=self._on_log).get_entries()
+        if not entries:
+            QMessageBox.information(
+                self,
+                t("toolbox_menu.bootlist_manager"),
+                t("toolbox_menu.bootlist_empty"),
+            )
+            return
+        lines = [
+            f"• {e.get('package', '?')}  [{', '.join(e.get('modes', []))}]"
+            for e in entries
+        ]
+        QMessageBox.information(
+            self,
+            t("toolbox_menu.bootlist_manager"),
+            t("toolbox_menu.bootlist_count", count=len(entries))
+            + "\n"
+            + "\n".join(lines),
+        )
 
     def _on_system_patch(
         self, action: str, features: dict

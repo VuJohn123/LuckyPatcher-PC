@@ -16,7 +16,9 @@
     "download_patch_prompt": "Özel yamanın URL'si (.txt / .lpzip):",
     "download_patch_log": "Özel yama indirilecek: {url}",
     "safety_choice_log": "[Safety] Kullanıcı seçti: {user_choice}",
-    "tools_title": "<b style='font-size:16px;'>🧰 Araçlar & Sistem Yamaları</b>"
+    "tools_title": "<b style='font-size:16px;'>🧰 Araçlar & Sistem Yamaları</b>",
+    "patch_file_filter": "Yama dosyaları (*.txt *.lpzip);;Tüm dosyalar (*.*)",
+    "lpzip_selected_log": "Seçilen yama dosyası: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -82,7 +84,8 @@
     "context_copy_package_name": "📋  Paket Adını Kopyala",
     "context_copy_app_name": "📋  Uygulama Adını Kopyala",
     "context_copy_both": "📋  İkisini Kopyala (Ad + Paket)",
-    "context_copy_apk_path": "📋  APK Yolunu Kopyala"
+    "context_copy_apk_path": "📋  APK Yolunu Kopyala",
+    "odex_changed": "ODEX değişti"
   },
   "detail_panel": {
     "title": "APK Detayları",
@@ -567,7 +570,14 @@
     "clone_app": "📱 Uygulamayı Klonla",
     "disable_billing": "⚙️ Google Billing Emülasyonunu Kapat",
     "change_directory": "📂 Dizini Değiştir",
-    "download_patches": "🌐 Özel Yamaları İndir"
+    "download_patches": "🌐 Özel Yamaları İndir",
+    "tool_ok": "✅ {tool} tamamlandı",
+    "tool_failed_title": "Sistem Aracı",
+    "tool_failed": "{tool} çalıştırılamadı:\n{reason}",
+    "import_lpzip": "📥 Özel Yamayı İçe Aktar (.lpzip)",
+    "bootlist_manager": "🔁 BootList Yöneticisi",
+    "bootlist_empty": "BootList boş.",
+    "bootlist_count": "BootList girdileri: {count}"
   },
   "preview_dialog": {
     "title": "Değişiklikleri Önizle",

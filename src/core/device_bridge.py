@@ -141,3 +141,35 @@ def list_devices() -> list[str]:
         return [ln.split()[0] for ln in lines if ln.strip() and "\tdevice" in ln]
     except subprocess.SubprocessError:
         return []
+
+
+def run_shell(
+    command: str,
+    *,
+    timeout: int = 30,
+    require_root: bool = False,
+) -> tuple[bool, str]:
+    """Run an `adb shell` command. Return (success, output_or_error).
+
+    Honest degradation: returns (False, reason) when adb is missing, no device
+    is connected, or root is required but unavailable. Never raises.
+    """
+    if not _adb_available():
+        return False, "adb not in PATH"
+    devices = list_devices()
+    if not devices:
+        return False, "no device connected"
+    if require_root and not check_root():
+        return False, "device not rooted"
+    shell_cmd = command
+    if require_root:
+        shell_cmd = f"su -c '{command}'"
+    try:
+        proc = subprocess.run(
+            ["adb", "shell", shell_cmd],
+            capture_output=True, text=True, timeout=timeout,
+        )
+        out = (proc.stdout or "") + (proc.stderr or "")
+        return proc.returncode == 0, out.strip()
+    except subprocess.SubprocessError as e:
+        return False, str(e)

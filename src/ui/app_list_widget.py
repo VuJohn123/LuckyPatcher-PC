@@ -56,7 +56,8 @@ class _AppItemWidget(QWidget):
     """Card-style item — stripe màu + icon + text vertical-center."""
 
     def __init__(self, name: str, package: str, colors: list[str],
-                 is_patched: bool = False, parent=None):
+                 is_patched: bool = False, is_odex: bool = False,
+                 parent=None):
         super().__init__(parent)
         self.setObjectName("appItem")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
@@ -139,6 +140,12 @@ class _AppItemWidget(QWidget):
             clover.setToolTip(t("app_list.patched_by_lppc"))
             clover.setStyleSheet("font-size: 14px; background: transparent;")
             top.addWidget(clover)
+
+        if is_odex:
+            star = QLabel("⭐")
+            star.setToolTip(t("app_list.odex_changed"))
+            star.setStyleSheet("font-size: 14px; background: transparent;")
+            top.addWidget(star)
 
         if "purple" in colors or "orange" in colors:
             top.addWidget(self._badge("SYS", "#d29922"))
@@ -269,10 +276,10 @@ class AppListWidget(QListWidget):
 
     # ------------------------------------------------------------------
     def add_app(self, name: str, package: str, colors: list[str],
-                is_patched: bool = False) -> None:
+                is_patched: bool = False, is_odex: bool = False) -> None:
         findings = self._colors_to_findings(colors)
         item = QListWidgetItem()
-        widget = _AppItemWidget(name, package, colors, is_patched)
+        widget = _AppItemWidget(name, package, colors, is_patched, is_odex)
         # sizeHint() ignores the widget's minimumHeight, so the row would be
         # 58px while the card needs 64px and got clipped by 6px at the bottom.
         hint = widget.sizeHint()
@@ -284,6 +291,7 @@ class AppListWidget(QListWidget):
             "colors": colors,
             "findings": findings,
             "is_patched": is_patched,
+            "is_odex": is_odex,
         })
         self.addItem(item)
         self.setItemWidget(item, widget)

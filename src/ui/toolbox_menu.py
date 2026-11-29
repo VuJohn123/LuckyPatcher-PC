@@ -176,6 +176,19 @@ class ToolboxMenu(QMenu):
             self._download_patch,
         )
 
+        self.addSeparator()
+
+        self._action(
+            self,
+            "toolbox_menu.import_lpzip",
+            lambda: self.system_tool_requested.emit("import_lpzip"),
+        )
+        self._action(
+            self,
+            "toolbox_menu.bootlist_manager",
+            lambda: self.system_tool_requested.emit("bootlist"),
+        )
+
     def retranslate(self) -> None:
         for item, key in self._i18n_items:
             text = t(key)

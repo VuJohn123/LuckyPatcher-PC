@@ -16,7 +16,9 @@
     "download_patch_prompt": "自定义补丁的 URL（.txt / .lpzip）:",
     "download_patch_log": "将下载自定义补丁: {url}",
     "safety_choice_log": "[Safety] 用户选择 {user_choice}",
-    "tools_title": "<b style='font-size:16px;'>🧰 工具与系统补丁</b>"
+    "tools_title": "<b style='font-size:16px;'>🧰 工具与系统补丁</b>",
+    "patch_file_filter": "补丁文件（*.txt *.lpzip）；；所有文件（*.*）",
+    "lpzip_selected_log": "已选择补丁文件：{path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -82,7 +84,8 @@
     "context_copy_package_name": "📋  复制包名",
     "context_copy_app_name": "📋  复制应用名称",
     "context_copy_both": "📋  复制两者（名称 + 包名）",
-    "context_copy_apk_path": "📋  复制 APK 路径"
+    "context_copy_apk_path": "📋  复制 APK 路径",
+    "odex_changed": "ODEX 已更改"
   },
   "detail_panel": {
     "title": "APK 详细信息",
@@ -567,7 +570,14 @@
     "clone_app": "📱 克隆应用",
     "disable_billing": "⚙️ 禁用 Google Billing 模拟",
     "change_directory": "📂 更改目录",
-    "download_patches": "🌐 下载自定义补丁"
+    "download_patches": "🌐 下载自定义补丁",
+    "tool_ok": "✅ {tool} 已完成",
+    "tool_failed_title": "系统工具",
+    "tool_failed": "{tool} 无法运行：\n{reason}",
+    "import_lpzip": "📥 导入自定义补丁（.lpzip）",
+    "bootlist_manager": "🔁 BootList 管理器",
+    "bootlist_empty": "BootList 为空。",
+    "bootlist_count": "BootList 条目：{count}"
   },
   "preview_dialog": {
     "title": "预览更改",

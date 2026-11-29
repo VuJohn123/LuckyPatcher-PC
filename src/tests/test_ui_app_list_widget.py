@@ -369,6 +369,13 @@ class TestAppItemWidget:
         # Tooltip chứa "Patched" (default lang = en)
         assert "Patched" in w.toolTip()
 
+    def test_is_odex_shows_star(self, qtbot):
+        w = _AppItemWidget("Name", "com.x", ["green"], is_odex=True)
+        qtbot.addWidget(w)
+        from PyQt6.QtWidgets import QLabel
+        texts = [lbl.text() for lbl in w.findChildren(QLabel)]
+        assert any("⭐" in t for t in texts)
+
     def test_tooltip_has_colors(self, qtbot):
         w = _AppItemWidget("N", "com.x", ["green", "blue"])
         qtbot.addWidget(w)

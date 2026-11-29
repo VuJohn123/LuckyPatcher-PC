@@ -16,7 +16,9 @@
     "download_patch_prompt": "URL пользовательского патча (.txt / .lpzip):",
     "download_patch_log": "Будет загружен патч: {url}",
     "safety_choice_log": "[Safety] Пользователь выбрал {user_choice}",
-    "tools_title": "<b style='font-size:16px;'>🧰 Инструменты и системные патчи</b>"
+    "tools_title": "<b style='font-size:16px;'>🧰 Инструменты и системные патчи</b>",
+    "patch_file_filter": "Файлы патчей (*.txt *.lpzip);;Все файлы (*.*)",
+    "lpzip_selected_log": "Выбран файл патча: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -82,7 +84,8 @@
     "context_copy_package_name": "📋  Копировать имя пакета",
     "context_copy_app_name": "📋  Копировать имя приложения",
     "context_copy_both": "📋  Копировать оба (имя + пакет)",
-    "context_copy_apk_path": "📋  Копировать путь APK"
+    "context_copy_apk_path": "📋  Копировать путь APK",
+    "odex_changed": "ODEX изменён"
   },
   "detail_panel": {
     "title": "Детали APK",
@@ -567,7 +570,14 @@
     "clone_app": "📱 Клонировать приложение",
     "disable_billing": "⚙️ Отключить эмуляцию Google Billing",
     "change_directory": "📂 Сменить каталог",
-    "download_patches": "🌐 Скачать пользовательские патчи"
+    "download_patches": "🌐 Скачать пользовательские патчи",
+    "tool_ok": "✅ {tool} завершено",
+    "tool_failed_title": "Системный инструмент",
+    "tool_failed": "{tool} не удалось выполнить:\n{reason}",
+    "import_lpzip": "📥 Импорт пользовательского патча (.lpzip)",
+    "bootlist_manager": "🔁 Менеджер BootList",
+    "bootlist_empty": "BootList пуст.",
+    "bootlist_count": "Записей BootList: {count}"
   },
   "preview_dialog": {
     "title": "Предпросмотр изменений",

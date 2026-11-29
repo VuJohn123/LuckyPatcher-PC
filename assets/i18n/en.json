@@ -16,7 +16,9 @@
     "download_patch_prompt": "URL of the custom patch (.txt / .lpzip):",
     "download_patch_log": "Will download custom patch: {url}",
     "safety_choice_log": "[Safety] User chose {user_choice}",
-    "tools_title": "<b style='font-size:16px;'>🧰 Tools & System Patches</b>"
+    "tools_title": "<b style='font-size:16px;'>🧰 Tools & System Patches</b>",
+    "patch_file_filter": "Patch files (*.txt *.lpzip);;All files (*.*)",
+    "lpzip_selected_log": "Selected patch file: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -82,7 +84,8 @@
     "context_copy_package_name": "📋  Copy Package Name",
     "context_copy_app_name": "📋  Copy App Name",
     "context_copy_both": "📋  Copy Both (Name + Package)",
-    "context_copy_apk_path": "📋  Copy APK Path"
+    "context_copy_apk_path": "📋  Copy APK Path",
+    "odex_changed": "ODEX changed"
   },
   "detail_panel": {
     "title": "APK Details",
@@ -421,7 +424,14 @@
     "clone_app": "📱 Clone App",
     "disable_billing": "⚙️ Disable Google Billing Emulation",
     "change_directory": "📂 Change Directory",
-    "download_patches": "🌐 Download Custom Patches"
+    "download_patches": "🌐 Download Custom Patches",
+    "tool_ok": "✅ {tool} finished",
+    "tool_failed_title": "System Tool",
+    "tool_failed": "{tool} could not run:\n{reason}",
+    "import_lpzip": "📥 Import Custom Patch (.lpzip)",
+    "bootlist_manager": "🔁 BootList Manager",
+    "bootlist_empty": "BootList is empty.",
+    "bootlist_count": "BootList entries: {count}"
   },
   "ui_mode": {
     "label": "Mode",
