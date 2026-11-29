@@ -112,3 +112,76 @@ def test_facebook_loadad_neutralized():
         assert p.patch() >= 1
         content = _r(smali)
         assert "invoke-virtual {}, Lcom/x;->z()V" not in content
+
+
+def _patch_one(tmp, pkg_parts, class_name, method_sig, body):
+    smali = os.path.join(tmp, "smali", *pkg_parts, f"{class_name}.smali")
+    _w(smali, (
+        f".class public L{'/'.join(pkg_parts)}/{class_name};\n"
+        f"{method_sig}\n"
+        f"{body}"
+        ".end method\n"
+    ))
+    p = AdsInitBypassPatcher(tmp, log_callback=lambda *_: None)
+    n = p.patch()
+    return n, _r(smali)
+
+
+def test_ironsource_init_neutralized():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch_one(
+            tmp, ["com", "ironsource", "mediation"],
+            "IronSource", ".method public init(Landroid/content/Context;)V",
+            "    .locals 1\n    invoke-static {}, Lcom/x;->a()V\n"
+            "    return-void\n",
+        )
+        assert n >= 1
+        assert "invoke-static {}, Lcom/x;->a()V" not in content
+
+
+def test_vungle_loadad_neutralized():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch_one(
+            tmp, ["com", "vungle", "ads"],
+            "VungleInterstitial", ".method public loadAd()V",
+            "    .locals 1\n    invoke-virtual {}, Lcom/x;->b()V\n"
+            "    return-void\n",
+        )
+        assert n >= 1
+        assert "invoke-virtual {}, Lcom/x;->b()V" not in content
+
+
+def test_mopub_initialize_neutralized():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch_one(
+            tmp, ["com", "mopub", "common"],
+            "MoPub", ".method public static initialize(Landroid/content/Context;)V",
+            "    .locals 1\n    invoke-static {}, Lcom/x;->c()V\n"
+            "    return-void\n",
+        )
+        assert n >= 1
+        assert "invoke-static {}, Lcom/x;->c()V" not in content
+
+
+def test_bytedance_loadinterstitial_neutralized():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch_one(
+            tmp, ["com", "bytedance", "sdk"],
+            "TTInterstitial", ".method public loadInterstitial()V",
+            "    .locals 1\n    invoke-virtual {}, Lcom/x;->d()V\n"
+            "    return-void\n",
+        )
+        assert n >= 1
+        assert "invoke-virtual {}, Lcom/x;->d()V" not in content
+
+
+def test_startapp_showinterstitial_neutralized():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch_one(
+            tmp, ["com", "startapp", "sdk"],
+            "StartAppAd", ".method public showInterstitial(Landroid/app/Activity;)V",
+            "    .locals 1\n    invoke-virtual {}, Lcom/x;->e()V\n"
+            "    return-void\n",
+        )
+        assert n >= 1
+        assert "invoke-virtual {}, Lcom/x;->e()V" not in content

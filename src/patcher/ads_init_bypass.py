@@ -11,6 +11,8 @@ neutralizes the SDK's *init / load* methods so the ad path returns early:
   - Facebook: InterstitialAd.loadAd(...)        → return-void
   - Unity:    <init> of ad unit / load          → return-void
   - AppLovin: initialize / loadInterstitial     → return-void
+  - ironSource, Vungle, Chartboost, AdColony, MoPub, Pangle (ByteDance),
+    Mintegral, Amazon Ads, InMobi, StartApp: init / load* / show* → void
 
 Each target is matched by class-name hint + method name; the method body is
 replaced with an early return of the correct type (void / object / boolean).
@@ -43,6 +45,45 @@ _TARGETS: tuple[tuple[str, str, str], ...] = (
     ("com/applovin", "initialize", "void"),
     ("com/applovin", "loadInterstitial", "void"),
     ("com/applovin", "loadRewardedAd", "void"),
+    # ironSource
+    ("com/ironsource", "init", "void"),
+    ("com/ironsource", "loadInterstitial", "void"),
+    ("com/ironsource", "loadRewardedVideo", "void"),
+    # Vungle
+    ("com/vungle", "init", "void"),
+    ("com/vungle", "loadAd", "void"),
+    ("com/vungle", "loadInterstitial", "void"),
+    # Chartboost
+    ("com/chartboost", "init", "void"),
+    ("com/chartboost", "cacheInterstitial", "void"),
+    ("com/chartboost", "showInterstitial", "void"),
+    # AdColony
+    ("com/adcolony", "init", "void"),
+    ("com/adcolony", "loadInterstitial", "void"),
+    ("com/adcolony", "loadRewardedVideo", "void"),
+    # MoPub
+    ("com/mopub", "initialize", "void"),
+    ("com/mopub", "loadAd", "void"),
+    ("com/mopub", "loadInterstitial", "void"),
+    # Pangle / ByteDance
+    ("com/bytedance", "init", "void"),
+    ("com/bytedance", "loadInterstitial", "void"),
+    ("com/bytedance", "loadRewardedAd", "void"),
+    # Mintegral
+    ("com/mintegral", "init", "void"),
+    ("com/mintegral", "loadInterstitial", "void"),
+    ("com/mintegral", "loadRewardedVideo", "void"),
+    # Amazon Ads
+    ("com/amazon/device/ads", "initialize", "void"),
+    ("com/amazon/device/ads", "loadAd", "void"),
+    # InMobi
+    ("com/inmobi", "init", "void"),
+    ("com/inmobi", "loadInterstitial", "void"),
+    ("com/inmobi", "loadRewardedAd", "void"),
+    # StartApp
+    ("com/startapp", "init", "void"),
+    ("com/startapp", "loadAd", "void"),
+    ("com/startapp", "showInterstitial", "void"),
 )
 
 # public/private/protected/static/final/... modifiers before the method name.
@@ -85,7 +126,12 @@ class AdsInitBypassPatcher(BasePatcher):
         # Shorten class hints to a path token for the path prefilter.
         path_hints = tuple(
             h.replace("/", "_") for h in hints
-        ) + ("gms/ads", "facebook/ads", "unity3d", "applovin")
+        ) + (
+            "gms/ads", "facebook/ads", "unity3d", "applovin",
+            "ironsource", "vungle", "chartboost", "adcolony", "mopub",
+            "bytedance", "mintegral", "amazon/device/ads", "inmobi",
+            "startapp",
+        )
 
         def _transform(content: str, filepath: str) -> str | None:
             # Path-based hint match: only apply the targets whose class hint
