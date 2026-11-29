@@ -16,6 +16,7 @@ MODE_MAP: dict[str, str] = {
     "ads:offline": "ads_offline",
     "ads:other": "ads_other",
     "ads:full_offline": "ads_full_offline",
+    "ads:init_bypass": "ads_init_bypass",
     # IAP
     "iap:support_lvl_inapp": "iap_proxy",
     "iap:dex": "iap_dex",
@@ -56,7 +57,8 @@ MODE_MAP: dict[str, str] = {
 PARALLEL_GROUPS: dict[str, list[str]] = {
     "license_group": ["license", "license_reverse", "license_extreme",
                       "license_amazon", "license_samsung"],
-    "ads_group": ["ads", "ads_break", "ads_offline", "ads_other", "ads_full_offline"],
+    "ads_group": ["ads", "ads_break", "ads_offline", "ads_other",
+                  "ads_full_offline", "ads_init_bypass"],
     "sig_group": ["sig_disable", "sig_integrity", "sig_fake_archive"],
 }
 

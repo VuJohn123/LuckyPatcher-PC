@@ -70,7 +70,7 @@
     "status_patched": "Пропатчено",
     "status_backup": "Бэкап",
     "context_patch": "Патчить",
-    "context_backup": "Бэкап",
+    "context_backup": "💾 Резервная копия APK",
     "context_restore": "Восстановить",
     "context_uninstall": "Удалить",
     "context_open_folder": "Открыть папку",
@@ -85,7 +85,8 @@
     "context_copy_app_name": "📋  Копировать имя приложения",
     "context_copy_both": "📋  Копировать оба (имя + пакет)",
     "context_copy_apk_path": "📋  Копировать путь APK",
-    "odex_changed": "ODEX изменён"
+    "odex_changed": "ODEX изменён",
+    "context_reinstall": "♻️ Переустановить"
   },
   "detail_panel": {
     "title": "Детали APK",
@@ -336,7 +337,13 @@
     "browse_dialog_title": "Выбрать APK / XAPK / APKS",
     "open_permission_picker": "Открытие диалога выбора разрешений",
     "open_resign": "Открытие диалога переподписи",
-    "open_clone": "Открытие диалога клонирования"
+    "open_clone": "Открытие диалога клонирования",
+    "no_device_msg": "Устройство не подключено через ADB.",
+    "backup_failed": "Ошибка резервного копирования: {reason}",
+    "backup_ok": "Копия сохранена: {path}",
+    "reinstall_no_backup": "Нет резервной копии для {package}. Сначала сделайте копию.",
+    "reinstall_ok": "Переустановлено {package}",
+    "reinstall_failed": "Ошибка переустановки: {reason}"
   },
   "colors": {
     "license": "Лицензия",

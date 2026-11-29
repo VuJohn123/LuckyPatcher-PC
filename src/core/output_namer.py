@@ -32,6 +32,7 @@ MODE_TO_LABEL: dict[str, str] = {
     "ads_offline": "Ads-Offline",
     "ads_full_offline": "Ads-Full-Offline",
     "ads_other": "Ads-Other",
+    "ads_init_bypass": "Ads-Init-Bypass",
     # IAP
     "iap_dex": "IAP-Dex",
     "iap_proxy": "IAP-Proxy",

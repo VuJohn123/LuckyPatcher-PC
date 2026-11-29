@@ -70,7 +70,7 @@
     "status_patched": "已修补",
     "status_backup": "已备份",
     "context_patch": "修补",
-    "context_backup": "备份",
+    "context_backup": "💾 备份 APK",
     "context_restore": "恢复",
     "context_uninstall": "卸载",
     "context_open_folder": "打开文件夹",
@@ -85,7 +85,8 @@
     "context_copy_app_name": "📋  复制应用名称",
     "context_copy_both": "📋  复制两者（名称 + 包名）",
     "context_copy_apk_path": "📋  复制 APK 路径",
-    "odex_changed": "ODEX 已更改"
+    "odex_changed": "ODEX 已更改",
+    "context_reinstall": "♻️ 重新安装"
   },
   "detail_panel": {
     "title": "APK 详细信息",
@@ -336,7 +337,13 @@
     "browse_dialog_title": "选择 APK / XAPK / APKS",
     "open_permission_picker": "正在打开权限选择器对话框",
     "open_resign": "正在打开重签名对话框",
-    "open_clone": "正在打开克隆对话框"
+    "open_clone": "正在打开克隆对话框",
+    "no_device_msg": "没有通过 ADB 连接的设备。",
+    "backup_failed": "备份失败：{reason}",
+    "backup_ok": "备份已保存：{path}",
+    "reinstall_no_backup": "找不到 {package} 的备份。请先备份。",
+    "reinstall_ok": "已重新安装 {package}",
+    "reinstall_failed": "重新安装失败：{reason}"
   },
   "colors": {
     "license": "许可证",

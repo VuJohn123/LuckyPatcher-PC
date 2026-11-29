@@ -70,7 +70,7 @@
     "status_patched": "Yamalı",
     "status_backup": "Yedek",
     "context_patch": "Yama Uygula",
-    "context_backup": "Yedekle",
+    "context_backup": "💾 APK Yedekle",
     "context_restore": "Geri Yükle",
     "context_uninstall": "Kaldır",
     "context_open_folder": "Klasörü Aç",
@@ -85,7 +85,8 @@
     "context_copy_app_name": "📋  Uygulama Adını Kopyala",
     "context_copy_both": "📋  İkisini Kopyala (Ad + Paket)",
     "context_copy_apk_path": "📋  APK Yolunu Kopyala",
-    "odex_changed": "ODEX değişti"
+    "odex_changed": "ODEX değişti",
+    "context_reinstall": "♻️ Yeniden Yükle"
   },
   "detail_panel": {
     "title": "APK Detayları",
@@ -336,7 +337,13 @@
     "browse_dialog_title": "APK / XAPK / APKS Seç",
     "open_permission_picker": "İzin Seçici açılıyor",
     "open_resign": "Yeniden imzalama penceresi açılıyor",
-    "open_clone": "Klonlama penceresi açılıyor"
+    "open_clone": "Klonlama penceresi açılıyor",
+    "no_device_msg": "ADB ile bağlı cihaz yok.",
+    "backup_failed": "Yedekleme başarısız: {reason}",
+    "backup_ok": "Yedek kaydedildi: {path}",
+    "reinstall_no_backup": "{package} için yedek yok. Önce yedekleyin.",
+    "reinstall_ok": "{package} yeniden yüklendi",
+    "reinstall_failed": "Yeniden yükleme başarısız: {reason}"
   },
   "colors": {
     "license": "Lisans",

@@ -59,6 +59,54 @@ from scanner.dex_index import DexIndex, build_dex_index
 
 logger = logging.getLogger(__name__)
 
+# Fallback used only if assets/dangerous_permissions.json is missing/corrupt.
+_FALLBACK_DANGEROUS_PERMISSIONS: tuple[str, ...] = (
+    "android.permission.READ_SMS",
+    "android.permission.SEND_SMS",
+    "android.permission.RECEIVE_SMS",
+    "android.permission.READ_CONTACTS",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.CAMERA",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.READ_PHONE_STATE",
+    "android.permission.CALL_PHONE",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.READ_EXTERNAL_STORAGE",
+)
+
+_dangerous_perms_cache: tuple[str, ...] | None = None
+
+
+def _load_dangerous_permissions() -> tuple[str, ...]:
+    """Load the dangerous-permission list from assets JSON (cached).
+
+    Falls back to a built-in tuple if the data file is missing or malformed,
+    so detection never breaks. The data file is the maintainable source of
+    truth; edit assets/dangerous_permissions.json to extend coverage.
+    """
+    global _dangerous_perms_cache
+    if _dangerous_perms_cache is not None:
+        return _dangerous_perms_cache
+
+    path = (
+        Path(__file__).resolve().parent.parent.parent
+        / "assets" / "dangerous_permissions.json"
+    )
+    perms: tuple[str, ...] = _FALLBACK_DANGEROUS_PERMISSIONS
+    try:
+        import json
+
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        loaded = data.get("dangerous_permissions")
+        if isinstance(loaded, list) and loaded:
+            perms = tuple(str(p) for p in loaded)
+    except (OSError, ValueError) as e:
+        logger.debug("dangerous_permissions.json load failed: %s", e)
+
+    _dangerous_perms_cache = perms
+    return perms
+
 
 # ============================================================
 # CACHE VERSION
@@ -79,7 +127,7 @@ logger = logging.getLogger(__name__)
 #   v11 — license evidence requirement (adjust LicenseData, pairip label)
 #   v12 — packer precision fusion (patchable theo dex readability)
 # Dòng ~50
-_ANALYZER_CACHE_VERSION = 14   # was 13 (integrity/repack check)
+_ANALYZER_CACHE_VERSION = 15   # was 14 (data-file permission list)
 
 
 class AppDeepAnalyzer:
@@ -535,19 +583,7 @@ class AppDeepAnalyzer:
             })
 
     def _check_dangerous_permissions(self) -> None:
-        dangerous = (
-            "android.permission.READ_SMS",
-            "android.permission.SEND_SMS",
-            "android.permission.RECEIVE_SMS",
-            "android.permission.READ_CONTACTS",
-            "android.permission.ACCESS_FINE_LOCATION",
-            "android.permission.CAMERA",
-            "android.permission.RECORD_AUDIO",
-            "android.permission.READ_PHONE_STATE",
-            "android.permission.CALL_PHONE",
-            "android.permission.WRITE_EXTERNAL_STORAGE",
-            "android.permission.READ_EXTERNAL_STORAGE",
-        )
+        dangerous = _load_dangerous_permissions()
         try:
             found = [
                 p.split(".")[-1]

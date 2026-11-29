@@ -314,6 +314,9 @@ class MainWindow(QMainWindow):
         self.app_list.app_context_menu_requested.connect(
             self._on_app_context_menu
         )
+        self.app_list.app_action_requested.connect(
+            self._on_app_action
+        )
         self.app_list.itemDoubleClicked.connect(
             self._on_app_double_click
         )
@@ -588,6 +591,12 @@ class MainWindow(QMainWindow):
         colors: list[str], findings: list[dict],
     ) -> None:
         self.controller.open_menu_of_patches(pkg, name, colors, findings)
+
+    def _on_app_action(self, action: str, pkg: str, name: str) -> None:
+        if action == "backup":
+            self.controller.backup_app(pkg, name)
+        elif action == "reinstall":
+            self.controller.reinstall_app(pkg, name)
 
     def _on_app_double_click(self, item) -> None:
         self.controller.on_app_double_click(item)

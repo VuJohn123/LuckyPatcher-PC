@@ -216,6 +216,7 @@ class AppListWidget(QListWidget):
     """List widget — card-style items, hover/selected do widget tự xử lý + copy-paste support."""
 
     app_context_menu_requested = pyqtSignal(str, str, list, list)
+    app_action_requested = pyqtSignal(str, str, str)  # (action, package, name)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -382,6 +383,21 @@ class AppListWidget(QListWidget):
         act_copy_path = menu.addAction(t("app_list.context_copy_apk_path"))
         act_copy_path.triggered.connect(
             lambda: QApplication.clipboard().setText(f"Package: {data['package']}")
+        )
+
+        menu.addSeparator()
+
+        act_backup = menu.addAction(t("app_list.context_backup"))
+        act_backup.triggered.connect(
+            lambda: self.app_action_requested.emit(
+                "backup", data["package"], data["name"]
+            )
+        )
+        act_reinstall = menu.addAction(t("app_list.context_reinstall"))
+        act_reinstall.triggered.connect(
+            lambda: self.app_action_requested.emit(
+                "reinstall", data["package"], data["name"]
+            )
         )
 
         menu.exec(self.viewport().mapToGlobal(pos))

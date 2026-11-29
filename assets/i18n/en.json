@@ -70,7 +70,7 @@
     "status_patched": "Patched",
     "status_backup": "Backed Up",
     "context_patch": "Patch",
-    "context_backup": "Backup",
+    "context_backup": "💾 Backup APK",
     "context_restore": "Restore",
     "context_uninstall": "Uninstall",
     "context_open_folder": "Open Folder",
@@ -85,7 +85,8 @@
     "context_copy_app_name": "📋  Copy App Name",
     "context_copy_both": "📋  Copy Both (Name + Package)",
     "context_copy_apk_path": "📋  Copy APK Path",
-    "odex_changed": "ODEX changed"
+    "odex_changed": "ODEX changed",
+    "context_reinstall": "♻️ Reinstall"
   },
   "detail_panel": {
     "title": "APK Details",
@@ -527,7 +528,13 @@
     "browse_dialog_title": "Select APK / XAPK / APKS",
     "open_permission_picker": "Opening Permission Picker dialog",
     "open_resign": "Opening Resign dialog",
-    "open_clone": "Opening Clone dialog"
+    "open_clone": "Opening Clone dialog",
+    "no_device_msg": "No device connected via ADB.",
+    "backup_failed": "Backup failed: {reason}",
+    "backup_ok": "Backup saved: {path}",
+    "reinstall_no_backup": "No backup found for {package}. Use Backup first.",
+    "reinstall_ok": "Reinstalled {package}",
+    "reinstall_failed": "Reinstall failed: {reason}"
   },
   "colors": {
     "license": "License",

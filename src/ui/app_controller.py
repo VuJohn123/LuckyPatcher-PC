@@ -703,6 +703,85 @@ class AppController(QObject):
             self.log_message.emit(f"[!] Backup failed: {e}")
 
     # ============================================================
+    # PER-APP ACTIONS (backup / reinstall via ADB)
+    # ============================================================
+    def backup_app(self, package: str, name: str) -> None:
+        """Pull the installed APK from the device into workspace/backups."""
+        from core import device_bridge
+
+        if not device_bridge.list_devices():
+            QMessageBox.warning(
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_device_msg"),
+            )
+            return
+        backup_dir = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "workspace", "backups",
+        )
+        os.makedirs(backup_dir, exist_ok=True)
+        dst = os.path.join(backup_dir, f"{package}.apk")
+        ok, out = device_bridge.run_shell(
+            f"pm path {package}", timeout=15
+        )
+        if not ok or not out:
+            self.log_message.emit(
+                t("app_controller.backup_failed", reason=out or "pm path failed")
+            )
+            return
+        # First base APK path from `pm path`.
+        apk_line = next(
+            (ln for ln in out.splitlines() if ln.startswith("package:")),
+            "",
+        )
+        remote = apk_line.split(":", 1)[1].strip() if apk_line else ""
+        if not remote:
+            self.log_message.emit(t("app_controller.backup_failed", reason="no path"))
+            return
+        # Use adb pull (binary-safe) rather than `cat` over shell.
+        import subprocess
+        try:
+            proc = subprocess.run(
+                ["adb", "pull", remote, dst],
+                capture_output=True, text=True, timeout=120,
+            )
+            if proc.returncode == 0:
+                self.log_message.emit(
+                    t("app_controller.backup_ok", path=dst)
+                )
+            else:
+                self.log_message.emit(
+                    t("app_controller.backup_failed", reason=proc.stderr or "pull failed")
+                )
+        except Exception as e:
+            self.log_message.emit(t("app_controller.backup_failed", reason=str(e)))
+
+    def reinstall_app(self, package: str, name: str) -> None:
+        """Reinstall the app from the backup copy via ADB."""
+        from core import device_bridge
+
+        backup_dir = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "workspace", "backups",
+        )
+        apk = os.path.join(backup_dir, f"{package}.apk")
+        if not os.path.exists(apk):
+            QMessageBox.information(
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.reinstall_no_backup", package=package),
+            )
+            return
+        try:
+            device_bridge.install_apk(apk)
+            self.log_message.emit(
+                t("app_controller.reinstall_ok", package=package)
+            )
+        except Exception as e:
+            self.log_message.emit(
+                t("app_controller.reinstall_failed", reason=str(e))
+            )
+
+    # ============================================================
     # WORKSPACE
     # ============================================================
     def open_workspace(self) -> None:

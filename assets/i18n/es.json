@@ -70,7 +70,7 @@
     "status_patched": "Parcheado",
     "status_backup": "Respaldo",
     "context_patch": "Parchear",
-    "context_backup": "Respaldo",
+    "context_backup": "💾 Copia de seguridad APK",
     "context_restore": "Restaurar",
     "context_uninstall": "Desinstalar",
     "context_open_folder": "Abrir carpeta",
@@ -85,7 +85,8 @@
     "context_copy_app_name": "📋  Copiar nombre de la app",
     "context_copy_both": "📋  Copiar ambos (nombre + paquete)",
     "context_copy_apk_path": "📋  Copiar ruta del APK",
-    "odex_changed": "ODEX modificado"
+    "odex_changed": "ODEX modificado",
+    "context_reinstall": "♻️ Reinstalar"
   },
   "detail_panel": {
     "title": "Detalles APK",
@@ -336,7 +337,13 @@
     "browse_dialog_title": "Seleccionar APK / XAPK / APKS",
     "open_permission_picker": "Abriendo diálogo de selección de permisos",
     "open_resign": "Abriendo diálogo de re-firma",
-    "open_clone": "Abriendo diálogo de clonación"
+    "open_clone": "Abriendo diálogo de clonación",
+    "no_device_msg": "No hay dispositivo conectado por ADB.",
+    "backup_failed": "Copia fallida: {reason}",
+    "backup_ok": "Copia guardada: {path}",
+    "reinstall_no_backup": "No hay copia de {package}. Haz una copia primero.",
+    "reinstall_ok": "Reinstalado {package}",
+    "reinstall_failed": "Reinstalación fallida: {reason}"
   },
   "colors": {
     "license": "Licencia",

@@ -70,7 +70,7 @@
     "status_patched": "Dipatch",
     "status_backup": "Cadangan",
     "context_patch": "Patch",
-    "context_backup": "Cadangkan",
+    "context_backup": "💾 Cadangkan APK",
     "context_restore": "Pulihkan",
     "context_uninstall": "Hapus",
     "context_open_folder": "Buka Folder",
@@ -85,7 +85,8 @@
     "context_copy_app_name": "📋  Salin Nama Aplikasi",
     "context_copy_both": "📋  Salin Keduanya (Nama + Paket)",
     "context_copy_apk_path": "📋  Salin Path APK",
-    "odex_changed": "ODEX diubah"
+    "odex_changed": "ODEX diubah",
+    "context_reinstall": "♻️ Pasang Ulang"
   },
   "detail_panel": {
     "title": "Detail APK",
@@ -336,7 +337,13 @@
     "browse_dialog_title": "Pilih APK / XAPK / APKS",
     "open_permission_picker": "Membuka dialog pemilih izin",
     "open_resign": "Membuka dialog tanda tangan ulang",
-    "open_clone": "Membuka dialog klon"
+    "open_clone": "Membuka dialog klon",
+    "no_device_msg": "Tidak ada perangkat yang terhubung via ADB.",
+    "backup_failed": "Cadangan gagal: {reason}",
+    "backup_ok": "Cadangan disimpan: {path}",
+    "reinstall_no_backup": "Tidak ada cadangan untuk {package}. Cadangkan dulu.",
+    "reinstall_ok": "Dipasang ulang {package}",
+    "reinstall_failed": "Pemasangan ulang gagal: {reason}"
   },
   "colors": {
     "license": "Lisensi",

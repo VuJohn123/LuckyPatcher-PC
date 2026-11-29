@@ -70,7 +70,7 @@
     "status_patched": "Đã patch",
     "status_backup": "Đã sao lưu",
     "context_patch": "Patch",
-    "context_backup": "Sao lưu",
+    "context_backup": "💾 Sao lưu APK",
     "context_restore": "Khôi phục",
     "context_uninstall": "Gỡ cài đặt",
     "context_open_folder": "Mở thư mục",
@@ -85,7 +85,8 @@
     "context_copy_app_name": "📋  Sao chép tên app",
     "context_copy_both": "📋  Sao chép cả hai (Tên + Package)",
     "context_copy_apk_path": "📋  Sao chép đường dẫn APK",
-    "odex_changed": "Đã đổi ODEX"
+    "odex_changed": "Đã đổi ODEX",
+    "context_reinstall": "♻️ Cài lại"
   },
   "detail_panel": {
     "title": "Chi tiết APK",
@@ -484,7 +485,13 @@
     "browse_dialog_title": "Chọn APK / XAPK / APKS",
     "open_permission_picker": "Mở dialog chọn Permissions",
     "open_resign": "Mở dialog ký lại APK",
-    "open_clone": "Mở dialog nhân bản APK"
+    "open_clone": "Mở dialog nhân bản APK",
+    "no_device_msg": "Không có thiết bị nào kết nối qua ADB.",
+    "backup_failed": "Sao lưu thất bại: {reason}",
+    "backup_ok": "Đã lưu bản sao: {path}",
+    "reinstall_no_backup": "Không có bản sao cho {package}. Hãy sao lưu trước.",
+    "reinstall_ok": "Đã cài lại {package}",
+    "reinstall_failed": "Cài lại thất bại: {reason}"
   },
   "colors": {
     "license": "Bản quyền",
