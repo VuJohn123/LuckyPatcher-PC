@@ -28,7 +28,11 @@
     "settings_imported_log": "Đã nhập cài đặt: {path}",
     "settings_imported_status": "Đã nhập cài đặt",
     "settings_import_failed": "Nhập thất bại: {reason}",
-    "settings_import_warnings": "Đã nhập kèm {count} cảnh báo:"
+    "settings_import_warnings": "Đã nhập kèm {count} cảnh báo:",
+    "patch_url_prompt": "Nhập URL HTTPS của bản vá .lpzip / .txt:",
+    "patch_url_downloading": "Đang tải bản vá từ URL: {url}",
+    "patch_url_downloaded": "Đã tải bản vá: {path}",
+    "patch_url_failed": "Tải thất bại (bị chặn hoặc không truy cập được): {url}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -618,7 +622,8 @@
     "export_settings": "📤 Xuất cài đặt",
     "import_settings": "📥 Nhập cài đặt",
     "settings_io_failed_title": "Thao tác cài đặt thất bại",
-    "settings_io_warn_title": "Đã nhập cài đặt kèm cảnh báo"
+    "settings_io_warn_title": "Đã nhập cài đặt kèm cảnh báo",
+    "download_patch_url": "🌐 Tải bản vá từ URL"
   },
   "preview_dialog": {
     "title": "Xem trước thay đổi",

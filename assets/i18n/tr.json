@@ -28,7 +28,11 @@
     "settings_imported_log": "Ayarlar içe aktarıldı: {path}",
     "settings_imported_status": "Ayarlar içe aktarıldı",
     "settings_import_failed": "İçe aktarma başarısız: {reason}",
-    "settings_import_warnings": "{count} uyarıyla içe aktarıldı:"
+    "settings_import_warnings": "{count} uyarıyla içe aktarıldı:",
+    "patch_url_prompt": "Bir .lpzip / .txt yamasının HTTPS URL'sini girin:",
+    "patch_url_downloading": "URL'den yama indiriliyor: {url}",
+    "patch_url_downloaded": "Yama indirildi: {path}",
+    "patch_url_failed": "İndirme başarısız (engellendi veya erişilemiyor): {url}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -618,7 +622,8 @@
     "export_settings": "📤 Ayarları Dışa Aktar",
     "import_settings": "📥 Ayarları İçe Aktar",
     "settings_io_failed_title": "Ayar G/Ç Başarısız",
-    "settings_io_warn_title": "Ayarlar uyarılarla içe aktarıldı"
+    "settings_io_warn_title": "Ayarlar uyarılarla içe aktarıldı",
+    "download_patch_url": "🌐 URL'den Yama İndir"
   },
   "preview_dialog": {
     "title": "Değişiklikleri Önizle",

@@ -28,7 +28,11 @@
     "settings_imported_log": "设置已导入：{path}",
     "settings_imported_status": "设置已导入",
     "settings_import_failed": "导入失败：{reason}",
-    "settings_import_warnings": "已导入，{count} 个警告："
+    "settings_import_warnings": "已导入，{count} 个警告：",
+    "patch_url_prompt": "输入 .lpzip / .txt 补丁的 HTTPS URL：",
+    "patch_url_downloading": "正在从 URL 下载补丁：{url}",
+    "patch_url_downloaded": "补丁已下载：{path}",
+    "patch_url_failed": "下载失败（被阻止或无法访问）：{url}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -618,7 +622,8 @@
     "export_settings": "📤 导出设置",
     "import_settings": "📥 导入设置",
     "settings_io_failed_title": "设置读写失败",
-    "settings_io_warn_title": "设置已导入（有警告）"
+    "settings_io_warn_title": "设置已导入（有警告）",
+    "download_patch_url": "🌐 从 URL 下载补丁"
   },
   "preview_dialog": {
     "title": "预览更改",

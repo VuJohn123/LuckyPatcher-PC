@@ -343,6 +343,47 @@ class CustomPatchDownloader:
             self.log(f"[!] [CustomPatch] Download failed: {e}")
             return None
 
+    def download_from_url(self, url: str) -> str | None:
+        """Download a custom patch from an arbitrary HTTPS URL.
+
+        SSRF-guarded via validate_url (HTTPS only, private/loopback/metadata
+        IPs blocked) and size-limited. The caller then imports the file through
+        the normal lpzip/custom-patch path. Returns the saved path or None.
+        """
+        if not validate_url(url):
+            self.log(f"[!] [CustomPatch] Blocked or invalid URL: {url}")
+            return None
+
+        # Derive a safe filename from the URL path; default to .lpzip.
+        parsed = urlparse(url)
+        name = parsed.path.rsplit("/", 1)[-1] or "custom_patch.lpzip"
+        name = sanitize_filename(name)
+        if not name.endswith((".txt", ".lpzip")):
+            name += ".lpzip"
+        output_path = self.download_dir / name
+
+        self.log(f"[*] [CustomPatch] Downloading from URL: {url}")
+        try:
+            response = self.session.get(url, timeout=30)
+            response.raise_for_status()
+
+            content = response.content
+            if len(content) > self.max_download_size:
+                self.log(
+                    f"[!] [CustomPatch] Content too large: "
+                    f"{len(content)} > {self.max_download_size}"
+                )
+                return None
+
+            with open(output_path, "wb") as f:
+                f.write(content)
+
+            self.log(f"[+] [CustomPatch] Downloaded: {output_path}")
+            return str(output_path)
+        except requests.RequestException as e:
+            self.log(f"[!] [CustomPatch] Download failed: {e}")
+            return None
+
     def search_patches(self, query: str) -> list[dict]:
         """
         Search for patches on patch.chelpus.com.

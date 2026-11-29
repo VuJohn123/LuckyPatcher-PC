@@ -28,7 +28,11 @@
     "settings_imported_log": "Ajustes importados: {path}",
     "settings_imported_status": "Ajustes importados",
     "settings_import_failed": "Importación fallida: {reason}",
-    "settings_import_warnings": "Importado con {count} advertencia(s):"
+    "settings_import_warnings": "Importado con {count} advertencia(s):",
+    "patch_url_prompt": "Introduce la URL HTTPS de un parche .lpzip / .txt:",
+    "patch_url_downloading": "Descargando parche desde URL: {url}",
+    "patch_url_downloaded": "Parche descargado: {path}",
+    "patch_url_failed": "Descarga fallida (bloqueada o inaccesible): {url}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -618,7 +622,8 @@
     "export_settings": "📤 Exportar ajustes",
     "import_settings": "📥 Importar ajustes",
     "settings_io_failed_title": "Error de E/S de ajustes",
-    "settings_io_warn_title": "Ajustes importados con advertencias"
+    "settings_io_warn_title": "Ajustes importados con advertencias",
+    "download_patch_url": "🌐 Descargar parche desde URL"
   },
   "preview_dialog": {
     "title": "Vista previa de cambios",

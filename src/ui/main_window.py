@@ -651,6 +651,9 @@ class MainWindow(QMainWindow):
         if tool_name == "import_settings":
             self._on_import_settings()
             return
+        if tool_name == "download_patch_url":
+            self._on_download_patch_url()
+            return
 
         # Real ADB-backed execution with honest degradation (replaces the old
         # log-only stub). Never fakes success.
@@ -780,6 +783,32 @@ class MainWindow(QMainWindow):
             self.status_bar.showMessage(
                 t("main_window.settings_imported_status")
             )
+
+    def _on_download_patch_url(self) -> None:
+        from PyQt6.QtWidgets import QInputDialog
+
+        from patcher.custom_patch_downloader import CustomPatchDownloader
+
+        url, ok = QInputDialog.getText(
+            self,
+            t("toolbox_menu.download_patch_url"),
+            t("main_window.patch_url_prompt"),
+        )
+        url = url.strip()
+        if not ok or not url:
+            return
+        self._on_log(t("main_window.patch_url_downloading", url=url))
+        downloader = CustomPatchDownloader(log_callback=self._on_log)
+        path = downloader.download_from_url(url)
+        if not path:
+            QMessageBox.warning(
+                self,
+                t("toolbox_menu.download_patch_url"),
+                t("main_window.patch_url_failed", url=url),
+            )
+            return
+        self._on_log(t("main_window.patch_url_downloaded", path=path))
+        self.controller.load_apk(path)
 
     def _on_system_patch(
         self, action: str, features: dict

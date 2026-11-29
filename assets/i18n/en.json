@@ -28,7 +28,11 @@
     "settings_imported_log": "Settings imported: {path}",
     "settings_imported_status": "Settings imported",
     "settings_import_failed": "Import failed: {reason}",
-    "settings_import_warnings": "Imported with {count} warning(s):"
+    "settings_import_warnings": "Imported with {count} warning(s):",
+    "patch_url_prompt": "Enter the HTTPS URL of a .lpzip / .txt patch:",
+    "patch_url_downloading": "Downloading patch from URL: {url}",
+    "patch_url_downloaded": "Patch downloaded: {path}",
+    "patch_url_failed": "Download failed (blocked or unreachable): {url}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -466,7 +470,8 @@
     "export_settings": "📤 Export Settings",
     "import_settings": "📥 Import Settings",
     "settings_io_failed_title": "Settings I/O Failed",
-    "settings_io_warn_title": "Settings Imported with Warnings"
+    "settings_io_warn_title": "Settings Imported with Warnings",
+    "download_patch_url": "🌐 Download Patch from URL"
   },
   "ui_mode": {
     "label": "Mode",

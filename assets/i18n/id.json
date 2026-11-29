@@ -28,7 +28,11 @@
     "settings_imported_log": "Pengaturan diimpor: {path}",
     "settings_imported_status": "Pengaturan diimpor",
     "settings_import_failed": "Impor gagal: {reason}",
-    "settings_import_warnings": "Diimpor dengan {count} peringatan:"
+    "settings_import_warnings": "Diimpor dengan {count} peringatan:",
+    "patch_url_prompt": "Masukkan URL HTTPS patch .lpzip / .txt:",
+    "patch_url_downloading": "Mengunduh patch dari URL: {url}",
+    "patch_url_downloaded": "Patch diunduh: {path}",
+    "patch_url_failed": "Unduhan gagal (diblokir atau tidak dapat diakses): {url}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -618,7 +622,8 @@
     "export_settings": "📤 Ekspor Pengaturan",
     "import_settings": "📥 Impor Pengaturan",
     "settings_io_failed_title": "I/O Pengaturan Gagal",
-    "settings_io_warn_title": "Pengaturan Diimpor dengan Peringatan"
+    "settings_io_warn_title": "Pengaturan Diimpor dengan Peringatan",
+    "download_patch_url": "🌐 Unduh Patch dari URL"
   },
   "preview_dialog": {
     "title": "Pratinjau Perubahan",
