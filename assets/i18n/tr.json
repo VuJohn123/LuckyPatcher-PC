@@ -20,7 +20,15 @@
     "patch_file_filter": "Yama dosyaları (*.txt *.lpzip);;Tüm dosyalar (*.*)",
     "lpzip_selected_log": "Seçilen yama dosyası: {path}",
     "lpzip_saved_log": "Özel yama kaydedildi: {path}",
-    "lpzip_saved_status": "Özel yama kaydedildi"
+    "lpzip_saved_status": "Özel yama kaydedildi",
+    "settings_file_filter": "Yapılandırma dosyaları (*.yaml *.yml *.json);;Tüm dosyalar (*.*)",
+    "settings_exported_log": "Ayarlar dışa aktarıldı: {path}",
+    "settings_exported_status": "Ayarlar dışa aktarıldı",
+    "settings_export_failed": "Dışa aktarma başarısız: {reason}",
+    "settings_imported_log": "Ayarlar içe aktarıldı: {path}",
+    "settings_imported_status": "Ayarlar içe aktarıldı",
+    "settings_import_failed": "İçe aktarma başarısız: {reason}",
+    "settings_import_warnings": "{count} uyarıyla içe aktarıldı:"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -606,7 +614,11 @@
     "bootlist_manager": "🔁 BootList Yöneticisi",
     "bootlist_empty": "BootList boş.",
     "bootlist_count": "BootList girdileri: {count}",
-    "lpzip_builder": "🛠️ Özel Yama Oluşturucu"
+    "lpzip_builder": "🛠️ Özel Yama Oluşturucu",
+    "export_settings": "📤 Ayarları Dışa Aktar",
+    "import_settings": "📥 Ayarları İçe Aktar",
+    "settings_io_failed_title": "Ayar G/Ç Başarısız",
+    "settings_io_warn_title": "Ayarlar uyarılarla içe aktarıldı"
   },
   "preview_dialog": {
     "title": "Değişiklikleri Önizle",

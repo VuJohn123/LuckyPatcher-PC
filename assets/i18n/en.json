@@ -20,7 +20,15 @@
     "patch_file_filter": "Patch files (*.txt *.lpzip);;All files (*.*)",
     "lpzip_selected_log": "Selected patch file: {path}",
     "lpzip_saved_log": "Custom patch saved: {path}",
-    "lpzip_saved_status": "Custom patch saved"
+    "lpzip_saved_status": "Custom patch saved",
+    "settings_file_filter": "Config files (*.yaml *.yml *.json);;All files (*.*)",
+    "settings_exported_log": "Settings exported: {path}",
+    "settings_exported_status": "Settings exported",
+    "settings_export_failed": "Export failed: {reason}",
+    "settings_imported_log": "Settings imported: {path}",
+    "settings_imported_status": "Settings imported",
+    "settings_import_failed": "Import failed: {reason}",
+    "settings_import_warnings": "Imported with {count} warning(s):"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -454,7 +462,11 @@
     "bootlist_manager": "🔁 BootList Manager",
     "bootlist_empty": "BootList is empty.",
     "bootlist_count": "BootList entries: {count}",
-    "lpzip_builder": "🛠️ Custom Patch Builder"
+    "lpzip_builder": "🛠️ Custom Patch Builder",
+    "export_settings": "📤 Export Settings",
+    "import_settings": "📥 Import Settings",
+    "settings_io_failed_title": "Settings I/O Failed",
+    "settings_io_warn_title": "Settings Imported with Warnings"
   },
   "ui_mode": {
     "label": "Mode",

@@ -20,7 +20,15 @@
     "patch_file_filter": "Arquivos de patch (*.txt *.lpzip);;Todos (*.*)",
     "lpzip_selected_log": "Arquivo de patch selecionado: {path}",
     "lpzip_saved_log": "Patch salvo: {path}",
-    "lpzip_saved_status": "Patch salvo"
+    "lpzip_saved_status": "Patch salvo",
+    "settings_file_filter": "Arquivos de configuração (*.yaml *.yml *.json);;Todos (*.*)",
+    "settings_exported_log": "Configurações exportadas: {path}",
+    "settings_exported_status": "Configurações exportadas",
+    "settings_export_failed": "Exportação falhou: {reason}",
+    "settings_imported_log": "Configurações importadas: {path}",
+    "settings_imported_status": "Configurações importadas",
+    "settings_import_failed": "Importação falhou: {reason}",
+    "settings_import_warnings": "Importado com {count} aviso(s):"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -606,7 +614,11 @@
     "bootlist_manager": "🔁 Gerenciador de BootList",
     "bootlist_empty": "BootList está vazio.",
     "bootlist_count": "Entradas do BootList: {count}",
-    "lpzip_builder": "🛠️ Criador de patches"
+    "lpzip_builder": "🛠️ Criador de patches",
+    "export_settings": "📤 Exportar configurações",
+    "import_settings": "📥 Importar configurações",
+    "settings_io_failed_title": "Falha de E/S das configurações",
+    "settings_io_warn_title": "Configurações importadas com avisos"
   },
   "preview_dialog": {
     "title": "Pré-visualizar alterações",

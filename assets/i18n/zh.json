@@ -20,7 +20,15 @@
     "patch_file_filter": "补丁文件（*.txt *.lpzip）；；所有文件（*.*）",
     "lpzip_selected_log": "已选择补丁文件：{path}",
     "lpzip_saved_log": "自定义补丁已保存：{path}",
-    "lpzip_saved_status": "自定义补丁已保存"
+    "lpzip_saved_status": "自定义补丁已保存",
+    "settings_file_filter": "配置文件（*.yaml *.yml *.json）；；所有文件（*.*）",
+    "settings_exported_log": "设置已导出：{path}",
+    "settings_exported_status": "设置已导出",
+    "settings_export_failed": "导出失败：{reason}",
+    "settings_imported_log": "设置已导入：{path}",
+    "settings_imported_status": "设置已导入",
+    "settings_import_failed": "导入失败：{reason}",
+    "settings_import_warnings": "已导入，{count} 个警告："
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -606,7 +614,11 @@
     "bootlist_manager": "🔁 BootList 管理器",
     "bootlist_empty": "BootList 为空。",
     "bootlist_count": "BootList 条目：{count}",
-    "lpzip_builder": "🛠️ 自定义补丁生成器"
+    "lpzip_builder": "🛠️ 自定义补丁生成器",
+    "export_settings": "📤 导出设置",
+    "import_settings": "📥 导入设置",
+    "settings_io_failed_title": "设置读写失败",
+    "settings_io_warn_title": "设置已导入（有警告）"
   },
   "preview_dialog": {
     "title": "预览更改",

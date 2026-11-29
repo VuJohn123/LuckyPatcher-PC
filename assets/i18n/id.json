@@ -20,7 +20,15 @@
     "patch_file_filter": "File patch (*.txt *.lpzip);;Semua file (*.*)",
     "lpzip_selected_log": "File patch dipilih: {path}",
     "lpzip_saved_log": "Patch kustom disimpan: {path}",
-    "lpzip_saved_status": "Patch kustom disimpan"
+    "lpzip_saved_status": "Patch kustom disimpan",
+    "settings_file_filter": "File konfigurasi (*.yaml *.yml *.json);;Semua file (*.*)",
+    "settings_exported_log": "Pengaturan diekspor: {path}",
+    "settings_exported_status": "Pengaturan diekspor",
+    "settings_export_failed": "Ekspor gagal: {reason}",
+    "settings_imported_log": "Pengaturan diimpor: {path}",
+    "settings_imported_status": "Pengaturan diimpor",
+    "settings_import_failed": "Impor gagal: {reason}",
+    "settings_import_warnings": "Diimpor dengan {count} peringatan:"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -606,7 +614,11 @@
     "bootlist_manager": "🔁 Pengelola BootList",
     "bootlist_empty": "BootList kosong.",
     "bootlist_count": "Entri BootList: {count}",
-    "lpzip_builder": "🛠️ Pembuat Patch Kustom"
+    "lpzip_builder": "🛠️ Pembuat Patch Kustom",
+    "export_settings": "📤 Ekspor Pengaturan",
+    "import_settings": "📥 Impor Pengaturan",
+    "settings_io_failed_title": "I/O Pengaturan Gagal",
+    "settings_io_warn_title": "Pengaturan Diimpor dengan Peringatan"
   },
   "preview_dialog": {
     "title": "Pratinjau Perubahan",

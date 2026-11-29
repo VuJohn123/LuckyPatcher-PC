@@ -20,7 +20,15 @@
     "patch_file_filter": "Tệp bản vá (*.txt *.lpzip);;Tất cả (*.*)",
     "lpzip_selected_log": "Đã chọn tệp bản vá: {path}",
     "lpzip_saved_log": "Đã lưu bản vá tùy chỉnh: {path}",
-    "lpzip_saved_status": "Đã lưu bản vá tùy chỉnh"
+    "lpzip_saved_status": "Đã lưu bản vá tùy chỉnh",
+    "settings_file_filter": "Tệp cấu hình (*.yaml *.yml *.json);;Tất cả (*.*)",
+    "settings_exported_log": "Đã xuất cài đặt: {path}",
+    "settings_exported_status": "Đã xuất cài đặt",
+    "settings_export_failed": "Xuất thất bại: {reason}",
+    "settings_imported_log": "Đã nhập cài đặt: {path}",
+    "settings_imported_status": "Đã nhập cài đặt",
+    "settings_import_failed": "Nhập thất bại: {reason}",
+    "settings_import_warnings": "Đã nhập kèm {count} cảnh báo:"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -606,7 +614,11 @@
     "bootlist_manager": "🔁 Quản lý BootList",
     "bootlist_empty": "BootList trống.",
     "bootlist_count": "Số mục BootList: {count}",
-    "lpzip_builder": "🛠️ Trình tạo bản vá tùy chỉnh"
+    "lpzip_builder": "🛠️ Trình tạo bản vá tùy chỉnh",
+    "export_settings": "📤 Xuất cài đặt",
+    "import_settings": "📥 Nhập cài đặt",
+    "settings_io_failed_title": "Thao tác cài đặt thất bại",
+    "settings_io_warn_title": "Đã nhập cài đặt kèm cảnh báo"
   },
   "preview_dialog": {
     "title": "Xem trước thay đổi",

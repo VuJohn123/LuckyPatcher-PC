@@ -645,6 +645,12 @@ class MainWindow(QMainWindow):
         if tool_name == "lpzip_builder":
             self._on_lpzip_builder()
             return
+        if tool_name == "export_settings":
+            self._on_export_settings()
+            return
+        if tool_name == "import_settings":
+            self._on_import_settings()
+            return
 
         # Real ADB-backed execution with honest degradation (replaces the old
         # log-only stub). Never fakes success.
@@ -714,6 +720,66 @@ class MainWindow(QMainWindow):
                 self.status_bar.showMessage(
                     t("main_window.lpzip_saved_status")
                 )
+
+    def _on_export_settings(self) -> None:
+        from PyQt6.QtWidgets import QFileDialog
+
+        from core.settings_io import export_settings
+
+        path, _ = QFileDialog.getSaveFileName(
+            self,
+            t("toolbox_menu.export_settings"),
+            "lp_pc_config.yaml",
+            t("main_window.settings_file_filter"),
+        )
+        if not path:
+            return
+        ok, msg = export_settings(path)
+        if ok:
+            self._on_log(t("main_window.settings_exported_log", path=msg))
+            self.status_bar.showMessage(t("main_window.settings_exported_status"))
+        else:
+            QMessageBox.warning(
+                self,
+                t("toolbox_menu.settings_io_failed_title"),
+                t("main_window.settings_export_failed", reason=msg),
+            )
+
+    def _on_import_settings(self) -> None:
+        from PyQt6.QtWidgets import QFileDialog
+
+        from core.settings_io import import_settings
+
+        path, _ = QFileDialog.getOpenFileName(
+            self,
+            t("toolbox_menu.import_settings"),
+            "",
+            t("main_window.settings_file_filter"),
+        )
+        if not path:
+            return
+        ok, msg, warnings = import_settings(path)
+        if not ok:
+            QMessageBox.warning(
+                self,
+                t("toolbox_menu.settings_io_failed_title"),
+                t("main_window.settings_import_failed", reason=msg),
+            )
+            return
+        self._on_log(t("main_window.settings_imported_log", path=msg))
+        if warnings:
+            preview = "\n".join(f"• {w}" for w in warnings[:10])
+            QMessageBox.warning(
+                self,
+                t("toolbox_menu.settings_io_warn_title"),
+                t("main_window.settings_import_warnings", count=len(warnings))
+                + "\n"
+                + preview,
+            )
+        else:
+            self.status_bar.showMessage(
+                t("main_window.settings_imported_status")
+            )
 
     def _on_system_patch(
         self, action: str, features: dict

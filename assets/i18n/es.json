@@ -20,7 +20,15 @@
     "patch_file_filter": "Archivos de parche (*.txt *.lpzip);;Todos (*.*)",
     "lpzip_selected_log": "Archivo de parche seleccionado: {path}",
     "lpzip_saved_log": "Parche guardado: {path}",
-    "lpzip_saved_status": "Parche guardado"
+    "lpzip_saved_status": "Parche guardado",
+    "settings_file_filter": "Archivos de configuración (*.yaml *.yml *.json);;Todos (*.*)",
+    "settings_exported_log": "Ajustes exportados: {path}",
+    "settings_exported_status": "Ajustes exportados",
+    "settings_export_failed": "Exportación fallida: {reason}",
+    "settings_imported_log": "Ajustes importados: {path}",
+    "settings_imported_status": "Ajustes importados",
+    "settings_import_failed": "Importación fallida: {reason}",
+    "settings_import_warnings": "Importado con {count} advertencia(s):"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -606,7 +614,11 @@
     "bootlist_manager": "🔁 Gestor de BootList",
     "bootlist_empty": "BootList está vacío.",
     "bootlist_count": "Entradas de BootList: {count}",
-    "lpzip_builder": "🛠️ Generador de parches"
+    "lpzip_builder": "🛠️ Generador de parches",
+    "export_settings": "📤 Exportar ajustes",
+    "import_settings": "📥 Importar ajustes",
+    "settings_io_failed_title": "Error de E/S de ajustes",
+    "settings_io_warn_title": "Ajustes importados con advertencias"
   },
   "preview_dialog": {
     "title": "Vista previa de cambios",

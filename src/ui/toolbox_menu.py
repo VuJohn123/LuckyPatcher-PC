@@ -193,6 +193,16 @@ class ToolboxMenu(QMenu):
             "toolbox_menu.lpzip_builder",
             lambda: self.system_tool_requested.emit("lpzip_builder"),
         )
+        self._action(
+            self,
+            "toolbox_menu.export_settings",
+            lambda: self.system_tool_requested.emit("export_settings"),
+        )
+        self._action(
+            self,
+            "toolbox_menu.import_settings",
+            lambda: self.system_tool_requested.emit("import_settings"),
+        )
 
     def retranslate(self) -> None:
         for item, key in self._i18n_items:

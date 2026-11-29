@@ -20,7 +20,15 @@
     "patch_file_filter": "Файлы патчей (*.txt *.lpzip);;Все файлы (*.*)",
     "lpzip_selected_log": "Выбран файл патча: {path}",
     "lpzip_saved_log": "Патч сохранён: {path}",
-    "lpzip_saved_status": "Патч сохранён"
+    "lpzip_saved_status": "Патч сохранён",
+    "settings_file_filter": "Файлы конфигурации (*.yaml *.yml *.json);;Все файлы (*.*)",
+    "settings_exported_log": "Настройки экспортированы: {path}",
+    "settings_exported_status": "Настройки экспортированы",
+    "settings_export_failed": "Ошибка экспорта: {reason}",
+    "settings_imported_log": "Настройки импортированы: {path}",
+    "settings_imported_status": "Настройки импортированы",
+    "settings_import_failed": "Ошибка импорта: {reason}",
+    "settings_import_warnings": "Импортировано с {count} предупреждени(е/й):"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -606,7 +614,11 @@
     "bootlist_manager": "🔁 Менеджер BootList",
     "bootlist_empty": "BootList пуст.",
     "bootlist_count": "Записей BootList: {count}",
-    "lpzip_builder": "🛠️ Конструктор патчей"
+    "lpzip_builder": "🛠️ Конструктор патчей",
+    "export_settings": "📤 Экспорт настроек",
+    "import_settings": "📥 Импорт настроек",
+    "settings_io_failed_title": "Ошибка операций с настройками",
+    "settings_io_warn_title": "Настройки импортированы с предупреждениями"
   },
   "preview_dialog": {
     "title": "Предпросмотр изменений",
