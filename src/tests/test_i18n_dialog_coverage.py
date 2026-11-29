@@ -130,7 +130,7 @@ class TestI18nRuntime:
         from core.i18n import set_language, t
         set_language("vi")
         assert t("dialog.resign.title") == "Ký lại APK"
-        assert t("dialog.clone.btn_ok") == "Clone"
+        assert t("dialog.clone.btn_ok") == "Nhân bản"
         set_language("en")
         assert t("dialog.resign.title") == "Re-sign APK"
         assert t("dialog.clone.btn_ok") == "Clone"

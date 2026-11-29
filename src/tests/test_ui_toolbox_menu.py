@@ -151,3 +151,33 @@ class TestInstallModdedPlaystore:
         )
         menu._install_modded_playstore()
         assert calls
+
+
+class TestI18n:
+    def test_labels_default_english(self, menu):
+        assert menu.title() == "🧰 Toolbox"
+        assert (
+            menu.act_sig_true.text()
+            == "Signature Verification always True"
+        )
+
+    def test_retranslate_updates_all_labels(self, menu):
+        from core.i18n import set_language
+
+        set_language("vi")
+        try:
+            menu.retranslate()
+            assert menu.title() == "🧰 Hộp công cụ"
+            assert (
+                menu.act_sig_true.text()
+                == "Xác minh chữ ký luôn True"
+            )
+            submenu_titles = [
+                a.menu().title()
+                for a in menu.actions()
+                if a.menu() is not None
+            ]
+            assert "🔧 Vá vào Android" in submenu_titles
+        finally:
+            set_language("en")
+            menu.retranslate()

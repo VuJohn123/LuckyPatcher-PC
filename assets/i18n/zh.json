@@ -344,17 +344,17 @@
     "protected": "受保护"
   },
   "detail": {
-    "back": "←  Back",
-    "rebuild_btn": "🔨 Create Modified APK (Rebuild)",
-    "menu_btn": "📋 Menu of Patches",
-    "features_title": "🔍 Detected Features",
-    "quick_actions": "🛠 Quick Actions",
-    "action_remove_license": "🔑 Remove License Verification",
-    "action_remove_ads": "🚫 Remove Google Ads",
-    "action_iap": "💳 Emulate IAP (Rebuild)",
-    "action_custom": "📄 Custom Patch",
-    "action_perms": "⚙️ Change Permissions",
-    "action_resign": "✍️ Re-sign APK",
+    "back": "←  返回",
+    "rebuild_btn": "🔨 创建修改版 APK（重建）",
+    "menu_btn": "📋 补丁菜单",
+    "features_title": "🔍 检测到的功能",
+    "quick_actions": "🛠 快速操作",
+    "action_remove_license": "🔑 移除许可证验证",
+    "action_remove_ads": "🚫 移除 Google 广告",
+    "action_iap": "💳 模拟 IAP（重建）",
+    "action_custom": "📄 自定义补丁",
+    "action_perms": "⚙️ 更改权限",
+    "action_resign": "✍️ 重新签名 APK",
     "color": {
       "green": "🟢 许可证",
       "yellow": "🟡 自定义补丁",
@@ -376,36 +376,36 @@
     "label_sha256": "SHA256:"
   },
   "switches": {
-    "billing": "💰 Billing",
-    "proxy": "🌐 Proxy",
-    "autorepeat": "🔄 Auto-Repeat",
-    "save": "💾 Save",
-    "reset": "♻️ Reset",
-    "billing_tip": "Enable/disable Google Billing emulation",
-    "proxy_tip": "Enable/disable local IAP proxy",
-    "autorepeat_tip": "Auto-repeat saved IAP transactions",
-    "save_tip": "Save IAP transactions for later replay",
-    "on": "ON",
-    "off": "OFF",
+    "billing": "💰 结算",
+    "proxy": "🌐 代理",
+    "autorepeat": "🔄 自动重复",
+    "save": "💾 保存",
+    "reset": "♻️ 重置",
+    "billing_tip": "启用/禁用 Google Billing 模拟",
+    "proxy_tip": "启用/禁用本地 IAP 代理",
+    "autorepeat_tip": "自动重复已保存的 IAP 交易",
+    "save_tip": "保存 IAP 交易以便稍后重放",
+    "on": "开",
+    "off": "关",
     "reset_tip": "将所有开关重置为默认值"
   },
   "dialog": {
     "common": {
       "ok": "OK",
-      "cancel": "Cancel",
-      "close": "Close",
-      "error": "Error",
-      "warning_title": "⚠️ Safety Warning",
-      "continue": "Continue",
-      "stop": "Stop"
+      "cancel": "取消",
+      "close": "关闭",
+      "error": "错误",
+      "warning_title": "⚠️ 安全警告",
+      "continue": "继续",
+      "stop": "停止"
     },
     "resign": {
-      "title": "Re-sign APK",
-      "header": "Select signing key and configuration",
-      "key_group": "Key Type",
-      "pkg_group": "Forced Package ID",
-      "pkg_label": "ID (127 = auto):",
-      "btn_ok": "Re-sign",
+      "title": "重新签名 APK",
+      "header": "选择签名密钥和配置",
+      "key_group": "密钥类型",
+      "pkg_group": "强制包 ID",
+      "pkg_label": "ID（127 = 自动）：",
+      "btn_ok": "重新签名",
       "key": {
         "testkey": "testkey",
         "platform": "platform",
@@ -413,52 +413,52 @@
         "shared": "shared"
       },
       "desc": {
-        "testkey": "Default test key — works for most apps",
-        "platform": "Platform key — Android system apps",
-        "media": "Media key — system media apps",
-        "shared": "Shared key — shared libraries"
+        "testkey": "默认测试密钥 — 适用于大多数应用",
+        "platform": "平台密钥 — Android 系统应用",
+        "media": "媒体密钥 — 系统媒体应用",
+        "shared": "共享密钥 — 共享库"
       }
     },
     "clone": {
-      "title": "Clone App",
-      "header": "Clone: {name}",
-      "orig_pkg": "Original Package:",
-      "new_pkg": "New Package:",
-      "new_name": "New Name:",
-      "hint": "💡 Cloned app runs alongside original. Needs different signature (use testkey to auto-sign).",
-      "btn_ok": "Clone",
+      "title": "克隆应用",
+      "header": "克隆：{name}",
+      "orig_pkg": "原始包名：",
+      "new_pkg": "新包名：",
+      "new_name": "新名称：",
+      "hint": "💡 克隆应用可与原应用共存。需要不同的签名（使用 testkey 自动签名）。",
+      "btn_ok": "克隆",
       "suffix_pkg": ".clone",
-      "suffix_name": " (Clone)",
-      "warn_empty_pkg": "Invalid package",
-      "warn_regex_pkg": "Package must start with letter and contain only letters, numbers, dots.",
-      "warn_same_pkg": "New package must differ from original."
+      "suffix_name": "（副本）",
+      "warn_empty_pkg": "无效的包名",
+      "warn_regex_pkg": "包名必须以字母开头，且只能包含字母、数字和点。",
+      "warn_same_pkg": "新包名必须与原包名不同。"
     },
     "patch_config": {
-      "title": "Configure {name}",
+      "title": "配置 {name}",
       "btn_ok": "OK",
-      "btn_cancel": "Cancel"
+      "btn_cancel": "取消"
     },
     "wizard": {
-      "title": "LP-PC Suite Wizard",
-      "header": "What do you want to do?",
-      "btn_ok": "Start",
-      "btn_cancel": "Exit",
+      "title": "LP-PC Suite 向导",
+      "header": "你想做什么？",
+      "btn_ok": "开始",
+      "btn_cancel": "退出",
       "opt": {
-        "iap_dex": "🎮 Play games free (IAP bypass)",
-        "ads_full_offline": "🚫 Remove ads",
-        "license_extreme": "🔑 Use paid apps free",
-        "multi_full": "⭐ Full patch (all)"
+        "iap_dex": "🎮 免费玩付费游戏（IAP 绕过）",
+        "ads_full_offline": "🚫 移除广告",
+        "license_extreme": "🔑 免费使用付费应用",
+        "multi_full": "⭐ 完整补丁（全部）"
       }
     },
     "ads_patch": {
-      "title": "Remove Ads - {name}",
-      "choose_mode": "<b>Choose Ads Mode:</b>",
-      "opt_remove": "Remove ad activities from manifest",
-      "opt_offline": "Make module think offline",
-      "opt_links": "Remove ad URLs from smali",
-      "opt_full_offline": "Full offline (combined)",
-      "btn_apply": "Apply",
-      "btn_cancel": "Cancel"
+      "title": "移除广告 - {name}",
+      "choose_mode": "<b>选择广告模式：</b>",
+      "opt_remove": "从清单中移除广告活动",
+      "opt_offline": "让模块认为处于离线状态",
+      "opt_links": "从 smali 中移除广告 URL",
+      "opt_full_offline": "完全离线（组合）",
+      "btn_apply": "应用",
+      "btn_cancel": "取消"
     },
     "license": {
       "title": "移除许可证 - {name}",
@@ -543,7 +543,31 @@
     "modded_playstore_msg": "此功能需要修改版 Play Store APK。\n请从可信来源手动下载。",
     "root_title": "Root",
     "root_ok": "设备已有 root",
-    "root_missing": "无 root / 缺少 ADB"
+    "root_missing": "无 root / 缺少 ADB",
+    "title": "🧰 工具箱",
+    "patch_to_android": "🔧 修补到 Android",
+    "sig_always_true": "签名验证始终为 True",
+    "disable_apk_sig": "禁用 .apk 签名验证",
+    "disable_zip_sig": "禁用 Zip 签名验证",
+    "apply_selected": "▶ 应用所选补丁",
+    "run_test": "✔ 运行补丁测试",
+    "install_modded_playstore": "📦 安装修改版 Google Play 商店",
+    "force_root_check": "🔓 强制检查 Root",
+    "xposed_settings": "🧩 Xposed 设置",
+    "xposed_iap": "支持 IAP 与 LVL 模拟",
+    "xposed_enable": "启用 Xposed 模块",
+    "batch_operations": "📚 批量操作",
+    "backup_selected": "💾 备份所选 APK",
+    "remove_iap": "🗑 删除已保存的 IAP 购买记录",
+    "tools": "🛠 工具",
+    "install_supersu": "安装 SuperSU",
+    "install_busybox": "安装/更新 BusyBox",
+    "clear_dalvik": "清除 Dalvik 缓存",
+    "move_to_system": "将应用移至 /system/app/",
+    "clone_app": "📱 克隆应用",
+    "disable_billing": "⚙️ 禁用 Google Billing 模拟",
+    "change_directory": "📂 更改目录",
+    "download_patches": "🌐 下载自定义补丁"
   },
   "preview_dialog": {
     "title": "预览更改",
@@ -653,8 +677,8 @@
       "dex": "自动模式 (dex)",
       "reverse": "反向",
       "extreme": "极限",
-      "amazon": "Amazon Market",
-      "samsung": "Samsung Apps"
+      "amazon": "Amazon 市场",
+      "samsung": "Samsung 应用"
     },
     "ads": {
       "remove": "移除 Activity",
@@ -671,8 +695,8 @@
       "change_perms": "更改权限",
       "resign": "重新签名 APK",
       "custom": "自定义补丁",
-      "sig_disable": "Sig Disable",
-      "sig_integrity": "Sig Integrity"
+      "sig_disable": "禁用签名",
+      "sig_integrity": "签名完整性"
     }
   },
   "log_widget": {

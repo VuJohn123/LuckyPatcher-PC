@@ -344,17 +344,17 @@
     "protected": "Korunmuş"
   },
   "detail": {
-    "back": "←  Back",
-    "rebuild_btn": "🔨 Create Modified APK (Rebuild)",
-    "menu_btn": "📋 Menu of Patches",
-    "features_title": "🔍 Detected Features",
-    "quick_actions": "🛠 Quick Actions",
-    "action_remove_license": "🔑 Remove License Verification",
-    "action_remove_ads": "🚫 Remove Google Ads",
-    "action_iap": "💳 Emulate IAP (Rebuild)",
-    "action_custom": "📄 Custom Patch",
-    "action_perms": "⚙️ Change Permissions",
-    "action_resign": "✍️ Re-sign APK",
+    "back": "←  Geri",
+    "rebuild_btn": "🔨 Değiştirilmiş APK Oluştur (Yeniden Derle)",
+    "menu_btn": "📋 Yama Menüsü",
+    "features_title": "🔍 Algılanan Özellikler",
+    "quick_actions": "🛠 Hızlı İşlemler",
+    "action_remove_license": "🔑 Lisans Doğrulamasını Kaldır",
+    "action_remove_ads": "🚫 Google Reklamlarını Kaldır",
+    "action_iap": "💳 IAP Emüle Et (Yeniden Derle)",
+    "action_custom": "📄 Özel Yama",
+    "action_perms": "⚙️ İzinleri Değiştir",
+    "action_resign": "✍️ APK'yı Yeniden İmzala",
     "color": {
       "green": "🟢 Lisans",
       "yellow": "🟡 Özel Yama",
@@ -376,36 +376,36 @@
     "label_sha256": "SHA256:"
   },
   "switches": {
-    "billing": "💰 Billing",
+    "billing": "💰 Faturalama",
     "proxy": "🌐 Proxy",
-    "autorepeat": "🔄 Auto-Repeat",
-    "save": "💾 Save",
-    "reset": "♻️ Reset",
-    "billing_tip": "Enable/disable Google Billing emulation",
-    "proxy_tip": "Enable/disable local IAP proxy",
-    "autorepeat_tip": "Auto-repeat saved IAP transactions",
-    "save_tip": "Save IAP transactions for later replay",
-    "on": "ON",
-    "off": "OFF",
+    "autorepeat": "🔄 Otomatik Tekrar",
+    "save": "💾 Kaydet",
+    "reset": "♻️ Sıfırla",
+    "billing_tip": "Google Billing emülasyonunu aç/kapat",
+    "proxy_tip": "Yerel IAP proxy'sini aç/kapat",
+    "autorepeat_tip": "Kaydedilen IAP işlemlerini otomatik tekrarla",
+    "save_tip": "IAP işlemlerini daha sonra oynatmak için kaydet",
+    "on": "AÇIK",
+    "off": "KAPALI",
     "reset_tip": "Tüm anahtarları varsayılana sıfırla"
   },
   "dialog": {
     "common": {
       "ok": "OK",
-      "cancel": "Cancel",
-      "close": "Close",
-      "error": "Error",
-      "warning_title": "⚠️ Safety Warning",
-      "continue": "Continue",
-      "stop": "Stop"
+      "cancel": "İptal",
+      "close": "Kapat",
+      "error": "Hata",
+      "warning_title": "⚠️ Güvenlik Uyarısı",
+      "continue": "Devam",
+      "stop": "Durdur"
     },
     "resign": {
-      "title": "Re-sign APK",
-      "header": "Select signing key and configuration",
-      "key_group": "Key Type",
-      "pkg_group": "Forced Package ID",
-      "pkg_label": "ID (127 = auto):",
-      "btn_ok": "Re-sign",
+      "title": "APK'yı Yeniden İmzala",
+      "header": "İmza anahtarını ve yapılandırmayı seçin",
+      "key_group": "Anahtar Türü",
+      "pkg_group": "Zorunlu Paket ID",
+      "pkg_label": "ID (127 = otomatik):",
+      "btn_ok": "Yeniden İmzala",
       "key": {
         "testkey": "testkey",
         "platform": "platform",
@@ -413,52 +413,52 @@
         "shared": "shared"
       },
       "desc": {
-        "testkey": "Default test key — works for most apps",
-        "platform": "Platform key — Android system apps",
-        "media": "Media key — system media apps",
-        "shared": "Shared key — shared libraries"
+        "testkey": "Varsayılan test anahtarı — çoğu uygulama için çalışır",
+        "platform": "Platform anahtarı — Android sistem uygulamaları",
+        "media": "Medya anahtarı — sistem medya uygulamaları",
+        "shared": "Paylaşılan anahtar — paylaşılan kütüphaneler"
       }
     },
     "clone": {
-      "title": "Clone App",
-      "header": "Clone: {name}",
-      "orig_pkg": "Original Package:",
-      "new_pkg": "New Package:",
-      "new_name": "New Name:",
-      "hint": "💡 Cloned app runs alongside original. Needs different signature (use testkey to auto-sign).",
-      "btn_ok": "Clone",
+      "title": "Uygulamayı Klonla",
+      "header": "Klonla: {name}",
+      "orig_pkg": "Orijinal Paket:",
+      "new_pkg": "Yeni Paket:",
+      "new_name": "Yeni Ad:",
+      "hint": "💡 Klonlanan uygulama orijinalle birlikte çalışır. Farklı bir imza gerekir (otomatik imzalamak için testkey kullanın).",
+      "btn_ok": "Klonla",
       "suffix_pkg": ".clone",
-      "suffix_name": " (Clone)",
-      "warn_empty_pkg": "Invalid package",
-      "warn_regex_pkg": "Package must start with letter and contain only letters, numbers, dots.",
-      "warn_same_pkg": "New package must differ from original."
+      "suffix_name": " (Klon)",
+      "warn_empty_pkg": "Geçersiz paket",
+      "warn_regex_pkg": "Paket harfle başlamalı ve yalnızca harf, rakam ve nokta içermelidir.",
+      "warn_same_pkg": "Yeni paket orijinalden farklı olmalıdır."
     },
     "patch_config": {
-      "title": "Configure {name}",
+      "title": "{name} Yapılandır",
       "btn_ok": "OK",
-      "btn_cancel": "Cancel"
+      "btn_cancel": "İptal"
     },
     "wizard": {
-      "title": "LP-PC Suite Wizard",
-      "header": "What do you want to do?",
-      "btn_ok": "Start",
-      "btn_cancel": "Exit",
+      "title": "LP-PC Suite Sihirbazı",
+      "header": "Ne yapmak istiyorsunuz?",
+      "btn_ok": "Başlat",
+      "btn_cancel": "Çıkış",
       "opt": {
-        "iap_dex": "🎮 Play games free (IAP bypass)",
-        "ads_full_offline": "🚫 Remove ads",
-        "license_extreme": "🔑 Use paid apps free",
-        "multi_full": "⭐ Full patch (all)"
+        "iap_dex": "🎮 Oyunları ücretsiz oyna (IAP atlatma)",
+        "ads_full_offline": "🚫 Reklamları kaldır",
+        "license_extreme": "🔑 Ücretli uygulamaları ücretsiz kullan",
+        "multi_full": "⭐ Tam yama (hepsi)"
       }
     },
     "ads_patch": {
-      "title": "Remove Ads - {name}",
-      "choose_mode": "<b>Choose Ads Mode:</b>",
-      "opt_remove": "Remove ad activities from manifest",
-      "opt_offline": "Make module think offline",
-      "opt_links": "Remove ad URLs from smali",
-      "opt_full_offline": "Full offline (combined)",
-      "btn_apply": "Apply",
-      "btn_cancel": "Cancel"
+      "title": "Reklamları Kaldır - {name}",
+      "choose_mode": "<b>Reklam Modunu Seçin:</b>",
+      "opt_remove": "Manifestten reklam etkinliklerini kaldır",
+      "opt_offline": "Modülün çevrimdışı olduğunu sanmasını sağla",
+      "opt_links": "Smali'den reklam URL'lerini kaldır",
+      "opt_full_offline": "Tamamen çevrimdışı (birleşik)",
+      "btn_apply": "Uygula",
+      "btn_cancel": "İptal"
     },
     "license": {
       "title": "Lisansı Kaldır - {name}",
@@ -469,8 +469,8 @@
         "dex": "Oto Dex — minimal sürüm",
         "extreme": "Ekstrem — bytecode deseni",
         "reverse": "Ters Oto — ServerManagedPolicy",
-        "amazon": "Amazon Market",
-        "samsung": "Samsung Apps"
+        "amazon": "Amazon Mağazası",
+        "samsung": "Samsung Uygulamaları"
       }
     },
     "iap_mode": {
@@ -520,7 +520,7 @@
     "ads_links": "Reklam URL'lerini kaldır",
     "ads_full_offline": "Tam çevrimdışı",
     "iap_header": "💳 InApp ve LVL Emülasyonu",
-    "iap_dex": "Reassembly Dex",
+    "iap_dex": "Dex Yeniden Birleştirme",
     "iap_proxy": "Proxy Sunucu",
     "iap_aidl": "AIDL Proxy",
     "misc": "⚙️ Diğer",
@@ -543,7 +543,31 @@
     "modded_playstore_msg": "Bu özellik modlu Play Store APK gerektirir.\nLütfen güvenilir bir kaynaktan manuel indirin.",
     "root_title": "Root",
     "root_ok": "Cihazda zaten root var",
-    "root_missing": "Root yok / ADB eksik"
+    "root_missing": "Root yok / ADB eksik",
+    "title": "🧰 Araç Kutusu",
+    "patch_to_android": "🔧 Android'e Yamala",
+    "sig_always_true": "İmza Doğrulama her zaman True",
+    "disable_apk_sig": ".apk İmza Doğrulamasını Devre Dışı Bırak",
+    "disable_zip_sig": "Zip İmza Doğrulamasını Devre Dışı Bırak",
+    "apply_selected": "▶ Seçili Yamaları Uygula",
+    "run_test": "✔ Yama Testini Çalıştır",
+    "install_modded_playstore": "📦 Modlu Google Play Store Kur",
+    "force_root_check": "🔓 Root kontrolünü zorla",
+    "xposed_settings": "🧩 Xposed Ayarları",
+    "xposed_iap": "IAP ve LVL Emülasyonunu Destekle",
+    "xposed_enable": "Xposed Modülünü Etkinleştir",
+    "batch_operations": "📚 Toplu İşlemler",
+    "backup_selected": "💾 Seçili APK'yı Yedekle",
+    "remove_iap": "🗑 Kayıtlı IAP satın alımlarını kaldır",
+    "tools": "🛠 Araçlar",
+    "install_supersu": "SuperSU Kur",
+    "install_busybox": "BusyBox Kur/Güncelle",
+    "clear_dalvik": "Dalvik Cache'i Temizle",
+    "move_to_system": "Uygulamayı /system/app/ dizinine taşı",
+    "clone_app": "📱 Uygulamayı Klonla",
+    "disable_billing": "⚙️ Google Billing Emülasyonunu Kapat",
+    "change_directory": "📂 Dizini Değiştir",
+    "download_patches": "🌐 Özel Yamaları İndir"
   },
   "preview_dialog": {
     "title": "Değişiklikleri Önizle",
@@ -615,7 +639,7 @@
         "full_offline": "Tam çevrimdışı mod"
       },
       "iap": {
-        "dex": "Reassembly Dex",
+        "dex": "Dex Yeniden Birleştirme",
         "proxy": "Proxy Sunucu",
         "aidl": "AIDL Proxy"
       }
@@ -653,8 +677,8 @@
       "dex": "Oto mod (dex)",
       "reverse": "Ters",
       "extreme": "Ekstrem",
-      "amazon": "Amazon Market",
-      "samsung": "Samsung Apps"
+      "amazon": "Amazon Mağazası",
+      "samsung": "Samsung Uygulamaları"
     },
     "ads": {
       "remove": "Activity'yi kaldır",
@@ -663,7 +687,7 @@
       "full_offline": "Tam çevrimdışı"
     },
     "iap": {
-      "dex": "Reassembly Dex",
+      "dex": "Dex Yeniden Birleştirme",
       "proxy": "Proxy Sunucu",
       "aidl": "AIDL Proxy"
     },
@@ -671,8 +695,8 @@
       "change_perms": "İzinleri değiştir",
       "resign": "APK'yı Yeniden İmzala",
       "custom": "Özel Yama",
-      "sig_disable": "Sig Disable",
-      "sig_integrity": "Sig Integrity"
+      "sig_disable": "İmzayı Devre Dışı Bırak",
+      "sig_integrity": "İmza Bütünlüğü"
     }
   },
   "log_widget": {

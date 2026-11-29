@@ -344,17 +344,17 @@
     "protected": "Dilindungi"
   },
   "detail": {
-    "back": "←  Back",
-    "rebuild_btn": "🔨 Create Modified APK (Rebuild)",
-    "menu_btn": "📋 Menu of Patches",
-    "features_title": "🔍 Detected Features",
-    "quick_actions": "🛠 Quick Actions",
-    "action_remove_license": "🔑 Remove License Verification",
-    "action_remove_ads": "🚫 Remove Google Ads",
-    "action_iap": "💳 Emulate IAP (Rebuild)",
-    "action_custom": "📄 Custom Patch",
-    "action_perms": "⚙️ Change Permissions",
-    "action_resign": "✍️ Re-sign APK",
+    "back": "←  Kembali",
+    "rebuild_btn": "🔨 Buat APK Modifikasi (Bangun Ulang)",
+    "menu_btn": "📋 Menu Patch",
+    "features_title": "🔍 Fitur Terdeteksi",
+    "quick_actions": "🛠 Aksi Cepat",
+    "action_remove_license": "🔑 Hapus Verifikasi Lisensi",
+    "action_remove_ads": "🚫 Hapus Iklan Google",
+    "action_iap": "💳 Emulasi IAP (Bangun Ulang)",
+    "action_custom": "📄 Patch Kustom",
+    "action_perms": "⚙️ Ubah Izin",
+    "action_resign": "✍️ Tanda Tangani Ulang APK",
     "color": {
       "green": "🟢 Lisensi",
       "yellow": "🟡 Patch Kustom",
@@ -376,36 +376,36 @@
     "label_sha256": "SHA256:"
   },
   "switches": {
-    "billing": "💰 Billing",
+    "billing": "💰 Penagihan",
     "proxy": "🌐 Proxy",
-    "autorepeat": "🔄 Auto-Repeat",
-    "save": "💾 Save",
-    "reset": "♻️ Reset",
-    "billing_tip": "Enable/disable Google Billing emulation",
-    "proxy_tip": "Enable/disable local IAP proxy",
-    "autorepeat_tip": "Auto-repeat saved IAP transactions",
-    "save_tip": "Save IAP transactions for later replay",
-    "on": "ON",
-    "off": "OFF",
+    "autorepeat": "🔄 Ulang Otomatis",
+    "save": "💾 Simpan",
+    "reset": "♻️ Atur Ulang",
+    "billing_tip": "Aktifkan/nonaktifkan emulasi Google Billing",
+    "proxy_tip": "Aktifkan/nonaktifkan proxy IAP lokal",
+    "autorepeat_tip": "Ulangi otomatis transaksi IAP tersimpan",
+    "save_tip": "Simpan transaksi IAP untuk diputar ulang nanti",
+    "on": "NYALA",
+    "off": "MATI",
     "reset_tip": "Atur ulang semua sakelar ke default"
   },
   "dialog": {
     "common": {
       "ok": "OK",
-      "cancel": "Cancel",
-      "close": "Close",
-      "error": "Error",
-      "warning_title": "⚠️ Safety Warning",
-      "continue": "Continue",
-      "stop": "Stop"
+      "cancel": "Batal",
+      "close": "Tutup",
+      "error": "Kesalahan",
+      "warning_title": "⚠️ Peringatan Keamanan",
+      "continue": "Lanjutkan",
+      "stop": "Berhenti"
     },
     "resign": {
-      "title": "Re-sign APK",
-      "header": "Select signing key and configuration",
-      "key_group": "Key Type",
-      "pkg_group": "Forced Package ID",
-      "pkg_label": "ID (127 = auto):",
-      "btn_ok": "Re-sign",
+      "title": "Tanda Tangani Ulang APK",
+      "header": "Pilih kunci penandatanganan dan konfigurasi",
+      "key_group": "Jenis Kunci",
+      "pkg_group": "ID Paket Paksa",
+      "pkg_label": "ID (127 = otomatis):",
+      "btn_ok": "Tanda Tangani Ulang",
       "key": {
         "testkey": "testkey",
         "platform": "platform",
@@ -413,52 +413,52 @@
         "shared": "shared"
       },
       "desc": {
-        "testkey": "Default test key — works for most apps",
-        "platform": "Platform key — Android system apps",
-        "media": "Media key — system media apps",
-        "shared": "Shared key — shared libraries"
+        "testkey": "Kunci uji bawaan — berfungsi untuk sebagian besar aplikasi",
+        "platform": "Kunci platform — aplikasi sistem Android",
+        "media": "Kunci media — aplikasi media sistem",
+        "shared": "Kunci bersama — pustaka bersama"
       }
     },
     "clone": {
-      "title": "Clone App",
-      "header": "Clone: {name}",
-      "orig_pkg": "Original Package:",
-      "new_pkg": "New Package:",
-      "new_name": "New Name:",
-      "hint": "💡 Cloned app runs alongside original. Needs different signature (use testkey to auto-sign).",
-      "btn_ok": "Clone",
+      "title": "Klon Aplikasi",
+      "header": "Klon: {name}",
+      "orig_pkg": "Paket Asli:",
+      "new_pkg": "Paket Baru:",
+      "new_name": "Nama Baru:",
+      "hint": "💡 Aplikasi hasil klon berjalan bersama yang asli. Perlu tanda tangan berbeda (gunakan testkey untuk tanda tangan otomatis).",
+      "btn_ok": "Klon",
       "suffix_pkg": ".clone",
-      "suffix_name": " (Clone)",
-      "warn_empty_pkg": "Invalid package",
-      "warn_regex_pkg": "Package must start with letter and contain only letters, numbers, dots.",
-      "warn_same_pkg": "New package must differ from original."
+      "suffix_name": " (Klon)",
+      "warn_empty_pkg": "Paket tidak valid",
+      "warn_regex_pkg": "Paket harus diawali huruf dan hanya berisi huruf, angka, dan titik.",
+      "warn_same_pkg": "Paket baru harus berbeda dari yang asli."
     },
     "patch_config": {
-      "title": "Configure {name}",
+      "title": "Konfigurasi {name}",
       "btn_ok": "OK",
-      "btn_cancel": "Cancel"
+      "btn_cancel": "Batal"
     },
     "wizard": {
-      "title": "LP-PC Suite Wizard",
-      "header": "What do you want to do?",
-      "btn_ok": "Start",
-      "btn_cancel": "Exit",
+      "title": "Wizard LP-PC Suite",
+      "header": "Apa yang ingin Anda lakukan?",
+      "btn_ok": "Mulai",
+      "btn_cancel": "Keluar",
       "opt": {
-        "iap_dex": "🎮 Play games free (IAP bypass)",
-        "ads_full_offline": "🚫 Remove ads",
-        "license_extreme": "🔑 Use paid apps free",
-        "multi_full": "⭐ Full patch (all)"
+        "iap_dex": "🎮 Main game gratis (bypass IAP)",
+        "ads_full_offline": "🚫 Hapus iklan",
+        "license_extreme": "🔑 Gunakan aplikasi berbayar gratis",
+        "multi_full": "⭐ Patch lengkap (semua)"
       }
     },
     "ads_patch": {
-      "title": "Remove Ads - {name}",
-      "choose_mode": "<b>Choose Ads Mode:</b>",
-      "opt_remove": "Remove ad activities from manifest",
-      "opt_offline": "Make module think offline",
-      "opt_links": "Remove ad URLs from smali",
-      "opt_full_offline": "Full offline (combined)",
-      "btn_apply": "Apply",
-      "btn_cancel": "Cancel"
+      "title": "Hapus Iklan - {name}",
+      "choose_mode": "<b>Pilih Mode Iklan:</b>",
+      "opt_remove": "Hapus aktivitas iklan dari manifes",
+      "opt_offline": "Buat modul mengira sedang offline",
+      "opt_links": "Hapus URL iklan dari smali",
+      "opt_full_offline": "Sepenuhnya offline (gabungan)",
+      "btn_apply": "Terapkan",
+      "btn_cancel": "Batal"
     },
     "license": {
       "title": "Hapus Lisensi - {name}",
@@ -469,8 +469,8 @@
         "dex": "Otomatis Dex — versi minimal",
         "extreme": "Ekstrem — pola bytecode",
         "reverse": "Reverse Otomatis — ServerManagedPolicy",
-        "amazon": "Amazon Market",
-        "samsung": "Samsung Apps"
+        "amazon": "Toko Amazon",
+        "samsung": "Aplikasi Samsung"
       }
     },
     "iap_mode": {
@@ -520,9 +520,9 @@
     "ads_links": "Hapus URL iklan",
     "ads_full_offline": "Offline penuh",
     "iap_header": "💳 Emulasi InApp & LVL",
-    "iap_dex": "Reassembly Dex",
-    "iap_proxy": "Proxy Server",
-    "iap_aidl": "AIDL Proxy",
+    "iap_dex": "Perakitan Ulang Dex",
+    "iap_proxy": "Server Proxy",
+    "iap_aidl": "Proxy AIDL",
     "misc": "⚙️ Lainnya",
     "change_perms": "Ubah Izin",
     "resign": "Tandatangani Ulang APK",
@@ -543,7 +543,31 @@
     "modded_playstore_msg": "Fitur ini membutuhkan APK Play Store modifikasi.\nSilakan unduh manual dari sumber terpercaya.",
     "root_title": "Root",
     "root_ok": "Perangkat sudah memiliki root",
-    "root_missing": "Tidak ada root / ADB hilang"
+    "root_missing": "Tidak ada root / ADB hilang",
+    "title": "🧰 Kotak Alat",
+    "patch_to_android": "🔧 Patch ke Android",
+    "sig_always_true": "Verifikasi Tanda Tangan selalu True",
+    "disable_apk_sig": "Nonaktifkan Verifikasi Tanda Tangan .apk",
+    "disable_zip_sig": "Nonaktifkan Verifikasi Tanda Tangan Zip",
+    "apply_selected": "▶ Terapkan Patch Terpilih",
+    "run_test": "✔ Jalankan Tes Patch",
+    "install_modded_playstore": "📦 Pasang Google Play Store Modifikasi",
+    "force_root_check": "🔓 Paksa pemeriksaan root",
+    "xposed_settings": "🧩 Pengaturan Xposed",
+    "xposed_iap": "Dukungan IAP & Emulasi LVL",
+    "xposed_enable": "Aktifkan Modul Xposed",
+    "batch_operations": "📚 Operasi Batch",
+    "backup_selected": "💾 Cadangkan APK Terpilih",
+    "remove_iap": "🗑 Hapus pembelian IAP tersimpan",
+    "tools": "🛠 Alat",
+    "install_supersu": "Pasang SuperSU",
+    "install_busybox": "Pasang/Perbarui BusyBox",
+    "clear_dalvik": "Bersihkan Dalvik Cache",
+    "move_to_system": "Pindahkan aplikasi ke /system/app/",
+    "clone_app": "📱 Kloning Aplikasi",
+    "disable_billing": "⚙️ Nonaktifkan Emulasi Google Billing",
+    "change_directory": "📂 Ubah Direktori",
+    "download_patches": "🌐 Unduh Patch Kustom"
   },
   "preview_dialog": {
     "title": "Pratinjau Perubahan",
@@ -556,7 +580,7 @@
     "title": "Kelola Izin - {name}",
     "found": "<span style='color:#8b949e;'>Ditemukan <b style='color:#58a6ff;'>{count}</b> izin di AndroidManifest.xml. <b>Centang</b> izin yang ingin <b style='color:#f85149;'>DIHAPUS</b>.</span>",
     "preset_dangerous": "🔴 Hanya Berbahaya",
-    "preset_safe": "🟢 Normal + Signature",
+    "preset_safe": "🟢 Normal + Tanda Tangan",
     "preset_all": "✔️ Pilih semua",
     "preset_none": "✖️ Batal pilih",
     "col_permission": "Izin",
@@ -615,9 +639,9 @@
         "full_offline": "Mode offline penuh"
       },
       "iap": {
-        "dex": "Reassembly Dex",
-        "proxy": "Proxy Server",
-        "aidl": "AIDL Proxy"
+        "dex": "Perakitan Ulang Dex",
+        "proxy": "Server Proxy",
+        "aidl": "Proxy AIDL"
       }
     },
     "extra": {
@@ -653,8 +677,8 @@
       "dex": "Mode otomatis (dex)",
       "reverse": "Terbalik",
       "extreme": "Ekstrem",
-      "amazon": "Amazon Market",
-      "samsung": "Samsung Apps"
+      "amazon": "Toko Amazon",
+      "samsung": "Aplikasi Samsung"
     },
     "ads": {
       "remove": "Hapus Activity",
@@ -663,16 +687,16 @@
       "full_offline": "Offline penuh"
     },
     "iap": {
-      "dex": "Reassembly Dex",
-      "proxy": "Proxy Server",
-      "aidl": "AIDL Proxy"
+      "dex": "Perakitan Ulang Dex",
+      "proxy": "Server Proxy",
+      "aidl": "Proxy AIDL"
     },
     "other": {
       "change_perms": "Ubah izin",
       "resign": "Tanda Tangan Ulang APK",
       "custom": "Patch Kustom",
-      "sig_disable": "Sig Disable",
-      "sig_integrity": "Sig Integrity"
+      "sig_disable": "Nonaktifkan Tanda Tangan",
+      "sig_integrity": "Integritas Tanda Tangan"
     }
   },
   "log_widget": {

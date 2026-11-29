@@ -24,109 +24,165 @@ class ToolboxMenu(QMenu):
     system_tool_requested = pyqtSignal(str)
 
     def __init__(self, parent=None):
-        super().__init__("🧰 Toolbox", parent)
+        super().__init__(t("toolbox_menu.title"), parent)
+        self._i18n_items: list[tuple[QAction | QMenu, str]] = [
+            (self, "toolbox_menu.title"),
+        ]
         self._build()
+
+    def _track(self, item: QAction | QMenu, key: str) -> None:
+        self._i18n_items.append((item, key))
+
+    def _action(
+        self,
+        menu: QMenu,
+        key: str,
+        slot=None,
+        *,
+        checkable: bool = False,
+    ) -> QAction:
+        if slot is None:
+            action = menu.addAction(t(key))
+        else:
+            action = menu.addAction(t(key), slot)
+        if checkable:
+            action.setCheckable(True)
+        self._track(action, key)
+        return action
+
+    def _submenu(self, parent: QMenu, key: str) -> QMenu:
+        sub = cast(QMenu, parent.addMenu(t(key)))
+        self._track(sub, key)
+        return sub
 
     def _build(self) -> None:
         # Patch to Android
-        android = cast(QMenu, self.addMenu("🔧 Patch to Android"))
-        self.act_sig_true = cast(
-            QAction,
-            android.addAction("Signature Verification always True"),
+        android = self._submenu(self, "toolbox_menu.patch_to_android")
+        self.act_sig_true = self._action(
+            android,
+            "toolbox_menu.sig_always_true",
+            checkable=True,
         )
-        self.act_sig_true.setCheckable(True)
-
-        self.act_disable_apk_sig = cast(
-            QAction,
-            android.addAction("Disable .apk Signature Verification"),
+        self.act_disable_apk_sig = self._action(
+            android,
+            "toolbox_menu.disable_apk_sig",
+            checkable=True,
         )
-        self.act_disable_apk_sig.setCheckable(True)
-
-        self.act_disable_zip_sig = cast(
-            QAction,
-            android.addAction("Disable Zip Signature Verification"),
+        self.act_disable_zip_sig = self._action(
+            android,
+            "toolbox_menu.disable_zip_sig",
+            checkable=True,
         )
-        self.act_disable_zip_sig.setCheckable(True)
 
         android.addSeparator()
-        android.addAction(
-            "▶ Apply Selected Patches", self._apply_system_patches
+        self._action(
+            android,
+            "toolbox_menu.apply_selected",
+            self._apply_system_patches,
         )
-        android.addAction(
-            "✔ Run Test For Patch", self._run_test
+        self._action(
+            android,
+            "toolbox_menu.run_test",
+            self._run_test,
         )
 
         self.addSeparator()
 
-        self.addAction(
-            "📦 Install Modded Google Play Store",
+        self._action(
+            self,
+            "toolbox_menu.install_modded_playstore",
             self._install_modded_playstore,
         )
-        self.addAction(
-            "🔓 Force set root check", self._force_root_check
+        self._action(
+            self,
+            "toolbox_menu.force_root_check",
+            self._force_root_check,
         )
 
         # Xposed
-        xposed = cast(QMenu, self.addMenu("🧩 Xposed Settings"))
-        xposed.addAction(
-            "Support IAP & LVL Emulation",
+        xposed = self._submenu(self, "toolbox_menu.xposed_settings")
+        self._action(
+            xposed,
+            "toolbox_menu.xposed_iap",
             lambda: self.system_tool_requested.emit("xposed_iap"),
         )
-        xposed.addAction(
-            "Enable Xposed Module",
+        self._action(
+            xposed,
+            "toolbox_menu.xposed_enable",
             lambda: self.system_tool_requested.emit("xposed_enable"),
         )
 
         self.addSeparator()
 
         # Batch
-        batch = cast(QMenu, self.addMenu("📚 Batch Operations"))
-        batch.addAction(
-            "💾 Backup selected APK",
+        batch = self._submenu(self, "toolbox_menu.batch_operations")
+        self._action(
+            batch,
+            "toolbox_menu.backup_selected",
             lambda: self.system_tool_requested.emit("backup"),
         )
-        batch.addAction(
-            "🗑 Remove saved IAP purchases",
+        self._action(
+            batch,
+            "toolbox_menu.remove_iap",
             self._open_iap_manager,
         )
 
         # Tools
-        tools = cast(QMenu, self.addMenu("🛠 Tools"))
-        tools.addAction(
-            "Install SuperSU",
+        tools = self._submenu(self, "toolbox_menu.tools")
+        self._action(
+            tools,
+            "toolbox_menu.install_supersu",
             lambda: self.system_tool_requested.emit("install_supersu"),
         )
-        tools.addAction(
-            "Install/Update BusyBox",
+        self._action(
+            tools,
+            "toolbox_menu.install_busybox",
             lambda: self.system_tool_requested.emit("install_busybox"),
         )
-        tools.addAction(
-            "Clear Dalvik Cache",
+        self._action(
+            tools,
+            "toolbox_menu.clear_dalvik",
             lambda: self.system_tool_requested.emit("clear_dalvik"),
         )
-        tools.addAction(
-            "Move App to /system/app/",
+        self._action(
+            tools,
+            "toolbox_menu.move_to_system",
             lambda: self.system_tool_requested.emit("move_system"),
         )
 
         self.addSeparator()
 
-        self.addAction("📱 Clone App", self._clone_app)
+        self._action(
+            self,
+            "toolbox_menu.clone_app",
+            self._clone_app,
+        )
 
         self.addSeparator()
 
-        self.addAction(
-            "⚙️ Disable Google Billing Emulation",
+        self._action(
+            self,
+            "toolbox_menu.disable_billing",
             lambda: self.system_tool_requested.emit("disable_billing"),
         )
-        self.addAction(
-            "📂 Change Directory",
+        self._action(
+            self,
+            "toolbox_menu.change_directory",
             lambda: self.system_tool_requested.emit("change_dir"),
         )
-        self.addAction(
-            "🌐 Download Custom Patches",
+        self._action(
+            self,
+            "toolbox_menu.download_patches",
             self._download_patch,
         )
+
+    def retranslate(self) -> None:
+        for item, key in self._i18n_items:
+            text = t(key)
+            if isinstance(item, QMenu):
+                item.setTitle(text)
+            else:
+                item.setText(text)
 
     # ============================================================
     # Handlers

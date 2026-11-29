@@ -344,17 +344,17 @@
     "protected": "Защищено"
   },
   "detail": {
-    "back": "←  Back",
-    "rebuild_btn": "🔨 Create Modified APK (Rebuild)",
-    "menu_btn": "📋 Menu of Patches",
-    "features_title": "🔍 Detected Features",
-    "quick_actions": "🛠 Quick Actions",
-    "action_remove_license": "🔑 Remove License Verification",
-    "action_remove_ads": "🚫 Remove Google Ads",
-    "action_iap": "💳 Emulate IAP (Rebuild)",
-    "action_custom": "📄 Custom Patch",
-    "action_perms": "⚙️ Change Permissions",
-    "action_resign": "✍️ Re-sign APK",
+    "back": "←  Назад",
+    "rebuild_btn": "🔨 Создать изменённый APK (пересборка)",
+    "menu_btn": "📋 Меню патчей",
+    "features_title": "🔍 Обнаруженные функции",
+    "quick_actions": "🛠 Быстрые действия",
+    "action_remove_license": "🔑 Удалить проверку лицензии",
+    "action_remove_ads": "🚫 Удалить рекламу Google",
+    "action_iap": "💳 Эмуляция IAP (пересборка)",
+    "action_custom": "📄 Пользовательский патч",
+    "action_perms": "⚙️ Изменить разрешения",
+    "action_resign": "✍️ Переподписать APK",
     "color": {
       "green": "🟢 Лицензия",
       "yellow": "🟡 Пользовательский патч",
@@ -376,36 +376,36 @@
     "label_sha256": "SHA256:"
   },
   "switches": {
-    "billing": "💰 Billing",
-    "proxy": "🌐 Proxy",
-    "autorepeat": "🔄 Auto-Repeat",
-    "save": "💾 Save",
-    "reset": "♻️ Reset",
-    "billing_tip": "Enable/disable Google Billing emulation",
-    "proxy_tip": "Enable/disable local IAP proxy",
-    "autorepeat_tip": "Auto-repeat saved IAP transactions",
-    "save_tip": "Save IAP transactions for later replay",
-    "on": "ON",
-    "off": "OFF",
+    "billing": "💰 Оплата",
+    "proxy": "🌐 Прокси",
+    "autorepeat": "🔄 Автоповтор",
+    "save": "💾 Сохранить",
+    "reset": "♻️ Сброс",
+    "billing_tip": "Включить/отключить эмуляцию Google Billing",
+    "proxy_tip": "Включить/отключить локальный IAP-прокси",
+    "autorepeat_tip": "Автоповтор сохранённых транзакций IAP",
+    "save_tip": "Сохранять транзакции IAP для последующего воспроизведения",
+    "on": "ВКЛ",
+    "off": "ВЫКЛ",
     "reset_tip": "Сбросить все переключатели по умолчанию"
   },
   "dialog": {
     "common": {
       "ok": "OK",
-      "cancel": "Cancel",
-      "close": "Close",
-      "error": "Error",
-      "warning_title": "⚠️ Safety Warning",
-      "continue": "Continue",
-      "stop": "Stop"
+      "cancel": "Отмена",
+      "close": "Закрыть",
+      "error": "Ошибка",
+      "warning_title": "⚠️ Предупреждение безопасности",
+      "continue": "Продолжить",
+      "stop": "Стоп"
     },
     "resign": {
-      "title": "Re-sign APK",
-      "header": "Select signing key and configuration",
-      "key_group": "Key Type",
-      "pkg_group": "Forced Package ID",
-      "pkg_label": "ID (127 = auto):",
-      "btn_ok": "Re-sign",
+      "title": "Переподписать APK",
+      "header": "Выберите ключ подписи и конфигурацию",
+      "key_group": "Тип ключа",
+      "pkg_group": "Принудительный ID пакета",
+      "pkg_label": "ID (127 = авто):",
+      "btn_ok": "Переподписать",
       "key": {
         "testkey": "testkey",
         "platform": "platform",
@@ -413,52 +413,52 @@
         "shared": "shared"
       },
       "desc": {
-        "testkey": "Default test key — works for most apps",
-        "platform": "Platform key — Android system apps",
-        "media": "Media key — system media apps",
-        "shared": "Shared key — shared libraries"
+        "testkey": "Тестовый ключ по умолчанию — подходит для большинства приложений",
+        "platform": "Платформенный ключ — системные приложения Android",
+        "media": "Медиа-ключ — системные медиаприложения",
+        "shared": "Общий ключ — общие библиотеки"
       }
     },
     "clone": {
-      "title": "Clone App",
-      "header": "Clone: {name}",
-      "orig_pkg": "Original Package:",
-      "new_pkg": "New Package:",
-      "new_name": "New Name:",
-      "hint": "💡 Cloned app runs alongside original. Needs different signature (use testkey to auto-sign).",
-      "btn_ok": "Clone",
+      "title": "Клонировать приложение",
+      "header": "Клонирование: {name}",
+      "orig_pkg": "Исходный пакет:",
+      "new_pkg": "Новый пакет:",
+      "new_name": "Новое имя:",
+      "hint": "💡 Клонированное приложение работает рядом с оригиналом. Нужна другая подпись (используйте testkey для авто-подписи).",
+      "btn_ok": "Клонировать",
       "suffix_pkg": ".clone",
-      "suffix_name": " (Clone)",
-      "warn_empty_pkg": "Invalid package",
-      "warn_regex_pkg": "Package must start with letter and contain only letters, numbers, dots.",
-      "warn_same_pkg": "New package must differ from original."
+      "suffix_name": " (копия)",
+      "warn_empty_pkg": "Неверный пакет",
+      "warn_regex_pkg": "Пакет должен начинаться с буквы и содержать только буквы, цифры и точки.",
+      "warn_same_pkg": "Новый пакет должен отличаться от исходного."
     },
     "patch_config": {
-      "title": "Configure {name}",
+      "title": "Настройка {name}",
       "btn_ok": "OK",
-      "btn_cancel": "Cancel"
+      "btn_cancel": "Отмена"
     },
     "wizard": {
-      "title": "LP-PC Suite Wizard",
-      "header": "What do you want to do?",
-      "btn_ok": "Start",
-      "btn_cancel": "Exit",
+      "title": "Мастер LP-PC Suite",
+      "header": "Что вы хотите сделать?",
+      "btn_ok": "Начать",
+      "btn_cancel": "Выход",
       "opt": {
-        "iap_dex": "🎮 Play games free (IAP bypass)",
-        "ads_full_offline": "🚫 Remove ads",
-        "license_extreme": "🔑 Use paid apps free",
-        "multi_full": "⭐ Full patch (all)"
+        "iap_dex": "🎮 Играть в игры бесплатно (обход IAP)",
+        "ads_full_offline": "🚫 Удалить рекламу",
+        "license_extreme": "🔑 Бесплатно использовать платные приложения",
+        "multi_full": "⭐ Полный патч (всё)"
       }
     },
     "ads_patch": {
-      "title": "Remove Ads - {name}",
-      "choose_mode": "<b>Choose Ads Mode:</b>",
-      "opt_remove": "Remove ad activities from manifest",
-      "opt_offline": "Make module think offline",
-      "opt_links": "Remove ad URLs from smali",
-      "opt_full_offline": "Full offline (combined)",
-      "btn_apply": "Apply",
-      "btn_cancel": "Cancel"
+      "title": "Удалить рекламу - {name}",
+      "choose_mode": "<b>Выберите режим рекламы:</b>",
+      "opt_remove": "Удалить рекламные активности из манифеста",
+      "opt_offline": "Заставить модуль считать себя офлайн",
+      "opt_links": "Удалить URL рекламы из smali",
+      "opt_full_offline": "Полностью офлайн (комбинированный)",
+      "btn_apply": "Применить",
+      "btn_cancel": "Отмена"
     },
     "license": {
       "title": "Удалить лицензию - {name}",
@@ -468,9 +468,9 @@
         "auto": "Авто — патч allow/dontAllow",
         "dex": "Auto Dex — минимальная версия",
         "extreme": "Extreme — байткод-паттерн",
-        "reverse": "Reverse Auto — ServerManagedPolicy",
-        "amazon": "Amazon Market",
-        "samsung": "Samsung Apps"
+        "reverse": "Обратный авто — ServerManagedPolicy",
+        "amazon": "Магазин Amazon",
+        "samsung": "Приложения Samsung"
       }
     },
     "iap_mode": {
@@ -520,9 +520,9 @@
     "ads_links": "Удалить рекламные URL",
     "ads_full_offline": "Полный оффлайн",
     "iap_header": "💳 Эмуляция InApp и LVL",
-    "iap_dex": "Reassembly Dex",
-    "iap_proxy": "Proxy Server",
-    "iap_aidl": "AIDL Proxy",
+    "iap_dex": "Пересборка Dex",
+    "iap_proxy": "Прокси-сервер",
+    "iap_aidl": "AIDL-прокси",
     "misc": "⚙️ Другое",
     "change_perms": "Изменить разрешения",
     "resign": "Переподписать APK",
@@ -539,11 +539,35 @@
   },
   "toolbox_menu": {
     "no_patch_selected": "Патч не выбран",
-    "modded_playstore_title": "Modded Play Store",
+    "modded_playstore_title": "Модифицированный Play Store",
     "modded_playstore_msg": "Для этой функции нужен modded Play Store APK.\nЗагрузите вручную из надёжного источника.",
     "root_title": "Root",
     "root_ok": "Устройство уже имеет root",
-    "root_missing": "Нет root / отсутствует ADB"
+    "root_missing": "Нет root / отсутствует ADB",
+    "title": "🧰 Инструменты",
+    "patch_to_android": "🔧 Патч Android",
+    "sig_always_true": "Проверка подписи всегда True",
+    "disable_apk_sig": "Отключить проверку подписи .apk",
+    "disable_zip_sig": "Отключить проверку подписи Zip",
+    "apply_selected": "▶ Применить выбранные патчи",
+    "run_test": "✔ Запустить тест патча",
+    "install_modded_playstore": "📦 Установить модифицированный Google Play",
+    "force_root_check": "🔓 Принудительная проверка root",
+    "xposed_settings": "🧩 Настройки Xposed",
+    "xposed_iap": "Поддержка IAP и эмуляции LVL",
+    "xposed_enable": "Включить модуль Xposed",
+    "batch_operations": "📚 Пакетные операции",
+    "backup_selected": "💾 Резервная копия выбранного APK",
+    "remove_iap": "🗑 Удалить сохранённые покупки IAP",
+    "tools": "🛠 Инструменты",
+    "install_supersu": "Установить SuperSU",
+    "install_busybox": "Установить/обновить BusyBox",
+    "clear_dalvik": "Очистить Dalvik Cache",
+    "move_to_system": "Переместить приложение в /system/app/",
+    "clone_app": "📱 Клонировать приложение",
+    "disable_billing": "⚙️ Отключить эмуляцию Google Billing",
+    "change_directory": "📂 Сменить каталог",
+    "download_patches": "🌐 Скачать пользовательские патчи"
   },
   "preview_dialog": {
     "title": "Предпросмотр изменений",
@@ -615,9 +639,9 @@
         "full_offline": "Полный оффлайн-режим"
       },
       "iap": {
-        "dex": "Reassembly Dex",
-        "proxy": "Proxy Server",
-        "aidl": "AIDL Proxy"
+        "dex": "Пересборка Dex",
+        "proxy": "Прокси-сервер",
+        "aidl": "AIDL-прокси"
       }
     },
     "extra": {
@@ -653,8 +677,8 @@
       "dex": "Авто-режим (dex)",
       "reverse": "Обратный",
       "extreme": "Экстремальный",
-      "amazon": "Amazon Market",
-      "samsung": "Samsung Apps"
+      "amazon": "Магазин Amazon",
+      "samsung": "Приложения Samsung"
     },
     "ads": {
       "remove": "Удалить Activity",
@@ -663,16 +687,16 @@
       "full_offline": "Полный оффлайн"
     },
     "iap": {
-      "dex": "Reassembly Dex",
-      "proxy": "Proxy Server",
-      "aidl": "AIDL Proxy"
+      "dex": "Пересборка Dex",
+      "proxy": "Прокси-сервер",
+      "aidl": "AIDL-прокси"
     },
     "other": {
       "change_perms": "Изменить разрешения",
       "resign": "Переподписать APK",
       "custom": "Пользовательский патч",
-      "sig_disable": "Sig Disable",
-      "sig_integrity": "Sig Integrity"
+      "sig_disable": "Отключение подписи",
+      "sig_integrity": "Целостность подписи"
     }
   },
   "log_widget": {

@@ -308,7 +308,7 @@
     "picker_found": "Encontradas {count} permissão(ões)",
     "picker_cancelled": "Nenhuma permissão selecionada",
     "picker_selected": "{count} permissão(ões) serão removidas:",
-    "workspace_title": "Workspace",
+    "workspace_title": "Área de trabalho",
     "workspace_missing": "A pasta do workspace ainda não existe:\n{path}",
     "load_apps_failed": "Não foi possível carregar apps: {error}",
     "no_adb_demo": "Nenhum app encontrado via ADB — usando dados de demonstração.",
@@ -344,17 +344,17 @@
     "protected": "Protegido"
   },
   "detail": {
-    "back": "←  Back",
-    "rebuild_btn": "🔨 Create Modified APK (Rebuild)",
-    "menu_btn": "📋 Menu of Patches",
-    "features_title": "🔍 Detected Features",
-    "quick_actions": "🛠 Quick Actions",
-    "action_remove_license": "🔑 Remove License Verification",
-    "action_remove_ads": "🚫 Remove Google Ads",
-    "action_iap": "💳 Emulate IAP (Rebuild)",
-    "action_custom": "📄 Custom Patch",
-    "action_perms": "⚙️ Change Permissions",
-    "action_resign": "✍️ Re-sign APK",
+    "back": "←  Voltar",
+    "rebuild_btn": "🔨 Criar APK modificado (reconstruir)",
+    "menu_btn": "📋 Menu de patches",
+    "features_title": "🔍 Recursos detectados",
+    "quick_actions": "🛠 Ações rápidas",
+    "action_remove_license": "🔑 Remover verificação de licença",
+    "action_remove_ads": "🚫 Remover anúncios do Google",
+    "action_iap": "💳 Emular IAP (reconstruir)",
+    "action_custom": "📄 Patch personalizado",
+    "action_perms": "⚙️ Alterar permissões",
+    "action_resign": "✍️ Reassinar APK",
     "color": {
       "green": "🟢 Licença",
       "yellow": "🟡 Patch personalizado",
@@ -376,36 +376,36 @@
     "label_sha256": "SHA256:"
   },
   "switches": {
-    "billing": "💰 Billing",
+    "billing": "💰 Faturamento",
     "proxy": "🌐 Proxy",
-    "autorepeat": "🔄 Auto-Repeat",
-    "save": "💾 Save",
-    "reset": "♻️ Reset",
-    "billing_tip": "Enable/disable Google Billing emulation",
-    "proxy_tip": "Enable/disable local IAP proxy",
-    "autorepeat_tip": "Auto-repeat saved IAP transactions",
-    "save_tip": "Save IAP transactions for later replay",
-    "on": "ON",
-    "off": "OFF",
+    "autorepeat": "🔄 Repetição automática",
+    "save": "💾 Salvar",
+    "reset": "♻️ Redefinir",
+    "billing_tip": "Ativar/desativar emulação do Google Billing",
+    "proxy_tip": "Ativar/desativar proxy IAP local",
+    "autorepeat_tip": "Repetir automaticamente transações IAP salvas",
+    "save_tip": "Salvar transações IAP para reproduzir depois",
+    "on": "SIM",
+    "off": "NÃO",
     "reset_tip": "Redefinir todos os switches para o padrão"
   },
   "dialog": {
     "common": {
       "ok": "OK",
-      "cancel": "Cancel",
-      "close": "Close",
-      "error": "Error",
-      "warning_title": "⚠️ Safety Warning",
-      "continue": "Continue",
-      "stop": "Stop"
+      "cancel": "Cancelar",
+      "close": "Fechar",
+      "error": "Erro",
+      "warning_title": "⚠️ Aviso de segurança",
+      "continue": "Continuar",
+      "stop": "Parar"
     },
     "resign": {
-      "title": "Re-sign APK",
-      "header": "Select signing key and configuration",
-      "key_group": "Key Type",
-      "pkg_group": "Forced Package ID",
-      "pkg_label": "ID (127 = auto):",
-      "btn_ok": "Re-sign",
+      "title": "Reassinar APK",
+      "header": "Selecione a chave de assinatura e a configuração",
+      "key_group": "Tipo de chave",
+      "pkg_group": "ID de pacote forçado",
+      "pkg_label": "ID (127 = automático):",
+      "btn_ok": "Reassinar",
       "key": {
         "testkey": "testkey",
         "platform": "platform",
@@ -413,64 +413,64 @@
         "shared": "shared"
       },
       "desc": {
-        "testkey": "Default test key — works for most apps",
-        "platform": "Platform key — Android system apps",
-        "media": "Media key — system media apps",
-        "shared": "Shared key — shared libraries"
+        "testkey": "Chave de teste padrão — funciona na maioria dos apps",
+        "platform": "Chave de plataforma — apps do sistema Android",
+        "media": "Chave de mídia — apps de mídia do sistema",
+        "shared": "Chave compartilhada — bibliotecas compartilhadas"
       }
     },
     "clone": {
-      "title": "Clone App",
-      "header": "Clone: {name}",
-      "orig_pkg": "Original Package:",
-      "new_pkg": "New Package:",
-      "new_name": "New Name:",
-      "hint": "💡 Cloned app runs alongside original. Needs different signature (use testkey to auto-sign).",
-      "btn_ok": "Clone",
+      "title": "Clonar aplicativo",
+      "header": "Clonar: {name}",
+      "orig_pkg": "Pacote original:",
+      "new_pkg": "Novo pacote:",
+      "new_name": "Novo nome:",
+      "hint": "💡 O app clonado roda junto ao original. Precisa de uma assinatura diferente (use testkey para assinar automaticamente).",
+      "btn_ok": "Clonar",
       "suffix_pkg": ".clone",
       "suffix_name": " (Clone)",
-      "warn_empty_pkg": "Invalid package",
-      "warn_regex_pkg": "Package must start with letter and contain only letters, numbers, dots.",
-      "warn_same_pkg": "New package must differ from original."
+      "warn_empty_pkg": "Pacote inválido",
+      "warn_regex_pkg": "O pacote deve começar com letra e conter apenas letras, números e pontos.",
+      "warn_same_pkg": "O novo pacote deve ser diferente do original."
     },
     "patch_config": {
-      "title": "Configure {name}",
+      "title": "Configurar {name}",
       "btn_ok": "OK",
-      "btn_cancel": "Cancel"
+      "btn_cancel": "Cancelar"
     },
     "wizard": {
-      "title": "LP-PC Suite Wizard",
-      "header": "What do you want to do?",
-      "btn_ok": "Start",
-      "btn_cancel": "Exit",
+      "title": "Assistente do LP-PC Suite",
+      "header": "O que você quer fazer?",
+      "btn_ok": "Iniciar",
+      "btn_cancel": "Sair",
       "opt": {
-        "iap_dex": "🎮 Play games free (IAP bypass)",
-        "ads_full_offline": "🚫 Remove ads",
-        "license_extreme": "🔑 Use paid apps free",
-        "multi_full": "⭐ Full patch (all)"
+        "iap_dex": "🎮 Jogar grátis (bypass de IAP)",
+        "ads_full_offline": "🚫 Remover anúncios",
+        "license_extreme": "🔑 Usar apps pagos grátis",
+        "multi_full": "⭐ Patch completo (tudo)"
       }
     },
     "ads_patch": {
-      "title": "Remove Ads - {name}",
-      "choose_mode": "<b>Choose Ads Mode:</b>",
-      "opt_remove": "Remove ad activities from manifest",
-      "opt_offline": "Make module think offline",
-      "opt_links": "Remove ad URLs from smali",
-      "opt_full_offline": "Full offline (combined)",
-      "btn_apply": "Apply",
-      "btn_cancel": "Cancel"
+      "title": "Remover anúncios - {name}",
+      "choose_mode": "<b>Escolher modo de anúncios:</b>",
+      "opt_remove": "Remover atividades de anúncios do manifesto",
+      "opt_offline": "Fazer o módulo pensar que está offline",
+      "opt_links": "Remover URLs de anúncios do smali",
+      "opt_full_offline": "Totalmente offline (combinado)",
+      "btn_apply": "Aplicar",
+      "btn_cancel": "Cancelar"
     },
     "license": {
       "title": "Remover licença - {name}",
       "header": "<b>Escolha o modo de licença:</b>",
       "btn_apply": "Aplicar",
       "opt": {
-        "auto": "Auto — patch allow/dontAllow",
+        "auto": "Automático — patch allow/dontAllow",
         "dex": "Auto Dex — versão mínima",
         "extreme": "Extreme — padrão de bytecode",
-        "reverse": "Reverse Auto — ServerManagedPolicy",
-        "amazon": "Amazon Market",
-        "samsung": "Samsung Apps"
+        "reverse": "Inverso automático — ServerManagedPolicy",
+        "amazon": "Loja Amazon",
+        "samsung": "Aplicativos Samsung"
       }
     },
     "iap_mode": {
@@ -520,9 +520,9 @@
     "ads_links": "Remover URLs de anúncio",
     "ads_full_offline": "Offline total",
     "iap_header": "💳 Emular InApp e LVL",
-    "iap_dex": "Reassembly Dex",
-    "iap_proxy": "Proxy Server",
-    "iap_aidl": "AIDL Proxy",
+    "iap_dex": "Remontagem Dex",
+    "iap_proxy": "Servidor proxy",
+    "iap_aidl": "Proxy AIDL",
     "misc": "⚙️ Outros",
     "change_perms": "Alterar permissões",
     "resign": "Assinar APK novamente",
@@ -543,7 +543,31 @@
     "modded_playstore_msg": "Este recurso requer um APK modded Play Store.\nBaixe manualmente de uma fonte confiável.",
     "root_title": "Root",
     "root_ok": "O dispositivo já tem root",
-    "root_missing": "Sem root / ADB ausente"
+    "root_missing": "Sem root / ADB ausente",
+    "title": "🧰 Caixa de ferramentas",
+    "patch_to_android": "🔧 Aplicar patch no Android",
+    "sig_always_true": "Verificação de assinatura sempre True",
+    "disable_apk_sig": "Desativar verificação de assinatura .apk",
+    "disable_zip_sig": "Desativar verificação de assinatura Zip",
+    "apply_selected": "▶ Aplicar patches selecionados",
+    "run_test": "✔ Executar teste de patch",
+    "install_modded_playstore": "📦 Instalar Google Play Store modificado",
+    "force_root_check": "🔓 Forçar verificação de root",
+    "xposed_settings": "🧩 Configurações do Xposed",
+    "xposed_iap": "Suporte a IAP e emulação LVL",
+    "xposed_enable": "Ativar módulo Xposed",
+    "batch_operations": "📚 Operações em lote",
+    "backup_selected": "💾 Fazer backup do APK selecionado",
+    "remove_iap": "🗑 Remover compras IAP salvas",
+    "tools": "🛠 Ferramentas",
+    "install_supersu": "Instalar SuperSU",
+    "install_busybox": "Instalar/Atualizar BusyBox",
+    "clear_dalvik": "Limpar Dalvik Cache",
+    "move_to_system": "Mover app para /system/app/",
+    "clone_app": "📱 Clonar aplicativo",
+    "disable_billing": "⚙️ Desativar emulação do Google Billing",
+    "change_directory": "📂 Alterar diretório",
+    "download_patches": "🌐 Baixar patches personalizados"
   },
   "preview_dialog": {
     "title": "Pré-visualizar alterações",
@@ -556,7 +580,7 @@
     "title": "Gerenciar permissões - {name}",
     "found": "<span style='color:#8b949e;'>Encontradas <b style='color:#58a6ff;'>{count}</b> permissões no AndroidManifest.xml. <b>Marque</b> as permissões que deseja <b style='color:#f85149;'>REMOVER</b>.</span>",
     "preset_dangerous": "🔴 Apenas perigosas",
-    "preset_safe": "🟢 Normal + Signature",
+    "preset_safe": "🟢 Normal + Assinatura",
     "preset_all": "✔️ Selecionar tudo",
     "preset_none": "✖️ Desmarcar tudo",
     "col_permission": "Permissão",
@@ -615,9 +639,9 @@
         "full_offline": "Modo totalmente offline"
       },
       "iap": {
-        "dex": "Reassembly Dex",
-        "proxy": "Proxy Server",
-        "aidl": "AIDL Proxy"
+        "dex": "Remontagem Dex",
+        "proxy": "Servidor proxy",
+        "aidl": "Proxy AIDL"
       }
     },
     "extra": {
@@ -653,8 +677,8 @@
       "dex": "Modo automático (dex)",
       "reverse": "Reverso",
       "extreme": "Extremo",
-      "amazon": "Amazon Market",
-      "samsung": "Samsung Apps"
+      "amazon": "Loja Amazon",
+      "samsung": "Aplicativos Samsung"
     },
     "ads": {
       "remove": "Remover Activity",
@@ -663,16 +687,16 @@
       "full_offline": "Offline total"
     },
     "iap": {
-      "dex": "Reassembly Dex",
-      "proxy": "Proxy Server",
-      "aidl": "AIDL Proxy"
+      "dex": "Remontagem Dex",
+      "proxy": "Servidor proxy",
+      "aidl": "Proxy AIDL"
     },
     "other": {
       "change_perms": "Alterar permissões",
       "resign": "Re-assinar APK",
       "custom": "Patch personalizado",
-      "sig_disable": "Sig Disable",
-      "sig_integrity": "Sig Integrity"
+      "sig_disable": "Desativar assinatura",
+      "sig_integrity": "Integridade da assinatura"
     }
   },
   "log_widget": {

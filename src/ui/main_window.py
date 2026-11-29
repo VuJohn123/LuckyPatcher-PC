@@ -537,6 +537,7 @@ class MainWindow(QMainWindow):
         self.btn_collapse_log.setToolTip(t("log_panel.expand_tooltip"))
         self.mode_combo.setToolTip(t("ui_mode.tooltip"))
         self._populate_mode_combo()
+        self.toolbox.retranslate()
         self.status_bar.showMessage(t("status.ready"))
         # Rebuild app list to refresh localized text
         self.controller.load_device_apps()
