@@ -18,7 +18,9 @@
     "safety_choice_log": "[Safety] El usuario eligió {user_choice}",
     "tools_title": "<b style='font-size:16px;'>🧰 Herramientas y parches del sistema</b>",
     "patch_file_filter": "Archivos de parche (*.txt *.lpzip);;Todos (*.*)",
-    "lpzip_selected_log": "Archivo de parche seleccionado: {path}"
+    "lpzip_selected_log": "Archivo de parche seleccionado: {path}",
+    "lpzip_saved_log": "Parche guardado: {path}",
+    "lpzip_saved_status": "Parche guardado"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -499,6 +501,25 @@
       "delete": "🗑 Eliminar",
       "repeat": "▶ Repetir",
       "repeated": "Repetido"
+    },
+    "lpzip": {
+      "title": "Generador de parches",
+      "header": "Crear un parche .txt / .lpzip",
+      "name": "Nombre del parche:",
+      "description": "Descripción:",
+      "desc_ph": "Qué hace este parche (opcional)",
+      "mask_hint": "Máscaras en Buscar: ** * ? <reg> <label> <any>. Cada fila es una búsqueda→reemplazo; las filas con el mismo archivo se agrupan.",
+      "col_target": "Archivo objetivo",
+      "col_search": "Buscar",
+      "col_replace": "Reemplazar",
+      "add_row": "➕ Añadir fila",
+      "del_row": "➖ Eliminar fila",
+      "format": "Formato:",
+      "btn_save": "Guardar parche",
+      "file_filter": "Archivos de parche (*.lpzip *.txt);;Todos (*.*)",
+      "warn_no_name": "Introduce un nombre de parche.",
+      "warn_no_ops": "Añade al menos una fila con archivo objetivo y texto de búsqueda.",
+      "warn_write_failed": "Error al escribir el parche: {path}"
     }
   },
   "exception_hook": {
@@ -584,7 +605,8 @@
     "import_lpzip": "📥 Importar parche personalizado (.lpzip)",
     "bootlist_manager": "🔁 Gestor de BootList",
     "bootlist_empty": "BootList está vacío.",
-    "bootlist_count": "Entradas de BootList: {count}"
+    "bootlist_count": "Entradas de BootList: {count}",
+    "lpzip_builder": "🛠️ Generador de parches"
   },
   "preview_dialog": {
     "title": "Vista previa de cambios",

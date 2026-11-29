@@ -18,7 +18,9 @@
     "safety_choice_log": "[Safety] Kullanıcı seçti: {user_choice}",
     "tools_title": "<b style='font-size:16px;'>🧰 Araçlar & Sistem Yamaları</b>",
     "patch_file_filter": "Yama dosyaları (*.txt *.lpzip);;Tüm dosyalar (*.*)",
-    "lpzip_selected_log": "Seçilen yama dosyası: {path}"
+    "lpzip_selected_log": "Seçilen yama dosyası: {path}",
+    "lpzip_saved_log": "Özel yama kaydedildi: {path}",
+    "lpzip_saved_status": "Özel yama kaydedildi"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -499,6 +501,25 @@
       "delete": "🗑 Sil",
       "repeat": "▶ Tekrarla",
       "repeated": "Tekrarlandı"
+    },
+    "lpzip": {
+      "title": "Özel Yama Oluşturucu",
+      "header": "Özel .txt / .lpzip yaması oluştur",
+      "name": "Yama adı:",
+      "description": "Açıklama:",
+      "desc_ph": "Bu yamanın ne yaptığı (isteğe bağlı)",
+      "mask_hint": "Aramada maskeler: ** * ? <reg> <label> <any>. Her satır bir ara→değiştir; aynı hedef dosyalı satırlar gruplanır.",
+      "col_target": "Hedef dosya",
+      "col_search": "Ara",
+      "col_replace": "Değiştir",
+      "add_row": "➕ Satır ekle",
+      "del_row": "➖ Satırı sil",
+      "format": "Biçim:",
+      "btn_save": "Yamayı kaydet",
+      "file_filter": "Yama dosyaları (*.lpzip *.txt);;Tüm dosyalar (*.*)",
+      "warn_no_name": "Lütfen bir yama adı girin.",
+      "warn_no_ops": "En az bir satır ekleyin (hedef dosya ve arama metni).",
+      "warn_write_failed": "Yama yazılamadı: {path}"
     }
   },
   "exception_hook": {
@@ -584,7 +605,8 @@
     "import_lpzip": "📥 Özel Yamayı İçe Aktar (.lpzip)",
     "bootlist_manager": "🔁 BootList Yöneticisi",
     "bootlist_empty": "BootList boş.",
-    "bootlist_count": "BootList girdileri: {count}"
+    "bootlist_count": "BootList girdileri: {count}",
+    "lpzip_builder": "🛠️ Özel Yama Oluşturucu"
   },
   "preview_dialog": {
     "title": "Değişiklikleri Önizle",

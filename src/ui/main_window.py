@@ -642,6 +642,9 @@ class MainWindow(QMainWindow):
         if tool_name == "bootlist":
             self._on_bootlist_manager()
             return
+        if tool_name == "lpzip_builder":
+            self._on_lpzip_builder()
+            return
 
         # Real ADB-backed execution with honest degradation (replaces the old
         # log-only stub). Never fakes success.
@@ -697,6 +700,20 @@ class MainWindow(QMainWindow):
             + "\n"
             + "\n".join(lines),
         )
+
+    def _on_lpzip_builder(self) -> None:
+        from ui.lpzip_builder_dialog import LpzipBuilderDialog
+
+        dlg = LpzipBuilderDialog(self)
+        if dlg.exec():
+            path = getattr(dlg, "saved_path", "")
+            if path:
+                self._on_log(
+                    t("main_window.lpzip_saved_log", path=path)
+                )
+                self.status_bar.showMessage(
+                    t("main_window.lpzip_saved_status")
+                )
 
     def _on_system_patch(
         self, action: str, features: dict

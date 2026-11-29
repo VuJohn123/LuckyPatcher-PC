@@ -18,7 +18,9 @@
     "safety_choice_log": "[Safety] Pengguna memilih {user_choice}",
     "tools_title": "<b style='font-size:16px;'>🧰 Alat & Patch Sistem</b>",
     "patch_file_filter": "File patch (*.txt *.lpzip);;Semua file (*.*)",
-    "lpzip_selected_log": "File patch dipilih: {path}"
+    "lpzip_selected_log": "File patch dipilih: {path}",
+    "lpzip_saved_log": "Patch kustom disimpan: {path}",
+    "lpzip_saved_status": "Patch kustom disimpan"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -499,6 +501,25 @@
       "delete": "🗑 Hapus",
       "repeat": "▶ Ulangi",
       "repeated": "Diulangi"
+    },
+    "lpzip": {
+      "title": "Pembuat Patch Kustom",
+      "header": "Buat patch .txt / .lpzip kustom",
+      "name": "Nama patch:",
+      "description": "Deskripsi:",
+      "desc_ph": "Apa yang dilakukan patch ini (opsional)",
+      "mask_hint": "Mask di Cari: ** * ? <reg> <label> <any>. Setiap baris adalah cari→ganti; baris dengan file target sama digabung.",
+      "col_target": "File target",
+      "col_search": "Cari",
+      "col_replace": "Ganti",
+      "add_row": "➕ Tambah baris",
+      "del_row": "➖ Hapus baris",
+      "format": "Format:",
+      "btn_save": "Simpan patch",
+      "file_filter": "File patch (*.lpzip *.txt);;Semua file (*.*)",
+      "warn_no_name": "Masukkan nama patch.",
+      "warn_no_ops": "Tambahkan setidaknya satu baris dengan file target dan teks cari.",
+      "warn_write_failed": "Gagal menulis patch: {path}"
     }
   },
   "exception_hook": {
@@ -584,7 +605,8 @@
     "import_lpzip": "📥 Impor Patch Kustom (.lpzip)",
     "bootlist_manager": "🔁 Pengelola BootList",
     "bootlist_empty": "BootList kosong.",
-    "bootlist_count": "Entri BootList: {count}"
+    "bootlist_count": "Entri BootList: {count}",
+    "lpzip_builder": "🛠️ Pembuat Patch Kustom"
   },
   "preview_dialog": {
     "title": "Pratinjau Perubahan",

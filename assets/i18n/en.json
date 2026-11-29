@@ -18,7 +18,9 @@
     "safety_choice_log": "[Safety] User chose {user_choice}",
     "tools_title": "<b style='font-size:16px;'>🧰 Tools & System Patches</b>",
     "patch_file_filter": "Patch files (*.txt *.lpzip);;All files (*.*)",
-    "lpzip_selected_log": "Selected patch file: {path}"
+    "lpzip_selected_log": "Selected patch file: {path}",
+    "lpzip_saved_log": "Custom patch saved: {path}",
+    "lpzip_saved_status": "Custom patch saved"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -389,6 +391,25 @@
       "delete": "🗑 Delete",
       "repeat": "▶ Repeat",
       "repeated": "Repeated"
+    },
+    "lpzip": {
+      "title": "Custom Patch Builder",
+      "header": "Author a custom .txt / .lpzip patch",
+      "name": "Patch name:",
+      "description": "Description:",
+      "desc_ph": "What this patch does (optional)",
+      "mask_hint": "Masks in Search: ** * ? <reg> <label> <any>. Each row is one search→replace; rows with the same target file are grouped into one section.",
+      "col_target": "Target file",
+      "col_search": "Search",
+      "col_replace": "Replace",
+      "add_row": "➕ Add row",
+      "del_row": "➖ Delete row",
+      "format": "Format:",
+      "btn_save": "Save patch",
+      "file_filter": "Patch files (*.lpzip *.txt);;All files (*.*)",
+      "warn_no_name": "Please enter a patch name.",
+      "warn_no_ops": "Add at least one row with a target file and search text.",
+      "warn_write_failed": "Failed to write patch: {path}"
     }
   },
   "exception_hook": {
@@ -432,7 +453,8 @@
     "import_lpzip": "📥 Import Custom Patch (.lpzip)",
     "bootlist_manager": "🔁 BootList Manager",
     "bootlist_empty": "BootList is empty.",
-    "bootlist_count": "BootList entries: {count}"
+    "bootlist_count": "BootList entries: {count}",
+    "lpzip_builder": "🛠️ Custom Patch Builder"
   },
   "ui_mode": {
     "label": "Mode",

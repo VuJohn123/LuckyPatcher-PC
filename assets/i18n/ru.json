@@ -18,7 +18,9 @@
     "safety_choice_log": "[Safety] Пользователь выбрал {user_choice}",
     "tools_title": "<b style='font-size:16px;'>🧰 Инструменты и системные патчи</b>",
     "patch_file_filter": "Файлы патчей (*.txt *.lpzip);;Все файлы (*.*)",
-    "lpzip_selected_log": "Выбран файл патча: {path}"
+    "lpzip_selected_log": "Выбран файл патча: {path}",
+    "lpzip_saved_log": "Патч сохранён: {path}",
+    "lpzip_saved_status": "Патч сохранён"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -499,6 +501,25 @@
       "delete": "🗑 Удалить",
       "repeat": "▶ Повторить",
       "repeated": "Повторено"
+    },
+    "lpzip": {
+      "title": "Конструктор патчей",
+      "header": "Создание патча .txt / .lpzip",
+      "name": "Имя патча:",
+      "description": "Описание:",
+      "desc_ph": "Что делает патч (необязательно)",
+      "mask_hint": "Маски в поиске: ** * ? <reg> <label> <any>. Каждая строка — замена; строки с одним целевым файлом группируются.",
+      "col_target": "Целевой файл",
+      "col_search": "Поиск",
+      "col_replace": "Замена",
+      "add_row": "➕ Добавить строку",
+      "del_row": "➖ Удалить строку",
+      "format": "Формат:",
+      "btn_save": "Сохранить патч",
+      "file_filter": "Файлы патчей (*.lpzip *.txt);;Все файлы (*.*)",
+      "warn_no_name": "Введите имя патча.",
+      "warn_no_ops": "Добавьте хотя бы одну строку с целевым файлом и текстом поиска.",
+      "warn_write_failed": "Не удалось записать патч: {path}"
     }
   },
   "exception_hook": {
@@ -584,7 +605,8 @@
     "import_lpzip": "📥 Импорт пользовательского патча (.lpzip)",
     "bootlist_manager": "🔁 Менеджер BootList",
     "bootlist_empty": "BootList пуст.",
-    "bootlist_count": "Записей BootList: {count}"
+    "bootlist_count": "Записей BootList: {count}",
+    "lpzip_builder": "🛠️ Конструктор патчей"
   },
   "preview_dialog": {
     "title": "Предпросмотр изменений",

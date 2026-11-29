@@ -18,7 +18,9 @@
     "safety_choice_log": "[Safety] Người dùng chọn {user_choice}",
     "tools_title": "<b style='font-size:16px;'>🧰 Công cụ & System Patches</b>",
     "patch_file_filter": "Tệp bản vá (*.txt *.lpzip);;Tất cả (*.*)",
-    "lpzip_selected_log": "Đã chọn tệp bản vá: {path}"
+    "lpzip_selected_log": "Đã chọn tệp bản vá: {path}",
+    "lpzip_saved_log": "Đã lưu bản vá tùy chỉnh: {path}",
+    "lpzip_saved_status": "Đã lưu bản vá tùy chỉnh"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -389,6 +391,25 @@
       "delete": "🗑 Xóa",
       "repeat": "▶ Lặp lại",
       "repeated": "Đã lặp lại"
+    },
+    "lpzip": {
+      "title": "Trình tạo bản vá tùy chỉnh",
+      "header": "Soạn bản vá .txt / .lpzip tùy chỉnh",
+      "name": "Tên bản vá:",
+      "description": "Mô tả:",
+      "desc_ph": "Bản vá này làm gì (tùy chọn)",
+      "mask_hint": "Mask trong ô Tìm: ** * ? <reg> <label> <any>. Mỗi dòng là một tìm→thay; các dòng cùng tệp đích được gộp thành một mục.",
+      "col_target": "Tệp đích",
+      "col_search": "Tìm",
+      "col_replace": "Thay",
+      "add_row": "➕ Thêm dòng",
+      "del_row": "➖ Xóa dòng",
+      "format": "Định dạng:",
+      "btn_save": "Lưu bản vá",
+      "file_filter": "Tệp bản vá (*.lpzip *.txt);;Tất cả (*.*)",
+      "warn_no_name": "Vui lòng nhập tên bản vá.",
+      "warn_no_ops": "Thêm ít nhất một dòng có tệp đích và nội dung tìm.",
+      "warn_write_failed": "Không thể ghi bản vá: {path}"
     }
   },
   "ui_mode": {
@@ -584,7 +605,8 @@
     "import_lpzip": "📥 Nhập bản vá tùy chỉnh (.lpzip)",
     "bootlist_manager": "🔁 Quản lý BootList",
     "bootlist_empty": "BootList trống.",
-    "bootlist_count": "Số mục BootList: {count}"
+    "bootlist_count": "Số mục BootList: {count}",
+    "lpzip_builder": "🛠️ Trình tạo bản vá tùy chỉnh"
   },
   "preview_dialog": {
     "title": "Xem trước thay đổi",

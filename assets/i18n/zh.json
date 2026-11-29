@@ -18,7 +18,9 @@
     "safety_choice_log": "[Safety] 用户选择 {user_choice}",
     "tools_title": "<b style='font-size:16px;'>🧰 工具与系统补丁</b>",
     "patch_file_filter": "补丁文件（*.txt *.lpzip）；；所有文件（*.*）",
-    "lpzip_selected_log": "已选择补丁文件：{path}"
+    "lpzip_selected_log": "已选择补丁文件：{path}",
+    "lpzip_saved_log": "自定义补丁已保存：{path}",
+    "lpzip_saved_status": "自定义补丁已保存"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -499,6 +501,25 @@
       "delete": "🗑 删除",
       "repeat": "▶ 重复",
       "repeated": "已重复"
+    },
+    "lpzip": {
+      "title": "自定义补丁生成器",
+      "header": "编写自定义 .txt / .lpzip 补丁",
+      "name": "补丁名称：",
+      "description": "描述：",
+      "desc_ph": "此补丁的作用（可选）",
+      "mask_hint": "搜索中的掩码：** * ? <reg> <label> <any>。每行为一次搜索→替换；相同目标文件的行会合并为一个节。",
+      "col_target": "目标文件",
+      "col_search": "搜索",
+      "col_replace": "替换",
+      "add_row": "➕ 添加行",
+      "del_row": "➖ 删除行",
+      "format": "格式：",
+      "btn_save": "保存补丁",
+      "file_filter": "补丁文件（*.lpzip *.txt）；；所有文件（*.*）",
+      "warn_no_name": "请输入补丁名称。",
+      "warn_no_ops": "请至少添加一行（含目标文件和搜索内容）。",
+      "warn_write_failed": "写入补丁失败：{path}"
     }
   },
   "exception_hook": {
@@ -584,7 +605,8 @@
     "import_lpzip": "📥 导入自定义补丁（.lpzip）",
     "bootlist_manager": "🔁 BootList 管理器",
     "bootlist_empty": "BootList 为空。",
-    "bootlist_count": "BootList 条目：{count}"
+    "bootlist_count": "BootList 条目：{count}",
+    "lpzip_builder": "🛠️ 自定义补丁生成器"
   },
   "preview_dialog": {
     "title": "预览更改",

@@ -188,6 +188,11 @@ class ToolboxMenu(QMenu):
             "toolbox_menu.bootlist_manager",
             lambda: self.system_tool_requested.emit("bootlist"),
         )
+        self._action(
+            self,
+            "toolbox_menu.lpzip_builder",
+            lambda: self.system_tool_requested.emit("lpzip_builder"),
+        )
 
     def retranslate(self) -> None:
         for item, key in self._i18n_items:

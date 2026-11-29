@@ -18,7 +18,9 @@
     "safety_choice_log": "[Safety] Usuário escolheu {user_choice}",
     "tools_title": "<b style='font-size:16px;'>🧰 Ferramentas & Patches de Sistema</b>",
     "patch_file_filter": "Arquivos de patch (*.txt *.lpzip);;Todos (*.*)",
-    "lpzip_selected_log": "Arquivo de patch selecionado: {path}"
+    "lpzip_selected_log": "Arquivo de patch selecionado: {path}",
+    "lpzip_saved_log": "Patch salvo: {path}",
+    "lpzip_saved_status": "Patch salvo"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -499,6 +501,25 @@
       "delete": "🗑 Excluir",
       "repeat": "▶ Repetir",
       "repeated": "Repetido"
+    },
+    "lpzip": {
+      "title": "Criador de patches",
+      "header": "Criar um patch .txt / .lpzip",
+      "name": "Nome do patch:",
+      "description": "Descrição:",
+      "desc_ph": "O que este patch faz (opcional)",
+      "mask_hint": "Máscaras em Buscar: ** * ? <reg> <label> <any>. Cada linha é uma busca→substituição; linhas com o mesmo arquivo são agrupadas.",
+      "col_target": "Arquivo alvo",
+      "col_search": "Buscar",
+      "col_replace": "Substituir",
+      "add_row": "➕ Adicionar linha",
+      "del_row": "➖ Remover linha",
+      "format": "Formato:",
+      "btn_save": "Salvar patch",
+      "file_filter": "Arquivos de patch (*.lpzip *.txt);;Todos (*.*)",
+      "warn_no_name": "Digite um nome para o patch.",
+      "warn_no_ops": "Adicione ao menos uma linha com arquivo alvo e texto de busca.",
+      "warn_write_failed": "Falha ao salvar o patch: {path}"
     }
   },
   "exception_hook": {
@@ -584,7 +605,8 @@
     "import_lpzip": "📥 Importar patch personalizado (.lpzip)",
     "bootlist_manager": "🔁 Gerenciador de BootList",
     "bootlist_empty": "BootList está vazio.",
-    "bootlist_count": "Entradas do BootList: {count}"
+    "bootlist_count": "Entradas do BootList: {count}",
+    "lpzip_builder": "🛠️ Criador de patches"
   },
   "preview_dialog": {
     "title": "Pré-visualizar alterações",
