@@ -160,8 +160,10 @@ def process_mode(mode_name, decompiled_dir, ad_activities,
                 if isinstance(cnt, int) else mode_name
             )
     except Exception as e:
+        from core.failure_codes import format_failure
+
         log_callback(prefix_with_trace(
-            f"[!] [{mode_name}] Error: {e}"
+            f"[!] [{mode_name}] Error: {e}{format_failure(e)}"
         ))
         logger.exception("process_mode failed")
     finally:
@@ -226,8 +228,10 @@ def execute_modes(mapped_modes, decompiled_dir, ad_activities,
                         signals.progress.emit(completed, total_modes)
                         signals.status.emit(f"Done: {mode_name}")
                 except Exception as e:
+                    from core.failure_codes import format_failure
+
                     log_callback(prefix_with_trace(
-                        f"[!] [{mode_name}] Failed: {e}"
+                        f"[!] [{mode_name}] Failed: {e}{format_failure(e)}"
                     ))
                     completed += 1
 
@@ -248,8 +252,10 @@ def execute_modes(mapped_modes, decompiled_dir, ad_activities,
                 signals.progress.emit(completed, total_modes)
                 signals.status.emit(f"Done: {m}")
         except Exception as e:
+            from core.failure_codes import format_failure
+
             log_callback(prefix_with_trace(
-                f"[!] [{m}] Failed: {e}"
+                f"[!] [{m}] Failed: {e}{format_failure(e)}"
             ))
             completed += 1
 
