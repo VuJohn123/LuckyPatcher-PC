@@ -127,7 +127,7 @@ def _load_dangerous_permissions() -> tuple[str, ...]:
 #   v11 — license evidence requirement (adjust LicenseData, pairip label)
 #   v12 — packer precision fusion (patchable theo dex readability)
 # Dòng ~50
-_ANALYZER_CACHE_VERSION = 15   # was 14 (data-file permission list)
+_ANALYZER_CACHE_VERSION = 16   # was 15 (integrity tail-read fix for >64MB APKs)
 
 
 class AppDeepAnalyzer:

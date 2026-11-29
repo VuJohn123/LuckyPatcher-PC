@@ -10,9 +10,14 @@ v2/v3 block means signature-level integrity checks in the app are weaker.
 Pure stdlib — no cryptography dependency. It reads the APK Signing Block magic
 ("APK Sig Block 42") that sits between the ZIP entries and the Central
 Directory, and the v1 META-INF signature files.
+
+The signing block lives at the *end* of the file (just before the central
+directory), so we read the tail — not the head — to stay correct for large
+APKs whose signing block lies far past the first few megabytes.
 """
 from __future__ import annotations
 
+import os
 import struct
 import zipfile
 
@@ -23,6 +28,10 @@ _ID_V2 = 0x7109871A
 _ID_V3 = 0xF05368C0
 # AOSP test key certificate subject marker (common in re-signed/modded APKs).
 _TESTKEY_MARKERS = (b"Test Key", b"testkey", b"AOSP")
+# How many trailing bytes to inspect for the signing block. The block plus the
+# central directory sit at the tail; 32 MB comfortably covers real APKs while
+# keeping memory bounded.
+_TAIL_BYTES = 32 * 1024 * 1024
 
 
 def _find_signing_block(data: bytes) -> dict:
@@ -73,12 +82,15 @@ def check_integrity(
 ) -> dict | None:
     """Append a finding describing the APK's signing/repack posture."""
     try:
+        size = os.path.getsize(apk_path)
         with open(apk_path, "rb") as f:
-            head = f.read(64 * 1024 * 1024)  # up to 64 MB is plenty
+            if size > _TAIL_BYTES:
+                f.seek(size - _TAIL_BYTES)
+            tail = f.read(_TAIL_BYTES)
     except OSError:
         return None
 
-    block = _find_signing_block(head)
+    block = _find_signing_block(tail)
     has_v2 = block["v2"]
     has_v3 = block["v3"]
 
