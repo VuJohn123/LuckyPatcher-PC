@@ -98,6 +98,29 @@ class TestPageSwitching:
 
 
 # ============================================================
+# Tools page
+# ============================================================
+class TestToolsPage:
+    def test_tools_page_has_action_buttons(self, window):
+        from PyQt6.QtWidgets import QPushButton
+        # The tools page (stacked index 2) exposes quick-action buttons.
+        tools_page = window.stacked.widget(2)
+        buttons = tools_page.findChildren(QPushButton)
+        assert len(buttons) >= 6, len(buttons)
+
+    def test_tools_items_tracked_for_retranslate(self, window):
+        assert hasattr(window, "_tools_items")
+        assert len(window._tools_items) >= 6
+
+    def test_tools_page_buttons_enabled(self, window):
+        from PyQt6.QtWidgets import QPushButton
+        tools_page = window.stacked.widget(2)
+        buttons = tools_page.findChildren(QPushButton)
+        assert buttons
+        assert all(b.isEnabled() and b.text() for b in buttons)
+
+
+# ============================================================
 # Toolbar layout
 # ============================================================
 class TestToolbarLayout:

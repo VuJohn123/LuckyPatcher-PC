@@ -3,7 +3,7 @@
     "title": "LP-PC Suite v5 – Ferramenta Profissional de Modding",
     "startup_log": "LP-PC Suite v{version} iniciado",
     "ready_log": "Pronto para receber APK ou conectar dispositivo ADB",
-    "tools_placeholder": "As ferramentas de sistema estão em desenvolvimento.\nUse o menu Toolbox (🧰) na barra de ferramentas para acesso rápido.",
+    "tools_placeholder": "Acesso r?pido a ferramentas do sistema, utilit?rios de patch e patches da comunidade.",
     "system_patch_title": "Patch de sistema",
     "system_patch_msg": "Patch de sistema requer root + ADB.\nEm desenvolvimento.",
     "test_patch_log": "[Toolbox] Executando patch de teste...",
@@ -786,5 +786,116 @@
     "pt": "Português",
     "tr": "Turco",
     "id": "Indonésio"
+  },
+  "findings": {
+    "not_detected": "Não detectado",
+    "not_available": "Não disponível",
+    "watermark": {
+      "title": "Corrigido com LP-PC Suite",
+      "desc": "Corrigido em {date}"
+    },
+    "custom_patch": {
+      "title": "Patch personalizado disponível",
+      "desc": "{count} patch(es) encontrado(s)"
+    },
+    "no_custom_patch": {
+      "title": "Patch personalizado",
+      "desc": "Não disponível"
+    },
+    "system_boot": {
+      "title": "Aplicativo de inicialização do sistema",
+      "desc": "Inicia no boot"
+    },
+    "system": {
+      "title": "Aplicativo do sistema",
+      "desc": "Aplicativo do sistema pré-instalado"
+    },
+    "permissions": {
+      "title": "Permissões perigosas",
+      "desc": "{count} permissão(ões) perigosa(s)"
+    },
+    "components": {
+      "title": "Componentes do aplicativo",
+      "desc": "Atividades: {activities}, Serviços: {services}, Receptores: {receivers}, Fornecedores: {providers}"
+    },
+    "ads": {
+      "title": "Google Ads detectado",
+      "desc": "Redes de anúncios: {networks}"
+    },
+    "no_ads": {
+      "title": "Google Ads",
+      "desc": "Não detectado"
+    },
+    "iap": {
+      "title": "Compras no aplicativo disponíveis",
+      "desc_manifest": "O manifesto solicita a permissão BILLING",
+      "desc_class": "{vendor} — classe {name}"
+    },
+    "no_iap": {
+      "title": "Compras no aplicativo",
+      "desc": "Não detectado"
+    },
+    "repack_testkey": {
+      "title": "Assinatura com chave de teste",
+      "desc": "O APK é assinado com a chave de teste AOSP — típico de uma build re-assinada ou modificada."
+    },
+    "repack_v1_only": {
+      "title": "Assinatura apenas v1",
+      "desc": "O APK tem apenas assinatura v1 (JAR) — sem Bloco de Assinatura APK v2/v3. As verificações de integridade no nível da assinatura são mais fracas."
+    },
+    "license": {
+      "title": "Verificação de licença encontrada",
+      "desc_class": "Classe: {name}",
+      "desc_activity": "Atividade: {name}"
+    },
+    "license_packed": {
+      "title": "Licença (empacotada com PairIP)",
+      "desc": "Verificação de licença PairIP — VM nativa. O patch estático pode não ser eficaz."
+    },
+    "license_pairip": {
+      "title": "Licença (empacotada com PairIP)",
+      "desc": "Verificação de licença PairIP: {name} — VM nativa — não corrigível estaticamente"
+    },
+    "no_license": {
+      "title": "Verificação de licença",
+      "desc": "Não detectado"
+    },
+    "native_root": {
+      "title": "Detecção de root nativa",
+      "desc": "Bibliotecas nativas contêm marcadores de detecção de root: {markers}"
+    },
+    "native_drm": {
+      "title": "DRM / Licença nativa",
+      "desc": "Marcadores de DRM/licença nativa presentes: {markers} — o bypass de licença pode não se aplicar a verificações nativas."
+    },
+    "native_packer": {
+      "title": "Empacotador / VM nativo",
+      "desc": "Marcadores de empacotador/VM nativa em bibliotecas: {markers}"
+    },
+    "packer": {
+      "title": "Empacotado: {name}",
+      "desc_obfuscation": "O APK tem ofuscação — o patch pode rodar mas os resultados da análise podem ser menos precisos.",
+      "desc_protector": "APK empacotado por um protetor forte. Os patches de license/iap/ads podem corrigir 0 arquivos (falha silenciosa) porque a lógica de proteção está na VM nativa (lib*.so). Considere usar uma ferramenta de desempacotamento primeiro, ou aceite correção parcial.",
+      "desc_readable": "O APK tem uma casca de empacotador mas o código do aplicativo ainda é legível — o patch de license/iap/ads deve ser aplicado. Consulte Strategy/Rationale para tratamento."
+    },
+    "no_packer": {
+      "title": "Empacotador / Protetor",
+      "desc": "Não detectado"
+    },
+    "root_detection": {
+      "title": "Detecção de root",
+      "desc_yes": "Sim — o código do aplicativo verifica root (correspondências: {matches})",
+      "desc_sdk": "Não — o código do aplicativo não verifica root; apenas os SDKs incluídos sondam ({sdks})",
+      "desc_strings": "Não — o código do aplicativo não verifica root; apenas strings incidentais relacionadas a root foram encontradas",
+      "desc_no": "Nenhuma detecção de root"
+    },
+    "lp_detection": {
+      "title": "Detecção de Lucky Patcher",
+      "desc_no": "Nenhum artefato LP detectado"
+    },
+    "lp_detected": {
+      "title": "Lucky Patcher detectado",
+      "desc": "Sim — este APK é Lucky Patcher ou um clone LP (correspondências: {matches})"
+    }
   }
 }

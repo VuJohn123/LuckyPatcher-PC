@@ -67,6 +67,7 @@ class AppController(QObject):
         self.last_colors: list[str] = ["white"]
         self.last_package: str = ""
         self.last_app_name: str = ""
+        self._last_summary: dict = {}
 
         self._suggest_signal.connect(
             self._handle_suggestions_on_main
@@ -172,6 +173,7 @@ class AppController(QObject):
             self.last_colors = colors
             self.last_package = summary.get("package", "")
             self.last_app_name = summary.get("app_name", "")
+            self._last_summary = summary
 
             result = {
                 "findings": findings,
@@ -307,12 +309,30 @@ class AppController(QObject):
     # ============================================================
     # MENU OF PATCHES
     # ============================================================
+    def reemit_analysis(self) -> None:
+        """Re-emit the last analysis so the detail page re-renders.
+
+        Used on language switch: the raw (English) findings are kept in
+        ``last_findings`` and localized at display time, so re-emitting
+        re-translates the open detail page without re-running the scanner.
+        """
+        if not self._last_summary:
+            return
+        self.analysis_ready.emit({
+            "findings": self.last_findings,
+            "summary": self._last_summary,
+            "colors": self.last_colors,
+        })
+
     def open_menu_of_patches(
         self, pkg: str, app_name: str,
         colors: list[str], findings: list[dict] | None = None,
         use_tree: bool = False,
     ) -> None:
         findings = findings or []
+        from core.findings_i18n import localize_findings
+
+        findings = localize_findings(findings)
         dlg: Any
         if use_tree:
             from .menu_of_patches_tree import MenuOfPatchesTreeDialog

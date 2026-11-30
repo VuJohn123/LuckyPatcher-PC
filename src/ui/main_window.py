@@ -368,24 +368,102 @@ class MainWindow(QMainWindow):
         return page
 
     def _build_tools_page(self) -> QWidget:
+        from PyQt6.QtWidgets import QGridLayout, QScrollArea
+
         page = QWidget()
         layout = QVBoxLayout(page)
-        layout.setContentsMargins(32, 32, 32, 32)
-        layout.setSpacing(12)
+        layout.setContentsMargins(24, 20, 24, 20)
+        layout.setSpacing(10)
 
-        title = QLabel(
-            t("main_window.tools_title")
-        )
+        title = QLabel(t("main_window.tools_title"))
         title.setStyleSheet("color: #f0f6fc;")
         layout.addWidget(title)
 
-        desc = QLabel(
-            t("main_window.tools_placeholder")
-        )
+        desc = QLabel(t("main_window.tools_placeholder"))
         desc.setStyleSheet("color: #8b949e; font-size: 12px;")
         desc.setWordWrap(True)
         layout.addWidget(desc)
-        layout.addStretch()
+
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        body = QWidget()
+        body.setStyleSheet(
+            "QWidget#toolsBody { background-color: #0d1117; }"
+        )
+        body.setObjectName("toolsBody")
+        grid = QGridLayout(body)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setHorizontalSpacing(10)
+        grid.setVerticalSpacing(10)
+
+        # (icon, i18n key, handler, section key)
+        self._tools_items: list[tuple[QLabel | QPushButton, str, str | None]] = []
+        sections: list[tuple[str, list[tuple]]] = [
+            ("toolbox_menu.clone_app", [
+                ("📦", "toolbox_menu.clone_app",
+                 lambda: self.controller._open_clone_dialog()),
+            ]),
+            ("toolbox_menu.batch_operations", [
+                ("💳", "toolbox_menu.remove_iap", self._on_iap_manager),
+            ]),
+            ("toolbox_menu.tools", [
+                ("🔧", "toolbox_menu.install_busybox",
+                 lambda: self._on_system_tool("install_busybox")),
+                ("🧹", "toolbox_menu.clear_dalvik",
+                 lambda: self._on_system_tool("clear_dalvik")),
+                ("📲", "toolbox_menu.move_to_system",
+                 lambda: self._on_system_tool("move_system")),
+                ("🛡️", "toolbox_menu.force_root_check",
+                 lambda: self._on_system_tool("force_root_check")),
+            ]),
+            ("toolbox_menu.download_patches", [
+                ("🔗", "toolbox_menu.download_patch_url",
+                 self._on_download_patch_url),
+                ("🔎", "toolbox_menu.search_community",
+                 self._on_search_community),
+                ("📥", "toolbox_menu.import_lpzip", self._on_import_lpzip),
+                ("🧾", "toolbox_menu.lpzip_builder", self._on_lpzip_builder),
+                ("🗂️", "toolbox_menu.bootlist_manager",
+                 self._on_bootlist_manager),
+            ]),
+            ("settings.title", [
+                ("📤", "toolbox_menu.export_settings", self._on_export_settings),
+                ("📥", "toolbox_menu.import_settings", self._on_import_settings),
+            ]),
+        ]
+
+        row = 0
+        for section_key, items in sections:
+            header = QLabel(t(section_key))
+            header.setStyleSheet(
+                "color: #58a6ff; font-size: 12px; font-weight: bold;"
+                " padding-top: 6px;"
+            )
+            self._tools_items.append((header, section_key, None))
+            grid.addWidget(header, row, 0, 1, 3)
+            row += 1
+            for icon, key, handler in items:
+                btn = QPushButton(f"{icon}  {t(key)}")
+                btn.setStyleSheet(
+                    "QPushButton {"
+                    "  background-color: #161b22; color: #c9d1d9;"
+                    "  border: 1px solid #30363d; border-radius: 6px;"
+                    "  padding: 10px 14px; text-align: left;"
+                    "}"
+                    "QPushButton:hover { border-color: #58a6ff;"
+                    "  background-color: #1f6feb33; }"
+                )
+                btn.setCursor(Qt.CursorShape.PointingHandCursor)
+                btn.setMinimumHeight(40)
+                btn.clicked.connect(handler)
+                self._tools_items.append((btn, key, icon))
+                grid.addWidget(btn, row, 0, 1, 3)
+                row += 1
+
+        grid.setRowStretch(row, 1)
+        scroll.setWidget(body)
+        layout.addWidget(scroll, 1)
         return page
 
     # ------------------------------------------------------------
@@ -541,9 +619,15 @@ class MainWindow(QMainWindow):
         self.mode_combo.setToolTip(t("ui_mode.tooltip"))
         self._populate_mode_combo()
         self.toolbox.retranslate()
+        for widget, key, icon in self._tools_items:
+            text = t(key)
+            widget.setText(f"{icon}  {text}" if icon else text)
         self.status_bar.showMessage(t("status.ready"))
         # Rebuild app list to refresh localized text
         self.controller.load_device_apps()
+        # Re-render the open detail page with the new language (findings are
+        # localized at display time from the raw English analysis).
+        self.controller.reemit_analysis()
 
     # ------------------------------------------------------------
     def _populate_mode_combo(self) -> None:

@@ -3,7 +3,7 @@
     "title": "LP-PC Suite v5 – 专业修改工具",
     "startup_log": "LP-PC Suite v{version} 已启动",
     "ready_log": "准备接收 APK 或连接 ADB 设备",
-    "tools_placeholder": "系统工具正在开发中。\n使用工具栏上的 Toolbox 菜单（🧰）快速访问。",
+    "tools_placeholder": "?????????????????????",
     "system_patch_title": "系统补丁",
     "system_patch_msg": "系统补丁需要 root + ADB。\n开发中。",
     "test_patch_log": "[Toolbox] 运行测试补丁...",
@@ -786,5 +786,116 @@
     "pt": "葡萄牙语",
     "tr": "土耳其语",
     "id": "印尼语"
+  },
+  "findings": {
+    "not_detected": "未检测到",
+    "not_available": "不可用",
+    "watermark": {
+      "title": "已使用 LP-PC Suite 修补",
+      "desc": "修补时间 {date}"
+    },
+    "custom_patch": {
+      "title": "有可用自定义补丁",
+      "desc": "找到 {count} 个补丁"
+    },
+    "no_custom_patch": {
+      "title": "自定义补丁",
+      "desc": "不可用"
+    },
+    "system_boot": {
+      "title": "开机启动应用",
+      "desc": "开机时启动"
+    },
+    "system": {
+      "title": "系统应用",
+      "desc": "预装的系统应用"
+    },
+    "permissions": {
+      "title": "危险权限",
+      "desc": "{count} 个危险权限"
+    },
+    "components": {
+      "title": "应用组件",
+      "desc": "活动: {activities}, 服务: {services}, 接收器: {receivers}, 提供程序: {providers}"
+    },
+    "ads": {
+      "title": "检测到 Google 广告",
+      "desc": "广告网络: {networks}"
+    },
+    "no_ads": {
+      "title": "Google 广告",
+      "desc": "未检测到"
+    },
+    "iap": {
+      "title": "有应用内购买",
+      "desc_manifest": "清单请求 BILLING 权限",
+      "desc_class": "{vendor} — 类 {name}"
+    },
+    "no_iap": {
+      "title": "应用内购买",
+      "desc": "未检测到"
+    },
+    "repack_testkey": {
+      "title": "测试密钥签名",
+      "desc": "APK 使用 AOSP 测试密钥签名 — 通常是重新签名或修改过的构建。"
+    },
+    "repack_v1_only": {
+      "title": "仅 v1 签名",
+      "desc": "APK 仅有 v1（JAR）签名 — 没有 v2/v3 APK 签名块。签名级完整性检查较弱。"
+    },
+    "license": {
+      "title": "发现许可证验证",
+      "desc_class": "类: {name}",
+      "desc_activity": "活动: {name}"
+    },
+    "license_packed": {
+      "title": "许可证（PairIP 打包）",
+      "desc": "PairIP 许可证检查 — 原生虚拟机。静态修补可能无效。"
+    },
+    "license_pairip": {
+      "title": "许可证（PairIP 打包）",
+      "desc": "PairIP 许可证检查: {name} — 原生虚拟机 — 无法静态修补"
+    },
+    "no_license": {
+      "title": "许可证验证",
+      "desc": "未检测到"
+    },
+    "native_root": {
+      "title": "原生 Root 检测",
+      "desc": "原生库包含 root 检测标记: {markers}"
+    },
+    "native_drm": {
+      "title": "原生 DRM / 许可证",
+      "desc": "存在原生 DRM/许可证标记: {markers} — 许可证绕过可能不适用于原生检查。"
+    },
+    "native_packer": {
+      "title": "原生打包器 / 虚拟机",
+      "desc": "库中的原生打包器/虚拟机标记: {markers}"
+    },
+    "packer": {
+      "title": "已打包: {name}",
+      "desc_obfuscation": "APK 存在混淆 — 补丁可能运行，但分析结果可能不太准确。",
+      "desc_protector": "APK 由强保护器打包。license/iap/ads 补丁可能修补 0 个文件（静默失败），因为保护逻辑位于原生虚拟机 (lib*.so) 中。请考虑先使用解包工具，或接受部分修补。",
+      "desc_readable": "APK 有打包器外壳，但应用代码仍可读取 — license/iap/ads 补丁应可应用。有关处理方式，请参阅 Strategy/Rationale。"
+    },
+    "no_packer": {
+      "title": "打包器 / 保护器",
+      "desc": "未检测到"
+    },
+    "root_detection": {
+      "title": "Root 检测",
+      "desc_yes": "是 — 应用代码检查 root（匹配: {matches}）",
+      "desc_sdk": "否 — 应用代码不检查 root；只有捆带的 SDK 在探测 ({sdks})",
+      "desc_strings": "否 — 应用代码不检查 root；只发现了零星的与 root 相关的字符串",
+      "desc_no": "未检测到 root"
+    },
+    "lp_detection": {
+      "title": "Lucky Patcher 检测",
+      "desc_no": "未检测到 LP 痕迹"
+    },
+    "lp_detected": {
+      "title": "检测到 Lucky Patcher",
+      "desc": "是 — 此 APK 是 Lucky Patcher 或 LP 克隆（匹配: {matches}）"
+    }
   }
 }

@@ -3,7 +3,7 @@
     "title": "LP-PC Suite v5 – Profesyonel Modding Aracı",
     "startup_log": "LP-PC Suite v{version} başlatıldı",
     "ready_log": "APK almaya veya ADB cihazı bağlamaya hazır",
-    "tools_placeholder": "Sistem araçları geliştirme aşamasında.\nHızlı erişim için araç çubuğundaki Toolbox (🧰) menüsünü kullanın.",
+    "tools_placeholder": "Sistem ara?lar?na, yama yard?mc? programlar?na ve topluluk yamalar?na h?zl? eri?im.",
     "system_patch_title": "Sistem Yaması",
     "system_patch_msg": "Sistem yaması root + ADB gerektirir.\nGeliştirme aşamasında.",
     "test_patch_log": "[Toolbox] Test yaması çalıştırılıyor...",
@@ -786,5 +786,116 @@
     "pt": "Portekizce",
     "tr": "Türkçe",
     "id": "Endonezce"
+  },
+  "findings": {
+    "not_detected": "Tespit edilmedi",
+    "not_available": "Kullanılabilir değil",
+    "watermark": {
+      "title": "LP-PC Suite ile yamalandı",
+      "desc": "Yamalama tarihi {date}"
+    },
+    "custom_patch": {
+      "title": "Özel yama mevcut",
+      "desc": "{count} yama bulundu"
+    },
+    "no_custom_patch": {
+      "title": "Özel yama",
+      "desc": "Kullanılabilir değil"
+    },
+    "system_boot": {
+      "title": "Sistem başlangıç uygulaması",
+      "desc": "Açılışta başlar"
+    },
+    "system": {
+      "title": "Sistem uygulaması",
+      "desc": "Önceden yüklenmiş sistem uygulaması"
+    },
+    "permissions": {
+      "title": "Tehlikeli izinler",
+      "desc": "{count} tehlikeli izin"
+    },
+    "components": {
+      "title": "Uygulama bileşenleri",
+      "desc": "Etkinlikler: {activities}, Hizmetler: {services}, Alıcılar: {receivers}, Sağlayıcılar: {providers}"
+    },
+    "ads": {
+      "title": "Google Ads algılandı",
+      "desc": "Reklam ağları: {networks}"
+    },
+    "no_ads": {
+      "title": "Google Ads",
+      "desc": "Tespit edilmedi"
+    },
+    "iap": {
+      "title": "Uygulama içi satın alımlar mevcut",
+      "desc_manifest": "Manifest BILLING izni istiyor",
+      "desc_class": "{vendor} — sınıf {name}"
+    },
+    "no_iap": {
+      "title": "Uygulama içi satın alımlar",
+      "desc": "Tespit edilmedi"
+    },
+    "repack_testkey": {
+      "title": "Test anahtarı imzası",
+      "desc": "APK, AOSP test anahtarıyla imzalanmış — yeniden imzalanmış veya modlanmış bir derlemenin tipik belirtisi."
+    },
+    "repack_v1_only": {
+      "title": "Yalnızca v1 imzası",
+      "desc": "APK yalnızca v1 (JAR) imzasına sahip — v2/v3 APK İmzalama Bloğu yok. İmza düzeyindeki bütünlük kontrolleri daha zayıftır."
+    },
+    "license": {
+      "title": "Lisans doğrulaması bulundu",
+      "desc_class": "Sınıf: {name}",
+      "desc_activity": "Etkinlik: {name}"
+    },
+    "license_packed": {
+      "title": "Lisans (PairIP ile paketlenmiş)",
+      "desc": "PairIP lisans kontrolü — yerel VM. Statik yama etkili olmayabilir."
+    },
+    "license_pairip": {
+      "title": "Lisans (PairIP ile paketlenmiş)",
+      "desc": "PairIP lisans kontrolü: {name} — yerel VM — statik olarak yamalanamaz"
+    },
+    "no_license": {
+      "title": "Lisans doğrulaması",
+      "desc": "Tespit edilmedi"
+    },
+    "native_root": {
+      "title": "Yerel root tespiti",
+      "desc": "Yerel kitaplıklar root tespit işaretleri içeriyor: {markers}"
+    },
+    "native_drm": {
+      "title": "Yerel DRM / Lisans",
+      "desc": "Yerel DRM/lisans işaretleri mevcut: {markers} — lisans atlama yerel kontrollere uygulanmayabilir."
+    },
+    "native_packer": {
+      "title": "Yerel paketleyici / VM",
+      "desc": "Kitaplıklarda yerel paketleyici/VM işaretleri: {markers}"
+    },
+    "packer": {
+      "title": "Paketlendi: {name}",
+      "desc_obfuscation": "APK'da kafa karıştırma var — yama çalışabilir ancak analiz sonuçları daha az doğru olabilir.",
+      "desc_protector": "APK güçlü bir koruyucu tarafından paketlenmiş. license/iap/ads yamaları, koruma mantığı yerel VM'de (lib*.so) olduğundan 0 dosyayı yamalayabilir (sessiz hata). Önce bir unpacking aracı kullanmayı düşünün veya kısmi yamayı kabul edin.",
+      "desc_readable": "APK'da paketleyici kabuğu var ancak uygulama kodu hâlâ okunabilir — license/iap/ads yamı uygulanmalı. İşleme için Strategy/Rationale'a bakınız."
+    },
+    "no_packer": {
+      "title": "Paketleyici / Koruyucu",
+      "desc": "Tespit edilmedi"
+    },
+    "root_detection": {
+      "title": "Root tespiti",
+      "desc_yes": "Evet — uygulama kodu root'u kontrol ediyor (eşleşme: {matches})",
+      "desc_sdk": "Hayır — uygulama kodu root'u kontrol etmiyor; yalnızca dahil edilen SDK'lar yokluyor ({sdks})",
+      "desc_strings": "Hayır — uygulama kodu root'u kontrol etmiyor; yalnızca rastlantısal root ile ilgili dizeler bulundu",
+      "desc_no": "Root tespiti algılanmadı"
+    },
+    "lp_detection": {
+      "title": "Lucky Patcher tespiti",
+      "desc_no": "LP artefaktı tespit edilmedi"
+    },
+    "lp_detected": {
+      "title": "Lucky Patcher tespit edildi",
+      "desc": "Evet — bu APK Lucky Patcher veya bir LP klonu (eşleşme: {matches})"
+    }
   }
 }

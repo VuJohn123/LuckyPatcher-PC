@@ -3,7 +3,7 @@
     "title": "LP-PC Suite v5 – Công cụ Modding chuyên nghiệp",
     "startup_log": "LP-PC Suite v{version} khởi động",
     "ready_log": "Sẵn sàng nhận APK hoặc kết nối thiết bị ADB",
-    "tools_placeholder": "Các công cụ hệ thống đang được phát triển.\nSử dụng menu Toolbox (🧰) trên thanh toolbar để truy cập nhanh.",
+    "tools_placeholder": "Truy c?p nhanh c?c c?ng c? h? th?ng, ti?n ?ch v? v? b?n v? c?ng ??ng.",
     "system_patch_title": "Vá hệ thống",
     "system_patch_msg": "System patch yêu cầu root + ADB.\nĐang phát triển.",
     "test_patch_log": "[Toolbox] Chạy test patch...",
@@ -786,5 +786,116 @@
     "pt": "Tiếng Bồ Đào Nha",
     "tr": "Tiếng Thổ Nhĩ Kỳ",
     "id": "Tiếng Indonesia"
+  },
+  "findings": {
+    "not_detected": "Không phát hiện",
+    "not_available": "Không khả dụng",
+    "watermark": {
+      "title": "Đã vá bằng LP-PC Suite",
+      "desc": "Vá lúc {date}"
+    },
+    "custom_patch": {
+      "title": "Có bản vá tùy chỉnh",
+      "desc": "Tìm thấy {count} bản vá"
+    },
+    "no_custom_patch": {
+      "title": "Bản vá tùy chỉnh",
+      "desc": "Không khả dụng"
+    },
+    "system_boot": {
+      "title": "Ứng dụng khởi động cùng hệ thống",
+      "desc": "Chạy khi khởi động"
+    },
+    "system": {
+      "title": "Ứng dụng hệ thống",
+      "desc": "Ứng dụng hệ thống cài sẵn"
+    },
+    "permissions": {
+      "title": "Quyền hạn nguy hiểm",
+      "desc": "{count} quyền hạn nguy hiểm"
+    },
+    "components": {
+      "title": "Thành phần ứng dụng",
+      "desc": "Hoạt động: {activities}, Dịch vụ: {services}, Trình nhận: {receivers}, Nhà cung cấp: {providers}"
+    },
+    "ads": {
+      "title": "Phát hiện Google Ads",
+      "desc": "Mạng quảng cáo: {networks}"
+    },
+    "no_ads": {
+      "title": "Google Ads",
+      "desc": "Không phát hiện"
+    },
+    "iap": {
+      "title": "Có mua hàng trong ứng dụng",
+      "desc_manifest": "Manifest yêu cầu quyền BILLING",
+      "desc_class": "{vendor} — lớp {name}"
+    },
+    "no_iap": {
+      "title": "Mua hàng trong ứng dụng",
+      "desc": "Không phát hiện"
+    },
+    "repack_testkey": {
+      "title": "Chữ ký khóa kiểm thử",
+      "desc": "APK được ký bằng khóa kiểm thử AOSP — dấu hiệu của bản dựng đã ký lại hoặc đã mod."
+    },
+    "repack_v1_only": {
+      "title": "Chỉ chữ ký v1",
+      "desc": "APK chỉ có chữ ký v1 (JAR) — không có Khối ký APK v2/v3. Kiểm tra toàn vẹn chữ ký yếu hơn."
+    },
+    "license": {
+      "title": "Tìm thấy xác minh giấy phép",
+      "desc_class": "Lớp: {name}",
+      "desc_activity": "Hoạt động: {name}"
+    },
+    "license_packed": {
+      "title": "Giấy phép (đóng gói PairIP)",
+      "desc": "Kiểm tra giấy phép PairIP — máy ảo native. Vá tĩnh có thể không hiệu quả."
+    },
+    "license_pairip": {
+      "title": "Giấy phép (đóng gói PairIP)",
+      "desc": "Kiểm tra giấy phép PairIP: {name} — máy ảo native — không thể vá tĩnh"
+    },
+    "no_license": {
+      "title": "Xác minh giấy phép",
+      "desc": "Không phát hiện"
+    },
+    "native_root": {
+      "title": "Phát hiện root native",
+      "desc": "Thư viện native chứa dấu hiệu phát hiện root: {markers}"
+    },
+    "native_drm": {
+      "title": "DRM / Giấy phép native",
+      "desc": "Có dấu hiệu DRM/giấy phép native: {markers} — bỏ qua giấy phép có thể không áp dụng cho kiểm tra native."
+    },
+    "native_packer": {
+      "title": "Trình đóng gói / VM native",
+      "desc": "Dấu hiệu trình đóng gói/VM native trong thư viện: {markers}"
+    },
+    "packer": {
+      "title": "Đã đóng gói: {name}",
+      "desc_obfuscation": "APK có làm rối — bản vá có thể chạy nhưng kết quả phân tích có thể kém chính xác hơn.",
+      "desc_protector": "APK được đóng gói bởi trình bảo vệ mạnh. Các bản vá license/iap/ads có thể vá 0 tệp (thất bại âm thầm) vì logic bảo vệ nằm trong máy ảo native (lib*.so). Hãy cân nhắc dùng công cụ giải nén trước, hoặc chấp nhận vá một phần.",
+      "desc_readable": "APK có lớp vỏ trình đóng gói nhưng mã ứng dụng vẫn đọc được — bản vá license/iap/ads nên áp dụng. Xem Strategy/Rationale để xử lý."
+    },
+    "no_packer": {
+      "title": "Trình đóng gói / Bảo vệ",
+      "desc": "Không phát hiện"
+    },
+    "root_detection": {
+      "title": "Phát hiện root",
+      "desc_yes": "Có — mã ứng dụng kiểm tra root (khớp: {matches})",
+      "desc_sdk": "Không — mã ứng dụng không kiểm tra root; chỉ có các SDK đi kèm dò tìm ({sdks})",
+      "desc_strings": "Không — mã ứng dụng không kiểm tra root; chỉ tìm thấy vài chuỗi liên quan đến root ngẫu nhiên",
+      "desc_no": "Không phát hiện root"
+    },
+    "lp_detection": {
+      "title": "Phát hiện Lucky Patcher",
+      "desc_no": "Không phát hiện dấu vết LP"
+    },
+    "lp_detected": {
+      "title": "Đã phát hiện Lucky Patcher",
+      "desc": "Có — APK này là Lucky Patcher hoặc bản sao LP (khớp: {matches})"
+    }
   }
 }

@@ -258,7 +258,9 @@ class APKDetailWidget(QWidget):
 
     def populate(self, analyzer_result: dict) -> None:
         self.clear()
-        findings = analyzer_result.get("findings", [])
+        from core.findings_i18n import localize_findings
+
+        findings = localize_findings(analyzer_result.get("findings", []))
         summary = analyzer_result.get("summary", {})
         colors = analyzer_result.get("colors", ["white"])
 

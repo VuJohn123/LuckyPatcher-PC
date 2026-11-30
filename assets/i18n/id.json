@@ -3,7 +3,7 @@
     "title": "LP-PC Suite v5 – Alat Modding Profesional",
     "startup_log": "LP-PC Suite v{version} dimulai",
     "ready_log": "Siap menerima APK atau menghubungkan perangkat ADB",
-    "tools_placeholder": "Alat sistem sedang dikembangkan.\nGunakan menu Toolbox (🧰) di toolbar untuk akses cepat.",
+    "tools_placeholder": "Akses cepat ke alat sistem, utilitas patch, dan patch komunitas.",
     "system_patch_title": "Patch Sistem",
     "system_patch_msg": "Patch sistem membutuhkan root + ADB.\nSedang dikembangkan.",
     "test_patch_log": "[Toolbox] Menjalankan patch uji...",
@@ -786,5 +786,116 @@
     "pt": "Bahasa Portugis",
     "tr": "Bahasa Turki",
     "id": "Bahasa Indonesia"
+  },
+  "findings": {
+    "not_detected": "Tidak terdeteksi",
+    "not_available": "Tidak tersedia",
+    "watermark": {
+      "title": "Ditambal dengan LP-PC Suite",
+      "desc": "Ditambal pada {date}"
+    },
+    "custom_patch": {
+      "title": "Patch kustom tersedia",
+      "desc": "{count} patch ditemukan"
+    },
+    "no_custom_patch": {
+      "title": "Patch kustom",
+      "desc": "Tidak tersedia"
+    },
+    "system_boot": {
+      "title": "Aplikasi mulai saat boot",
+      "desc": "Berjalan saat boot"
+    },
+    "system": {
+      "title": "Aplikasi sistem",
+      "desc": "Aplikasi sistem bawaan"
+    },
+    "permissions": {
+      "title": "Izin berbahaya",
+      "desc": "{count} izin berbahaya"
+    },
+    "components": {
+      "title": "Komponen aplikasi",
+      "desc": "Aktivitas: {activities}, Layanan: {services}, Penerima: {receivers}, Penyedia: {providers}"
+    },
+    "ads": {
+      "title": "Google Ads terdeteksi",
+      "desc": "Jaringan iklan: {networks}"
+    },
+    "no_ads": {
+      "title": "Google Ads",
+      "desc": "Tidak terdeteksi"
+    },
+    "iap": {
+      "title": "Pembelian dalam aplikasi tersedia",
+      "desc_manifest": "Manifest meminta izin BILLING",
+      "desc_class": "{vendor} — kelas {name}"
+    },
+    "no_iap": {
+      "title": "Pembelian dalam aplikasi",
+      "desc": "Tidak terdeteksi"
+    },
+    "repack_testkey": {
+      "title": "Tanda tangan kunci uji",
+      "desc": "APK ditandatangani dengan kunci uji AOSP — khas dari build yang ditandatangani ulang atau dimodifikasi."
+    },
+    "repack_v1_only": {
+      "title": "Tanda tangan v1 saja",
+      "desc": "APK hanya memiliki tanda tangan v1 (JAR) — tanpa Blok Tanda Tangan APK v2/v3. Pemeriksaan integritas tingkat tanda tangan lebih lemah."
+    },
+    "license": {
+      "title": "Verifikasi lisensi ditemukan",
+      "desc_class": "Kelas: {name}",
+      "desc_activity": "Aktivitas: {name}"
+    },
+    "license_packed": {
+      "title": "Lisensi (dibungkus PairIP)",
+      "desc": "Pemeriksaan lisensi PairIP — VM native. Penambalan statis mungkin tidak efektif."
+    },
+    "license_pairip": {
+      "title": "Lisensi (dibungkus PairIP)",
+      "desc": "Pemeriksaan lisensi PairIP: {name} — VM native — tidak dapat ditambal secara statis"
+    },
+    "no_license": {
+      "title": "Verifikasi lisensi",
+      "desc": "Tidak terdeteksi"
+    },
+    "native_root": {
+      "title": "Deteksi root native",
+      "desc": "Pustaka native berisi penanda deteksi root: {markers}"
+    },
+    "native_drm": {
+      "title": "DRM / Lisensi native",
+      "desc": "Penanda DRM/lisensi native ada: {markers} — bypass lisensi mungkin tidak berlaku untuk pemeriksaan native."
+    },
+    "native_packer": {
+      "title": "Packer / VM native",
+      "desc": "Penanda packer/VM native dalam pustaka: {markers}"
+    },
+    "packer": {
+      "title": "Dibungkus: {name}",
+      "desc_obfuscation": "APK memiliki obfuscation — patch mungkin berjalan tetapi hasil analisis mungkin kurang akurat.",
+      "desc_protector": "APK dibungkus oleh protector kuat. Patch license/iap/ads mungkin menambal 0 file (gagal senyap) karena logika proteksi berada di VM native (lib*.so). Pertimbangkan menggunakan alat unpacking terlebih dahulu, atau terima penambalan sebagian.",
+      "desc_readable": "APK memiliki cangkang packer tetapi kode aplikasi masih dapat dibaca — patch license/iap/ads seharusnya berlaku. Lihat Strategy/Rationale untuk penanganan."
+    },
+    "no_packer": {
+      "title": "Packer / Protector",
+      "desc": "Tidak terdeteksi"
+    },
+    "root_detection": {
+      "title": "Deteksi root",
+      "desc_yes": "Ya — kode aplikasi memeriksa root (cocok: {matches})",
+      "desc_sdk": "Tidak — kode aplikasi tidak memeriksa root; hanya SDK bawaan yang memeriksanya ({sdks})",
+      "desc_strings": "Tidak — kode aplikasi tidak memeriksa root; hanya ditemukan string terkait root yang bersifat insidental",
+      "desc_no": "Deteksi root tidak ditemukan"
+    },
+    "lp_detection": {
+      "title": "Deteksi Lucky Patcher",
+      "desc_no": "Tidak ada artefak LP yang terdeteksi"
+    },
+    "lp_detected": {
+      "title": "Lucky Patcher terdeteksi",
+      "desc": "Ya — APK ini adalah Lucky Patcher atau klon LP (cocok: {matches})"
+    }
   }
 }

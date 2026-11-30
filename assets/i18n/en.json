@@ -3,7 +3,7 @@
     "title": "LP-PC Suite v5 – Professional Modding Tool",
     "startup_log": "LP-PC Suite v{version} started",
     "ready_log": "Ready for an APK or ADB device connection",
-    "tools_placeholder": "System tools are under development.\nUse the Toolbox menu (🧰) on the toolbar for quick access.",
+    "tools_placeholder": "Quick access to system tools, patching utilities, and community patches.",
     "system_patch_title": "System Patch",
     "system_patch_msg": "System patch requires root + ADB.\nUnder development.",
     "test_patch_log": "[Toolbox] Running test patch...",
@@ -786,5 +786,116 @@
     "pt": "Portuguese",
     "tr": "Turkish",
     "id": "Indonesian"
+  },
+  "findings": {
+    "not_detected": "Not detected",
+    "not_available": "Not available",
+    "watermark": {
+      "title": "LP-PC Suite Patched",
+      "desc": "Patched on {date}"
+    },
+    "custom_patch": {
+      "title": "Custom Patch Available",
+      "desc": "{count} patch(es) found"
+    },
+    "no_custom_patch": {
+      "title": "Custom Patch",
+      "desc": "Not available"
+    },
+    "system_boot": {
+      "title": "System Startup App",
+      "desc": "Starts at boot time"
+    },
+    "system": {
+      "title": "System Application",
+      "desc": "Pre-installed system app"
+    },
+    "permissions": {
+      "title": "Dangerous Permissions",
+      "desc": "{count} dangerous permission(s)"
+    },
+    "components": {
+      "title": "App Components",
+      "desc": "Activities: {activities}, Services: {services}, Receivers: {receivers}, Providers: {providers}"
+    },
+    "ads": {
+      "title": "Google Ads Detected",
+      "desc": "Ad networks: {networks}"
+    },
+    "no_ads": {
+      "title": "Google Ads",
+      "desc": "Not detected"
+    },
+    "iap": {
+      "title": "InApp Purchases Available",
+      "desc_manifest": "Manifest requests BILLING permission",
+      "desc_class": "{vendor} — class {name}"
+    },
+    "no_iap": {
+      "title": "InApp Purchases",
+      "desc": "Not detected"
+    },
+    "repack_testkey": {
+      "title": "Test-key Signature",
+      "desc": "APK is signed with the AOSP test key — typical of a re-signed or modded build."
+    },
+    "repack_v1_only": {
+      "title": "v1-only Signature",
+      "desc": "APK has only a v1 (JAR) signature — no v2/v3 APK Signing Block. Signature-level integrity checks are weaker."
+    },
+    "license": {
+      "title": "License Verification Found",
+      "desc_class": "Class: {name}",
+      "desc_activity": "Activity: {name}"
+    },
+    "license_packed": {
+      "title": "License (PairIP packed)",
+      "desc": "PairIP license check — native VM. Static patching may not be effective."
+    },
+    "license_pairip": {
+      "title": "License (PairIP packed)",
+      "desc": "PairIP license check: {name} — native VM — not statically patchable"
+    },
+    "no_license": {
+      "title": "License Verification",
+      "desc": "Not detected"
+    },
+    "native_root": {
+      "title": "Native Root Detection",
+      "desc": "Native libraries contain root-detection markers: {markers}"
+    },
+    "native_drm": {
+      "title": "Native DRM / License",
+      "desc": "Native DRM/license markers present: {markers} — license bypass may not apply to native checks."
+    },
+    "native_packer": {
+      "title": "Native Packer / VM",
+      "desc": "Native packer/VM markers in libraries: {markers}"
+    },
+    "packer": {
+      "title": "Packed: {name}",
+      "desc_obfuscation": "APK has obfuscation — patch may run but analyzer results may be less accurate.",
+      "desc_protector": "APK packed by a hard protector. License/iap/ads patches may patch 0 files (silent fail) because the protection logic lives in the native VM (lib*.so). Consider using an unpacking tool first, or accept partial patching.",
+      "desc_readable": "APK has a packer shell but app code is still readable — patch license/iap/ads should apply. See Strategy/Rationale for handling."
+    },
+    "no_packer": {
+      "title": "Packer / Protector",
+      "desc": "Not detected"
+    },
+    "root_detection": {
+      "title": "Root Detection",
+      "desc_yes": "Yes — app code checks for root (matched: {matches})",
+      "desc_sdk": "No — app code does not check root; only bundled SDKs probe for it ({sdks})",
+      "desc_strings": "No — app code does not check root; only incidental root-related strings were found",
+      "desc_no": "No root detection detected"
+    },
+    "lp_detection": {
+      "title": "Lucky Patcher Detection",
+      "desc_no": "No LP artifacts detected"
+    },
+    "lp_detected": {
+      "title": "Lucky Patcher Detected",
+      "desc": "Yes — this APK is Lucky Patcher or an LP clone (matched: {matches})"
+    }
   }
 }
