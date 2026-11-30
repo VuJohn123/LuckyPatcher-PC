@@ -236,6 +236,7 @@ _DEFAULTS: dict[str, Any] = {
         "log_auto_scroll": "auto",
         "log_max_blocks": "auto",
         "animations_enabled": "auto",
+        "lp_colors": False,
     },
 
     # ---------- UPDATER ----------

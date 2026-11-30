@@ -365,7 +365,8 @@
     "custom_patch": "Patch Kustom",
     "system_boot": "Boot Sistem",
     "system": "Sistem",
-    "protected": "Dilindungi"
+    "protected": "Dilindungi",
+    "iap": "Pembelian dalam aplikasi"
   },
   "detail": {
     "back": "←  Kembali",

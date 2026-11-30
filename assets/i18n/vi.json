@@ -532,7 +532,8 @@
     "custom_patch": "Bản vá tùy chỉnh",
     "system_boot": "Khởi động hệ thống",
     "system": "Hệ thống",
-    "protected": "Được bảo vệ"
+    "protected": "Được bảo vệ",
+    "iap": "Mua trong ứng dụng"
   },
   "exception_hook": {
     "title": "Lỗi không mong đợi",

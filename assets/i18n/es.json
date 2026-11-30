@@ -365,7 +365,8 @@
     "custom_patch": "Parche personalizado",
     "system_boot": "Arranque del sistema",
     "system": "Sistema",
-    "protected": "Protegido"
+    "protected": "Protegido",
+    "iap": "Compras en la app"
   },
   "detail": {
     "back": "←  Atrás",

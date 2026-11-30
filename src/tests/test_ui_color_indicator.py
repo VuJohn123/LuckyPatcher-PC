@@ -55,15 +55,15 @@ class TestSetColor:
         assert "border-radius: 6px" in indicator.styleSheet()
 
     def test_all_7_colors(self, indicator):
-        for c in ("green", "yellow", "blue", "purple",
-                  "orange", "red", "white"):
+        for c in ("green", "yellow", "blue", "cyan", "purple",
+                  "magenta", "orange", "red", "white"):
             indicator.set_color(c)
             assert c.capitalize() in indicator.toolTip()
 
 
 class TestColorMap:
-    def test_has_7_colors(self):
-        assert len(_COLOR_MAP) == 7
+    def test_has_9_colors(self):
+        assert len(_COLOR_MAP) == 9
 
     def test_hex_format(self):
         for v in _COLOR_MAP.values():

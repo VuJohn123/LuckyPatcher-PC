@@ -581,7 +581,8 @@
     "custom_patch": "Custom Patch",
     "system_boot": "System Boot",
     "system": "System",
-    "protected": "Protected"
+    "protected": "Protected",
+    "iap": "In-App Purchases"
   },
   "menu_of_patches": {
     "title": "Menu of Patches - {name}",

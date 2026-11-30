@@ -21,7 +21,9 @@ _COLOR_MAP = {
     "green": "#3fb950",
     "yellow": "#d29922",
     "blue": "#58a6ff",
+    "cyan": "#39c5cf",
     "purple": "#a371f7",
+    "magenta": "#db61a2",
     "orange": "#db6d28",
     "red": "#f85149",
     "white": "#8b949e",
@@ -31,7 +33,9 @@ _COLOR_EMOJI = {
     "green": "🔑",
     "yellow": "🧩",
     "blue": "📢",
+    "cyan": "📢",
     "purple": "⚙️",
+    "magenta": "🔄",
     "orange": "📦",
     "red": "🔒",
     "white": "📱",
@@ -319,11 +323,15 @@ class AppListWidget(QListWidget):
         if "green" in colors:
             findings.append({"type": "license", "color": "green",
                              "description": "License found"})
-        if "blue" in colors:
-            findings.append({"type": "ads", "color": "blue",
+        if "blue" in colors or "cyan" in colors:
+            findings.append({"type": "ads",
+                             "color": "cyan" if "cyan" in colors else "blue",
                              "description": "Ads found"})
         if "purple" in colors:
             findings.append({"type": "system_boot", "color": "purple",
+                             "description": "System boot"})
+        if "magenta" in colors:
+            findings.append({"type": "system_boot", "color": "magenta",
                              "description": "System boot"})
         if "orange" in colors:
             findings.append({"type": "system", "color": "orange",

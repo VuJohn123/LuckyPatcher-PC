@@ -185,6 +185,7 @@ ui:
   log_auto_scroll: auto
   log_max_blocks: auto
   animations_enabled: auto
+  lp_colors: false
 
 
 # ==================== UPDATER ====================

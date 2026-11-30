@@ -161,7 +161,12 @@ class AppController(QObject):
             analyzer = AppDeepAnalyzer(file)
             findings = analyzer.analyze()
             summary = analyzer.get_summary()
-            colors = analyzer.get_colors()
+            from core.color_scheme import lp_colors_enabled, remap_findings
+
+            lp_mode = lp_colors_enabled()
+            colors = analyzer.get_colors(lp_mode=lp_mode)
+            if lp_mode:
+                findings = remap_findings(findings, lp_mode)
 
             self.last_findings = findings
             self.last_colors = colors
@@ -175,11 +180,23 @@ class AppController(QObject):
             }
             self.analysis_ready.emit(result)
 
-            color_names = {
-                "green": t("colors.license"), "blue": t("colors.ads"),
-                "yellow": t("colors.custom_patch"), "purple": t("colors.system_boot"),
-                "orange": t("colors.system"), "red": t("colors.protected"),
-            }
+            if lp_mode:
+                color_names = {
+                    "green": t("colors.license"), "cyan": t("colors.ads"),
+                    "yellow": t("colors.custom_patch"),
+                    "purple": t("colors.iap"),
+                    "magenta": t("colors.system_boot"),
+                    "orange": t("colors.system"),
+                    "red": t("colors.protected"),
+                }
+            else:
+                color_names = {
+                    "green": t("colors.license"), "blue": t("colors.ads"),
+                    "yellow": t("colors.custom_patch"),
+                    "purple": t("colors.system_boot"),
+                    "orange": t("colors.system"),
+                    "red": t("colors.protected"),
+                }
             names = ", ".join(
                 color_names.get(c, c) for c in colors
             )
@@ -831,17 +848,20 @@ class AppController(QObject):
         )
 
     def _quick_classify(self, package: str) -> list[str]:
+        from core.color_scheme import lp_colors_enabled
+
+        lp_mode = lp_colors_enabled()
         pkg = package.lower()
         colors: list[str] = []
         if any(k in pkg for k in (
             "google", "facebook", "unity", "game",
             "applovin", "ads", "admob",
         )):
-            colors.append("blue")
+            colors.append("cyan" if lp_mode else "blue")
         if any(k in pkg for k in ("pro", "premium", "paid", "license")):
             colors.append("green")
         if pkg.startswith(("com.android.", "com.google.android.")):
-            colors = ["purple"]
+            colors = ["orange" if lp_mode else "purple"]
         return colors or ["white"]
 
     def _load_demo_apps(self) -> None:

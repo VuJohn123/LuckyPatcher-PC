@@ -5,7 +5,8 @@ from PyQt6.QtWidgets import QLabel
 
 _COLOR_MAP = {
     "green": "#238636", "yellow": "#d29922", "blue": "#1f6feb",
-    "purple": "#8957e5", "orange": "#d29922", "red": "#da3633",
+    "cyan": "#39c5cf", "purple": "#8957e5", "magenta": "#db61a2",
+    "orange": "#d29922", "red": "#da3633",
     "white": "#8b949e",
 }
 

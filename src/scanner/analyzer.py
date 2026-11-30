@@ -439,9 +439,12 @@ class AppDeepAnalyzer:
     # ============================================================
     # PUBLIC — summary / colors
     # ============================================================
-    def get_colors(self) -> list[str]:
+    def get_colors(self, lp_mode: bool = False) -> list[str]:
+        from core.color_scheme import remap_findings
+
+        findings = remap_findings(self.findings, lp_mode)
         return list({
-            f["color"] for f in self.findings if f.get("color")
+            f["color"] for f in findings if f.get("color")
         }) or ["white"]
 
     def get_summary(self) -> dict:

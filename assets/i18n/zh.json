@@ -365,7 +365,8 @@
     "custom_patch": "自定义补丁",
     "system_boot": "系统启动",
     "system": "系统",
-    "protected": "受保护"
+    "protected": "受保护",
+    "iap": "应用内购买"
   },
   "detail": {
     "back": "←  返回",

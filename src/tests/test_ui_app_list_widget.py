@@ -340,9 +340,9 @@ class TestContextMenu:
 # Color maps
 # ============================================================
 class TestColorMaps:
-    def test_all_7_colors_mapped(self):
+    def test_all_colors_mapped(self):
         expected = {
-            "green", "yellow", "blue", "purple",
+            "green", "yellow", "blue", "cyan", "purple", "magenta",
             "orange", "red", "white",
         }
         assert set(_COLOR_MAP.keys()) == expected

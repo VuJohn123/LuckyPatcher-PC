@@ -70,6 +70,22 @@ class TestQuickClassify:
         assert "blue" in controller._quick_classify("com.unity.game")
 
 
+class TestQuickClassifyLpMode:
+    def test_ads_is_cyan_in_lp_mode(self, controller, monkeypatch):
+        monkeypatch.setenv("LP_UI_LP_COLORS", "1")
+        assert "cyan" in controller._quick_classify("com.x.ads")
+        assert "blue" not in controller._quick_classify("com.x.ads")
+
+    def test_system_is_orange_in_lp_mode(self, controller, monkeypatch):
+        monkeypatch.setenv("LP_UI_LP_COLORS", "1")
+        assert controller._quick_classify("com.android.systemui") == ["orange"]
+
+    def test_classic_default_unchanged(self, controller, monkeypatch):
+        monkeypatch.delenv("LP_UI_LP_COLORS", raising=False)
+        assert "blue" in controller._quick_classify("com.x.ads")
+        assert controller._quick_classify("com.android.systemui") == ["purple"]
+
+
 # ============================================================
 # Menu action dispatch
 # ============================================================

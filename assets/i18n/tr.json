@@ -365,7 +365,8 @@
     "custom_patch": "Özel Yama",
     "system_boot": "Sistem Önyükleme",
     "system": "Sistem",
-    "protected": "Korunmuş"
+    "protected": "Korunmuş",
+    "iap": "Uygulama içi satın alımlar"
   },
   "detail": {
     "back": "←  Geri",
