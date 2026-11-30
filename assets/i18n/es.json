@@ -296,7 +296,8 @@
     "sig_integrity": "Eliminar verificación de integridad",
     "sig_fake_archive": "Firma falsa (archivo)",
     "aidl_proxy": "Proxy AIDL",
-    "clone": "Clonar aplicación"
+    "clone": "Clonar aplicación",
+    "compatible_patches": "Buscar y aplicar parches personalizados compatibles para esta aplicación"
   },
   "app_controller": {
     "detected_bundle": "Paquete detectado: {name}",
@@ -555,7 +556,8 @@
     "other": "Otros:",
     "create_apk": "🔨 Crear APK modificado",
     "iap_emulation": "💳 Emulación IAP",
-    "app_info": "ℹ Información de la app"
+    "app_info": "ℹ Información de la app",
+    "compatible_patches": "🌐 Parches Personalizados para esta Aplicación"
   },
   "menu_of_patches_tree": {
     "title": "Menú de parches (árbol) - {name}",
@@ -589,7 +591,8 @@
     "other": "ℹ️ Otros",
     "backup": "💾 Copia de seguridad",
     "launch": "▶ Abrir aplicación",
-    "app_info": "ℹ Información de la app"
+    "app_info": "ℹ Información de la app",
+    "compatible_patches": "🌐 Parches Personalizados para esta Aplicación"
   },
   "toolbox_menu": {
     "no_patch_selected": "Ningún parche seleccionado",
@@ -915,5 +918,21 @@
     "disabled": "Desempaquetador en tiempo de ejecución deshabilitado",
     "skip": "Carga cifrada — use --unpack con un dispositivo conectado para recuperar",
     "title": "Desempaquetador en tiempo de ejecución"
+  },
+  "compatible_patches": {
+    "title": "Parches personalizados para {name}",
+    "header": "Parches compatibles para {package}",
+    "empty": "No se encontraron parches personalizados compatibles para esta aplicación.",
+    "apply": "⬇ Descargar y Aplicar",
+    "manual": "🌐 Descargar desde URL…",
+    "close": "Cerrar",
+    "searching": "Buscando parches compatibles en patch.chelpus.com...",
+    "found": "Se encontraron {count} parche(s) compatible(s)",
+    "none_log": "No se encontraron parches personalizados compatibles.",
+    "downloading": "Descargando y aplicando parche desde: {url}",
+    "download_failed": "Error al descargar el parche: {url}",
+    "applied": "Parche personalizado aplicado: {path}",
+    "no_identity": "No se pudo identificar la aplicación cargada (paquete/nombre desconocido).",
+    "error": "Falló la detección de parches compatibles: {error}"
   }
 }

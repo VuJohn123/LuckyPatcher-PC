@@ -57,6 +57,7 @@ class AppController(QObject):
     step_update = pyqtSignal(str, int)
     safety_prompt_requested = pyqtSignal(str, dict, int, object)
     _suggest_signal = pyqtSignal(list)
+    compatible_patches_ready = pyqtSignal(list)
 
     def __init__(self, window):
         super().__init__(window)
@@ -418,6 +419,8 @@ class AppController(QObject):
             self.run_pipeline("iap:dex")
         elif action == "apply_custom_patch":
             self._apply_custom_patch()
+        elif action == "compatible_patches":
+            self.open_compatible_patches()
         elif action == "backup":
             self._backup_apk()
         elif action == "launch":
@@ -716,6 +719,77 @@ class AppController(QObject):
         if not patch_file:
             return
         os.environ["LP_CUSTOM_PATCH"] = patch_file
+        self.run_pipeline("custom")
+
+    def _current_identity(self):
+        from patcher.patch_matcher import AppIdentity
+
+        package = self.last_package or ""
+        version = str(self._last_summary.get("version", ""))
+        name = self.last_app_name or ""
+        if not package and self.apk_path:
+            try:
+                from androguard.core.apk import APK
+                package = APK(self.apk_path).get_package() or ""
+            except Exception:
+                package = ""
+        return AppIdentity(package=package, name=name, version=version)
+
+    def open_compatible_patches(self) -> None:
+        """Discover compatible custom patches for the loaded APK."""
+        if not self.apk_path:
+            QMessageBox.warning(
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg"),
+            )
+            return
+        identity = self._current_identity()
+        if not identity.package and not identity.name:
+            self.log_message.emit(t("compatible_patches.no_identity"))
+            return
+        self.log_message.emit(t("compatible_patches.searching"))
+        threading.Thread(
+            target=self._compatible_worker, args=(identity,), daemon=True
+        ).start()
+
+    def _compatible_worker(self, identity) -> None:
+        try:
+            from patcher.patch_index import PatchIndex
+
+            index = PatchIndex(log_callback=self._safe_log)
+            matches = index.find_for_package(identity)
+        except Exception as e:
+            logger.exception("Compatible-patch discovery failed")
+            self.log_message.emit(
+                t("compatible_patches.error", error=e)
+            )
+            matches = []
+        self.compatible_patches_ready.emit(matches)
+
+    def _safe_log(self, message: str) -> None:
+        """Log callback safe to call from a worker thread."""
+        self.log_message.emit(message)
+
+    def download_and_apply_patch(self, url: str) -> None:
+        """Download a custom patch by URL and apply it via the pipeline."""
+        if not self.apk_path:
+            QMessageBox.warning(
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg"),
+            )
+            return
+        from patcher.custom_patch_downloader import CustomPatchDownloader
+
+        self.log_message.emit(t("compatible_patches.downloading", url=url))
+        downloader = CustomPatchDownloader(log_callback=self._safe_log)
+        path = downloader.download_patch(url)
+        if not path:
+            self.log_message.emit(
+                t("compatible_patches.download_failed", url=url)
+            )
+            return
+        self.log_message.emit(t("compatible_patches.applied", path=path))
+        os.environ["LP_CUSTOM_PATCH"] = path
         self.run_pipeline("custom")
 
     def _backup_apk(self) -> None:

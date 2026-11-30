@@ -296,7 +296,8 @@
     "sig_integrity": "Remover verificação de integridade",
     "sig_fake_archive": "Assinatura falsa (arquivo)",
     "aidl_proxy": "Proxy AIDL",
-    "clone": "Clonar app"
+    "clone": "Clonar app",
+    "compatible_patches": "Encontrar e aplicar patches personalizados compatíveis para este aplicativo"
   },
   "app_controller": {
     "detected_bundle": "Pacote detectado: {name}",
@@ -555,7 +556,8 @@
     "other": "Outros:",
     "create_apk": "🔨 Criar APK modificado",
     "iap_emulation": "💳 Emulação IAP",
-    "app_info": "ℹ Informações do app"
+    "app_info": "ℹ Informações do app",
+    "compatible_patches": "🌐 Patches Personalizados para este Aplicativo"
   },
   "menu_of_patches_tree": {
     "title": "Menu de patches (árvore) - {name}",
@@ -589,7 +591,8 @@
     "other": "ℹ️ Outros",
     "backup": "💾 Backup do app",
     "launch": "▶ Abrir app",
-    "app_info": "ℹ Informações do app"
+    "app_info": "ℹ Informações do app",
+    "compatible_patches": "🌐 Patches Personalizados para este Aplicativo"
   },
   "toolbox_menu": {
     "no_patch_selected": "Nenhum patch selecionado",
@@ -915,5 +918,21 @@
     "disabled": "Desempacotador em tempo de execução desabilitado",
     "skip": "Carga criptografada — use --unpack com um dispositivo conectado para recuperar",
     "title": "Desempacotador em tempo de execução"
+  },
+  "compatible_patches": {
+    "title": "Patches personalizados para {name}",
+    "header": "Patches compatíveis para {package}",
+    "empty": "Nenhum patch personalizado compatível encontrado para este aplicativo.",
+    "apply": "⬇ Baixar e Aplicar",
+    "manual": "🌐 Baixar de URL…",
+    "close": "Fechar",
+    "searching": "Procurando patches compatíveis em patch.chelpus.com...",
+    "found": "{count} patch(s) compatível(is) encontrado(s)",
+    "none_log": "Nenhum patch personalizado compatível encontrado.",
+    "downloading": "Baixando e aplicando patch de: {url}",
+    "download_failed": "Falha ao baixar patch: {url}",
+    "applied": "Patch personalizado aplicado: {path}",
+    "no_identity": "Não foi possível identificar o aplicativo carregado (pacote/nome desconhecido).",
+    "error": "Falha na descoberta de patches compatíveis: {error}"
   }
 }

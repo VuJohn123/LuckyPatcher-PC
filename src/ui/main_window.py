@@ -548,6 +548,9 @@ class MainWindow(QMainWindow):
         self.controller.safety_prompt_requested.connect(
             self._on_safety_prompt
         )
+        self.controller.compatible_patches_ready.connect(
+            self._on_compatible_patches
+        )
 
     def _wire_toolbox(self) -> None:
         self.toolbox = ToolboxMenu(self)
@@ -708,15 +711,30 @@ class MainWindow(QMainWindow):
         dlg.exec()
 
     def _on_download_patch(self) -> None:
-        from PyQt6.QtWidgets import QInputDialog
-        url, ok = QInputDialog.getText(
-            self, t("main_window.download_patch_title"),
-            t("main_window.download_patch_prompt"),
-        )
-        if ok and url.strip():
+        # "Download Custom Patches" → discover patches compatible with the
+        # loaded APK (LP-parity), with a manual-URL fallback in the dialog.
+        self.controller.open_compatible_patches()
+
+    def _on_compatible_patches(self, matches: list) -> None:
+        from .compatible_patches_dialog import CompatiblePatchesDialog
+
+        if not matches:
+            self._on_log(t("compatible_patches.none_log"))
+        else:
             self._on_log(
-                t("main_window.download_patch_log", url=url)
+                t("compatible_patches.found", count=len(matches))
             )
+        dlg = CompatiblePatchesDialog(
+            self.controller.last_app_name,
+            self.controller.last_package,
+            matches,
+            self,
+        )
+        dlg.patch_chosen.connect(
+            self.controller.download_and_apply_patch
+        )
+        dlg.manual_requested.connect(self._on_download_patch_url)
+        dlg.exec()
 
     def _on_system_tool(self, tool_name: str) -> None:
         # Non-ADB toolbox actions handled directly.

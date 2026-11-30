@@ -296,7 +296,8 @@
     "sig_integrity": "移除完整性检查",
     "sig_fake_archive": "伪造签名（归档）",
     "aidl_proxy": "AIDL 代理",
-    "clone": "克隆应用"
+    "clone": "克隆应用",
+    "compatible_patches": "查找并应用与此应用兼容的自定义补丁"
   },
   "app_controller": {
     "detected_bundle": "检测到包: {name}",
@@ -555,7 +556,8 @@
     "other": "其他:",
     "create_apk": "🔨 创建已修改的 APK",
     "iap_emulation": "💳 IAP 模拟",
-    "app_info": "ℹ 应用信息"
+    "app_info": "ℹ 应用信息",
+    "compatible_patches": "🌐 此应用的自定义补丁"
   },
   "menu_of_patches_tree": {
     "title": "补丁菜单（树形） - {name}",
@@ -589,7 +591,8 @@
     "other": "ℹ️ 其他",
     "backup": "💾 备份应用",
     "launch": "▶ 启动应用",
-    "app_info": "ℹ 应用信息"
+    "app_info": "ℹ 应用信息",
+    "compatible_patches": "🌐 此应用的自定义补丁"
   },
   "toolbox_menu": {
     "no_patch_selected": "未选择补丁",
@@ -915,5 +918,21 @@
     "disabled": "运行时解包器已禁用",
     "skip": "付载已加密 — 请用 --unpack 配已连接设备来恢复",
     "title": "运行时解包器"
+  },
+  "compatible_patches": {
+    "title": "{name} 的自定义补丁",
+    "header": "{package} 的兼容补丁",
+    "empty": "未找到与此应用兼容的自定义补丁。",
+    "apply": "⬇ 下载并应用",
+    "manual": "🌐 从 URL 下载…",
+    "close": "关闭",
+    "searching": "正在 patch.chelpus.com 搜索兼容补丁...",
+    "found": "找到 {count} 个兼容补丁",
+    "none_log": "未找到兼容的自定义补丁。",
+    "downloading": "正在下载并应用补丁：{url}",
+    "download_failed": "补丁下载失败：{url}",
+    "applied": "已应用自定义补丁：{path}",
+    "no_identity": "无法识别已加载的应用（包名/名称未知）。",
+    "error": "兼容补丁发现失败：{error}"
   }
 }

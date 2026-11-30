@@ -99,6 +99,12 @@ ACTION_META: dict[str, ActionMeta] = {
         beginner=False,
         reversible=False,
     ),
+    "compatible_patches": ActionMeta(
+        "compatible_patches", "actions.compatible_patches",
+        risk=RiskLevel.DANGEROUS,
+        beginner=False,
+        reversible=False,
+    ),
     # --- Permission editing: mitigative + advanced ---
     "change_perms": ActionMeta(
         "change_perms", "actions.change_perms",

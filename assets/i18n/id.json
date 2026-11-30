@@ -296,7 +296,8 @@
     "sig_integrity": "Hapus Cek Integritas",
     "sig_fake_archive": "Tanda Tangan Palsu (arsip)",
     "aidl_proxy": "Proxy AIDL",
-    "clone": "Klon Aplikasi"
+    "clone": "Klon Aplikasi",
+    "compatible_patches": "Cari dan terapkan patch kustom yang kompatibel untuk aplikasi ini"
   },
   "app_controller": {
     "detected_bundle": "Bundle terdeteksi: {name}",
@@ -555,7 +556,8 @@
     "other": "Lainnya:",
     "create_apk": "🔨 Buat APK Termodifikasi",
     "iap_emulation": "💳 Emulasi IAP",
-    "app_info": "ℹ Info Aplikasi"
+    "app_info": "ℹ Info Aplikasi",
+    "compatible_patches": "🌐 Patch Kustom untuk Aplikasi Ini"
   },
   "menu_of_patches_tree": {
     "title": "Menu Patch (Pohon) - {name}",
@@ -589,7 +591,8 @@
     "other": "ℹ️ Lainnya",
     "backup": "💾 Cadangkan Aplikasi",
     "launch": "▶ Jalankan Aplikasi",
-    "app_info": "ℹ Info Aplikasi"
+    "app_info": "ℹ Info Aplikasi",
+    "compatible_patches": "🌐 Patch Kustom untuk Aplikasi Ini"
   },
   "toolbox_menu": {
     "no_patch_selected": "Tidak ada patch dipilih",
@@ -915,5 +918,21 @@
     "disabled": "Pembuka runtime dinonaktifkan",
     "skip": "Muatan terenkripsi — gunakan --unpack dengan perangkat terhubung untuk memulihkan",
     "title": "Pembuka Runtime"
+  },
+  "compatible_patches": {
+    "title": "Patch Kustom untuk {name}",
+    "header": "Patch yang kompatibel untuk {package}",
+    "empty": "Tidak ada patch kustom yang kompatibel ditemukan untuk aplikasi ini.",
+    "apply": "⬇ Unduh & Terapkan",
+    "manual": "🌐 Unduh dari URL…",
+    "close": "Tutup",
+    "searching": "Mencari patch yang kompatibel di patch.chelpus.com...",
+    "found": "Ditemukan {count} patch yang kompatibel",
+    "none_log": "Tidak ada patch kustom yang kompatibel ditemukan.",
+    "downloading": "Mengunduh & menerapkan patch dari: {url}",
+    "download_failed": "Unduhan patch gagal: {url}",
+    "applied": "Patch kustom diterapkan: {path}",
+    "no_identity": "Tidak dapat mengidentifikasi aplikasi yang dimuat (paket/nama tidak diketahui).",
+    "error": "Penemuan patch yang kompatibel gagal: {error}"
   }
 }

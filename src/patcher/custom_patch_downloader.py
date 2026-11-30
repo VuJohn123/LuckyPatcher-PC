@@ -384,6 +384,55 @@ class CustomPatchDownloader:
         m = re.search(r'optionIds\s*=\s*"([^"]+)"', resp.text)
         return m.group(1) if m else None
 
+    def fetch_detail(self, detail_url: str) -> dict | None:
+        """Fetch a chelpus detail page and extract its app identity.
+
+        The listing/search pages carry no package id; the detail page embeds a
+        Play Store link (``?id=<package>``) plus the app version. Returns a
+        dict with ``package`` and ``version`` (either may be empty), or None on
+        any failure. SSRF-guarded and never raises.
+        """
+        if not validate_url(detail_url):
+            self.log(f"[!] [CustomPatch] Invalid detail URL: {detail_url}")
+            return None
+        try:
+            resp = self.session.get(detail_url, timeout=30)
+            resp.raise_for_status()
+        except requests.RequestException as e:
+            self.log(f"[!] [CustomPatch] Detail fetch failed: {e}")
+            return None
+        return self._parse_detail(resp.text)
+
+    @staticmethod
+    def _parse_detail(html: str) -> dict:
+        """Parse package id + version out of a detail page's HTML."""
+        if not isinstance(html, str):
+            return {"package": "", "version": ""}
+        package = ""
+        m = re.search(
+            r"(?:play\.google\.com/store/apps/details\?|market://details\?)"
+            r"id=([A-Za-z0-9_.]+)",
+            html,
+        )
+        if m:
+            package = m.group(1)
+
+        version = ""
+        try:
+            from bs4 import BeautifulSoup
+            node = BeautifulSoup(html, "html.parser").select_one(".app_version")
+            if node is not None:
+                version = node.get_text(strip=True)
+        except ImportError:
+            pass
+        if not version:
+            vm = re.search(
+                r"App\s*Version\**\s*:?\s*([0-9][0-9A-Za-z.\-]*)", html,
+            )
+            if vm:
+                version = vm.group(1)
+        return {"package": package, "version": version}
+
     def download_from_url(self, url: str) -> str | None:
         """Download a custom patch from an arbitrary HTTPS URL.
 

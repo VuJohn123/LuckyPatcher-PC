@@ -130,6 +130,11 @@ class MenuOfPatchesDialog(QDialog):
         )
 
         self._add_button(
+            layout, t("menu_of_patches.compatible_patches"),
+            "compatible_patches",
+        )
+
+        self._add_button(
             layout, t("actions.change_perms"),
             "change_perms",   # ← key chuẩn
         )

@@ -465,7 +465,8 @@
     "sig_integrity": "Xóa kiểm tra toàn vẹn",
     "sig_fake_archive": "Giả chữ ký (archive)",
     "aidl_proxy": "AIDL proxy",
-    "clone": "Nhân bản ứng dụng"
+    "clone": "Nhân bản ứng dụng",
+    "compatible_patches": "Tìm và áp dụng các bản vá tùy chỉnh tương thích cho ứng dụng này"
   },
   "app_controller": {
     "detected_bundle": "Phát hiện bundle: {name}",
@@ -555,7 +556,8 @@
     "other": "Khác:",
     "create_apk": "🔨 Tạo APK đã chỉnh sửa",
     "iap_emulation": "💳 Giả lập IAP",
-    "app_info": "ℹ Thông tin ứng dụng"
+    "app_info": "ℹ Thông tin ứng dụng",
+    "compatible_patches": "🌐 Bản vá tùy chỉnh cho ứng dụng này"
   },
   "menu_of_patches_tree": {
     "title": "Menu of Patches (Cây) - {name}",
@@ -589,7 +591,8 @@
     "other": "ℹ️ Khác",
     "backup": "💾 Sao lưu ứng dụng",
     "launch": "▶ Mở ứng dụng",
-    "app_info": "ℹ Thông tin ứng dụng"
+    "app_info": "ℹ Thông tin ứng dụng",
+    "compatible_patches": "🌐 Bản vá tùy chỉnh cho ứng dụng này"
   },
   "toolbox_menu": {
     "no_patch_selected": "Chưa chọn patch nào",
@@ -915,5 +918,21 @@
     "disabled": "Đã tắt trình giải mã runtime",
     "skip": "Payload đã mã hóa — dùng --unpack với thiết bị đã kết nối để khôi phục",
     "title": "Trình giải mã runtime"
+  },
+  "compatible_patches": {
+    "title": "Bản vá tùy chỉnh cho {name}",
+    "header": "Các bản vá tương thích cho {package}",
+    "empty": "Không tìm thấy bản vá tùy chỉnh tương thích cho ứng dụng này.",
+    "apply": "⬇ Tải xuống & Áp dụng",
+    "manual": "🌐 Tải xuống từ URL…",
+    "close": "Đóng",
+    "searching": "Đang tìm bản vá tương thích trên patch.chelpus.com...",
+    "found": "Tìm thấy {count} bản vá tương thích",
+    "none_log": "Không tìm thấy bản vá tùy chỉnh tương thích.",
+    "downloading": "Đang tải xuống & áp dụng bản vá từ: {url}",
+    "download_failed": "Tải bản vá thất bại: {url}",
+    "applied": "Đã áp dụng bản vá tùy chỉnh: {path}",
+    "no_identity": "Không thể nhận diện ứng dụng đã tải (không rõ package/tên).",
+    "error": "Dò tìm bản vá tương thích thất bại: {error}"
   }
 }

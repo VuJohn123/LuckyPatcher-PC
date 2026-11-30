@@ -515,7 +515,8 @@
     "sig_integrity": "Remove Integrity Check",
     "sig_fake_archive": "Fake Signature (archive)",
     "aidl_proxy": "AIDL Proxy",
-    "clone": "Clone App"
+    "clone": "Clone App",
+    "compatible_patches": "Find and apply compatible custom patches for this app"
   },
   "app_controller": {
     "detected_bundle": "Detected bundle: {name}",
@@ -601,7 +602,8 @@
     "other": "Other:",
     "create_apk": "🔨 Create Modified APK",
     "iap_emulation": "💳 IAP Emulation",
-    "app_info": "ℹ App Info"
+    "app_info": "ℹ App Info",
+    "compatible_patches": "🌐 Custom Patches for this App"
   },
   "menu_of_patches_tree": {
     "title": "Menu of Patches (Tree) - {name}",
@@ -635,7 +637,8 @@
     "other": "ℹ️ Other",
     "backup": "💾 Backup App",
     "launch": "▶ Launch App",
-    "app_info": "ℹ App Info"
+    "app_info": "ℹ App Info",
+    "compatible_patches": "🌐 Custom Patches for this App"
   },
   "preview_dialog": {
     "title": "Preview Changes",
@@ -915,5 +918,21 @@
     "disabled": "Runtime unpacker disabled",
     "skip": "Payload encrypted ? pass --unpack with a connected device to recover",
     "title": "Runtime Unpacker"
+  },
+  "compatible_patches": {
+    "title": "Custom Patches for {name}",
+    "header": "Compatible patches for {package}",
+    "empty": "No compatible custom patches found for this app.",
+    "apply": "⬇ Download & Apply",
+    "manual": "🌐 Download from URL…",
+    "close": "Close",
+    "searching": "Searching patch.chelpus.com for compatible patches...",
+    "found": "Found {count} compatible patch(es)",
+    "none_log": "No compatible custom patches found.",
+    "downloading": "Downloading & applying patch from: {url}",
+    "download_failed": "Patch download failed: {url}",
+    "applied": "Custom patch applied: {path}",
+    "no_identity": "Cannot identify the loaded app (package/name unknown).",
+    "error": "Compatible-patch discovery failed: {error}"
   }
 }

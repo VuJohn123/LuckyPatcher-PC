@@ -296,7 +296,8 @@
     "sig_integrity": "Bütünlük Kontrolünü Kaldır",
     "sig_fake_archive": "Sahte İmza (arşiv)",
     "aidl_proxy": "AIDL Proxy",
-    "clone": "Uygulamayı Klonla"
+    "clone": "Uygulamayı Klonla",
+    "compatible_patches": "Bu uygulama için uyumlu özel yamaları bul ve uygula"
   },
   "app_controller": {
     "detected_bundle": "Paket algılandı: {name}",
@@ -555,7 +556,8 @@
     "other": "Diğer:",
     "create_apk": "🔨 Değiştirilmiş APK Oluştur",
     "iap_emulation": "💳 IAP Emülasyonu",
-    "app_info": "ℹ Uygulama Bilgisi"
+    "app_info": "ℹ Uygulama Bilgisi",
+    "compatible_patches": "🌐 Bu Uygulama için Özel Yamalar"
   },
   "menu_of_patches_tree": {
     "title": "Yama Menüsü (Ağaç) - {name}",
@@ -589,7 +591,8 @@
     "other": "ℹ️ Diğer",
     "backup": "💾 Uygulamayı Yedekle",
     "launch": "▶ Uygulamayı Aç",
-    "app_info": "ℹ Uygulama Bilgisi"
+    "app_info": "ℹ Uygulama Bilgisi",
+    "compatible_patches": "🌐 Bu Uygulama için Özel Yamalar"
   },
   "toolbox_menu": {
     "no_patch_selected": "Yama seçilmedi",
@@ -915,5 +918,21 @@
     "disabled": "Çalışma zamanlı açıcı devre dışı",
     "skip": "Yük şifreli — kurtarmak için bağlı bir cihazla --unpack kullanın",
     "title": "Çalışma Zamanlı Açıcı"
+  },
+  "compatible_patches": {
+    "title": "{name} için Özel Yamalar",
+    "header": "{package} için uyumlu yamalar",
+    "empty": "Bu uygulama için uyumlu özel yama bulunamadı.",
+    "apply": "⬇ İndir ve Uygula",
+    "manual": "🌐 URL'den İndir…",
+    "close": "Kapat",
+    "searching": "patch.chelpus.com'da uyumlu yamalar aranıyor...",
+    "found": "{count} uyumlu yama bulundu",
+    "none_log": "Uyumlu özel yama bulunamadı.",
+    "downloading": "Yama indiriliyor ve uygulanıyor: {url}",
+    "download_failed": "Yama indirme başarısız: {url}",
+    "applied": "Özel yama uygulandı: {path}",
+    "no_identity": "Yüklü uygulama tanımlanamıyor (paket/ad bilinmiyor).",
+    "error": "Uyumlu yama keşfi başarısız: {error}"
   }
 }
