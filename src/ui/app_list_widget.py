@@ -322,26 +322,26 @@ class AppListWidget(QListWidget):
         findings = []
         if "green" in colors:
             findings.append({"type": "license", "color": "green",
-                             "description": "License found"})
+                             "description": t("findings.license.title")})
         if "blue" in colors or "cyan" in colors:
             findings.append({"type": "ads",
                              "color": "cyan" if "cyan" in colors else "blue",
-                             "description": "Ads found"})
+                             "description": t("findings.ads.title")})
         if "purple" in colors:
             findings.append({"type": "system_boot", "color": "purple",
-                             "description": "System boot"})
+                             "description": t("findings.system_boot.title")})
         if "magenta" in colors:
             findings.append({"type": "system_boot", "color": "magenta",
-                             "description": "System boot"})
+                             "description": t("findings.system_boot.title")})
         if "orange" in colors:
             findings.append({"type": "system", "color": "orange",
-                             "description": "System app"})
+                             "description": t("findings.system.title")})
         if "yellow" in colors:
             findings.append({"type": "custom_patch", "color": "yellow",
-                             "description": "Custom patch available"})
+                             "description": t("findings.custom_patch.title")})
         if "red" in colors:
             findings.append({"type": "protected", "color": "red",
-                             "description": "Cannot patch"})
+                             "description": t("findings.protected.desc")})
         return findings
 
     # ------------------------------------------------------------------

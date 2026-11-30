@@ -898,6 +898,10 @@
     "lp_detected": {
       "title": "Lucky Patcher tespit edildi",
       "desc": "Evet — bu APK Lucky Patcher veya bir LP klonu (eşleşme: {matches})"
+    },
+    "protected": {
+      "title": "Korumalı",
+      "desc": "Yamalanamaz"
     }
   }
 }

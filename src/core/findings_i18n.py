@@ -58,8 +58,10 @@ def _localize_one(finding: dict) -> dict:
     # ---- custom patch ----------------------------------------------------
     if ftype == "custom_patch":
         out["title"] = t("findings.custom_patch.title")
-        out["description"] = t(
-            "findings.custom_patch.desc", count=len(details)
+        count = len(details)
+        out["description"] = (
+            t("findings.custom_patch.desc", count=count)
+            if count else t("findings.custom_patch.title")
         )
         return out
     if ftype == "no_custom_patch":
@@ -97,8 +99,10 @@ def _localize_one(finding: dict) -> dict:
     # ---- ads -------------------------------------------------------------
     if ftype == "ads":
         out["title"] = t("findings.ads.title")
-        out["description"] = t(
-            "findings.ads.desc", networks=_join_details(details)
+        networks = _join_details(details)
+        out["description"] = (
+            t("findings.ads.desc", networks=networks)
+            if networks else t("findings.ads.title")
         )
         return out
     if ftype == "no_ads":

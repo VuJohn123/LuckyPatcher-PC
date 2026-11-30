@@ -898,6 +898,10 @@
     "lp_detected": {
       "title": "Đã phát hiện Lucky Patcher",
       "desc": "Có — APK này là Lucky Patcher hoặc bản sao LP (khớp: {matches})"
+    },
+    "protected": {
+      "title": "Được bảo vệ",
+      "desc": "Không thể vá"
     }
   }
 }

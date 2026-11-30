@@ -898,6 +898,10 @@
     "lp_detected": {
       "title": "检测到 Lucky Patcher",
       "desc": "是 — 此 APK 是 Lucky Patcher 或 LP 克隆（匹配: {matches}）"
+    },
+    "protected": {
+      "title": "受保护",
+      "desc": "无法修补"
     }
   }
 }

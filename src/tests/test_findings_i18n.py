@@ -115,3 +115,33 @@ class TestLocalizeList:
             assert findings[1]["title"] == "License Verification Found"
         finally:
             _reset()
+
+
+class TestEmptyDetailFallback:
+    """Synthetic app-list findings have no details; localize must not emit
+    awkward placeholders like 'Ad networks: ' or '0 patch(es) found'."""
+
+    def test_ads_without_details_uses_title(self):
+        _reset()
+        f = {"type": "ads", "color": "blue",
+             "title": "Google Ads Detected", "description": "Ads found"}
+        out = localize_finding(f)
+        assert out["description"] == "Google Ads Detected"
+
+    def test_custom_patch_without_details_uses_title(self):
+        _reset()
+        f = {"type": "custom_patch", "color": "yellow",
+             "title": "Custom Patch Available",
+             "description": "Custom patch available"}
+        out = localize_finding(f)
+        assert out["description"] == "Custom Patch Available"
+
+    def test_protected_type_localized(self):
+        set_language("vi")
+        try:
+            f = {"type": "protected", "color": "red",
+                 "description": "Không thể vá"}
+            out = localize_finding(f)
+            assert out["description"] == "Không thể vá"
+        finally:
+            _reset()

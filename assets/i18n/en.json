@@ -898,6 +898,10 @@
     "lp_detected": {
       "title": "Lucky Patcher Detected",
       "desc": "Yes — this APK is Lucky Patcher or an LP clone (matched: {matches})"
+    },
+    "protected": {
+      "title": "Protected",
+      "desc": "Cannot patch"
     }
   }
 }
