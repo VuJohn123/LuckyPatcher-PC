@@ -373,7 +373,8 @@
     "system_boot": "系统启动",
     "system": "系统",
     "protected": "受保护",
-    "iap": "应用内购买"
+    "iap": "应用内购买",
+    "clean": "干净"
   },
   "detail": {
     "back": "←  返回",

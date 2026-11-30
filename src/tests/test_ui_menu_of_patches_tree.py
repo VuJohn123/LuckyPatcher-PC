@@ -155,6 +155,23 @@ class TestColorBadges:
         qtbot.addWidget(dlg)
         # Không crash — badges optional
 
+    def test_color_label_localized(self):
+        from core.i18n import set_language
+        from ui.menu_of_patches_tree import _color_label
+        set_language("vi")
+        try:
+            assert "Gi\u1ea5y ph\u00e9p" in _color_label("green") or \
+                _color_label("green") != "\U0001f7e2 License"
+            # cyan and magenta map to ads / system_boot, not raw color names
+            assert _color_label("cyan") == _color_label("blue")
+            assert _color_label("magenta") == _color_label("purple")
+        finally:
+            set_language("en")
+
+    def test_unknown_color_returns_raw(self):
+        from ui.menu_of_patches_tree import _color_label
+        assert _color_label("chartreuse") == "chartreuse"
+
 
 # ============================================================
 # Helpers

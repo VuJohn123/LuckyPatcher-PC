@@ -373,7 +373,8 @@
     "system_boot": "Arranque del sistema",
     "system": "Sistema",
     "protected": "Protegido",
-    "iap": "Compras en la app"
+    "iap": "Compras en la app",
+    "clean": "Limpio"
   },
   "detail": {
     "back": "←  Atrás",

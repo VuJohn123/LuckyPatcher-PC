@@ -294,7 +294,6 @@ python src/main.py --apk Test.apk --output workspace/output
 - **ADB modules** are import-verified but never exercised against a real device (no device available)
 
 ### 8.2 Minor
-- Analyzer internal log messages are hardcoded in Vietnamese (GUI text is properly localized)
 - `Test.apk` (84.4 MB, PairIP packed) is the only demo APK; real device testing not possible
 - androguard `APK.get_package()` emits massive DEBUG logs — redirect stderr (`2>$null`) when probing
 

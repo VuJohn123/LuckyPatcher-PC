@@ -592,7 +592,8 @@
     "system_boot": "System Boot",
     "system": "System",
     "protected": "Protected",
-    "iap": "In-App Purchases"
+    "iap": "In-App Purchases",
+    "clean": "Clean"
   },
   "menu_of_patches": {
     "title": "Menu of Patches - {name}",

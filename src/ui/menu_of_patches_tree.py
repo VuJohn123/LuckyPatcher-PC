@@ -22,17 +22,26 @@ from PyQt6.QtWidgets import (
 
 from core.i18n import t
 
-_COLOR_LABELS = {
-    "green": "🟢 License",
-    "blue": "🔵 Ads",
-    "cyan": "🔵 Ads",
-    "yellow": "🟡 Custom patch",
-    "purple": "🟣 System (boot)",
-    "magenta": "🟣 System (boot)",
-    "orange": "🟠 System",
-    "red": "🔴 Protected",
-    "white": "⚪ Clean",
+# Map a scan color to (emoji, i18n key under "colors"). Labels are resolved
+# at render time via t() so a language switch re-renders translated badges.
+_COLOR_KEYS = {
+    "green": ("🟢", "license"),
+    "blue": ("🔵", "ads"),
+    "cyan": ("🔵", "ads"),
+    "yellow": ("🟡", "custom_patch"),
+    "purple": ("🟣", "system_boot"),
+    "magenta": ("🟣", "system_boot"),
+    "orange": ("🟠", "system"),
+    "red": ("🔴", "protected"),
+    "white": ("⚪", "clean"),
 }
+
+
+def _color_label(color: str) -> str:
+    emoji, key = _COLOR_KEYS.get(color, ("", ""))
+    if not key:
+        return color
+    return f"{emoji} {t('colors.' + key)}"
 
 
 class MenuOfPatchesTreeDialog(QDialog):
@@ -93,7 +102,7 @@ class MenuOfPatchesTreeDialog(QDialog):
         # Color badges
         if self.colors:
             badges = "  |  ".join(
-                _COLOR_LABELS.get(c, c) for c in self.colors
+                _color_label(c) for c in self.colors
             )
             badge = QLabel(badges)
             badge.setStyleSheet(

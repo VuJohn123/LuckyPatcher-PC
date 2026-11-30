@@ -373,7 +373,8 @@
     "system_boot": "Boot Sistem",
     "system": "Sistem",
     "protected": "Dilindungi",
-    "iap": "Pembelian dalam aplikasi"
+    "iap": "Pembelian dalam aplikasi",
+    "clean": "Bersih"
   },
   "detail": {
     "back": "←  Kembali",

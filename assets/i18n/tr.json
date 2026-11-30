@@ -373,7 +373,8 @@
     "system_boot": "Sistem Önyükleme",
     "system": "Sistem",
     "protected": "Korunmuş",
-    "iap": "Uygulama içi satın alımlar"
+    "iap": "Uygulama içi satın alımlar",
+    "clean": "Temiz"
   },
   "detail": {
     "back": "←  Geri",

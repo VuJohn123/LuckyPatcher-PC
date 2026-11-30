@@ -542,7 +542,8 @@
     "system_boot": "Khởi động hệ thống",
     "system": "Hệ thống",
     "protected": "Được bảo vệ",
-    "iap": "Mua trong ứng dụng"
+    "iap": "Mua trong ứng dụng",
+    "clean": "Sạch"
   },
   "exception_hook": {
     "title": "Lỗi không mong đợi",
