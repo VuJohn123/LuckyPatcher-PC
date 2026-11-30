@@ -55,6 +55,8 @@ python src/main.py <apk> [options]
 | `--apktool-jobs`, `--apktool-memory` | apktool tuning |
 | `--clean` | Clean workspace before run |
 | `--force-reanalyze` | Ignore analysis cache |
+| `--unpack` / `--no-unpack` | Force / disable runtime unpack of encrypted packers (PairIP/Tencent/360) |
+| `--unpack-device <serial>` | Device serial for the Frida unpacker (default: auto) |
 | `--no-tune`, `--no-safety` | Disable auto-tune / safety guard |
 | `-v`, `--verbose` | Verbose logging |
 
@@ -77,6 +79,7 @@ src/
   core/                    config, i18n, mode registry, pipeline, device bridge …
   scanner/                 deep APK analysis (checks/, dex index, GDA)
   patcher/                 patch backends (license, ads, iap, signature, clone …)
+  unpacker/                runtime dex dump + repack for encrypted packers
   adb/                     device orchestration (root, odex, play store, xposed)
   ui/                      PyQt6 widgets, dialogs, Toolbox
   mcp/ plugins/ watchers/  MCP server, plugin system, inbox watcher

@@ -109,6 +109,22 @@ signing:
   skip_adb_if_missing: true
 
 
+# ==================== UNPACKER ====================
+# Runtime dex recovery for encrypted packers (PairIP / Tencent Legu / 360).
+# When the fusion layer reports strategy=unpack_required and a device+frida
+# are available, the pipeline dumps the decrypted dex and repacks a clean APK
+# before decompiling. Degrades honestly (keeps original APK) otherwise.
+unpacker:
+  enabled: true
+  backend: auto            # auto | frida
+  device: auto             # device serial or "auto"
+  launch: spawn            # spawn (launch app) | attach (running app)
+  package: null            # target package (required for attach)
+  scan_stride: 4
+  max_dump_mb: 256
+  collect_timeout: 30.0
+
+
 # ==================== LOGGING ====================
 logging:
   level: auto

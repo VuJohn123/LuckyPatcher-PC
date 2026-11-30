@@ -384,6 +384,63 @@ def _apply_packer_bypass(
         return 0
 
 
+def _try_unpack(
+    apk_path: str,
+    package_name: str,
+    config: dict,
+    unpack_enabled: bool | None,
+    unpack_device: str | None,
+    log_callback,
+) -> str:
+    """Attempt a runtime unpack when the payload is encrypted.
+
+    Returns the (possibly repacked) APK path to continue with. On any failure
+    or when disabled, returns the original ``apk_path`` unchanged — the
+    caller keeps the honest UNPACK_REQUIRED behaviour downstream.
+    """
+    if unpack_enabled is False:
+        return apk_path
+
+    unpack_cfg = config.get("unpacker", {}) if isinstance(config, dict) else {}
+    if unpack_enabled is None and not unpack_cfg.get("enabled", True):
+        return apk_path
+
+    try:
+        from unpacker import UnpackConfig, unpack_apk
+    except ImportError as e:
+        log_callback(f"[i] [Unpack] module unavailable ({e})")
+        return apk_path
+
+    cfg = UnpackConfig.from_config_dict(unpack_cfg)
+    if unpack_device:
+        cfg.device = unpack_device
+    if package_name:
+        cfg.package = package_name
+
+    try:
+        result = unpack_apk(
+            apk_path, package=package_name or cfg.package,
+            config=cfg, log_callback=log_callback,
+        )
+    except Exception as e:
+        log_callback(f"[!] [Unpack] error: {e}")
+        logger.warning("Unpack failed: %s", e)
+        return apk_path
+
+    if result.success and result.repacked_apk:
+        log_callback(
+            f"[✔] [Unpack] recovered {result.dex_count} dex "
+            f"({result.strategy_used}) — continuing on repacked APK"
+        )
+        return result.repacked_apk
+
+    log_callback(
+        f"[i] [Unpack] not applied: {result.error or 'no dex recovered'} "
+        f"— keeping original APK"
+    )
+    return apk_path
+
+
 # =============================================================
 # SAFETY GUARD
 # =============================================================
@@ -533,6 +590,8 @@ def run_pipeline(
     signals=None,
     force_reanalyze: bool = False,
     config: dict | None = None,
+    unpack_enabled: bool | None = None,
+    unpack_device: str | None = None,
     **kwargs,
 ) -> tuple[bool, str | None, dict]:
     """
@@ -569,6 +628,8 @@ def run_pipeline(
             force_reanalyze=force_reanalyze,
             config=config,
             trace_id=trace_id,
+            unpack_enabled=unpack_enabled,
+            unpack_device=unpack_device,
         )
 
 
@@ -591,6 +652,8 @@ def _run_pipeline_body(
     force_reanalyze: bool,
     config: dict,
     trace_id: str,
+    unpack_enabled: bool | None,
+    unpack_device: str | None,
 ) -> tuple[bool, str | None, dict]:
     """Body thực sự của pipeline — chạy trong trace_context."""
     t0 = time.monotonic()
@@ -728,6 +791,50 @@ def _run_pipeline_body(
         except Exception as e:
             _log(f"[i] Analysis failed (continuing): {e}")
             logger.warning("Analysis failed: %s", e)
+
+    # ============================================================
+    # UNPACK (encrypted payload → runtime dex dump + repack)
+    # ============================================================
+    # Only meaningful when the fusion layer said the payload is encrypted.
+    # On success we swap in the repacked (plaintext) APK and re-analyze so
+    # downstream patching sees readable code; otherwise we keep the original
+    # and let the packer_bypass UNPACK_REQUIRED path report honestly.
+    _strategy = (packer_bypass or {}).get("strategy")
+    if _strategy == "unpack_required":
+        with _StageTimer(apk_path, mode, "unpack", _log):
+            new_apk = _try_unpack(
+                apk_path, package_name, config,
+                unpack_enabled, unpack_device, _log,
+            )
+        if new_apk and new_apk != apk_path:
+            apk_path = new_apk
+            _log(f"[*] [Unpack] Switched to repacked APK: {apk_path}")
+            # Re-analyze the now-plaintext APK so strategy/colors reflect it.
+            with _StageTimer(apk_path, mode, "analyze", _log):
+                try:
+                    from scanner.analyzer import AppDeepAnalyzer
+                    analyzer = AppDeepAnalyzer(apk_path)
+                    analyzer.analyze(force_reanalyze=True)
+                    summary = analyzer.get_summary() or {}
+                    package_name = _coerce_str(
+                        summary.get("package")
+                    ) or package_name
+                    packer = getattr(analyzer, "packer_info", None)
+                    if isinstance(packer, dict):
+                        packer_bypass = {
+                            "strategy": packer.get(
+                                "strategy", "dex_plaintext"
+                            ),
+                            "shell_application": None,
+                            "real_application": None,
+                        }
+                    _log(
+                        f"[✔] [Unpack] Re-analysis: strategy="
+                        f"{(packer_bypass or {}).get('strategy')}"
+                    )
+                except Exception as e:
+                    _log(f"[i] [Unpack] Re-analysis skipped: {e}")
+                    logger.warning("Post-unpack re-analysis failed: %s", e)
 
     # ============================================================
     # WORKSPACE
@@ -1166,6 +1273,21 @@ def main() -> int:
             "recompile, before signing. Supports `**`/`??` wildcards."
         ),
     )
+    parser.add_argument(
+        "--unpack", dest="unpack_enabled", action="store_true", default=None,
+        help=(
+            "Force a runtime unpack (Frida dex dump + repack) when the "
+            "payload is encrypted (PairIP/Tencent/360). Requires a device."
+        ),
+    )
+    parser.add_argument(
+        "--no-unpack", dest="unpack_enabled", action="store_false",
+        help="Disable automatic runtime unpacking.",
+    )
+    parser.add_argument(
+        "--unpack-device", dest="unpack_device", default=None,
+        help="ADB/Frida device serial to unpack on (default: auto).",
+    )
 
     args = parser.parse_args()
 
@@ -1212,6 +1334,8 @@ def main() -> int:
         hex_patch_file=args.hex_patch_file,
         force_reanalyze=args.force_reanalyze,
         config=config,
+        unpack_enabled=args.unpack_enabled,
+        unpack_device=args.unpack_device,
     )
     return 0 if ok else 1
 

@@ -903,5 +903,16 @@
       "title": "Terlindungi",
       "desc": "Tidak dapat ditambal"
     }
+  },
+  "unpack": {
+    "running": "Membuka muatan terenkripsi ({packer})…",
+    "progress": "{count} dex dipulihkan sejauh ini",
+    "success": "Membuka {count} dex — dikemas ulang ke APK bersih",
+    "no_device": "Tidak ada perangkat/Frida — tidak dapat membuka",
+    "failed": "Gagal membuka: {error}",
+    "repacked": "Melanjutkan pada APK yang dikemas ulang (terdekripsi)",
+    "disabled": "Pembuka runtime dinonaktifkan",
+    "skip": "Muatan terenkripsi — gunakan --unpack dengan perangkat terhubung untuk memulihkan",
+    "title": "Pembuka Runtime"
   }
 }

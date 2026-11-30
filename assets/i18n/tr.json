@@ -903,5 +903,16 @@
       "title": "Korumalı",
       "desc": "Yamalanamaz"
     }
+  },
+  "unpack": {
+    "running": "Şifreli yük açılıyor ({packer})…",
+    "progress": "Şimdilik {count} dex kurtarıldı",
+    "success": "{count} dex açıldı — temiz APK olarak yeniden paketlendi",
+    "no_device": "Cihaz/Frida yok — açılamıyor",
+    "failed": "Açma başarısız: {error}",
+    "repacked": "Yeniden paketlenmiş (açılmış) APK'da devam ediliyor",
+    "disabled": "Çalışma zamanlı açıcı devre dışı",
+    "skip": "Yük şifreli — kurtarmak için bağlı bir cihazla --unpack kullanın",
+    "title": "Çalışma Zamanlı Açıcı"
   }
 }

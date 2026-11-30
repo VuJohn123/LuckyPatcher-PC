@@ -903,5 +903,16 @@
       "title": "Protegido",
       "desc": "Não é possível corrigir"
     }
+  },
+  "unpack": {
+    "running": "Desempacotando carga criptografada ({packer})…",
+    "progress": "{count} dex recuperados até agora",
+    "success": "Desempacotados {count} dex — reempacotado para APK limpo",
+    "no_device": "Sem dispositivo/Frida — não é possível desempacotar",
+    "failed": "Falha no desempacotamento: {error}",
+    "repacked": "Continuando no APK reempacotado (decifrado)",
+    "disabled": "Desempacotador em tempo de execução desabilitado",
+    "skip": "Carga criptografada — use --unpack com um dispositivo conectado para recuperar",
+    "title": "Desempacotador em tempo de execução"
   }
 }

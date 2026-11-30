@@ -903,5 +903,16 @@
       "title": "Được bảo vệ",
       "desc": "Không thể vá"
     }
+  },
+  "unpack": {
+    "running": "Đang giải mã payload ({packer})...",
+    "progress": "Đã khôi phục {count} dex",
+    "success": "Đã giải mã {count} dex — đóng gói APK sạch",
+    "no_device": "Không có thiết bị/Frida — không thể giải mã",
+    "failed": "Giải mã thất bại: {error}",
+    "repacked": "Tiếp tục trên APK đã giải mã",
+    "disabled": "Đã tắt trình giải mã runtime",
+    "skip": "Payload đã mã hóa — dùng --unpack với thiết bị đã kết nối để khôi phục",
+    "title": "Trình giải mã runtime"
   }
 }

@@ -157,6 +157,18 @@ _DEFAULTS: dict[str, Any] = {
         "skip_adb_if_missing": True,
     },
 
+    # ---------- UNPACKER (encrypted packers: PairIP/Tencent/360) ----------
+    "unpacker": {
+        "enabled": True,
+        "backend": "auto",        # auto | frida
+        "device": "auto",         # serial or "auto"
+        "launch": "spawn",        # spawn | attach
+        "package": None,          # required for attach; optional for spawn
+        "scan_stride": 4,
+        "max_dump_mb": 256,
+        "collect_timeout": 30.0,
+    },
+
     # ---------- LOGGING ----------
     "logging": {
         "level": "auto",

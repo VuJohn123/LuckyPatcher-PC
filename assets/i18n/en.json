@@ -903,5 +903,16 @@
       "title": "Protected",
       "desc": "Cannot patch"
     }
+  },
+  "unpack": {
+    "running": "Unpacking encrypted payload ({packer})...",
+    "progress": "Recovered {count} dex so far",
+    "success": "Unpacked {count} dex ? repacked to clean APK",
+    "no_device": "No device/Frida available ? cannot unpack",
+    "failed": "Unpack failed: {error}",
+    "repacked": "Continuing on repacked (decrypted) APK",
+    "disabled": "Runtime unpacker disabled",
+    "skip": "Payload encrypted ? pass --unpack with a connected device to recover",
+    "title": "Runtime Unpacker"
   }
 }

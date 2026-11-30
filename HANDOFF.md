@@ -290,7 +290,7 @@ python src/main.py --apk Test.apk --output workspace/output
 ## 8. Known Issues & Limitations
 
 ### 8.1 Blocked (by design)
-- **Truly encrypted payloads** (PairIP/Tencent/360 encrypted variants) still require an external unpacker — `UNPACK_REQUIRED`, not a code blocker
+- **Truly encrypted payloads** (PairIP/Tencent/360 encrypted variants): the `src/unpacker/` package now provides a real runtime dex dumper (Frida memory-map scan + ART hooks) that repacks a clean APK. It runs automatically when the fusion layer reports `UNPACK_REQUIRED` and a device+frida are reachable (`--unpack` to force, `--no-unpack` to disable). With no device it degrades honestly (keeps the original APK). The device path is import-verified + unit-tested via an injectable session; a live unpack needs a real device.
 - **ADB modules** are import-verified but never exercised against a real device (no device available)
 
 ### 8.2 Minor

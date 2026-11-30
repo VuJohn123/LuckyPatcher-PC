@@ -903,5 +903,16 @@
       "title": "Protegido",
       "desc": "No se puede parchear"
     }
+  },
+  "unpack": {
+    "running": "Desempaquetando carga cifrada ({packer})…",
+    "progress": "{count} dex recuperados por ahora",
+    "success": "Desempaquetados {count} dex — reempaquetado a APK limpio",
+    "no_device": "Sin dispositivo/Frida — no se puede desempaquetar",
+    "failed": "Error de desempaquetado: {error}",
+    "repacked": "Continuando en el APK reempaquetado (descifrado)",
+    "disabled": "Desempaquetador en tiempo de ejecución deshabilitado",
+    "skip": "Carga cifrada — use --unpack con un dispositivo conectado para recuperar",
+    "title": "Desempaquetador en tiempo de ejecución"
   }
 }

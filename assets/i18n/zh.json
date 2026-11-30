@@ -903,5 +903,16 @@
       "title": "受保护",
       "desc": "无法修补"
     }
+  },
+  "unpack": {
+    "running": "正在解包加密付载 ({packer})…",
+    "progress": "已恢复 {count} 个 dex",
+    "success": "已解包 {count} 个 dex — 已重新打包为干净 APK",
+    "no_device": "无设备/Frida — 无法解包",
+    "failed": "解包失败：{error}",
+    "repacked": "在已解包 APK 上继续",
+    "disabled": "运行时解包器已禁用",
+    "skip": "付载已加密 — 请用 --unpack 配已连接设备来恢复",
+    "title": "运行时解包器"
   }
 }
