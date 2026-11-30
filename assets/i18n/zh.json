@@ -394,7 +394,9 @@
       "purple": "🟣 系统 (Boot)",
       "orange": "🟠 系统应用",
       "red": "🔴 受保护",
-      "white": "⚪ 无特殊"
+      "white": "⚪ 无特殊",
+      "cyan": "🔵 广告",
+      "magenta": "🟣 系统 (Boot)"
     },
     "ctx_copy": "📋 复制",
     "ctx_copy_all": "📋 复制所有详情",

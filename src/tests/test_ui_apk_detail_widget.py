@@ -112,6 +112,27 @@ class TestColorBar:
         # Không crash
         assert widget.content_layout.count() > 0
 
+    def test_color_bar_lp_exact_cyan_magenta(self, widget):
+        # LP-exact palette emits cyan (ads) / magenta (boot); the color bar
+        # must render non-empty labels for them (regression guard).
+        widget.populate(_sample_result(colors=["cyan", "magenta"]))
+        labels = [t for t in _collect_label_texts(widget) if t.strip()]
+        assert any("Ads" in t for t in labels)
+        assert any("System" in t for t in labels)
+
+    def test_feature_row_lp_exact_colors(self, widget):
+        findings = [
+            {"type": "ads", "color": "cyan", "title": "Ads",
+             "description": "x"},
+            {"type": "system_boot", "color": "magenta", "title": "Boot",
+             "description": "y"},
+        ]
+        widget.populate(_sample_result(findings=findings))
+        # Rows render without crashing; titles are localized at display time.
+        labels = _collect_label_texts(widget)
+        assert any("Google Ads" in t for t in labels)
+        assert any("System Startup App" in t for t in labels)
+
 
 # ============================================================
 # Packer warning

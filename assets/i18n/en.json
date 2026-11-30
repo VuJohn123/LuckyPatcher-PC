@@ -283,7 +283,9 @@
       "purple": "🟣 System (Boot)",
       "orange": "🟠 System App",
       "red": "🔴 Protected",
-      "white": "⚪ No special"
+      "white": "⚪ No special",
+      "cyan": "🔵 Ads",
+      "magenta": "🟣 System (Boot)"
     },
     "ctx_copy": "📋 Copy",
     "ctx_copy_all": "📋 Copy All Details",

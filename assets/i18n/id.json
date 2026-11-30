@@ -394,7 +394,9 @@
       "purple": "🟣 Sistem (Boot)",
       "orange": "🟠 Aplikasi Sistem",
       "red": "🔴 Terlindungi",
-      "white": "⚪ Tanpa khusus"
+      "white": "⚪ Tanpa khusus",
+      "cyan": "🔵 Iklan",
+      "magenta": "🟣 Sistem (Boot)"
     },
     "ctx_copy": "📋 Salin",
     "ctx_copy_all": "📋 Salin Semua Detail",

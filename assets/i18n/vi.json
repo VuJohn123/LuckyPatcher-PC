@@ -283,7 +283,9 @@
       "purple": "🟣 Hệ thống (Boot)",
       "orange": "🟠 App hệ thống",
       "red": "🔴 Bảo vệ",
-      "white": "⚪ Không đặc biệt"
+      "white": "⚪ Không đặc biệt",
+      "cyan": "🔵 Quảng cáo",
+      "magenta": "🟣 Hệ thống (Boot)"
     },
     "ctx_copy": "📋 Sao chép",
     "ctx_copy_all": "📋 Sao chép tất cả chi tiết",

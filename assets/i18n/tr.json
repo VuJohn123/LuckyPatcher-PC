@@ -394,7 +394,9 @@
       "purple": "🟣 Sistem (Boot)",
       "orange": "🟠 Sistem Uygulaması",
       "red": "🔴 Korumalı",
-      "white": "⚪ Özel değil"
+      "white": "⚪ Özel değil",
+      "cyan": "🔵 Reklamlar",
+      "magenta": "🟣 Sistem (Boot)"
     },
     "ctx_copy": "📋 Kopyala",
     "ctx_copy_all": "📋 Tüm Ayrıntıları Kopyala",

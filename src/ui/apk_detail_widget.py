@@ -33,7 +33,9 @@ _COLOR_MAP = {
     "green":  ("detail.color.green", "#3fb950"),
     "yellow": ("detail.color.yellow", "#d29922"),
     "blue":   ("detail.color.blue", "#58a6ff"),
+    "cyan":   ("detail.color.cyan", "#39c5cf"),
     "purple": ("detail.color.purple", "#a371f7"),
+    "magenta": ("detail.color.magenta", "#db61a2"),
     "orange": ("detail.color.orange", "#db6d28"),
     "red":    ("detail.color.red", "#f85149"),
     "white":  ("detail.color.white", "#8b949e"),
@@ -42,8 +44,10 @@ _COLOR_MAP = {
 _ROW_BG = {
     "green":  "#0d2818",
     "blue":   "#0d1e3d",
+    "cyan":   "#0d2b2e",
     "yellow": "#2b1e0d",
     "purple": "#1e0d3d",
+    "magenta": "#2b0d22",
     "orange": "#2b1409",
     "red":    "#3d0d0d",
 }
@@ -469,8 +473,8 @@ class APKDetailWidget(QWidget):
         h.setSpacing(10)
 
         icon_txt = {
-            "green": "🟢", "blue": "🔵", "yellow": "🟡",
-            "purple": "🟣", "orange": "🟠", "red": "🔴",
+            "green": "🟢", "blue": "🔵", "cyan": "🔵", "yellow": "🟡",
+            "purple": "🟣", "magenta": "🟣", "orange": "🟠", "red": "🔴",
         }.get(color, "⚪")
         icon = QLabel(icon_txt)
         icon.setFixedWidth(22)
