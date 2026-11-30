@@ -1,6 +1,24 @@
-# LuckyPatcher-PC
+# LuckyPatcher-PC (LP-PC Suite)
 
-Unofficial native-PC adaptation of Lucky Patcher. No Android emulator needed. Static APK patcher for education / reverse-engineering research. Not affiliated with ChelpuS.
+Unofficial native-PC adaptation of **Lucky Patcher** — a static APK patcher that runs
+directly on Windows/Linux/macOS with **no Android emulator**. Built for education and
+reverse-engineering research. Not affiliated with ChelpuS.
+
+- **Deep analysis** — license, ads, in-app purchases, root/LP detection, packer/protector
+  (with readability fusion), native `.so` triage, signature/integrity, dangerous permissions.
+- **Real patching** — multi-mode pipeline (license / ads / IAP / signature / resign / clone …)
+  with smali, hex-pattern and proxy backends, then re-sign and repack.
+- **Full GUI** — 8 languages, progressive UI modes, resizable log, drag-and-drop, Toolbox,
+  per-app backup/reinstall, opt-in LP-exact colors.
+- **Honest degradation** — device/root-bound features (modded Play Store, Xposed, SuperSU…)
+  report failure with guidance instead of faking success.
+
+## Requirements
+
+- Python **3.11–3.12**
+- **Java 8+** (apktool / signing)
+- `adb` optional (device features only)
+- Bundled tools in `tools/bin/` and `tools/keys/`
 
 ## Setup
 
@@ -10,29 +28,72 @@ uv pip install -r requirements.txt
 uv pip install pytest pytest-cov pytest-timeout pytest-qt
 ```
 
-Tools (apktool, smali, signer, keys) are in `tools/bin/` and `tools/keys/`. Requires Java 8+, adb optional.
-
 ## Usage
 
 ```bat
-Run.bat                 GUI
-Run.bat test            pytest
+Run.bat                 Launch the GUI
+Run.bat test            Run the test suite (pytest + coverage)
 Run.bat cli app.apk --mode license:auto,iap:dex --verbose
-Run.bat e2e             tools/scripts/e2e_test.py <apk>
+Run.bat e2e             Run tools/scripts/e2e_test.py <apk>
 ```
 
-CLI: `python src/main.py <apk> --mode <mode> [--key-type testkey|platform|media|shared] [--fast] [--gda] [--clean] [--no-safety]`
+Direct CLI:
 
-Modes: `license:*`, `ads:*`, `iap:*`, `signature:*`, `resign:*`, `perms:change`, `backup`, `clone`, `gms_spoof`, `event_logger`. Full map: `src/core/mode_registry.py`. Config: `config/default.yaml` (6-layer precedence: CLI > env `LP_*` > preset > user yaml > default > auto-tune).
+```bat
+python src/main.py <apk> [options]
+```
+
+| Option | Description |
+| --- | --- |
+| `--mode <modes>` | Comma-separated modes (default `all`). e.g. `license:auto,iap:dex` |
+| `--key-type <t>` | `testkey` (default) \| `platform` \| `media` \| `shared` |
+| `--config <file>` | YAML config override |
+| `--custom-patch <file>` | Apply a `.txt` / `.lpzip` patch |
+| `--clone-package`, `--forced-package-id` | Clone / resign targeting |
+| `--fast` / `--no-fast` | Fast (regex) vs. thorough scan |
+| `--gda` | GDA-based analysis |
+| `--apktool-jobs`, `--apktool-memory` | apktool tuning |
+| `--clean` | Clean workspace before run |
+| `--force-reanalyze` | Ignore analysis cache |
+| `--no-tune`, `--no-safety` | Disable auto-tune / safety guard |
+| `-v`, `--verbose` | Verbose logging |
+
+### Modes
+
+`license:*` · `ads:*` · `iap:*` · `signature:*` · `resign:*` · `perms:change` · `backup` ·
+`clone` · `gms_spoof` · `event_logger` · `hosts_block` · `fake_pkg` · `install_dir` ·
+`modded_play`. Full map: [`src/core/mode_registry.py`](src/core/mode_registry.py).
+
+### Configuration
+
+`config/default.yaml`, resolved with 6-layer precedence:
+**CLI > env (`LP_*`) > preset > user YAML > default > auto-tune.**
+
+## Project layout
+
+```
+src/
+  main.py / run_gui.py     CLI + GUI entry points
+  core/                    config, i18n, mode registry, pipeline, device bridge …
+  scanner/                 deep APK analysis (checks/, dex index, GDA)
+  patcher/                 patch backends (license, ads, iap, signature, clone …)
+  adb/                     device orchestration (root, odex, play store, xposed)
+  ui/                      PyQt6 widgets, dialogs, Toolbox
+  mcp/ plugins/ watchers/  MCP server, plugin system, inbox watcher
+  pipelines/               one-click backup, smart IAP
+assets/i18n/               8 language files (en, vi, zh, ru, es, pt, tr, id)
+tools/                     bundled binaries + keys
+```
 
 ## Test / Lint
 
 ```bat
-.pytest -v            src/tests
+pytest -v                 src/tests
 ruff check src
 mypy src --ignore-missing-imports
 ```
 
 ## Disclaimer
 
-Use responsibly. Static patching only — patched apps may need reinstall, data loss possible.
+Use responsibly, on software you own or are authorized to analyze. Static patching only —
+patched apps may need reinstall and data loss is possible.
