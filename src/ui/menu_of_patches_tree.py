@@ -25,8 +25,10 @@ from core.i18n import t
 _COLOR_LABELS = {
     "green": "🟢 License",
     "blue": "🔵 Ads",
+    "cyan": "🔵 Ads",
     "yellow": "🟡 Custom patch",
     "purple": "🟣 System (boot)",
+    "magenta": "🟣 System (boot)",
     "orange": "🟠 System",
     "red": "🔴 Protected",
     "white": "⚪ Clean",

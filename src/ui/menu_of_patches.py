@@ -84,8 +84,9 @@ class MenuOfPatchesDialog(QDialog):
                     continue
                 color = f.get("color") or "white"
                 icon = {
-                    "green": "🟢", "blue": "🔵", "yellow": "🟡",
-                    "purple": "🟣", "orange": "🟠", "red": "🔴",
+                    "green": "🟢", "blue": "🔵", "cyan": "🔵",
+                    "yellow": "🟡", "purple": "🟣", "magenta": "🟣",
+                    "orange": "🟠", "red": "🔴",
                 }.get(color, "⚪")
                 row = QLabel(f"  {icon}  {desc}")
                 row.setStyleSheet(
