@@ -14,7 +14,7 @@ import logging
 import re
 from collections.abc import Callable
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -77,6 +77,21 @@ def sanitize_filename(name: str) -> str:
     if len(name) > 250:
         name = name[:250]
     return name
+
+
+def _card_text(anchor, selector: str) -> str:
+    """Extract trimmed text of the first descendant matching ``selector``."""
+    node = anchor.select_one(selector)
+    return node.get_text(strip=True) if node else ""
+
+
+def _card_img(anchor) -> str:
+    """Extract the first descendant ``<img>`` src, or empty string."""
+    img = anchor.find("img")
+    if img is None:
+        return ""
+    src = img.get("src", "")
+    return src if isinstance(src, str) else ""
 
 
 # ============================================================
@@ -282,66 +297,92 @@ class CustomPatchDownloader:
 
     def download_patch(self, patch_name: str) -> str | None:
         """
-        Download a custom patch by name.
+        Download a custom patch by name or detail URL.
+
+        Real flow (patch.chelpus.com):
+          1. Resolve a detail page URL (search by name if needed).
+          2. Parse the one-time ``optionIds`` token from the page's
+             ``myDwnldButton`` script.
+          3. GET ``/download/<token>`` and save the ``.txt`` / ``.lpzip``.
 
         Args:
-            patch_name: Patch filename (e.g., "com.example.app.txt" or "com.example.app.lpzip")
+            patch_name: a search term, or a full detail-page URL.
 
         Returns:
-            Path to downloaded patch file or None
+            Path to the saved patch file, or None.
         """
-        # Sanitize patch name
-        patch_name = sanitize_filename(patch_name)
-
-        # Ensure extension
-        if not patch_name.endswith((".txt", ".lpzip")):
-            patch_name += ".txt"
-
-        url = f"{self.BASE_URL}{self.PATCHES_PATH}{patch_name}"
-        output_path = self.download_dir / patch_name
-
-        self.log(f"[*] [CustomPatch] Downloading {patch_name}...")
-
-        if not validate_url(url):
-            self.log("[!] [CustomPatch] Invalid URL")
+        detail_url = self._resolve_detail_url(patch_name)
+        if not detail_url:
             return None
 
+        token = self._resolve_download_token(detail_url)
+        if not token:
+            self.log(f"[!] [CustomPatch] Could not resolve download token: {detail_url}")
+            return None
+
+        download_url = f"{self.BASE_URL}/download/{token}"
+        # Derive a readable filename from the detail slug.
+        slug = urlparse(detail_url).path.strip("/").split("/")
+        base = slug[0] if slug else "custom_patch"
+        if base.startswith("custom-patch-for-"):
+            base = base[len("custom-patch-for-"):]
+        filename = sanitize_filename(base) or "custom_patch"
+
+        self.log(f"[*] [CustomPatch] Downloading {filename}...")
+
         try:
-            # HEAD request to check size
-            head = self.session.head(url, timeout=10)
-            if head.status_code == 404:
-                self.log(f"[!] [CustomPatch] Patch not found: {patch_name}")
-                return None
-            elif head.status_code != 200:
+            head = self.session.head(download_url, timeout=10, allow_redirects=True)
+            if head.status_code != 200:
                 self.log(f"[!] [CustomPatch] HTTP {head.status_code}")
                 return None
-
             content_length = head.headers.get("content-length")
-            if content_length:
-                size = int(content_length)
-                if size > self.max_download_size:
-                    self.log(f"[!] [CustomPatch] Patch too large: {size} bytes")
-                    return None
+            if content_length and int(content_length) > self.max_download_size:
+                self.log(f"[!] [CustomPatch] Patch too large: {content_length} bytes")
+                return None
 
-            # Download
-            response = self.session.get(url, timeout=30)
+            response = self.session.get(download_url, timeout=30)
             response.raise_for_status()
-
-            # Verify size
-            if len(response.content) > self.max_download_size:
+            content = response.content
+            if len(content) > self.max_download_size:
                 self.log("[!] [CustomPatch] Downloaded content too large")
                 return None
 
-            # Write file
-            with open(output_path, "wb") as f:
-                f.write(response.content)
+            # A chelpus patch is either a plain .txt or a .lpzip (zip) archive.
+            # Detect by magic bytes so the saved extension matches the content.
+            ext = ".lpzip" if content[:2] == b"PK" else ".txt"
+            if not filename.endswith((".txt", ".lpzip")):
+                filename += ext
+            output_path = self.download_dir / filename
 
+            with open(output_path, "wb") as f:
+                f.write(content)
             self.log(f"[+] [CustomPatch] Downloaded: {output_path}")
             return str(output_path)
-
         except requests.RequestException as e:
             self.log(f"[!] [CustomPatch] Download failed: {e}")
             return None
+
+    def _resolve_detail_url(self, patch_name: str) -> str | None:
+        """Return a detail-page URL for a search term or a full URL."""
+        name = patch_name.strip()
+        if name.startswith("https://") and "/custom-patch-for-" in name:
+            return name
+        results = self.search_patches(name)
+        return results[0]["url"] if results else None
+
+    def _resolve_download_token(self, detail_url: str) -> str | None:
+        """Fetch a detail page and extract the one-time download token."""
+        if not validate_url(detail_url):
+            self.log(f"[!] [CustomPatch] Invalid detail URL: {detail_url}")
+            return None
+        try:
+            resp = self.session.get(detail_url, timeout=30)
+            resp.raise_for_status()
+        except requests.RequestException as e:
+            self.log(f"[!] [CustomPatch] Detail fetch failed: {e}")
+            return None
+        m = re.search(r'optionIds\s*=\s*"([^"]+)"', resp.text)
+        return m.group(1) if m else None
 
     def download_from_url(self, url: str) -> str | None:
         """Download a custom patch from an arbitrary HTTPS URL.
@@ -384,20 +425,80 @@ class CustomPatchDownloader:
             self.log(f"[!] [CustomPatch] Download failed: {e}")
             return None
 
-    def search_patches(self, query: str) -> list[dict]:
-        """
-        Search for patches on patch.chelpus.com.
+    LATEST_URL = f"{BASE_URL}/latest"
+    SEARCH_URL = f"{BASE_URL}/search"
 
-        Note: This requires the site to have a search API.
-        For now, returns empty list - implement when API is available.
-        """
-        self.log(f"[i] [CustomPatch] Search not implemented for query: {query}")
-        return []
+    def search_patches(self, query: str) -> list[dict]:
+        """Search patches on patch.chelpus.com. Returns [] on any failure."""
+        return self._fetch_cards(
+            f"{self.SEARCH_URL}?query={quote(query)}", "search"
+        )
 
     def list_popular_patches(self) -> list[dict]:
-        """List popular patches (requires API)."""
-        self.log("[i] [CustomPatch] List popular not implemented")
-        return []
+        """List recently-added patches (the site's default listing)."""
+        return self._fetch_cards(self.LATEST_URL, "latest")
+
+    def list_latest(self, page: int = 1) -> list[dict]:
+        """List recently-added patches for a given page (>=1)."""
+        page = max(1, page)
+        return self._fetch_cards(f"{self.LATEST_URL}?page={page}", "latest")
+
+    def _fetch_cards(self, url: str, label: str) -> list[dict]:
+        """Fetch a listing/search page and parse patch cards. Never raises."""
+        if not validate_url(url):
+            self.log(f"[!] [CustomPatch] Invalid {label} URL: {url}")
+            return []
+        try:
+            resp = self.session.get(url, timeout=30)
+            resp.raise_for_status()
+        except requests.RequestException as e:
+            self.log(f"[!] [CustomPatch] {label} fetch failed: {e}")
+            return []
+        cards = self._parse_cards(resp.text)
+        self.log(f"[+] [CustomPatch] {label}: {len(cards)} result(s)")
+        return cards
+
+    @staticmethod
+    def _parse_cards(html: str) -> list[dict]:
+        """Parse patch cards from a chelpus listing/search page.
+
+        Each card is an ``<a href=".../custom-patch-for-<slug>/<ver>">``
+        wrapping a title, author, description and image. Tolerant: returns
+        whatever it can extract and skips anchors without a patch URL.
+        """
+        try:
+            from bs4 import BeautifulSoup, Tag
+        except ImportError:
+            return []
+
+        if not isinstance(html, str):
+            return []
+        soup = BeautifulSoup(html, "html.parser")
+        results: list[dict] = []
+        seen: set[str] = set()
+        for a in soup.find_all("a", href=True):
+            if not isinstance(a, Tag):
+                continue
+            href = a.get("href")
+            if not isinstance(href, str):
+                continue
+            if "/custom-patch-for-" not in href:
+                continue
+            if href in seen:
+                continue
+            seen.add(href)
+            if not href.startswith("http"):
+                href = "https://patch.chelpus.com" + href
+            card = {
+                "url": href,
+                "name": _card_text(a, ".app-title"),
+                "author": _card_text(a, ".app_card_stm"),
+                "description": _card_text(a, ".app-info"),
+                "version": _card_text(a, ".app_version"),
+                "image": _card_img(a),
+            }
+            results.append(card)
+        return results
 
 
 # ============================================================

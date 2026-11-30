@@ -208,6 +208,11 @@ class ToolboxMenu(QMenu):
             "toolbox_menu.download_patch_url",
             lambda: self.system_tool_requested.emit("download_patch_url"),
         )
+        self._action(
+            self,
+            "toolbox_menu.search_community",
+            lambda: self.system_tool_requested.emit("search_community"),
+        )
 
     def retranslate(self) -> None:
         for item, key in self._i18n_items:

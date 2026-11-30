@@ -32,7 +32,14 @@
     "patch_url_prompt": "输入 .lpzip / .txt 补丁的 HTTPS URL：",
     "patch_url_downloading": "正在从 URL 下载补丁：{url}",
     "patch_url_downloaded": "补丁已下载：{path}",
-    "patch_url_failed": "下载失败（被阻止或无法访问）：{url}"
+    "patch_url_failed": "下载失败（被阻止或无法访问）：{url}",
+    "community_search_prompt": "在 patch.chelpus.com 搜索补丁：",
+    "community_searching": "正在搜索社区补丁：{query}",
+    "community_no_results": "未找到补丁：{query}",
+    "community_results": "找到 {count} 个社区补丁",
+    "community_downloading": "正在下载最佳匹配：{name}",
+    "community_download_failed": "下载失败：{name}",
+    "community_downloaded": "社区补丁已下载：{path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -624,7 +631,8 @@
     "import_settings": "📥 导入设置",
     "settings_io_failed_title": "设置读写失败",
     "settings_io_warn_title": "设置已导入（有警告）",
-    "download_patch_url": "🌐 从 URL 下载补丁"
+    "download_patch_url": "🌐 从 URL 下载补丁",
+    "search_community": "🔍 搜索社区补丁"
   },
   "preview_dialog": {
     "title": "预览更改",

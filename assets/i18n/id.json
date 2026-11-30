@@ -32,7 +32,14 @@
     "patch_url_prompt": "Masukkan URL HTTPS patch .lpzip / .txt:",
     "patch_url_downloading": "Mengunduh patch dari URL: {url}",
     "patch_url_downloaded": "Patch diunduh: {path}",
-    "patch_url_failed": "Unduhan gagal (diblokir atau tidak dapat diakses): {url}"
+    "patch_url_failed": "Unduhan gagal (diblokir atau tidak dapat diakses): {url}",
+    "community_search_prompt": "Cari patch di patch.chelpus.com:",
+    "community_searching": "Mencari patch komunitas: {query}",
+    "community_no_results": "Tidak ada patch untuk: {query}",
+    "community_results": "Ditemukan {count} patch komunitas",
+    "community_downloading": "Mengunduh hasil teratas: {name}",
+    "community_download_failed": "Unduhan gagal: {name}",
+    "community_downloaded": "Patch komunitas diunduh: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -624,7 +631,8 @@
     "import_settings": "📥 Impor Pengaturan",
     "settings_io_failed_title": "I/O Pengaturan Gagal",
     "settings_io_warn_title": "Pengaturan Diimpor dengan Peringatan",
-    "download_patch_url": "🌐 Unduh Patch dari URL"
+    "download_patch_url": "🌐 Unduh Patch dari URL",
+    "search_community": "🔍 Cari Patch Komunitas"
   },
   "preview_dialog": {
     "title": "Pratinjau Perubahan",

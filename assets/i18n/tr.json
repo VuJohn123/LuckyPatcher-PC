@@ -32,7 +32,14 @@
     "patch_url_prompt": "Bir .lpzip / .txt yamasının HTTPS URL'sini girin:",
     "patch_url_downloading": "URL'den yama indiriliyor: {url}",
     "patch_url_downloaded": "Yama indirildi: {path}",
-    "patch_url_failed": "İndirme başarısız (engellendi veya erişilemiyor): {url}"
+    "patch_url_failed": "İndirme başarısız (engellendi veya erişilemiyor): {url}",
+    "community_search_prompt": "patch.chelpus.com'da yama ara:",
+    "community_searching": "Topluluk yamaları aranıyor: {query}",
+    "community_no_results": "Yama bulunamadı: {query}",
+    "community_results": "{count} topluluk yaması bulundu",
+    "community_downloading": "En iyi eşleşme indiriliyor: {name}",
+    "community_download_failed": "İndirme başarısız: {name}",
+    "community_downloaded": "Topluluk yaması indirildi: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -624,7 +631,8 @@
     "import_settings": "📥 Ayarları İçe Aktar",
     "settings_io_failed_title": "Ayar G/Ç Başarısız",
     "settings_io_warn_title": "Ayarlar uyarılarla içe aktarıldı",
-    "download_patch_url": "🌐 URL'den Yama İndir"
+    "download_patch_url": "🌐 URL'den Yama İndir",
+    "search_community": "🔍 Topluluk Yamalarını Ara"
   },
   "preview_dialog": {
     "title": "Değişiklikleri Önizle",

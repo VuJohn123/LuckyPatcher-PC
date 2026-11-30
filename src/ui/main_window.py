@@ -654,6 +654,9 @@ class MainWindow(QMainWindow):
         if tool_name == "download_patch_url":
             self._on_download_patch_url()
             return
+        if tool_name == "search_community":
+            self._on_search_community()
+            return
 
         # Real ADB-backed execution with honest degradation (replaces the old
         # log-only stub). Never fakes success.
@@ -808,6 +811,54 @@ class MainWindow(QMainWindow):
             )
             return
         self._on_log(t("main_window.patch_url_downloaded", path=path))
+        self.controller.load_apk(path)
+
+    def _on_search_community(self) -> None:
+        from PyQt6.QtWidgets import QInputDialog
+
+        from patcher.custom_patch_downloader import CustomPatchDownloader
+
+        query, ok = QInputDialog.getText(
+            self,
+            t("toolbox_menu.search_community"),
+            t("main_window.community_search_prompt"),
+        )
+        query = query.strip()
+        if not ok or not query:
+            return
+        self._on_log(t("main_window.community_searching", query=query))
+        downloader = CustomPatchDownloader(log_callback=self._on_log)
+        results = downloader.search_patches(query)
+        if not results:
+            QMessageBox.information(
+                self,
+                t("toolbox_menu.search_community"),
+                t("main_window.community_no_results", query=query),
+            )
+            return
+        self._on_log(
+            t("main_window.community_results", count=len(results))
+        )
+        for r in results[:20]:
+            self._on_log(
+                f"    • {r.get('name', '?')} {r.get('version', '')} "
+                f"— {r.get('url', '')}"
+            )
+        # Download the top match and import it through the normal patch path.
+        top = results[0]
+        self._on_log(
+            t("main_window.community_downloading", name=top.get("name", query))
+        )
+        path = downloader.download_patch(top["url"])
+        if not path:
+            QMessageBox.warning(
+                self,
+                t("toolbox_menu.search_community"),
+                t("main_window.community_download_failed",
+                  name=top.get("name", query)),
+            )
+            return
+        self._on_log(t("main_window.community_downloaded", path=path))
         self.controller.load_apk(path)
 
     def _on_system_patch(

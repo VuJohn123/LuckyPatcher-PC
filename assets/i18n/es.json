@@ -32,7 +32,14 @@
     "patch_url_prompt": "Introduce la URL HTTPS de un parche .lpzip / .txt:",
     "patch_url_downloading": "Descargando parche desde URL: {url}",
     "patch_url_downloaded": "Parche descargado: {path}",
-    "patch_url_failed": "Descarga fallida (bloqueada o inaccesible): {url}"
+    "patch_url_failed": "Descarga fallida (bloqueada o inaccesible): {url}",
+    "community_search_prompt": "Buscar un parche en patch.chelpus.com:",
+    "community_searching": "Buscando parches de la comunidad: {query}",
+    "community_no_results": "No se encontraron parches para: {query}",
+    "community_results": "Se encontraron {count} parche(s)",
+    "community_downloading": "Descargando el mejor resultado: {name}",
+    "community_download_failed": "Descarga fallida: {name}",
+    "community_downloaded": "Parche descargado: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -624,7 +631,8 @@
     "import_settings": "📥 Importar ajustes",
     "settings_io_failed_title": "Error de E/S de ajustes",
     "settings_io_warn_title": "Ajustes importados con advertencias",
-    "download_patch_url": "🌐 Descargar parche desde URL"
+    "download_patch_url": "🌐 Descargar parche desde URL",
+    "search_community": "🔍 Buscar parches de la comunidad"
   },
   "preview_dialog": {
     "title": "Vista previa de cambios",

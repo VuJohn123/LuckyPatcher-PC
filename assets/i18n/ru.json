@@ -32,7 +32,14 @@
     "patch_url_prompt": "Введите HTTPS URL патча .lpzip / .txt:",
     "patch_url_downloading": "Загрузка патча по URL: {url}",
     "patch_url_downloaded": "Патч загружен: {path}",
-    "patch_url_failed": "Ошибка загрузки (заблокировано или недоступно): {url}"
+    "patch_url_failed": "Ошибка загрузки (заблокировано или недоступно): {url}",
+    "community_search_prompt": "Искать патч на patch.chelpus.com:",
+    "community_searching": "Поиск патчей сообщества: {query}",
+    "community_no_results": "Патчи не найдены: {query}",
+    "community_results": "Найдено патчей: {count}",
+    "community_downloading": "Загрузка лучшего совпадения: {name}",
+    "community_download_failed": "Ошибка загрузки: {name}",
+    "community_downloaded": "Патч сообщества загружен: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -624,7 +631,8 @@
     "import_settings": "📥 Импорт настроек",
     "settings_io_failed_title": "Ошибка операций с настройками",
     "settings_io_warn_title": "Настройки импортированы с предупреждениями",
-    "download_patch_url": "🌐 Скачать патч по URL"
+    "download_patch_url": "🌐 Скачать патч по URL",
+    "search_community": "🔍 Поиск патчей сообщества"
   },
   "preview_dialog": {
     "title": "Предпросмотр изменений",

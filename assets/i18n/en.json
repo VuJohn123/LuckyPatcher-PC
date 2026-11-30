@@ -32,7 +32,14 @@
     "patch_url_prompt": "Enter the HTTPS URL of a .lpzip / .txt patch:",
     "patch_url_downloading": "Downloading patch from URL: {url}",
     "patch_url_downloaded": "Patch downloaded: {path}",
-    "patch_url_failed": "Download failed (blocked or unreachable): {url}"
+    "patch_url_failed": "Download failed (blocked or unreachable): {url}",
+    "community_search_prompt": "Search patch.chelpus.com for a patch:",
+    "community_searching": "Searching community patches: {query}",
+    "community_no_results": "No community patches found for: {query}",
+    "community_results": "Found {count} community patch(es)",
+    "community_downloading": "Downloading top match: {name}",
+    "community_download_failed": "Download failed: {name}",
+    "community_downloaded": "Community patch downloaded: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -471,7 +478,8 @@
     "import_settings": "📥 Import Settings",
     "settings_io_failed_title": "Settings I/O Failed",
     "settings_io_warn_title": "Settings Imported with Warnings",
-    "download_patch_url": "🌐 Download Patch from URL"
+    "download_patch_url": "🌐 Download Patch from URL",
+    "search_community": "🔍 Search Community Patches"
   },
   "ui_mode": {
     "label": "Mode",

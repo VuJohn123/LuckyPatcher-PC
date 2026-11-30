@@ -32,7 +32,14 @@
     "patch_url_prompt": "Nhập URL HTTPS của bản vá .lpzip / .txt:",
     "patch_url_downloading": "Đang tải bản vá từ URL: {url}",
     "patch_url_downloaded": "Đã tải bản vá: {path}",
-    "patch_url_failed": "Tải thất bại (bị chặn hoặc không truy cập được): {url}"
+    "patch_url_failed": "Tải thất bại (bị chặn hoặc không truy cập được): {url}",
+    "community_search_prompt": "Tìm bản vá trên patch.chelpus.com:",
+    "community_searching": "Đang tìm bản vá cộng đồng: {query}",
+    "community_no_results": "Không tìm thấy bản vá cho: {query}",
+    "community_results": "Tìm thấy {count} bản vá cộng đồng",
+    "community_downloading": "Đang tải bản vá đầu tiên: {name}",
+    "community_download_failed": "Tải thất bại: {name}",
+    "community_downloaded": "Đã tải bản vá cộng đồng: {path}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -624,7 +631,8 @@
     "import_settings": "📥 Nhập cài đặt",
     "settings_io_failed_title": "Thao tác cài đặt thất bại",
     "settings_io_warn_title": "Đã nhập cài đặt kèm cảnh báo",
-    "download_patch_url": "🌐 Tải bản vá từ URL"
+    "download_patch_url": "🌐 Tải bản vá từ URL",
+    "search_community": "🔍 Tìm bản vá cộng đồng"
   },
   "preview_dialog": {
     "title": "Xem trước thay đổi",
