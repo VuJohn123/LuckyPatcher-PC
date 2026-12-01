@@ -80,6 +80,16 @@ TARGET_METHODS = [
     # === Store-specific ===
     "samsungPurchase", "amazonPurchase", "huaweiPurchase",
     "yandexPurchase",
+    # === Other patches (LP 12.10.7) — LVL + extra billing variants ===
+    "verifyLicense", "verifyLicenseResponse", "allowAccess",
+    "dontAllow", "applicationError", "handleLicenseResponse",
+    "checkAccess", "isUserAuthorized", "queryLicense",
+    "getPurchaseState", "getPurchaseInfo", "restorePurchases",
+    "getOwnedPurchases", "isPurchased", "hasPurchased",
+    "onGetProductsResponse", "onConsumeResponse",
+    "onPurchaseHistoryResponse", "getBuyIntentExtraParams",
+    "setObfuscatedAccountIdHash", "createAlternativeBilling",
+    "showInAppMessages", "isFeatureSupported",
 ]
 
 
@@ -100,6 +110,10 @@ STRONG_IAP_METHODS_LOWER = frozenset({
     "buyitem", "purchaseitem", "acquireitem", "unlockitem",
     "purchasecoins", "buycoins", "buygems",
     "upgradetopro", "unlockfullversion", "buyfullversion",
+    # Other patches (LP 12.10.7)
+    "verifylicense", "allowaccess", "checkaccess",
+    "restorepurchases", "getownedpurchases", "ispurchased",
+    "querylicense", "getpurchasestate",
 })
 
 

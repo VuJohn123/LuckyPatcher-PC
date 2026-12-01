@@ -297,7 +297,8 @@
     "sig_fake_archive": "伪造签名（归档）",
     "aidl_proxy": "AIDL 代理",
     "clone": "克隆应用",
-    "compatible_patches": "查找并应用与此应用兼容的自定义补丁"
+    "compatible_patches": "查找并应用与此应用兼容的自定义补丁",
+    "sig_killer": "签名验证杀手"
   },
   "app_controller": {
     "detected_bundle": "检测到包: {name}",
@@ -720,7 +721,8 @@
       "auto_repeat": "🔄 自动重复 IAP",
       "sig_disable": "🔓 禁用自签名",
       "sig_integrity": "🛡️ 跳过完整性检查",
-      "sig_fake_archive": "📦 伪造归档"
+      "sig_fake_archive": "📦 伪造归档",
+      "sig_killer": "☠️ 签名杀手"
     }
   },
   "rebuild_tree": {
@@ -767,7 +769,8 @@
       "resign": "重新签名 APK",
       "custom": "自定义补丁",
       "sig_disable": "禁用签名",
-      "sig_integrity": "签名完整性"
+      "sig_integrity": "签名完整性",
+      "sig_killer": "签名杀手"
     }
   },
   "log_widget": {

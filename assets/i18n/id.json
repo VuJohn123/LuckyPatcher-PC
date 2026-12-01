@@ -297,7 +297,8 @@
     "sig_fake_archive": "Tanda Tangan Palsu (arsip)",
     "aidl_proxy": "Proxy AIDL",
     "clone": "Klon Aplikasi",
-    "compatible_patches": "Cari dan terapkan patch kustom yang kompatibel untuk aplikasi ini"
+    "compatible_patches": "Cari dan terapkan patch kustom yang kompatibel untuk aplikasi ini",
+    "sig_killer": "Pembunuh verifikasi tanda tangan"
   },
   "app_controller": {
     "detected_bundle": "Bundle terdeteksi: {name}",
@@ -720,7 +721,8 @@
       "auto_repeat": "🔄 Auto-ulang IAP",
       "sig_disable": "🔓 Nonaktifkan self-signature",
       "sig_integrity": "🛡️ Lewati cek integritas",
-      "sig_fake_archive": "📦 Arsip palsu"
+      "sig_fake_archive": "📦 Arsip palsu",
+      "sig_killer": "☠️ Pembunuh tanda tangan"
     }
   },
   "rebuild_tree": {
@@ -767,7 +769,8 @@
       "resign": "Tanda Tangan Ulang APK",
       "custom": "Patch Kustom",
       "sig_disable": "Nonaktifkan Tanda Tangan",
-      "sig_integrity": "Integritas Tanda Tangan"
+      "sig_integrity": "Integritas Tanda Tangan",
+      "sig_killer": "Pembunuh tanda tangan"
     }
   },
   "log_widget": {

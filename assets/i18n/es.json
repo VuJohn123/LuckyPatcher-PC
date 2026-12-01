@@ -297,7 +297,8 @@
     "sig_fake_archive": "Firma falsa (archivo)",
     "aidl_proxy": "Proxy AIDL",
     "clone": "Clonar aplicación",
-    "compatible_patches": "Buscar y aplicar parches personalizados compatibles para esta aplicación"
+    "compatible_patches": "Buscar y aplicar parches personalizados compatibles para esta aplicación",
+    "sig_killer": "Eliminador de verificación de firma"
   },
   "app_controller": {
     "detected_bundle": "Paquete detectado: {name}",
@@ -720,7 +721,8 @@
       "auto_repeat": "🔄 Auto-repetir IAP",
       "sig_disable": "🔓 Desactivar self-signature",
       "sig_integrity": "🛡️ Omitir verificación de integridad",
-      "sig_fake_archive": "📦 Archivo falso"
+      "sig_fake_archive": "📦 Archivo falso",
+      "sig_killer": "☠️ Eliminador de firma"
     }
   },
   "rebuild_tree": {
@@ -767,7 +769,8 @@
       "resign": "Volver a firmar APK",
       "custom": "Parche personalizado",
       "sig_disable": "Desactivar firma",
-      "sig_integrity": "Integridad de firma"
+      "sig_integrity": "Integridad de firma",
+      "sig_killer": "Elim. firma"
     }
   },
   "log_widget": {

@@ -230,3 +230,36 @@ def test_unity_purchasing_detected():
         ))
         patcher = IAPDexPatcher(tmp, log_callback=lambda *_: None)
         assert patcher.patch() >= 1
+
+
+def test_other_patches_lvl_variant():
+    """LP 12.10.7 'Other patches': LVL verifyLicense void method patched."""
+    with tempfile.TemporaryDirectory() as tmp:
+        smali = os.path.join(tmp, "smali", "com", "x", "billing", "LVL.smali")
+        _write(smali, (
+            ".class public Lcom/x/billing/LVL;\n"
+            ".method public static verifyLicense()V\n"
+            "    invoke-static {}, Lcom/x;->verifyLicense()V\n"
+            ".end method\n"
+        ))
+        patcher = IAPDexPatcher(tmp, log_callback=lambda *_: None)
+        assert patcher.patch() >= 1
+
+
+def test_other_patches_restore_bundle():
+    """LP 12.10.7 'Other patches': restorePurchases bundle method patched."""
+    with tempfile.TemporaryDirectory() as tmp:
+        smali = os.path.join(tmp, "smali", "com", "x", "billing", "R.smali")
+        _write(smali, (
+            ".class public Lcom/x/billing/R;\n"
+            ".method public static restorePurchases()"
+            "Landroid/os/Bundle;\n"
+            "    .locals 1\n"
+            "    const/4 v0, 0x0\n"
+            "    return-object v0\n"
+            ".end method\n"
+        ))
+        patcher = IAPDexPatcher(tmp, log_callback=lambda *_: None)
+        assert patcher.patch() >= 1
+        with open(smali) as f:
+            assert "RESPONSE_CODE" in f.read()

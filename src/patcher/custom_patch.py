@@ -200,6 +200,46 @@ class CustomPatchApplier:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(content)
 
+    def _read_bytes(self, path: str) -> bytes:
+        with open(path, "rb") as f:
+            return f.read()
+
+    def _write_bytes(self, path: str, content: bytes) -> None:
+        with open(path, "wb") as f:
+            f.write(content)
+
+    def _apply_binary(
+        self, data: bytes, pattern: str, replacement: str, masked: bool,
+    ) -> tuple[bytes, bool]:
+        """Masked/literal byte search→replace for native libs (.so).
+
+        Mirrors the text path's regex semantics (non-masked patterns are
+        treated as regex, like ``safe_sub``), but on raw bytes. Latin-1 is
+        tried first so each char maps to exactly one byte; falls back to
+        UTF-8 for non-latin1 text. Returns (new_data, changed).
+        """
+        is_safe, reason = is_safe_pattern(pattern)
+        if not is_safe:
+            self.log(f"[!] [RegexSafe] Reject: {reason}")
+            return data, False
+
+        regex_str = _apply_mask(pattern) if masked else pattern
+        try:
+            rx = regex_str.encode("latin-1")
+            rep = replacement.encode("latin-1")
+        except UnicodeEncodeError:
+            rx = regex_str.encode("utf-8")
+            rep = replacement.encode("utf-8")
+
+        try:
+            new_data, n = re.subn(rx, rep, data, flags=re.DOTALL)
+        except re.error as e:
+            self.log(f"[!] [CustomPatch] Binary regex error: {e}")
+            return data, False
+        if n == 0:
+            return data, False
+        return new_data, True
+
     def apply(self, instructions: list[dict]) -> int:
         patched = 0
         rejected = 0
@@ -219,6 +259,10 @@ class CustomPatchApplier:
                     if size > max_bytes:
                         continue
                 except OSError:
+                    continue
+
+                if path.lower().endswith(".so"):
+                    patched += self._apply_binary_file(path, instr, max_bytes)
                     continue
 
                 content = self._read(path)
@@ -263,6 +307,30 @@ class CustomPatchApplier:
             )
         return patched
 
+    def _apply_binary_file(
+        self, path: str, instr: dict, max_bytes: int,
+    ) -> int:
+        """Apply one instruction to a native lib; returns 1 if patched."""
+        original = self._read_bytes(path)
+        content = original
+        for op in instr.get("operations", []):
+            if op.get("type") != "replace":
+                continue
+            pattern = op.get("pattern", "")
+            replacement = op.get("replacement", "")
+            masked = op.get("masked", False)
+            if not pattern:
+                continue
+            content, ok = self._apply_binary(
+                content, pattern, replacement, masked,
+            )
+            if not ok:
+                self.log(f"[i] [CustomPatch] binary pattern not found: {path}")
+        if content != original and len(content) <= max_bytes:
+            self._write_bytes(path, content)
+            return 1
+        return 0
+
     def _find_files(self, pattern: str) -> list[str]:
         if not is_safe_pattern(pattern)[0]:
             self.log(
@@ -272,15 +340,41 @@ class CustomPatchApplier:
 
         matched = []
         try:
-            for filepath in get_all_smali_files(self.decompiled_path):
+            candidates = list(get_all_smali_files(self.decompiled_path))
+            candidates.extend(self._get_patchable_files())
+            for filepath in candidates:
                 if len(filepath) > _MAX_PATH_LEN:
                     continue
-                rel = os.path.relpath(filepath, self.decompiled_path)
+                rel = os.path.relpath(
+                    filepath, self.decompiled_path,
+                ).replace("\\", "/")
                 if safe_search(pattern, rel):
                     matched.append(filepath)
         except Exception as e:
             logger.warning("find_files failed: %s", e)
         return matched
+
+    def _get_patchable_files(self) -> list[str]:
+        """Non-smali targets the text engine can patch: manifest + native libs.
+
+        A ``lib/<abi>/libX.so`` target fans out across every ABI present
+        because each ``lib/*/libX.so`` relpath is matched independently.
+        """
+        out: list[str] = []
+        try:
+            for root, _dirs, files in os.walk(self.decompiled_path):
+                for name in files:
+                    full = os.path.join(root, name)
+                    rel = os.path.relpath(
+                        full, self.decompiled_path,
+                    ).replace("\\", "/")
+                    if rel == "AndroidManifest.xml" or (
+                        rel.startswith("lib/") and name.endswith(".so")
+                    ):
+                        out.append(full)
+        except Exception as e:
+            logger.warning("get_patchable_files failed: %s", e)
+        return out
 
     def patch(self) -> int:
         patch_file = os.environ.get("LP_CUSTOM_PATCH")

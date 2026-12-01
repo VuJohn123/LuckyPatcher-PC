@@ -142,6 +142,7 @@ All patches confirmed real via AST analysis — every patcher has a working impl
 | Signature (v1-v7) | `SignaturePatcher` | DANGEROUS |
 | Signature Integrity | `SignatureIntegrityPatcher` | DANGEROUS |
 | Signature Fake Archive | `SignatureFakeArchivePatcher` | DANGEROUS |
+| Signature Killer | `SignatureKillerPatcher` (LP 12.10.8 SteweEliteModder) | DANGEROUS |
 | Resign | `ResignPatcher` | DANGEROUS |
 | Custom Patch | `CustomPatch` | DANGEROUS |
 | AIDL Proxy | `AidlProxyPatcher` | CAUTION |

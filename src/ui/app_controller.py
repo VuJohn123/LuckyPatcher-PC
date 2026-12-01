@@ -406,7 +406,7 @@ class AppController(QObject):
             return
         if action in ("custom", "aidl_proxy",
                       "sig_disable", "sig_integrity",
-                      "sig_fake_archive"):
+                      "sig_fake_archive", "sig_killer"):
             self._open_rebuild_with_mode(action)
             return
 

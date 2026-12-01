@@ -297,7 +297,8 @@
     "sig_fake_archive": "Assinatura falsa (arquivo)",
     "aidl_proxy": "Proxy AIDL",
     "clone": "Clonar app",
-    "compatible_patches": "Encontrar e aplicar patches personalizados compatíveis para este aplicativo"
+    "compatible_patches": "Encontrar e aplicar patches personalizados compatíveis para este aplicativo",
+    "sig_killer": "Matador de verificação de assinatura"
   },
   "app_controller": {
     "detected_bundle": "Pacote detectado: {name}",
@@ -720,7 +721,8 @@
       "auto_repeat": "🔄 Auto-repetir IAP",
       "sig_disable": "🔓 Desativar self-signature",
       "sig_integrity": "🛡️ Ignorar verificação de integridade",
-      "sig_fake_archive": "📦 Arquivo falso"
+      "sig_fake_archive": "📦 Arquivo falso",
+      "sig_killer": "☠️ Matador de assinatura"
     }
   },
   "rebuild_tree": {
@@ -767,7 +769,8 @@
       "resign": "Re-assinar APK",
       "custom": "Patch personalizado",
       "sig_disable": "Desativar assinatura",
-      "sig_integrity": "Integridade da assinatura"
+      "sig_integrity": "Integridade da assinatura",
+      "sig_killer": "Mat. assinatura"
     }
   },
   "log_widget": {

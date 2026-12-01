@@ -41,6 +41,7 @@ MODE_TO_LABEL: dict[str, str] = {
     "sig_disable": "Sig-Disable",
     "sig_integrity": "Sig-Integrity",
     "sig_fake_archive": "Sig-Fake-Archive",
+    "sig_killer": "Sig-Killer",
     "sig_zip_disable": "Sig-Zip-Disable",
     # Permissions
     "change_perms": "Change-Perms",

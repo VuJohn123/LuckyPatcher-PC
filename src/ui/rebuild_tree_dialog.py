@@ -59,6 +59,7 @@ class RebuildTreeDialog(QDialog):
             ("rebuild_tree.other.custom", "custom", None),
             ("rebuild_tree.other.sig_disable", "sig_disable", None),
             ("rebuild_tree.other.sig_integrity", "sig_integrity", None),
+            ("rebuild_tree.other.sig_killer", "sig_killer", None),
         ]),
     ]
 

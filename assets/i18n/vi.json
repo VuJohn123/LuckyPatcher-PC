@@ -466,7 +466,8 @@
     "sig_fake_archive": "Giả chữ ký (archive)",
     "aidl_proxy": "AIDL proxy",
     "clone": "Nhân bản ứng dụng",
-    "compatible_patches": "Tìm và áp dụng các bản vá tùy chỉnh tương thích cho ứng dụng này"
+    "compatible_patches": "Tìm và áp dụng các bản vá tùy chỉnh tương thích cho ứng dụng này",
+    "sig_killer": "Trình diệt xác minh chữ ký"
   },
   "app_controller": {
     "detected_bundle": "Phát hiện bundle: {name}",
@@ -720,7 +721,8 @@
       "auto_repeat": "🔄 Tự động lặp lại IAP",
       "sig_disable": "🔓 Vô hiệu hóa self-signature",
       "sig_integrity": "🛡️ Bỏ kiểm tra integrity",
-      "sig_fake_archive": "📦 Giả mạo archive"
+      "sig_fake_archive": "📦 Giả mạo archive",
+      "sig_killer": "☠️ Diệt chữ ký"
     }
   },
   "rebuild_tree": {
@@ -767,7 +769,8 @@
       "resign": "Ký lại APK",
       "custom": "Bản vá tùy chỉnh",
       "sig_disable": "Tắt chữ ký",
-      "sig_integrity": "Toàn vẹn chữ ký"
+      "sig_integrity": "Toàn vẹn chữ ký",
+      "sig_killer": "Diệt chữ ký"
     }
   },
   "log_widget": {

@@ -516,7 +516,8 @@
     "sig_fake_archive": "Fake Signature (archive)",
     "aidl_proxy": "AIDL Proxy",
     "clone": "Clone App",
-    "compatible_patches": "Find and apply compatible custom patches for this app"
+    "compatible_patches": "Find and apply compatible custom patches for this app",
+    "sig_killer": "Signature Verification Killer"
   },
   "app_controller": {
     "detected_bundle": "Detected bundle: {name}",
@@ -720,7 +721,8 @@
       "auto_repeat": "🔄 Auto-repeat IAP",
       "sig_disable": "🔓 Disable self-signature",
       "sig_integrity": "🛡️ Skip integrity check",
-      "sig_fake_archive": "📦 Fake archive"
+      "sig_fake_archive": "📦 Fake archive",
+      "sig_killer": "☠️ Signature killer"
     }
   },
   "rebuild_tree": {
@@ -767,7 +769,8 @@
       "resign": "Resign APK",
       "custom": "Custom Patch",
       "sig_disable": "Sig Disable",
-      "sig_integrity": "Sig Integrity"
+      "sig_integrity": "Sig Integrity",
+      "sig_killer": "Sig Killer"
     }
   },
   "log_widget": {

@@ -11,6 +11,7 @@ MODE_TARGETS: dict[str, list[str]] = {
     "sig_disable": ["verifyPurchase", "checkSignature"],
     "sig_integrity": ["MessageDigest", "Signature"],
     "sig_fake_archive": ["ZipEntry"],
+    "sig_killer": ["verifySignature", "MessageDigest"],
     "iap_dex": ["BillingClient", "IInAppBillingService"],
     "iap_proxy": ["IInAppBillingService", "AndroidManifest.xml"],
     "change_perms": ["AndroidManifest.xml"],

@@ -96,6 +96,7 @@ class RebuildDialog(QDialog):
         ("sig_disable", "rebuild_dialog.extra.sig_disable"),
         ("sig_integrity", "rebuild_dialog.extra.sig_integrity"),
         ("sig_fake_archive", "rebuild_dialog.extra.sig_fake_archive"),
+        ("sig_killer", "rebuild_dialog.extra.sig_killer"),
     ]
 
     def __init__(self, app_name: str, package: str = "", parent=None):

@@ -30,6 +30,7 @@ class TestConstruction:
         expected = {
             "save_purchase", "auto_repeat",
             "sig_disable", "sig_integrity", "sig_fake_archive",
+            "sig_killer",
         }
         assert expected == set(dialog.extra_widgets.keys())
 

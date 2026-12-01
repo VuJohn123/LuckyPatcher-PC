@@ -208,6 +208,7 @@ class MenuOfPatchesTreeDialog(QDialog):
         self._add_leaf(misc, "Sig Disable", "sig_disable")
         self._add_leaf(misc, "Sig Integrity", "sig_integrity")
         self._add_leaf(misc, "Sig Fake Archive", "sig_fake_archive")
+        self._add_leaf(misc, "Sig Killer", "sig_killer")
 
         # === Direct actions ===
         layout = QTreeWidgetItem(

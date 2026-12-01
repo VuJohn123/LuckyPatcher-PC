@@ -297,7 +297,8 @@
     "sig_fake_archive": "Sahte İmza (arşiv)",
     "aidl_proxy": "AIDL Proxy",
     "clone": "Uygulamayı Klonla",
-    "compatible_patches": "Bu uygulama için uyumlu özel yamaları bul ve uygula"
+    "compatible_patches": "Bu uygulama için uyumlu özel yamaları bul ve uygula",
+    "sig_killer": "İmza doğrulama katili"
   },
   "app_controller": {
     "detected_bundle": "Paket algılandı: {name}",
@@ -720,7 +721,8 @@
       "auto_repeat": "🔄 IAP otomatik tekrar",
       "sig_disable": "🔓 Self-signature devre dışı",
       "sig_integrity": "🛡️ Bütünlük kontrolünü atla",
-      "sig_fake_archive": "📦 Sahte arşiv"
+      "sig_fake_archive": "📦 Sahte arşiv",
+      "sig_killer": "☠️ İmza katili"
     }
   },
   "rebuild_tree": {
@@ -767,7 +769,8 @@
       "resign": "APK'yı Yeniden İmzala",
       "custom": "Özel Yama",
       "sig_disable": "İmzayı Devre Dışı Bırak",
-      "sig_integrity": "İmza Bütünlüğü"
+      "sig_integrity": "İmza Bütünlüğü",
+      "sig_killer": "İmza katili"
     }
   },
   "log_widget": {

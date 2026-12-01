@@ -192,3 +192,52 @@ def test_applier_patch_with_file(tmp_path):
         assert count >= 0
     finally:
         os.environ.pop("LP_CUSTOM_PATCH", None)
+
+
+def test_applier_android_manifest(tmp_path):
+    (tmp_path / "AndroidManifest.xml").write_text(
+        '<manifest><application android:label="old"/></manifest>',
+        encoding="utf-8",
+    )
+    a = CustomPatchApplier(str(tmp_path))
+    instructions = [{
+        "target_file": r"AndroidManifest\.xml",
+        "operations": [
+            {"type": "replace", "pattern": "old", "replacement": "new"},
+        ],
+    }]
+    assert a.apply(instructions) == 1
+    out = (tmp_path / "AndroidManifest.xml").read_text(encoding="utf-8")
+    assert '"new"' in out
+
+
+def test_applier_native_lib_multi_abi(tmp_path):
+    for abi in ("arm64-v8a", "armeabi-v7a"):
+        d = tmp_path / "lib" / abi
+        d.mkdir(parents=True)
+        (d / "libx.so").write_bytes(b"\x00\x01old\x02\x03")
+    a = CustomPatchApplier(str(tmp_path))
+    instructions = [{
+        "target_file": r"lib/[^/]+/libx\.so",
+        "operations": [
+            {"type": "replace", "pattern": "old", "replacement": "new"},
+        ],
+    }]
+    assert a.apply(instructions) == 2
+    for abi in ("arm64-v8a", "armeabi-v7a"):
+        data = (tmp_path / "lib" / abi / "libx.so").read_bytes()
+        assert b"new" in data
+        assert b"old" not in data
+        assert data.startswith(b"\x00\x01")
+        assert data.endswith(b"\x02\x03")
+
+
+def test_applier_native_lib_missing_skips(tmp_path):
+    a = CustomPatchApplier(str(tmp_path))
+    instructions = [{
+        "target_file": r"lib/[^/]+/libx\.so",
+        "operations": [
+            {"type": "replace", "pattern": "old", "replacement": "new"},
+        ],
+    }]
+    assert a.apply(instructions) == 0

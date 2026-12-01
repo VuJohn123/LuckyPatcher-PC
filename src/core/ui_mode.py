@@ -173,6 +173,13 @@ ACTION_META: dict[str, ActionMeta] = {
         mitigative=False,
         reversible=False,
     ),
+    "sig_killer": ActionMeta(
+        "sig_killer", "actions.sig_killer",
+        risk=RiskLevel.DANGEROUS,
+        beginner=False,
+        mitigative=False,
+        reversible=False,
+    ),
     "aidl_proxy": ActionMeta(
         "aidl_proxy", "actions.aidl_proxy",
         risk=RiskLevel.CAUTION,

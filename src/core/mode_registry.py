@@ -26,6 +26,7 @@ MODE_MAP: dict[str, str] = {
     "signature:disable_verify": "sig_disable",
     "signature:remove_integrity": "sig_integrity",
     "signature:fake_archive": "sig_fake_archive",
+    "signature:killer": "sig_killer",
     # Resign
     "resign:change_name": "resign_name",
     "resign:change_version": "resign_version",
@@ -42,6 +43,7 @@ MODE_MAP: dict[str, str] = {
     "sig_disable": "sig_disable",
     "sig_integrity": "sig_integrity",
     "sig_fake_archive": "sig_fake_archive",
+    "sig_killer": "sig_killer",
     "sig_zip_disable": "sig_zip_disable",
     "clone": "clone",
     "cloud_patch": "cloud_patch",
@@ -59,7 +61,8 @@ PARALLEL_GROUPS: dict[str, list[str]] = {
                       "license_amazon", "license_samsung"],
     "ads_group": ["ads", "ads_break", "ads_offline", "ads_other",
                   "ads_full_offline", "ads_init_bypass"],
-    "sig_group": ["sig_disable", "sig_integrity", "sig_fake_archive"],
+    "sig_group": ["sig_disable", "sig_integrity", "sig_fake_archive",
+                  "sig_killer"],
 }
 
 
