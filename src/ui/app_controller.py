@@ -18,18 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from PyQt6.QtCore import QObject, Qt, pyqtSignal
-from PyQt6.QtWidgets import (
-    QComboBox,
-    QDialog,
-    QFileDialog,
-    QHBoxLayout,
-    QLabel,
-    QLineEdit,
-    QMessageBox,
-    QPushButton,
-    QTextEdit,
-    QVBoxLayout,
-)
+from PyQt6.QtWidgets import QDialog, QFileDialog, QMessageBox
 
 from core.i18n import get_language, set_language, t
 from core.pipeline_signals import PipelineSignals
@@ -58,6 +47,8 @@ class AppController(QObject):
     safety_prompt_requested = pyqtSignal(str, dict, int, object)
     _suggest_signal = pyqtSignal(list)
     compatible_patches_ready = pyqtSignal(list)
+    download_ready = pyqtSignal(str)
+    download_error = pyqtSignal(str)
 
     def __init__(self, window):
         super().__init__(window)
@@ -73,6 +64,8 @@ class AppController(QObject):
         self._suggest_signal.connect(
             self._handle_suggestions_on_main
         )
+        self.download_ready.connect(self._on_download_ready)
+        self.download_error.connect(self._on_download_error)
 
     def get_language(self) -> str:
         """Get current language."""
@@ -983,103 +976,31 @@ class AppController(QObject):
     # DOWNLOAD APK
     # ============================================================
     def download_apk_dialog(self) -> None:
-        dlg = QDialog(self.window)
-        dlg.setWindowTitle(t("app_controller.download_title"))
-        dlg.setMinimumSize(540, 460)
-        layout = QVBoxLayout(dlg)
-        layout.setSpacing(10)
-        layout.setContentsMargins(20, 20, 20, 20)
+        from ui.download_apk_dialog import DownloadApkDialog
 
-        layout.addWidget(QLabel(
-            f"<b style='font-size:14px;'>"
-            f"{t('app_controller.download_header')}</b>"
-        ))
-        layout.addWidget(QLabel(
-            t("app_controller.download_enter_pkg")
-        ))
-
-        pkg_row = QHBoxLayout()
-        pkg_input = QLineEdit()
-        pkg_input.setPlaceholderText("com.example.app")
-        pkg_row.addWidget(pkg_input)
-        btn_search = QPushButton(t("app_controller.download_search"))
-        btn_search.clicked.connect(
-            lambda: self._search_google_play(dlg, pkg_input)
+        dlg = DownloadApkDialog(
+            self.window,
+            log_callback=self.log_message.emit,
         )
-        pkg_row.addWidget(btn_search)
-        layout.addLayout(pkg_row)
-
-        layout.addWidget(QLabel(t("app_controller.download_source")))
-        source_combo = QComboBox()
-        source_combo.addItems([
-            "APKPure", "APKMody", "Uptodown",
-            "APKPure (via Google Play info)",
-        ])
-        layout.addWidget(source_combo)
-
-        layout.addWidget(QLabel(
-            t("app_controller.download_direct_url")
-        ))
-        url_input = QLineEdit()
-        url_input.setPlaceholderText("https://example.com/app.apk")
-        layout.addWidget(url_input)
-
-        info_text = QTextEdit()
-        info_text.setReadOnly(True)
-        info_text.setMaximumHeight(160)
-        info_text.setVisible(False)
-        info_text.setObjectName("downloadInfoText")
-        layout.addWidget(info_text)
-
-        btn_row = QHBoxLayout()
-        btn_download = QPushButton(t("app_controller.download_btn"))
-        btn_download.clicked.connect(lambda: self._execute_download(
-            dlg, pkg_input.text().strip(),
-            url_input.text().strip(), source_combo.currentText(),
-        ))
-        btn_download.setStyleSheet(
-            "background-color: #238636; color: white; "
-            "font-weight: bold; padding: 8px 20px; border-radius: 6px;"
+        dlg.download_requested.connect(
+            lambda package, source, url: self._execute_download(
+                dlg, package, url, source
+            )
         )
-        btn_cancel = QPushButton(t("app_controller.cancel"))
-        btn_cancel.clicked.connect(dlg.reject)
-        btn_row.addStretch()
-        btn_row.addWidget(btn_cancel)
-        btn_row.addWidget(btn_download)
-        layout.addLayout(btn_row)
-
         dlg.exec()
 
-    def _search_google_play(
-        self, dialog: QDialog, pkg_input: QLineEdit,
-    ) -> None:
-        package = pkg_input.text().strip()
-        if not package:
-            return
-        from core.apk_downloader import APKDownloader
-        downloader = APKDownloader(log_callback=self.log_message.emit)
-        info = downloader.get_google_play_app_info(package)
-        info_text = dialog.findChild(
-            QTextEdit, "downloadInfoText"
+    def _on_download_ready(self, apk_path: str) -> None:
+        self.status_message.emit(
+            t("app_controller.downloaded", name=Path(apk_path).name)
         )
-        if not info_text:
-            return
-        info_text.setVisible(True)
-        if info:
-            info_text.setText(
-                t(
-                    "app_controller.download_info",
-                    title=info.get("title", "N/A"),
-                    package=info.get("package", "N/A"),
-                    version=info.get("version", "N/A"),
-                    size=info.get("size", "N/A"),
-                    installs=info.get("installs", "N/A"),
-                    score=info.get("score", "N/A"),
-                    description=info.get("description", "N/A"),
-                )
-            )
-        else:
-            info_text.setText(t("app_controller.download_no_info"))
+        self.load_apk(apk_path)
+
+    def _on_download_error(self, message: str) -> None:
+        QMessageBox.warning(
+            self.window,
+            t("app_controller.download_failed_title"),
+            message,
+        )
 
     def _execute_download(
         self, dialog: QDialog, package: str,
@@ -1103,30 +1024,39 @@ class AppController(QObject):
                     apk_path = downloader.download_from_direct_url(
                         direct_url
                     )
-                elif source == "APKPure":
-                    apk_path = downloader.download_from_apkpure(package)
-                elif source == "APKMody":
-                    apk_path = downloader.download_from_apkmody(package)
-                elif source == "Uptodown":
-                    apk_path = downloader.download_from_uptodown(
-                        package
-                    )
                 else:
-                    apk_path = downloader.download_from_apkpure(package)
+                    resolve_source = (
+                        "fdroid" if source == "fdroid" else "play"
+                    )
+                    resolved = downloader.resolve_package(
+                        package, source=resolve_source
+                    )
+                    if not resolved:
+                        self.download_error.emit(t(
+                            "app_controller.download_resolve_failed",
+                            query=package,
+                        ))
+                        return
+                    if source == "apkpure_xapk":
+                        apk_path = downloader.download_from_apkpure(
+                            resolved, kind="xapk"
+                        )
+                    elif source == "fdroid":
+                        apk_path = downloader.download_from_fdroid(
+                            resolved
+                        )
+                    else:
+                        apk_path = downloader.download_from_apkpure(
+                            resolved
+                        )
 
                 if apk_path:
-                    self.status_message.emit(
-                        t("app_controller.downloaded", name=Path(apk_path).name)
-                    )
-                    self.load_apk(apk_path)
+                    self.download_ready.emit(apk_path)
                 else:
-                    QMessageBox.warning(
-                        self.window, t("app_controller.download_failed_title"),
-                        t("app_controller.download_failed_msg"),
+                    self.download_error.emit(
+                        t("app_controller.download_failed_msg")
                     )
             except Exception as e:
-                QMessageBox.critical(
-                    self.window, t("app_controller.download_error_title"), str(e)
-                )
+                self.download_error.emit(str(e))
 
         threading.Thread(target=_worker, daemon=True).start()

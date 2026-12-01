@@ -1,11 +1,12 @@
 """Tải APK từ nhiều nguồn — có retry, timeout, URL validation, size limit."""
 from __future__ import annotations
 
+import html as html_module
 import ipaddress
 import logging
 import os
 import re
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -24,6 +25,19 @@ BLOCKED_HOSTS = frozenset({
     "localhost", "127.0.0.1", "0.0.0.0", "::1",
     "169.254.169.254",                          # AWS metadata
 })
+
+PLAY_SEARCH_URL = "https://play.google.com/store/search"
+PLAY_DETAILS_URL = "https://play.google.com/store/apps/details"
+FDROID_SEARCH_URL = "https://search.f-droid.org/"
+FDROID_API_URL = "https://f-droid.org/api/v1/packages"
+FDROID_REPO_URL = "https://f-droid.org/repo"
+APKPURE_DOWNLOAD_URL = "https://d.apkpure.com/b"
+
+ARCHIVE_MAGIC = (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
+
+_PACKAGE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$")
+_PLAY_ID_RE = re.compile(r"[?&]id=([A-Za-z0-9_.]+)")
+_FDROID_PKG_RE = re.compile(r"/packages/([A-Za-z0-9_.]+)")
 
 
 class UnsafeDownloadError(Exception):
@@ -72,14 +86,32 @@ def _validate_url(url: str) -> str:
     return url.strip()
 
 
-class APKDownloader:
-    """Tải APK từ APKPure, APKMody, Uptodown, URL trực tiếp."""
+def _extract_package(text: str) -> str | None:
+    """Return a package name from a package string or store URL."""
+    value = (text or "").strip()
+    if not value:
+        return None
+    if _PACKAGE_RE.match(value):
+        return value
 
-    BASE_URLS = {
-        "apkpure": "https://d.apkpure.com/b/APK",
-        "apkmody": "https://apkmody.io",
-        "uptodown": "https://api.uptodown.com/v4",
-    }
+    parsed = urlparse(value if "://" in value else f"https://{value}")
+    host = (parsed.hostname or "").lower()
+
+    if host == "play.google.com":
+        ids = parse_qs(parsed.query).get("id")
+        if ids and _PACKAGE_RE.match(ids[0]):
+            return ids[0]
+
+    if host == "f-droid.org" or host.endswith(".f-droid.org"):
+        match = _FDROID_PKG_RE.search(parsed.path)
+        if match:
+            return match.group(1)
+
+    return None
+
+
+class APKDownloader:
+    """Tìm và tải APK từ Google Play (qua APKPure) và F-Droid."""
 
     def __init__(self, download_dir: str | None = None,
                  log_callback=print, config: dict | None = None):
@@ -102,7 +134,8 @@ class APKDownloader:
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                 "AppleWebKit/537.36 (KHTML, like Gecko) "
                 "Chrome/120.0.0.0 Safari/537.36"
-            )
+            ),
+            "Accept-Language": "en-US,en;q=0.9",
         })
         # Set redirect limit tại session level (không phải kwarg)
         # — requests.Session.get() không accept max_redirects kwarg.
@@ -122,7 +155,146 @@ class APKDownloader:
         self.session.mount("http://", adapter)
         self.session.mount("https://", adapter)
 
-    # ---------------- GOOGLE PLAY (info only) ----------------
+    # ============================================================
+    # SEARCH
+    # ============================================================
+    def search_google_play(self, query: str, limit: int = 10) -> list[dict]:
+        """Search the public Play Store page and return app cards."""
+        query = (query or "").strip()
+        if not query:
+            return []
+        try:
+            resp = self.session.get(
+                PLAY_SEARCH_URL,
+                params={"q": query, "c": "apps", "hl": "en", "gl": "us"},
+                timeout=self.timeout,
+            )
+            resp.raise_for_status()
+        except requests.RequestException as e:
+            self.log(f"[!] Google Play search error: {e}")
+            return []
+        return self._parse_play_search(resp.text, limit)
+
+    @staticmethod
+    def _parse_play_search(html_text: str, limit: int = 10) -> list[dict]:
+        results: list[dict] = []
+        seen: set[str] = set()
+        anchors = list(re.finditer(
+            r'<a\b(?=[^>]*href="/store/apps/details\?id='
+            r'([A-Za-z0-9_.]+)")[^>]*>',
+            html_text,
+        ))
+        for index, match in enumerate(anchors):
+            package = match.group(1)
+            if package in seen:
+                continue
+
+            tag = match.group(0)
+            label = re.search(r'aria-label="([^"]*)"', tag)
+            title = ""
+            if label and "screenshot" not in label.group(1).lower():
+                title = html_module.unescape(label.group(1)).strip()
+
+            # Card markup differs: the first result keeps its content after
+            # the anchor, later results keep it inside the anchor.
+            end = (
+                anchors[index + 1].start()
+                if index + 1 < len(anchors)
+                else match.end() + 4000
+            )
+            card = html_text[match.start(): min(end, match.start() + 6000)]
+            if not title:
+                heading = re.search(
+                    r'<span class="DdYX5">([^<]+)</span>', card
+                )
+                if heading:
+                    title = html_module.unescape(heading.group(1)).strip()
+            if not title:
+                continue
+
+            icon_match = re.search(
+                r'<img[^>]+src="([^"]*=(?:s64|s128)-rw[^"]*)"', card
+            )
+            if icon_match is None:
+                icon_match = re.search(r'<img[^>]+src="([^"]+)"', card)
+            icon = icon_match.group(1) if icon_match else ""
+
+            seen.add(package)
+            results.append({
+                "package": package,
+                "title": title,
+                "icon": icon,
+                "source": "play",
+            })
+            if len(results) >= limit:
+                break
+        return results
+
+    def search_fdroid(self, query: str, limit: int = 10) -> list[dict]:
+        """Search F-Droid and return app cards."""
+        query = (query or "").strip()
+        if not query:
+            return []
+        try:
+            resp = self.session.get(
+                FDROID_SEARCH_URL,
+                params={"q": query, "lang": "en"},
+                timeout=self.timeout,
+            )
+            resp.raise_for_status()
+        except requests.RequestException as e:
+            self.log(f"[!] F-Droid search error: {e}")
+            return []
+        return self._parse_fdroid_search(resp.text, limit)
+
+    @staticmethod
+    def _parse_fdroid_search(html_text: str, limit: int = 10) -> list[dict]:
+        card = re.compile(
+            r'<a\s+class="package-header"\s+'
+            r'href="https://f-droid\.org/[^"]*?/packages/'
+            r'([A-Za-z0-9_.]+)">\s*'
+            r'<img\s+class="package-icon"\s+src="([^"]*)"[^>]*>'
+            r".*?<h4\s+class=\"package-name\">\s*([^<]+?)\s*</h4>",
+            re.S,
+        )
+        results: list[dict] = []
+        seen: set[str] = set()
+        for match in card.finditer(html_text):
+            package = match.group(1)
+            if package in seen:
+                continue
+            seen.add(package)
+            results.append({
+                "package": package,
+                "title": html_module.unescape(match.group(3)).strip(),
+                "icon": match.group(2),
+                "source": "fdroid",
+            })
+            if len(results) >= limit:
+                break
+        return results
+
+    def search_apps(
+        self, query: str, source: str = "play", limit: int = 10,
+    ) -> list[dict]:
+        """Search a store. ``source`` is ``play`` or ``fdroid``."""
+        if source == "fdroid":
+            return self.search_fdroid(query, limit)
+        return self.search_google_play(query, limit)
+
+    def resolve_package(self, text: str, source: str = "play") -> str | None:
+        """Resolve an app name, package name, or store URL to a package."""
+        package = _extract_package(text)
+        if package:
+            return package
+        results = self.search_apps(text, source=source, limit=1)
+        if results:
+            return str(results[0]["package"])
+        return None
+
+    # ============================================================
+    # APP INFO
+    # ============================================================
     def get_google_play_app_info(self, package_name: str) -> dict | None:
         try:
             from google_play_scraper import app as gp_app
@@ -130,13 +302,14 @@ class APKDownloader:
             return {
                 "title": info["title"],
                 "package": package_name,
-                "developer": info["developer"],
+                "developer": info.get("developer", ""),
                 "version": info.get("version", ""),
                 "size": info.get("size", ""),
                 "installs": info.get("installs", ""),
-                "score": info.get("score", 0),
+                "score": info.get("score") or 0,
                 "icon": info.get("icon", ""),
                 "description": (info.get("description", "") or "")[:200] + "...",
+                "source": "play",
             }
         except ImportError:
             self.log("[!] google-play-scraper is not installed")
@@ -145,63 +318,170 @@ class APKDownloader:
             self.log(f"[!] Google Play error: {e}")
             return None
 
-    # ---------------- SOURCE-SPECIFIC ----------------
-    def download_from_apkpure(self, package_name: str,
-                              output_path: str | None = None) -> str | None:
-        url = f"{self.BASE_URLS['apkpure']}/{package_name}?version=latest"
-        return self._download(
-            url, output_path or self._out_path(package_name, "apkpure")
+    def get_play_app_info_html(self, package: str) -> dict | None:
+        """Read app metadata from the public Play Store details page."""
+        try:
+            resp = self.session.get(
+                PLAY_DETAILS_URL,
+                params={"id": package, "hl": "en", "gl": "us"},
+                timeout=self.timeout,
+            )
+            resp.raise_for_status()
+        except requests.RequestException as e:
+            self.log(f"[!] Google Play info error: {e}")
+            return None
+
+        html_text = resp.text
+        title_match = re.search(
+            r'<meta property="og:title" content="([^"]*)"', html_text
+        )
+        if not title_match:
+            return None
+        title = html_module.unescape(title_match.group(1))
+        for suffix in (" - Apps on Google Play", " - Google Play"):
+            if title.endswith(suffix):
+                title = title[: -len(suffix)]
+                break
+
+        description = re.search(
+            r'<meta[^>]*name="description"[^>]*content="([^"]*)"', html_text
+        )
+        icon = re.search(
+            r'<meta property="og:image" content="([^"]*)"', html_text
+        )
+        developer = re.search(
+            r'"author"\s*:\s*\{[^}]*"name"\s*:\s*"([^"]+)"', html_text
+        )
+        score = re.search(r'"ratingValue"\s*:\s*"?([\d.]+)', html_text)
+        installs = re.search(
+            r'<div class="ClM7O">([^<]+)</div>\s*'
+            r'<div class="g1rdde">Downloads</div>',
+            html_text,
         )
 
-    def download_from_apkmody(self, package_name: str,
-                              output_path: str | None = None) -> str | None:
-        url = f"https://apkmody.io/download?package={package_name}"
-        try:
-            resp = self.session.get(url, timeout=self.timeout)
-            resp.raise_for_status()
-            try:
-                from bs4 import BeautifulSoup, Tag
-            except ImportError:
-                self.log("[!] beautifulsoup4 is not installed")
-                return None
-            soup = BeautifulSoup(resp.text, "html.parser")
-            link = soup.find("a", {"class": "download-btn"})
-            href = link.get("href") if isinstance(link, Tag) else None
-            if isinstance(href, str) and href:
-                return self._download(
-                    href,
-                    output_path or self._out_path(package_name, "apkmody"),
-                )
-            self.log("[!] APKMody: download link not found")
-        except requests.RequestException as e:
-            self.log(f"[!] APKMody network error: {e}")
-        return None
+        return {
+            "title": title,
+            "package": package,
+            "developer": (
+                html_module.unescape(developer.group(1)) if developer else ""
+            ),
+            "version": "",
+            "size": "",
+            "installs": installs.group(1).strip() if installs else "",
+            "score": float(score.group(1)) if score else 0,
+            "icon": icon.group(1) if icon else "",
+            "description": (
+                html_module.unescape(description.group(1)) if description else ""
+            ),
+            "source": "play",
+        }
 
-    def download_from_uptodown(self, package_name: str,
-                               output_path: str | None = None) -> str | None:
-        url = f"{self.BASE_URLS['uptodown']}/apps/{package_name}"
+    def get_fdroid_app_info(self, package: str) -> dict | None:
+        """Read version metadata from the F-Droid API."""
         try:
-            resp = self.session.get(url, timeout=self.timeout)
+            resp = self.session.get(
+                f"{FDROID_API_URL}/{package}", timeout=self.timeout
+            )
             if resp.status_code != 200:
                 return None
             data = resp.json()
-            version = data.get("data", {}).get("latest_version", {})
-            dl = version.get("download_url", "")
-            if dl:
-                return self._download(
-                    dl,
-                    output_path or self._out_path(package_name, "uptodown"),
-                )
         except (requests.RequestException, ValueError) as e:
-            self.log(f"[!] Uptodown error: {e}")
-        return None
+            self.log(f"[!] F-Droid info error: {e}")
+            return None
+        if not isinstance(data, dict):
+            return None
 
-    def download_from_direct_url(self, url: str,
-                                 output_path: str | None = None) -> str | None:
-        return self._download(url, output_path)
+        version_code = data.get("suggestedVersionCode")
+        version_name = ""
+        for entry in data.get("packages") or []:
+            if not isinstance(entry, dict):
+                continue
+            if entry.get("versionCode") == version_code:
+                version_name = str(entry.get("versionName") or "")
+                break
+        return {
+            "title": package,
+            "package": package,
+            "developer": "",
+            "version": version_name,
+            "version_code": version_code,
+            "size": "",
+            "installs": "",
+            "score": 0,
+            "icon": "",
+            "description": "",
+            "source": "fdroid",
+        }
+
+    def get_app_info(self, package: str, source: str = "play") -> dict | None:
+        """Return app metadata, falling back to the public store page."""
+        if source == "fdroid":
+            return self.get_fdroid_app_info(package)
+        info = self.get_google_play_app_info(package)
+        if info:
+            return info
+        return self.get_play_app_info_html(package)
+
+    # ============================================================
+    # DOWNLOAD
+    # ============================================================
+    def download_from_apkpure(
+        self, package: str, kind: str = "apk", output_path: str | None = None,
+    ) -> str | None:
+        """Download an APK or XAPK from APKPure's package-based endpoint."""
+        if not _PACKAGE_RE.match(package):
+            self.log(f"[!] Invalid package name: {package!r}")
+            return None
+        archive = "XAPK" if kind.lower() == "xapk" else "APK"
+        url = f"{APKPURE_DOWNLOAD_URL}/{archive}/{package}?version=latest"
+        fallback_name = os.path.basename(
+            self._out_path(package, "apkpure")
+        )
+        if archive == "XAPK":
+            fallback_name = f"{fallback_name[:-4]}.xapk"
+        return self._download(
+            url,
+            output_path,
+            fallback_name=fallback_name,
+            expect_archive=True,
+        )
+
+    def download_from_fdroid(
+        self, package: str, output_path: str | None = None,
+    ) -> str | None:
+        """Download the suggested F-Droid build for a package."""
+        if not _PACKAGE_RE.match(package):
+            self.log(f"[!] Invalid package name: {package!r}")
+            return None
+        info = self.get_fdroid_app_info(package)
+        if not info:
+            return None
+        version_code = info.get("version_code")
+        if not version_code:
+            self.log(f"[!] F-Droid has no version for {package}")
+            return None
+        version_name = str(info.get("version") or version_code)
+        url = f"{FDROID_REPO_URL}/{package}_{version_code}.apk"
+        return self._download(
+            url,
+            output_path,
+            fallback_name=f"{package}_{version_name}.apk",
+            expect_archive=True,
+        )
+
+    def download_from_direct_url(
+        self, url: str, output_path: str | None = None,
+    ) -> str | None:
+        return self._download(url, output_path, expect_archive=True)
 
     # ---------------- INTERNAL ----------------
-    def _download(self, url: str, output_path: str | None) -> str | None:
+    def _download(
+        self,
+        url: str,
+        output_path: str | None,
+        fallback_name: str | None = None,
+        expect_archive: bool = False,
+    ) -> str | None:
         # === SECURITY GATE ===
         try:
             url = _validate_url(url)
@@ -218,6 +498,14 @@ class APKDownloader:
             )
             resp.raise_for_status()
 
+            content_type = resp.headers.get("Content-Type", "").lower()
+            if "text/html" in content_type or "application/json" in content_type:
+                self.log(
+                    f"[!] Server returned {content_type or 'a web page'} "
+                    "instead of an APK"
+                )
+                return None
+
             # === SIZE LIMIT ===
             content_length = int(resp.headers.get("content-length", 0) or 0)
             if content_length > self.max_size:
@@ -228,9 +516,15 @@ class APKDownloader:
                 return None
 
             if output_path is None:
-                output_path = os.path.join(
-                    self.download_dir, self._filename(url, resp)
-                )
+                name = self._filename(url, resp)
+                if fallback_name and (
+                    name == "downloaded.apk"
+                    or not name.lower().endswith(
+                        (".apk", ".xapk", ".apks", ".zip")
+                    )
+                ):
+                    name = self._sanitize_filename(fallback_name)
+                output_path = os.path.join(self.download_dir, name)
 
             os.makedirs(os.path.dirname(output_path), exist_ok=True)
             downloaded = 0
@@ -260,6 +554,13 @@ class APKDownloader:
                             self.log(f"[*] [Downloader] {pct}%")
                             last_pct = pct
 
+            if expect_archive and not self._is_zip(output_path):
+                os.remove(output_path)
+                self.log(
+                    "[!] Downloaded file is not a valid APK/XAPK archive"
+                )
+                return None
+
             self.log(
                 f"[✔] [Downloader] {output_path} "
                 f"({downloaded / 1024 / 1024:.1f} MB)"
@@ -276,6 +577,14 @@ class APKDownloader:
             self.log(f"[!] Download unexpected: {e}")
             logger.exception("Download crashed")
         return None
+
+    @staticmethod
+    def _is_zip(path: str) -> bool:
+        try:
+            with open(path, "rb") as f:
+                return f.read(4) in ARCHIVE_MAGIC
+        except OSError:
+            return False
 
     def _out_path(self, package_name: str, source: str) -> str:
         # Sanitize package name để tránh path traversal
