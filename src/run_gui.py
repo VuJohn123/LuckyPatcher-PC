@@ -95,6 +95,44 @@ def _setup_environment() -> None:
     _silence_noisy_libs()
 
 
+def _find_venv_python() -> str | None:
+    """Return the project venv interpreter when it differs from the current one."""
+    if sys.platform != "win32":
+        return None
+    candidate = os.path.join(
+        os.path.dirname(_SRC_DIR), ".venv", "Scripts", "python.exe"
+    )
+    if not os.path.isfile(candidate):
+        return None
+    if os.path.normcase(os.path.abspath(sys.executable)) == os.path.normcase(
+        os.path.abspath(candidate)
+    ):
+        return None
+    return candidate
+
+
+def _relaunch_with_venv() -> None:
+    """Re-exec with the project venv when the current interpreter lacks PyQt6."""
+    try:
+        import PyQt6  # noqa: F401
+        return
+    except ImportError:
+        pass
+
+    venv_python = _find_venv_python()
+    if venv_python is None:
+        return
+
+    os.execv(
+        venv_python,
+        [venv_python, os.path.abspath(__file__), *sys.argv[1:]],
+    )
+
+
+if __name__ == "__main__":
+    _relaunch_with_venv()
+
+
 # Gọi ngay khi module load
 _setup_environment()
 
