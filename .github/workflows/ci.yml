@@ -16,6 +16,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pip install pytest pytest-cov pytest-timeout pytest-qt
       - run: pytest src/tests -q
+      - run: python tools/scripts/i18n_sync.py check
       - run: pip install ruff==0.16.8 mypy==2.3.1
       - run: ruff check src
       - run: mypy src
@@ -39,6 +40,8 @@ jobs:
           pip install pytest pytest-cov pytest-timeout pytest-qt
       - name: Run tests
         run: pytest src/tests -q
+      - name: Check translations
+        run: python tools/scripts/i18n_sync.py check
       - name: Lint
         run: |
           pip install ruff==0.16.8 mypy==2.3.1

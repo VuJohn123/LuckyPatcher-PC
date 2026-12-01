@@ -1,0 +1,943 @@
+{
+  "main_window": {
+    "title": "LP-PC Suite v5 – 전문 모딩 도구",
+    "startup_log": "LP-PC Suite v{version}가 시작되었습니다.",
+    "ready_log": "APK 또는 ADB 장치 연결 준비",
+    "tools_placeholder": "시스템 도구, 패치 유틸리티 및 커뮤니티 패치에 빠르게 액세스합니다.",
+    "system_patch_title": "시스템 패치",
+    "system_patch_msg": "시스템 패치에는 root + ADB.\n가 필요합니다.개발 중입니다.",
+    "test_patch_log": "[Toolbox] 테스트 패치 실행 중...",
+    "closing_log": "LP-PC Suite 종료",
+    "safety_detected": "<b><span style='color:#f85149;'>{reason}</span>가 임계값 {count} 시간을 초과하는 것을 감지했습니다!</b>",
+    "safety_details": "<b>세부정보:</b>",
+    "safety_continue": "임계값을 +5% 올리고 계속",
+    "safety_stop": "파이프라인을 안전하게 멈추다",
+    "download_patch_title": "사용자 정의 패치 다운로드",
+    "download_patch_prompt": "사용자 정의 패치의 URL(.txt / .lpzip):",
+    "download_patch_log": "사용자 정의 패치를 다운로드합니다: {url}",
+    "safety_choice_log": "[Safety] 사용자가 {user_choice}를 선택했습니다.",
+    "tools_title": "<b style='font-size:16px;'>🧰 도구 및 시스템 패치</b>",
+    "patch_file_filter": "패치 파일(*.txt *.lpzip);;모든 파일(*.*)",
+    "lpzip_selected_log": "선택한 패치 파일: {path}",
+    "lpzip_saved_log": "사용자 정의 패치가 저장됨: {path}",
+    "lpzip_saved_status": "맞춤 패치가 저장되었습니다.",
+    "settings_file_filter": "구성 파일(*.yaml *.yml *.json);;모든 파일(*.*)",
+    "settings_exported_log": "내보낸 설정: {path}",
+    "settings_exported_status": "내보낸 설정",
+    "settings_export_failed": "내보내기 실패: {reason}",
+    "settings_imported_log": "가져온 설정: {path}",
+    "settings_imported_status": "가져온 설정",
+    "settings_import_failed": "가져오기 실패: {reason}",
+    "settings_import_warnings": "{count} 경고와 함께 가져옴:",
+    "patch_url_prompt": ".lpzip / .txt 패치의 HTTPS URL를 입력하세요.",
+    "patch_url_downloading": "URL에서 패치 다운로드: {url}",
+    "patch_url_downloaded": "다운로드된 패치: {path}",
+    "patch_url_failed": "다운로드 실패(차단되거나 연결할 수 없음): {url}",
+    "community_search_prompt": "patch.chelpus.com에서 패치를 검색하세요.",
+    "community_searching": "커뮤니티 패치 검색 중: {query}",
+    "community_no_results": "{query}에 대한 커뮤니티 패치를 찾을 수 없습니다.",
+    "community_results": "{count} 커뮤니티 패치를 찾았습니다.",
+    "community_downloading": "상위 경기 다운로드 중: {name}",
+    "community_download_failed": "다운로드 실패: {name}",
+    "community_downloaded": "다운로드된 커뮤니티 패치: {path}"
+  },
+  "sidebar": {
+    "logo": "🛠 LP-PC Suite",
+    "apps": "📱 설치된 앱",
+    "detail": "🔍 APK 세부정보",
+    "tools": "⚙️ 도구",
+    "version": "v5.0.0"
+  },
+  "toolbar": {
+    "search_placeholder": "🔍 앱 검색...",
+    "filter_all": "모두",
+    "filter_license": "라이센스 확인",
+    "filter_ads": "광고",
+    "filter_custom": "맞춤 패치",
+    "filter_system": "체계",
+    "browse": "📁 APK 찾아보기",
+    "download": "📥 APK 다운로드",
+    "workspace": "📂 작업공간",
+    "reload": "🔄 새로고침",
+    "toolbox": "🧰 도구 상자"
+  },
+  "status": {
+    "ready": "준비가 된",
+    "loaded": "로드됨: {name}",
+    "completed": "완료됨: {output}",
+    "failed": "패치 실패",
+    "loaded_apps": "기기에서 {count} 앱을 로드했습니다.",
+    "loaded_demo": "{count} 데모 앱 로드됨(ADB 장치 없음)"
+  },
+  "log_panel": {
+    "title": "📋 활동 로그",
+    "clear": "분명한",
+    "expand_tooltip": "로그 패널 확장/축소",
+    "copy": "복사",
+    "copy_all": "모두 복사",
+    "save": "로그 저장"
+  },
+  "app_list": {
+    "name": "이름",
+    "package": "Package",
+    "version": "버전",
+    "size": "크기",
+    "license": "특허",
+    "ads": "광고",
+    "iap": "인앱 구매",
+    "custom": "관습",
+    "system": "체계",
+    "status_original": "원래의",
+    "status_patched": "패치됨",
+    "status_backup": "백업됨",
+    "context_patch": "반점",
+    "context_backup": "💾 APK 백업",
+    "context_restore": "복원하다",
+    "context_uninstall": "제거",
+    "context_open_folder": "폴더 열기",
+    "context_copy_package": "Package 복사",
+    "context_copy_path": "경로 복사",
+    "patched_by_lppc": "LP-PC Suite로 패치됨",
+    "tooltip_colors": "그림 물감:",
+    "tooltip_patched": "☺ 패치됨",
+    "context_open_patches": "🧩 패치 메뉴 열기",
+    "context_rebuild": "🔨 수정된 APK 만들기",
+    "context_copy_package_name": "📋 Package 이름 복사",
+    "context_copy_app_name": "📋 앱 이름 복사",
+    "context_copy_both": "📋 둘 다 복사하세요(이름 + Package)",
+    "context_copy_apk_path": "📋 APK 경로 복사",
+    "odex_changed": "ODEX가 변경되었습니다.",
+    "context_reinstall": "♻️ 재설치"
+  },
+  "detail_panel": {
+    "title": "APK 세부 정보",
+    "tabs": {
+      "info": "정보",
+      "analysis": "분석",
+      "patches": "패치",
+      "manifest": "명백한",
+      "signatures": "서명",
+      "dex": "DEX"
+    },
+    "fields": {
+      "package_name": "Package 이름",
+      "version_name": "버전 이름",
+      "version_code": "버전 코드",
+      "min_sdk": "최소 SDK",
+      "target_sdk": "타겟 SDK",
+      "size": "파일 크기",
+      "sha256": "SHA256",
+      "signature": "서명",
+      "install_location": "설치 위치"
+    },
+    "analysis": {
+      "license_detected": "라이선스 확인이 감지되었습니다.",
+      "ads_detected": "광고 라이브러리가 감지되었습니다.",
+      "iap_detected": "IAP 감지됨",
+      "root_detected": "Root 검사가 감지되었습니다.",
+      "packer_detected": "패커가 감지되었습니다.",
+      "custom_patches": "맞춤형 패치 사용 가능",
+      "no_issues": "감지된 문제 없음"
+    },
+    "colors": {
+      "green": "패치 가능",
+      "yellow": "부분적으로 패치 가능",
+      "orange": "어려운",
+      "red": "패치 불가능 / 패커",
+      "gray": "알려지지 않은"
+    }
+  },
+  "patch_dialog": {
+    "title": "패치 옵션",
+    "modes": {
+      "license": "특허",
+      "ads": "광고",
+      "iap": "IAP",
+      "signature": "서명",
+      "custom": "관습",
+      "backup": "지원",
+      "clone": "클론"
+    },
+    "license_modes": {
+      "auto": "자동(DEX)",
+      "reverse_auto": "역방향 자동",
+      "extreme": "극심한",
+      "amazon": "아마존 DRM",
+      "samsung": "삼성 IAP"
+    },
+    "ads_modes": {
+      "remove_links": "링크 제거",
+      "break_receiver": "브레이크 리시버",
+      "offline": "오프라인 모드",
+      "full_offline": "전체 오프라인"
+    },
+    "iap_modes": {
+      "dex": "DEX 패치",
+      "proxy": "프록시 모드"
+    },
+    "signature_modes": {
+      "disable_verify": "확인 비활성화",
+      "remove_integrity": "무결성 제거",
+      "fake_archive": "가짜 아카이브"
+    },
+    "key_type": "서명 키",
+    "key_types": {
+      "testkey": "테스트 키",
+      "platform": "플랫폼 키",
+      "media": "미디어 키",
+      "shared": "공유 키"
+    },
+    "buttons": {
+      "patch": "패치 시작",
+      "cancel": "취소",
+      "advanced": "고급의"
+    }
+  },
+  "messages": {
+    "no_device": "감지된 장치가 없습니다. Android 장치를 연결하고 USB 디버깅을 활성화합니다.",
+    "no_root": "Root 액세스가 필요합니다. Root 액세스 권한을 부여하고 다시 시도하세요.",
+    "patch_success": "패치 성공! 출력: {path}",
+    "patch_failed": "패치 실패: {error}",
+    "install_success": "설치 성공",
+    "install_failed": "설치 실패: {error}",
+    "download_started": "다운로드 시작 중...",
+    "download_completed": "다운로드 완료: {path}",
+    "download_failed": "다운로드 실패: {error}",
+    "analysis_complete": "분석 완료",
+    "confirm_uninstall": "{name}를 제거하시겠습니까?",
+    "confirm_restore": "원래 {name}를 복원하시겠습니까?"
+  },
+  "mcp": {
+    "server_started": "MCP 서버가 시작되었습니다",
+    "server_stopped": "MCP 서버가 중지되었습니다",
+    "client_connected": "연결된 클라이언트: {name}",
+    "tool_called": "도구 이름: {tool}"
+  },
+  "adb_features": {
+    "odex_patching": "ODEX 패치",
+    "patch_to_android": "Android에 대한 패치",
+    "modded_play_store": "수정된 Play Store",
+    "bootlist": "부팅 목록",
+    "widgets": "위젯",
+    "lpzip_import": "lpzip 가져오기",
+    "xposed_install": "Xposed 모듈 설치",
+    "require_root": "Root 필요",
+    "require_api21": "Android 5.0+(API 21+) 필요",
+    "deploying": "배포 중...",
+    "deployed": "배포됨",
+    "reboot_required": "재부팅 필요"
+  },
+  "settings": {
+    "title": "설정",
+    "language": "언어",
+    "theme": "주제",
+    "auto_update": "자동 업데이트",
+    "backup_before_patch": "패치 전 백업",
+    "verify_signatures": "서명 확인",
+    "log_level": "로그 수준",
+    "max_log_lines": "최대 로그 라인"
+  },
+  "toolbox": {
+    "title": "도구 상자",
+    "tools": {
+      "permission_changer": "권한 변경자",
+      "gms_spoofer": "GMS 스푸퍼",
+      "event_logger": "이벤트 로거",
+      "custom_patches": "맞춤형 패치",
+      "patch_downloader": "패치 다운로더",
+      "apk_downloader": "APK 다운로더",
+      "batch_patcher": "배치 패처",
+      "signature_tools": "서명 도구",
+      "resource_editor": "리소스 편집자",
+      "manifest_editor": "매니페스트 편집기"
+    }
+  },
+  "progress": {
+    "analyzing": "분석 중...",
+    "decompiling": "디컴파일 중...",
+    "patching": "패치 중...",
+    "recompiling": "재컴파일 중...",
+    "signing": "서명 중...",
+    "installing": "설치 중...",
+    "downloading": "다운로드 중...",
+    "extracting": "적출...",
+    "completed": "완전한",
+    "cancelled": "취소"
+  },
+  "detail": {
+    "back": "← 뒤로",
+    "rebuild_btn": "🔨 수정된 APK 생성(재구축)",
+    "menu_btn": "📋 패치 메뉴",
+    "features_title": "🔍 감지된 기능",
+    "quick_actions": "🛠 빠른 작업",
+    "action_remove_license": "🔑 라이센스 확인 제거",
+    "action_remove_ads": "🚫 Google 광고 제거",
+    "action_iap": "💳 IAP 에뮬레이션(재구축)",
+    "action_custom": "📄 맞춤 패치",
+    "action_perms": "⚙️ 권한 변경",
+    "action_resign": "✍️ APK 재가입",
+    "color": {
+      "green": "🟢 라이선스",
+      "yellow": "🟡 맞춤 패치",
+      "blue": "🔵 광고",
+      "purple": "🟣 시스템(부팅)",
+      "orange": "🟠 시스템 앱",
+      "red": "🔴 보호됨",
+      "white": "⚪ 특별한 것은 없습니다",
+      "cyan": "🔵 광고",
+      "magenta": "🟣 시스템(부팅)"
+    },
+    "ctx_copy": "📋 복사",
+    "ctx_copy_all": "📋 모든 세부정보 복사",
+    "ctx_copy_package": "📋 Package 이름 복사",
+    "ctx_copy_app_name": "📋 앱 이름 복사",
+    "ctx_copy_version": "📋 버전 복사",
+    "ctx_copy_sha256": "📋 SHA256 복사",
+    "label_package": "Package:",
+    "label_version": "버전:",
+    "label_size": "크기:",
+    "label_sha256": "SHA256:"
+  },
+  "switches": {
+    "billing": "💰 청구",
+    "proxy": "🌐 프록시",
+    "autorepeat": "🔄 자동 반복",
+    "save": "💾 저장",
+    "reset": "♻️ 재설정",
+    "billing_tip": "Google 청구 에뮬레이션 활성화/비활성화",
+    "proxy_tip": "로컬 IAP 프록시 활성화/비활성화",
+    "autorepeat_tip": "저장된 IAP 거래 자동 반복",
+    "save_tip": "나중에 재생할 수 있도록 IAP 트랜잭션 저장",
+    "on": "에",
+    "off": "끄다",
+    "reset_tip": "모든 스위치를 기본값으로 재설정"
+  },
+  "dialog": {
+    "common": {
+      "ok": "좋아요",
+      "cancel": "취소",
+      "close": "닫다",
+      "error": "오류",
+      "warning_title": "⚠️ 안전 경고",
+      "continue": "계속하다",
+      "stop": "멈추다"
+    },
+    "resign": {
+      "title": "APK 재서명",
+      "header": "서명 키 및 구성 선택",
+      "key_group": "키 유형",
+      "pkg_group": "강제 Package ID",
+      "pkg_label": "ID(127 = 자동):",
+      "btn_ok": "사직하다",
+      "key": {
+        "testkey": "테스트키",
+        "platform": "플랫폼",
+        "media": "메디아",
+        "shared": "공유됨"
+      },
+      "desc": {
+        "testkey": "기본 테스트 키 — 대부분의 앱에서 작동",
+        "platform": "플랫폼 키 — Android 시스템 앱",
+        "media": "미디어 키 - 시스템 미디어 앱",
+        "shared": "공유 키 — 공유 라이브러리"
+      }
+    },
+    "clone": {
+      "title": "앱 복제",
+      "header": "클론: {name}",
+      "orig_pkg": "원래 Package:",
+      "new_pkg": "새로운 Package:",
+      "new_name": "새 이름:",
+      "hint": "💡 복제된 앱은 원본과 함께 실행됩니다. 다른 서명이 필요합니다(자동 서명하려면 testkey를 사용하세요).",
+      "btn_ok": "클론",
+      "suffix_pkg": ".clone",
+      "suffix_name": "(클론)",
+      "warn_empty_pkg": "잘못된 package",
+      "warn_regex_pkg": "Package는 문자로 시작해야 하며 문자, 숫자, 점만 포함할 수 있습니다.",
+      "warn_same_pkg": "새로운 package는 원본과 달라야 합니다."
+    },
+    "patch_config": {
+      "title": "{name} 구성",
+      "btn_ok": "좋아요",
+      "btn_cancel": "취소"
+    },
+    "wizard": {
+      "title": "LP-PC Suite 마법사",
+      "header": "무엇을 하고 싶나요?",
+      "btn_ok": "시작",
+      "btn_cancel": "출구",
+      "opt": {
+        "iap_dex": "🎮 무료 게임 플레이(IAP 우회)",
+        "ads_full_offline": "🚫 광고 제거",
+        "license_extreme": "🔑 유료 앱을 무료로 사용하세요",
+        "multi_full": "⭐ 전체 패치(전체)"
+      }
+    },
+    "ads_patch": {
+      "title": "광고 제거 - {name}",
+      "choose_mode": "<b>광고 모드 선택:</b>",
+      "opt_remove": "매니페스트에서 광고 활동 제거",
+      "opt_offline": "모듈을 오프라인으로 생각하게 만들기",
+      "opt_links": "smali에서 광고 URL 삭제",
+      "opt_full_offline": "전체 오프라인(결합)",
+      "btn_apply": "적용하다",
+      "btn_cancel": "취소"
+    },
+    "license": {
+      "title": "라이센스 제거 - {name}",
+      "header": "<b>라이센스 모드 선택:</b>",
+      "btn_apply": "적용하다",
+      "opt": {
+        "auto": "자동 — 패치 허용/허용 안 함",
+        "dex": "자동 Dex — 최소 버전",
+        "extreme": "극단적인 — 바이트코드 패턴",
+        "reverse": "역방향 자동 — ServerManagedPolicy",
+        "amazon": "아마존 마켓",
+        "samsung": "삼성 앱스"
+      }
+    },
+    "iap_mode": {
+      "title": "IAP 에뮬레이션 모드",
+      "header": "<b>IAP 방법 선택:</b>",
+      "btn_ok": "계속하다",
+      "opt": {
+        "dex": "Dex 재조립 — 조용하고 자동",
+        "proxy": "프록시 서버 — ADB + PC 프록시 필요",
+        "aidl": "AIDL 프록시 — APK에 서비스를 포함합니다."
+      }
+    },
+    "iap_manager": {
+      "title": "IAP 트랜잭션 관리자",
+      "refresh": "🔄 새로 고침",
+      "delete": "🗑 삭제",
+      "repeat": "▶ 반복",
+      "repeated": "반복됨"
+    },
+    "lpzip": {
+      "title": "사용자 정의 패치 빌더",
+      "header": "사용자 정의 .txt / .lpzip 패치 작성",
+      "name": "패치 이름:",
+      "description": "설명:",
+      "desc_ph": "이 패치의 기능(선택 사항)",
+      "mask_hint": "마스크 검색: ** * ? <reg> <label> <any>. 각 행은 하나의 검색 → 바꾸기입니다. 동일한 대상 파일이 있는 행은 하나의 섹션으로 그룹화됩니다.",
+      "col_target": "대상 파일",
+      "col_search": "찾다",
+      "col_replace": "바꾸다",
+      "add_row": "➕ 행 추가",
+      "del_row": "➖ 행 삭제",
+      "format": "체재:",
+      "btn_save": "패치 저장",
+      "file_filter": "패치 파일(*.lpzip *.txt);;모든 파일(*.*)",
+      "warn_no_name": "패치 이름을 입력하세요.",
+      "warn_no_ops": "대상 파일과 검색 텍스트가 포함된 행을 하나 이상 추가하세요.",
+      "warn_write_failed": "패치 작성 실패: {path}"
+    }
+  },
+  "exception_hook": {
+    "title": "예상치 못한 오류",
+    "logged_to": "기록된 로그:\n{path}\n\n애플리케이션이 불안정할 수 있습니다. 개발자에게 로그를 보내주세요."
+  },
+  "toolbox_menu": {
+    "no_patch_selected": "선택한 패치가 없습니다.",
+    "modded_playstore_title": "수정된 Play Store",
+    "modded_playstore_msg": "이 기능을 사용하려면 수정된 Play Store APK.\n가 필요합니다. 신뢰할 수 있는 소스에서 수동으로 다운로드하세요.",
+    "root_title": "Root",
+    "root_ok": "장치에 이미 root가 있습니다.",
+    "root_missing": "root / ADB 누락 없음",
+    "title": "🧰 도구 상자",
+    "patch_to_android": "🔧 Android 패치",
+    "sig_always_true": "서명 확인은 항상 True입니다.",
+    "disable_apk_sig": ".apk 서명 확인 비활성화",
+    "disable_zip_sig": "Zip 서명 확인 비활성화",
+    "apply_selected": "▶ 선택한 패치 적용",
+    "run_test": "✔ 패치 테스트 실행",
+    "install_modded_playstore": "📦 Modded Google Play Store 설치",
+    "force_root_check": "🔓 강제 설정 root 확인",
+    "xposed_settings": "🧩 Xposed 설정",
+    "xposed_iap": "IAP 및 LVL 에뮬레이션 지원",
+    "xposed_enable": "Xposed 모듈 활성화",
+    "batch_operations": "📚 일괄 작업",
+    "backup_selected": "💾 백업 선택 APK",
+    "remove_iap": "🗑 저장된 IAP 구매 제거",
+    "tools": "🛠 도구",
+    "install_supersu": "SuperSU 설치",
+    "install_busybox": "BusyBox 설치/업데이트",
+    "clear_dalvik": "Dalvik 캐시 지우기",
+    "move_to_system": "앱을 /system/app/으로 이동하세요.",
+    "clone_app": "📱 앱 복제",
+    "disable_billing": "⚙️ Google 청구 에뮬레이션 비활성화",
+    "change_directory": "📂 디렉토리 변경",
+    "download_patches": "🌐 맞춤형 패치 다운로드",
+    "tool_ok": "✅ {tool} 완료",
+    "tool_failed_title": "시스템 도구",
+    "tool_failed": "{tool}를 실행할 수 없습니다:\n{reason}",
+    "import_lpzip": "📥 사용자 정의 패치 가져오기(.lpzip)",
+    "bootlist_manager": "🔁 부트리스트 관리자",
+    "bootlist_empty": "BootList가 비어 있습니다.",
+    "bootlist_count": "BootList 항목: {count}",
+    "lpzip_builder": "🛠️ 사용자 정의 패치 빌더",
+    "export_settings": "📤 내보내기 설정",
+    "import_settings": "📥 가져오기 설정",
+    "settings_io_failed_title": "설정 I/O 실패",
+    "settings_io_warn_title": "경고와 함께 가져온 설정",
+    "download_patch_url": "🌐 URL에서 패치 다운로드",
+    "search_community": "🔍 커뮤니티 패치 검색"
+  },
+  "ui_mode": {
+    "label": "방법",
+    "beginner": "초보자",
+    "mitigative": "안전한",
+    "advanced": "고급의",
+    "tooltip": "인터페이스에 표시되는 세부정보의 정도를 선택하세요.",
+    "beginner_hint": "가장 안전하고 가장 일반적인 작업만 표시됩니다.",
+    "mitigative_hint": "위험 경고와 함께 고급 작업을 추가합니다.",
+    "advanced_hint": "모든 작업과 고급 옵션을 표시합니다.",
+    "caution_badge": "⚠",
+    "danger_badge": "⛔",
+    "backup_reminder": "패치하기 전에 APK를 백업하는 것이 좋습니다. 계속하다?"
+  },
+  "actions": {
+    "open_rebuild": "수정된 APK 생성",
+    "remove_license": "라이센스 확인 제거",
+    "remove_ads": "Google 광고 제거",
+    "iap_emulation": "인앱 구매 에뮬레이션",
+    "apply_custom_patch": "맞춤 패치 적용",
+    "change_perms": "권한 변경",
+    "resign": "APK 사임",
+    "backup": "백업 앱",
+    "launch": "앱 실행",
+    "info": "앱 정보",
+    "license_auto": "라이센스 제거(자동)",
+    "ads_remove": "광고 제거",
+    "iap_dex": "DEX를 통한 IAP",
+    "custom": "맞춤 패치",
+    "sig_disable": "서명 확인 비활성화",
+    "sig_integrity": "무결성 검사 제거",
+    "sig_fake_archive": "가짜 서명(아카이브)",
+    "aidl_proxy": "AIDL 프록시",
+    "clone": "앱 복제",
+    "compatible_patches": "이 앱과 호환되는 맞춤 패치를 찾아 적용하세요.",
+    "sig_killer": "서명 검증 킬러"
+  },
+  "app_controller": {
+    "detected_bundle": "감지된 번들: {name}",
+    "converting_bundle": ".apk로 변환 중...",
+    "converted": "변환됨: {path}",
+    "convert_failed_title": "변환 실패",
+    "convert_failed_msg": "번들을 변환할 수 없습니다:\n{error}",
+    "loaded": "로드됨: {name}",
+    "selected": "선택됨: {path}",
+    "analyzing": "분석 중...",
+    "analysis_done": "분석이 완료되었습니다. 특징: {features}",
+    "analysis_error": "분석 오류: {error}",
+    "no_apk_title": "APK가 선택되지 않았습니다.",
+    "no_apk_msg": "먼저 APK를 선택하세요.",
+    "no_apk_msg_browse": "먼저 APK를 선택하십시오(APK 찾아보기).",
+    "starting_pipeline": "파이프라인 시작: 모드={mode}",
+    "pipeline_success": "성공! 출력: {output}",
+    "pipeline_success_status": "완료됨: {output}",
+    "pipeline_failed": "패치가 실패했습니다.",
+    "pipeline_failed_status": "패치 실패",
+    "launch_requires_adb": "Launch는 ADB + 연결된 장치에서만 작동합니다.",
+    "unknown_action": "알 수 없는 작업: '{action}'",
+    "rebuild_submit": "제출 모드='{modes}'",
+    "rebuild_no_mode": "선택된 모드 없음",
+    "rebuild_mix_special": "특수 모드({special})는 일반 모드({normal})와 혼합될 수 없습니다. 먼저 일반 파이프라인을 실행합니다.",
+    "rebuild_multi_special": "실행당 하나의 특수 모드만 가능합니다. 건너뛰기: {skipped}",
+    "rebuild_open_picker": "권한 선택기 열기",
+    "rebuild_open_resign": "사임 대화상자 열기",
+    "rebuild_open_clone": "클론 열기 대화상자",
+    "missing_module": "누락된 모듈",
+    "load_module_failed": "{module}:\n{error}를 로드하지 못했습니다.",
+    "error_title": "오류",
+    "picker_loading": "APK에서 권한 로드 중...",
+    "picker_found": "{count} 권한을 찾았습니다.",
+    "picker_cancelled": "선택한 권한이 없습니다.",
+    "picker_selected": "{count} 권한이 제거됩니다:",
+    "workspace_title": "작업공간",
+    "workspace_missing": "작업공간 폴더가 아직 존재하지 않습니다:\n{path}",
+    "load_apps_failed": "앱을 로드할 수 없습니다: {error}",
+    "no_adb_demo": "데모 데이터를 사용하여 ADB를 통해 앱을 찾을 수 없습니다.",
+    "apps_loaded": "기기에서 {count} 앱을 로드했습니다.",
+    "demo_loaded": "{count} 데모 앱 로드(ADB를 통해 연결되지 않은 장치)",
+    "download_title": "📥 APK 다운로드",
+    "download_header": "여러 소스에서 APK 다운로드",
+    "download_enter_pkg": "package 이름 또는 Google Play URL를 입력하세요.",
+    "download_search_hint": "앱 이름, package 또는 Google Play URL로 검색:",
+    "download_search_placeholder": "앱 이름, package 또는 Google Play URL",
+    "download_source_play": "Google Play",
+    "download_searching": "수색…",
+    "download_no_results": "앱을 찾을 수 없습니다.",
+    "download_search_failed": "검색 실패: {error}",
+    "download_results": "결과: {count}",
+    "download_source_apkpure": "APKPure (APK)",
+    "download_source_apkpure_xapk": "APKPure (XAPK)",
+    "download_source_fdroid": "F-Droid",
+    "download_resolve_failed": "{query}에서 package 이름을 확인할 수 없습니다.",
+    "download_direct_hint": "선택 사항 - 직접 .apk / .xapk URL가 선택한 소스를 재정의합니다.",
+    "download_source": "원천:",
+    "download_direct_url": "또는 직접 URL(.apk / .xapk)를 붙여넣습니다.",
+    "download_search": "🔍 검색",
+    "download_btn": "📥 다운로드",
+    "cancel": "취소",
+    "download_info": "이름: {title}\nPackage: {package}\n개발자: {developer}\n버전: {version}\n크기: {size}\n설치: {installs}\n평가: {score}\n설명: {description}",
+    "download_no_info": "앱 정보를 찾을 수 없습니다.",
+    "download_missing_input": "package 이름 또는 URL를 입력하세요.",
+    "download_failed_title": "다운로드 실패",
+    "download_failed_msg": "APK를 다운로드할 수 없습니다. 다른 소스를 사용해 보세요.",
+    "download_error_title": "다운로드 오류",
+    "downloaded": "다운로드됨: {name}",
+    "custom_patch_title": "사용자 정의 패치 선택",
+    "browse_dialog_title": "APK / XAPK / APKS를 선택하세요.",
+    "open_permission_picker": "권한 선택기 대화상자 열기",
+    "open_resign": "사임 대화상자 열기",
+    "open_clone": "클론 열기 대화상자",
+    "no_device_msg": "ADB를 통해 연결된 장치가 없습니다.",
+    "backup_failed": "백업 실패: {reason}",
+    "backup_ok": "백업 저장됨: {path}",
+    "reinstall_no_backup": "{package}에 대한 백업을 찾을 수 없습니다. 먼저 백업을 사용하세요.",
+    "reinstall_ok": "{package}를 다시 설치했습니다.",
+    "reinstall_failed": "재설치 실패: {reason}"
+  },
+  "colors": {
+    "license": "특허",
+    "ads": "광고",
+    "custom_patch": "맞춤 패치",
+    "system_boot": "시스템 부팅",
+    "system": "체계",
+    "protected": "보호됨",
+    "iap": "인앱 구매",
+    "clean": "깨끗한"
+  },
+  "menu_of_patches": {
+    "title": "패치 메뉴 - {name}",
+    "detected": "감지됨:",
+    "other": "다른:",
+    "create_apk": "🔨 수정된 APK 만들기",
+    "iap_emulation": "💳 IAP 에뮬레이션",
+    "app_info": "ℹ 앱 정보",
+    "compatible_patches": "🌐 이 앱의 맞춤 패치"
+  },
+  "menu_of_patches_tree": {
+    "title": "패치 메뉴(트리) - {name}",
+    "hint": "작업을 실행하려면 두 번 클릭하세요.",
+    "root": "📋 패치 메뉴",
+    "create_modified": "🔨 수정된 APK 파일 생성",
+    "multi_patch": "📦 멀티 패치(여러 개 선택)",
+    "license_header": "🔑 앱에 라이선스 확인이 없습니다.",
+    "license_auto": "자동 모드",
+    "license_dex": "자동 모드(dex)",
+    "license_reverse": "역방향 모드",
+    "license_extreme": "익스트림 모드",
+    "ads_header": "🚫 앱에 Google 광고가 없습니다",
+    "ads_remove": "광고 활동 삭제",
+    "ads_offline": "오프라인 모드",
+    "ads_links": "광고 URL 삭제",
+    "ads_full_offline": "전체 오프라인",
+    "iap_header": "💳 InApp 및 LVL 에뮬레이션",
+    "iap_dex": "Dex 재조립",
+    "iap_proxy": "프록시 서버",
+    "iap_aidl": "AIDL 프록시",
+    "misc": "⚙️ 기타",
+    "change_perms": "권한 변경",
+    "resign": "APK 사임",
+    "custom": "맞춤 패치",
+    "direct_actions": "🎯 직접 행동",
+    "remove_license": "🔑 라이센스 확인 제거",
+    "remove_ads": "🚫 Google 광고 제거",
+    "iap_emulation": "💳 IAP 에뮬레이션",
+    "apply_custom_patch": "📄 맞춤 패치 적용",
+    "other": "ℹ️ 기타",
+    "backup": "💾 백업 앱",
+    "launch": "▶ 앱 실행",
+    "app_info": "ℹ 앱 정보",
+    "compatible_patches": "🌐 이 앱의 맞춤 패치"
+  },
+  "preview_dialog": {
+    "title": "변경사항 미리보기",
+    "header": "<b>적용 패치:</b>",
+    "mode_line": "모드: {mode}",
+    "build": "계속 빌드",
+    "back": "뒤쪽에"
+  },
+  "permission_picker": {
+    "title": "권한 관리 - {name}",
+    "found": "<span style='color:#8b949e;'>AndroidManifest.xml에서 <b style='color:#58a6ff;'>{count}</b> 권한을 발견했습니다. <b>Tick</b> <b style='color:#f85149;'>REMOVE</b>.</span>에 원하는 권한",
+    "preset_dangerous": "🔴 위험한 것만",
+    "preset_safe": "🟢 노멀 + 시그니처",
+    "preset_all": "✔️ 모두 선택",
+    "preset_none": "✖️ 모두 선택 취소",
+    "col_permission": "허가",
+    "col_desc": "설명",
+    "selected_header": "🗑️ 삭제 예정:",
+    "selected_empty": "(선택된 권한 없음)",
+    "summary": "선택됨: {count} 권한",
+    "warn_internet": "⚠️ 제거를 위해 인터넷을 선택했습니다. 앱의 네트워크 액세스가 끊어질 수 있습니다.",
+    "warn_billing": "⚠️ 제거를 위해 BILLING이 선택됨 - IAP가 작동하지 않습니다.",
+    "no_selection_title": "선택된 것이 없습니다",
+    "no_selection_msg": "제거할 권한을 선택하지 않았습니다.",
+    "confirm_title": "권한 제거 확인",
+    "confirm_body": "<b>{count}</b> 권한을 제거합니다:\n\n{list}",
+    "confirm_warning": "\n\n<b style='color:#f85149;'>⚠️ 경고:</b> <b>{perms}</b> 중요한 권한을 제거합니다. 앱이 작동하지 않을 수 있습니다.",
+    "no_desc": "(설명 없음)",
+    "btn_apply": "🗑️ 선택한 권한 제거",
+    "cat": {
+      "dangerous": "🔴 위험 — 런타임 권한이 필요합니다",
+      "special": "🟠 특별 — 민감한 시스템 액세스",
+      "normal": "🟢 NORMAL — 설치 시 자동으로 부여됩니다.",
+      "signature": "⚙️ 서명 — 동일한 서명이 필요합니다",
+      "other": "❔ 기타 — 데이터베이스에 없음"
+    }
+  },
+  "rebuild_dialog": {
+    "title": "수정된 APK 만들기 - {name}",
+    "header": "{name}에 대한 패치 선택",
+    "extra_header": "<b>추가 옵션:</b>",
+    "advanced": "고급 옵션",
+    "key_type": "서명 키 유형:",
+    "forced_pkg": "강제 Package ID(127=자동):",
+    "config_tip": "구성 모드",
+    "btn_preview": "🔍 미리보기",
+    "btn_build": "🛠 재구축",
+    "no_selection_title": "선택된 것이 없습니다",
+    "no_selection_msg": "패치를 1개 이상 선택하세요.",
+    "patch": {
+      "license": "🔑 라이센스 확인 제거",
+      "ads": "🚫 Google 광고 제거",
+      "iap": "💳 인앱 구매 에뮬레이션",
+      "change_perms": "⚙️ 권한 변경",
+      "custom": "📄 사용자 정의 패치(.txt/.lpzip)",
+      "resign": "✍️ 사임 APK"
+    },
+    "opt": {
+      "license": {
+        "auto": "자동 모드",
+        "dex": "자동 모드(dex)",
+        "extreme": "익스트림(바이트코드 패턴)",
+        "reverse": "역방향(역방향 자동)"
+      },
+      "ads": {
+        "remove": "광고 활동 제거",
+        "offline": "브레이크 광고 감지(오프라인)",
+        "links": "광고 링크 제거",
+        "full_offline": "전체 오프라인 모드"
+      },
+      "iap": {
+        "dex": "Dex 재조립",
+        "proxy": "프록시 서버",
+        "aidl": "AIDL 프록시"
+      }
+    },
+    "extra": {
+      "save_purchase": "💾 IAP 거래 저장",
+      "auto_repeat": "🔄 자동 반복 IAP",
+      "sig_disable": "🔓 자체 서명 비활성화",
+      "sig_integrity": "🛡️ 무결성 검사 건너뛰기",
+      "sig_fake_archive": "📦 가짜 아카이브",
+      "sig_killer": "☠️ 시그니처 킬러"
+    }
+  },
+  "rebuild_tree": {
+    "title": "재구축(트리) - {name}",
+    "package_line": "Package: {package}",
+    "summary": "선택됨: {count} 패치",
+    "advanced": "고급 옵션",
+    "key_type": "서명 키 유형:",
+    "forced_pkg": "강제 Package ID(127=자동):",
+    "root": "📦 패치 선택",
+    "btn_preview": "🔍 미리보기",
+    "btn_select_all": "✔️ 모두 선택",
+    "btn_deselect": "✖️ 모두 선택 취소",
+    "btn_build": "🛠 재구축",
+    "no_selection_title": "선택된 것이 없습니다",
+    "no_selection_msg": "패치를 1개 이상 선택하세요.",
+    "group": {
+      "license": "🔑 라이선스",
+      "ads": "🚫 광고",
+      "iap": "💳 IAP",
+      "other": "⚙️ 기타"
+    },
+    "license": {
+      "auto": "자동 모드",
+      "dex": "자동 모드(dex)",
+      "reverse": "뒤집다",
+      "extreme": "극심한",
+      "amazon": "아마존 마켓",
+      "samsung": "삼성 앱스"
+    },
+    "ads": {
+      "remove": "활동 제거",
+      "offline": "오프라인 모드",
+      "links": "URL 삭제",
+      "full_offline": "전체 오프라인"
+    },
+    "iap": {
+      "dex": "Dex 재조립",
+      "proxy": "프록시 서버",
+      "aidl": "AIDL 프록시"
+    },
+    "other": {
+      "change_perms": "권한 변경",
+      "resign": "APK 사임",
+      "custom": "맞춤 패치",
+      "sig_disable": "신호 비활성화",
+      "sig_integrity": "서명 무결성",
+      "sig_killer": "시그 킬러"
+    }
+  },
+  "log_widget": {
+    "ctx_copy": "📋 복사",
+    "ctx_copy_all": "📋 모두 복사",
+    "ctx_save": "💾 로그 저장...",
+    "save_title": "로그 저장",
+    "save_failed_title": "저장 실패",
+    "save_failed_msg": "로그 저장 실패: {error}"
+  },
+  "run_gui": {
+    "update_title": "🎉 새로운 업데이트가 출시되었습니다",
+    "update_open": "다운로드 페이지 열기",
+    "update_later": "나중에"
+  },
+  "findings": {
+    "not_detected": "감지되지 않음",
+    "not_available": "사용할 수 없음",
+    "watermark": {
+      "title": "LP-PC Suite 패치",
+      "desc": "{date}에 패치됨"
+    },
+    "custom_patch": {
+      "title": "맞춤형 패치 사용 가능",
+      "desc": "{count} 패치를 찾았습니다."
+    },
+    "no_custom_patch": {
+      "title": "맞춤 패치",
+      "desc": "사용할 수 없음"
+    },
+    "system_boot": {
+      "title": "시스템 시작 앱",
+      "desc": "부팅 시 시작"
+    },
+    "system": {
+      "title": "시스템 적용",
+      "desc": "사전 설치된 시스템 앱"
+    },
+    "permissions": {
+      "title": "위험한 권한",
+      "desc": "{count} 위험한 권한"
+    },
+    "components": {
+      "title": "앱 구성요소",
+      "desc": "활동: {activities}, 서비스: {services}, 수신자: {receivers}, 제공자: {providers}"
+    },
+    "ads": {
+      "title": "Google 광고가 감지됨",
+      "desc": "광고 네트워크: {networks}"
+    },
+    "no_ads": {
+      "title": "Google 광고",
+      "desc": "감지되지 않음"
+    },
+    "iap": {
+      "title": "인앱 구매 가능",
+      "desc_manifest": "매니페스트가 BILLING 권한을 요청합니다.",
+      "desc_class": "{vendor} — 클래스 {name}"
+    },
+    "no_iap": {
+      "title": "인앱 구매",
+      "desc": "감지되지 않음"
+    },
+    "repack_testkey": {
+      "title": "테스트 키 서명",
+      "desc": "APK는 AOSP 테스트 키로 서명됩니다. 이는 일반적으로 재서명되거나 수정된 ​​빌드입니다."
+    },
+    "repack_v1_only": {
+      "title": "v1 전용 서명",
+      "desc": "APK에는 v1(JAR) 서명만 있고 v2/v3 APK 서명 블록은 없습니다. 서명 수준 무결성 검사가 약합니다."
+    },
+    "license": {
+      "title": "라이센스 확인이 발견되었습니다",
+      "desc_class": "클래스: {name}",
+      "desc_activity": "활동: {name}"
+    },
+    "license_packed": {
+      "title": "라이센스(PairIP 포함)",
+      "desc": "pairIP 라이센스 확인 - 기본 VM. 정적 패치는 효과적이지 않을 수 있습니다."
+    },
+    "license_pairip": {
+      "title": "라이센스(PairIP 포함)",
+      "desc": "pairIP 라이센스 확인: {name} — 기본 VM — 정적으로 패치할 수 없음"
+    },
+    "no_license": {
+      "title": "라이센스 확인",
+      "desc": "감지되지 않음"
+    },
+    "native_root": {
+      "title": "기본 Root 감지",
+      "desc": "네이티브 라이브러리에는 root 감지 마커가 포함되어 있습니다: {markers}"
+    },
+    "native_drm": {
+      "title": "네이티브 DRM / 라이선스",
+      "desc": "기본 DRM/라이선스 마커 존재: {markers} — 라이선스 우회가 기본 검사에 적용되지 않을 수 있습니다."
+    },
+    "native_packer": {
+      "title": "네이티브 패커/VM",
+      "desc": "라이브러리의 기본 패커/VM 마커: {markers}"
+    },
+    "packer": {
+      "title": "포장됨: {name}",
+      "desc_obfuscation": "APK에는 난독화가 있습니다. 패치가 실행될 수 있지만 분석기 결과가 덜 정확할 수 있습니다.",
+      "desc_protector": "APK는 하드 프로텍터로 포장되어 있습니다. License/iap/ads 패치는 보호 논리가 기본 VM(lib*.so)에 있기 때문에 0개의 파일을 패치할 수 있습니다(자동 실패). 먼저 압축 풀기 도구를 사용하거나 부분 패치를 적용하는 것을 고려하십시오.",
+      "desc_readable": "APK에는 패커 셸이 있지만 앱 코드는 여전히 읽을 수 있습니다. 패치 라이선스/iap/광고가 적용되어야 합니다. 처리에 대한 전략/근거를 참조하세요."
+    },
+    "no_packer": {
+      "title": "패커/프로텍터",
+      "desc": "감지되지 않음"
+    },
+    "root_detection": {
+      "title": "Root 감지",
+      "desc_yes": "예 — root에 대한 앱 코드 확인(일치: {matches})",
+      "desc_sdk": "아니요 - 앱 코드는 root를 확인하지 않습니다. 번들 SDK만 프로브합니다({sdks}).",
+      "desc_strings": "아니요 - 앱 코드는 root를 확인하지 않습니다. 부수적인 root 관련 문자열만 발견되었습니다.",
+      "desc_no": "root 감지가 감지되지 않았습니다."
+    },
+    "lp_detection": {
+      "title": "Lucky Patcher 감지",
+      "desc_no": "LP 아티팩트가 감지되지 않았습니다."
+    },
+    "lp_detected": {
+      "title": "Lucky Patcher 감지됨",
+      "desc": "예 - 이 APK는 Lucky Patcher 또는 LP 클론입니다(일치: {matches})."
+    },
+    "protected": {
+      "title": "보호됨",
+      "desc": "패치할 수 없음"
+    }
+  },
+  "unpack": {
+    "running": "암호화된 페이로드({packer}) 압축 해제 중...",
+    "progress": "현재까지 {count} dex를 복구했습니다.",
+    "success": "압축을 푼 {count} dex ? APK를 청소하기 위해 재포장",
+    "no_device": "사용 가능한 장치/Frida가 없습니까? 포장을 풀 수 없습니다",
+    "failed": "압축 풀기 실패: {error}",
+    "repacked": "재패킹된(복호화된) APK에서 계속",
+    "disabled": "런타임 언패커 비활성화됨",
+    "skip": "페이로드가 암호화되었나요? 복구하려면 연결된 장치로 --압축 풀기",
+    "title": "런타임 언패커"
+  },
+  "compatible_patches": {
+    "title": "{name}용 사용자 정의 패치",
+    "header": "{package}용 호환 패치",
+    "empty": "이 앱과 호환되는 맞춤 패치가 없습니다.",
+    "apply": "⬇ 다운로드 및 적용",
+    "manual": "🌐 URL에서 다운로드…",
+    "close": "닫다",
+    "searching": "patch.chelpus.com에서 호환 가능한 패치를 검색하는 중...",
+    "found": "{count} 호환 패치를 찾았습니다.",
+    "none_log": "호환되는 맞춤 패치를 찾을 수 없습니다.",
+    "downloading": "다음에서 패치 다운로드 및 적용: {url}",
+    "download_failed": "패치 다운로드 실패: {url}",
+    "applied": "커스텀 패치 적용 : {path}",
+    "no_identity": "로드된 앱을 식별할 수 없습니다(package/이름 알 수 없음).",
+    "error": "호환 패치 검색 실패: {error}"
+  }
+}

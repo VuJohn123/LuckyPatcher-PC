@@ -1,0 +1,943 @@
+{
+  "main_window": {
+    "title": "LP-PC Suite v5 - प्रोफेशनल मोडिंग टूल",
+    "startup_log": "LP-PC Suite v{version} प्रारंभ हुआ",
+    "ready_log": "APK या ADB डिवाइस कनेक्शन के लिए तैयार",
+    "tools_placeholder": "सिस्टम टूल्स, पैचिंग उपयोगिताओं और सामुदायिक पैच तक त्वरित पहुंच।",
+    "system_patch_title": "सिस्टम पैच",
+    "system_patch_msg": "सिस्टम पैच के लिए विकास के तहत root + ADB.\n की आवश्यकता है।",
+    "test_patch_log": "[Toolbox] रनिंग टेस्ट पैच...",
+    "closing_log": "LP-PC Suite को बंद करना",
+    "safety_detected": "<b> का पता चला कि <span style='color:#f85149;'>{reason}</span> सीमा {count} समय से अधिक है!</b>",
+    "safety_details": "<b>विवरण:</b>",
+    "safety_continue": "सीमा +5% बढ़ाएँ और जारी रखें",
+    "safety_stop": "पाइपलाइन को सुरक्षित रूप से रोकें",
+    "download_patch_title": "कस्टम पैच डाउनलोड करें",
+    "download_patch_prompt": "कस्टम पैच का URL (.txt / .lpzip):",
+    "download_patch_log": "कस्टम पैच डाउनलोड करेंगे: {url}",
+    "safety_choice_log": "[Safety] उपयोगकर्ता ने {user_choice} चुना",
+    "tools_title": "<b style='font-size:16px;'>🧰 उपकरण और सिस्टम पैच</b>",
+    "patch_file_filter": "पैच फ़ाइलें (*.txt *.lpzip);;सभी फ़ाइलें (*.*)",
+    "lpzip_selected_log": "चयनित पैच फ़ाइल: {path}",
+    "lpzip_saved_log": "कस्टम पैच सहेजा गया: {path}",
+    "lpzip_saved_status": "कस्टम पैच सहेजा गया",
+    "settings_file_filter": "कॉन्फ़िगरेशन फ़ाइलें (*.yaml *.yml *.json);;सभी फ़ाइलें (*.*)",
+    "settings_exported_log": "निर्यात की गई सेटिंग्स: {path}",
+    "settings_exported_status": "सेटिंग्स निर्यात की गईं",
+    "settings_export_failed": "निर्यात विफल: {reason}",
+    "settings_imported_log": "आयातित सेटिंग्स: {path}",
+    "settings_imported_status": "सेटिंग्स आयात की गईं",
+    "settings_import_failed": "आयात विफल: {reason}",
+    "settings_import_warnings": "{count} चेतावनियों के साथ आयातित:",
+    "patch_url_prompt": ".lpzip / .txt पैच का HTTPS URL दर्ज करें:",
+    "patch_url_downloading": "URL: {url} से पैच डाउनलोड हो रहा है",
+    "patch_url_downloaded": "पैच डाउनलोड किया गया: {path}",
+    "patch_url_failed": "डाउनलोड विफल (अवरुद्ध या पहुंच योग्य नहीं): {url}",
+    "community_search_prompt": "पैच के लिए patch.chhelpus.com खोजें:",
+    "community_searching": "समुदाय पैच खोज रहे हैं: {query}",
+    "community_no_results": "{query} के लिए कोई सामुदायिक पैच नहीं मिला",
+    "community_results": "{count} सामुदायिक पैच मिला",
+    "community_downloading": "शीर्ष मैच डाउनलोड हो रहा है: {name}",
+    "community_download_failed": "डाउनलोड विफल: {name}",
+    "community_downloaded": "सामुदायिक पैच डाउनलोड किया गया: {path}"
+  },
+  "sidebar": {
+    "logo": "🛠LP-PC Suite",
+    "apps": "📱 इंस्टॉल किए गए ऐप्स",
+    "detail": "🔍 APK विवरण",
+    "tools": "⚙️ उपकरण",
+    "version": "v5.0.0"
+  },
+  "toolbar": {
+    "search_placeholder": "🔍 ऐप्स खोजें...",
+    "filter_all": "सभी",
+    "filter_license": "लाइसेंस की जांच",
+    "filter_ads": "विज्ञापन",
+    "filter_custom": "कस्टम पैच",
+    "filter_system": "प्रणाली",
+    "browse": "📁 APK ब्राउज़ करें",
+    "download": "📥 APK डाउनलोड करें",
+    "workspace": "📂 कार्यक्षेत्र",
+    "reload": "🔄 पुनः लोड करें",
+    "toolbox": "🧰 टूलबॉक्स"
+  },
+  "status": {
+    "ready": "तैयार",
+    "loaded": "लोड किया गया: {name}",
+    "completed": "पूर्ण: {output}",
+    "failed": "पैच विफल",
+    "loaded_apps": "डिवाइस से {count} ऐप्स लोड किए गए",
+    "loaded_demo": "लोड किए गए {count} डेमो ऐप्स (कोई ADB डिवाइस नहीं)"
+  },
+  "log_panel": {
+    "title": "📋 गतिविधि लॉग",
+    "clear": "स्पष्ट",
+    "expand_tooltip": "लॉग पैनल को विस्तृत/संक्षिप्त करें",
+    "copy": "प्रतिलिपि",
+    "copy_all": "सभी को कॉपी करें",
+    "save": "लॉग सहेजें"
+  },
+  "app_list": {
+    "name": "नाम",
+    "package": "Package",
+    "version": "संस्करण",
+    "size": "आकार",
+    "license": "लाइसेंस",
+    "ads": "विज्ञापन",
+    "iap": "इन-ऐप खरीदारी",
+    "custom": "रिवाज़",
+    "system": "प्रणाली",
+    "status_original": "मूल",
+    "status_patched": "समझौता",
+    "status_backup": "को समर्थन",
+    "context_patch": "पैबंद",
+    "context_backup": "💾 बैकअप APK",
+    "context_restore": "पुनर्स्थापित करना",
+    "context_uninstall": "अनइंस्टॉल करें",
+    "context_open_folder": "फोल्डर खोलें",
+    "context_copy_package": "Package कॉपी करें",
+    "context_copy_path": "पथ कॉपी करें",
+    "patched_by_lppc": "LP-PC Suite द्वारा पैच किया गया",
+    "tooltip_colors": "रंग:",
+    "tooltip_patched": "🍀पैच किया गया",
+    "context_open_patches": "🧩पैच का मेनू खोलें",
+    "context_rebuild": "🔨 संशोधित APK बनाएं",
+    "context_copy_package_name": "📋 Package नाम कॉपी करें",
+    "context_copy_app_name": "📋 ऐप का नाम कॉपी करें",
+    "context_copy_both": "📋 दोनों को कॉपी करें (नाम + Package)",
+    "context_copy_apk_path": "📋 APK पथ कॉपी करें",
+    "odex_changed": "ODEX बदल गया",
+    "context_reinstall": "♻️ पुनः स्थापित करें"
+  },
+  "detail_panel": {
+    "title": "APK विवरण",
+    "tabs": {
+      "info": "जानकारी",
+      "analysis": "विश्लेषण",
+      "patches": "पैच",
+      "manifest": "घोषणापत्र",
+      "signatures": "हस्ताक्षर",
+      "dex": "DEX"
+    },
+    "fields": {
+      "package_name": "Package नाम",
+      "version_name": "संस्करण का नाम",
+      "version_code": "संस्करण कोड",
+      "min_sdk": "न्यूनतम SDK",
+      "target_sdk": "लक्ष्य SDK",
+      "size": "फ़ाइल का साइज़",
+      "sha256": "SHA256",
+      "signature": "हस्ताक्षर",
+      "install_location": "स्थान स्थापित करें"
+    },
+    "analysis": {
+      "license_detected": "लाइसेंस सत्यापन का पता चला",
+      "ads_detected": "विज्ञापन लाइब्रेरी का पता चला",
+      "iap_detected": "IAP का पता चला",
+      "root_detected": "Root जाँच का पता चला",
+      "packer_detected": "पैकर का पता चला",
+      "custom_patches": "कस्टम पैच उपलब्ध हैं",
+      "no_issues": "कोई समस्या नहीं पाई गई"
+    },
+    "colors": {
+      "green": "पैच करने योग्य",
+      "yellow": "आंशिक रूप से पैच करने योग्य",
+      "orange": "कठिन",
+      "red": "पैच करने योग्य/पैकर नहीं",
+      "gray": "अज्ञात"
+    }
+  },
+  "patch_dialog": {
+    "title": "पैच विकल्प",
+    "modes": {
+      "license": "लाइसेंस",
+      "ads": "विज्ञापन",
+      "iap": "IAP",
+      "signature": "हस्ताक्षर",
+      "custom": "रिवाज़",
+      "backup": "बैकअप",
+      "clone": "क्लोन"
+    },
+    "license_modes": {
+      "auto": "ऑटो (DEX)",
+      "reverse_auto": "रिवर्स ऑटो",
+      "extreme": "चरम",
+      "amazon": "अमेज़ॅन डीआरएम",
+      "samsung": "सैमसंग IAP"
+    },
+    "ads_modes": {
+      "remove_links": "लिंक हटाएँ",
+      "break_receiver": "ब्रेक रिसीवर",
+      "offline": "ऑफ़लाइन मोड",
+      "full_offline": "पूर्ण ऑफ़लाइन"
+    },
+    "iap_modes": {
+      "dex": "DEX पैच",
+      "proxy": "प्रॉक्सी मोड"
+    },
+    "signature_modes": {
+      "disable_verify": "सत्यापन अक्षम करें",
+      "remove_integrity": "ईमानदारी हटाओ",
+      "fake_archive": "नकली पुरालेख"
+    },
+    "key_type": "हस्ताक्षर कुंजी",
+    "key_types": {
+      "testkey": "परीक्षण कुंजी",
+      "platform": "प्लेटफ़ॉर्म कुंजी",
+      "media": "मीडिया कुंजी",
+      "shared": "साझा कुंजी"
+    },
+    "buttons": {
+      "patch": "पैच प्रारंभ करें",
+      "cancel": "रद्द करना",
+      "advanced": "विकसित"
+    }
+  },
+  "messages": {
+    "no_device": "कोई उपकरण नहीं मिला. Android डिवाइस कनेक्ट करें और USB डिबगिंग सक्षम करें।",
+    "no_root": "Root पहुंच आवश्यक है। Root पहुंच प्रदान करें और पुनः प्रयास करें।",
+    "patch_success": "पैच सफल! आउटपुट: {path}",
+    "patch_failed": "पैच विफल: {error}",
+    "install_success": "सफल स्थापना",
+    "install_failed": "इंस्टॉल विफल: {error}",
+    "download_started": "डाउनलोड शुरू करना...",
+    "download_completed": "डाउनलोड पूरा हुआ: {path}",
+    "download_failed": "डाउनलोड विफल: {error}",
+    "analysis_complete": "विश्लेषण पूरा हुआ",
+    "confirm_uninstall": "{name} अनइंस्टॉल करें?",
+    "confirm_restore": "मूल {name} पुनर्स्थापित करें?"
+  },
+  "mcp": {
+    "server_started": "एमसीपी सर्वर प्रारंभ हुआ",
+    "server_stopped": "एमसीपी सर्वर बंद हो गया",
+    "client_connected": "क्लाइंट कनेक्टेड: {name}",
+    "tool_called": "उपकरण कहा जाता है: {tool}"
+  },
+  "adb_features": {
+    "odex_patching": "ODEX पैचिंग",
+    "patch_to_android": "Android पर पैच करें",
+    "modded_play_store": "संशोधित Play Store",
+    "bootlist": "बूटलिस्ट",
+    "widgets": "विजेट",
+    "lpzip_import": "एलपीज़िप आयात करें",
+    "xposed_install": "Xposed मॉड्यूल स्थापित करें",
+    "require_root": "Root की आवश्यकता है",
+    "require_api21": "Android 5.0+ (API 21+) की आवश्यकता है",
+    "deploying": "तैनाती...",
+    "deployed": "तैनात",
+    "reboot_required": "रीबूट आवश्यक है"
+  },
+  "settings": {
+    "title": "सेटिंग्स",
+    "language": "भाषा",
+    "theme": "विषय",
+    "auto_update": "ऑटो अपडेट",
+    "backup_before_patch": "पैच से पहले बैकअप",
+    "verify_signatures": "हस्ताक्षर सत्यापित करें",
+    "log_level": "लॉग स्तर",
+    "max_log_lines": "मैक्स लॉग लाइन्स"
+  },
+  "toolbox": {
+    "title": "उपकरण बॉक्स",
+    "tools": {
+      "permission_changer": "अनुमति परिवर्तक",
+      "gms_spoofer": "जीएमएस स्पूफ़र",
+      "event_logger": "इवेंट लॉगर",
+      "custom_patches": "कस्टम पैच",
+      "patch_downloader": "पैच डाउनलोडर",
+      "apk_downloader": "APK डाउनलोडर",
+      "batch_patcher": "बैच पैचर",
+      "signature_tools": "हस्ताक्षर उपकरण",
+      "resource_editor": "संसाधन संपादक",
+      "manifest_editor": "प्रकट संपादक"
+    }
+  },
+  "progress": {
+    "analyzing": "विश्लेषण कर रहा हूँ...",
+    "decompiling": "डिकम्पाइलिंग...",
+    "patching": "पैचिंग...",
+    "recompiling": "पुनःसंकलन...",
+    "signing": "हस्ताक्षर करना...",
+    "installing": "स्थापित किया जा रहा है...",
+    "downloading": "डाउनलोड हो रहा है...",
+    "extracting": "निकाला जा रहा है...",
+    "completed": "पुरा होना।",
+    "cancelled": "रद्द कर दिया गया"
+  },
+  "detail": {
+    "back": "← वापस",
+    "rebuild_btn": "🔨 संशोधित APK बनाएं (पुनर्निर्माण करें)",
+    "menu_btn": "📋पैच का मेनू",
+    "features_title": "🔍 पता लगाई गई विशेषताएं",
+    "quick_actions": "🛠 त्वरित कार्रवाई",
+    "action_remove_license": "🔑 लाइसेंस सत्यापन हटाएं",
+    "action_remove_ads": "🚫Google विज्ञापन हटाएं",
+    "action_iap": "💳 IAP का अनुकरण करें (पुनर्निर्माण करें)",
+    "action_custom": "📄कस्टम पैच",
+    "action_perms": "⚙️ अनुमतियाँ बदलें",
+    "action_resign": "✍️ APK पर पुनः हस्ताक्षर करें",
+    "color": {
+      "green": "🟢 लाइसेंस",
+      "yellow": "🟡कस्टम पैच",
+      "blue": "🔵विज्ञापन",
+      "purple": "🟣 सिस्टम (बूट)",
+      "orange": "🟠सिस्टम ऐप",
+      "red": "🔴 संरक्षित",
+      "white": "⚪ कोई विशेष नहीं",
+      "cyan": "🔵विज्ञापन",
+      "magenta": "🟣 सिस्टम (बूट)"
+    },
+    "ctx_copy": "📋कॉपी",
+    "ctx_copy_all": "📋 सभी विवरण कॉपी करें",
+    "ctx_copy_package": "📋 Package नाम कॉपी करें",
+    "ctx_copy_app_name": "📋 ऐप का नाम कॉपी करें",
+    "ctx_copy_version": "📋संस्करण कॉपी करें",
+    "ctx_copy_sha256": "📋 SHA256 कॉपी करें",
+    "label_package": "Package:",
+    "label_version": "संस्करण:",
+    "label_size": "आकार:",
+    "label_sha256": "SHA256:"
+  },
+  "switches": {
+    "billing": "💰बिलिंग",
+    "proxy": "🌐 प्रॉक्सी",
+    "autorepeat": "🔄 ऑटो-रिपीट",
+    "save": "💾 सहेजें",
+    "reset": "♻️ रीसेट करें",
+    "billing_tip": "Google बिलिंग अनुकरण सक्षम/अक्षम करें",
+    "proxy_tip": "स्थानीय IAP प्रॉक्सी को सक्षम/अक्षम करें",
+    "autorepeat_tip": "स्वचालित रूप से सहेजे गए IAP लेनदेन को दोहराएँ",
+    "save_tip": "बाद में पुनः चलाने के लिए IAP लेनदेन सहेजें",
+    "on": "पर",
+    "off": "बंद",
+    "reset_tip": "सभी स्विचों को डिफ़ॉल्ट पर रीसेट करें"
+  },
+  "dialog": {
+    "common": {
+      "ok": "ठीक है",
+      "cancel": "रद्द करना",
+      "close": "बंद करना",
+      "error": "गलती",
+      "warning_title": "⚠️ सुरक्षा चेतावनी",
+      "continue": "जारी रखना",
+      "stop": "रुकना"
+    },
+    "resign": {
+      "title": "APK पर पुनः हस्ताक्षर करें",
+      "header": "हस्ताक्षर कुंजी और कॉन्फ़िगरेशन का चयन करें",
+      "key_group": "कुंजी प्रकार",
+      "pkg_group": "जबरन Package आईडी",
+      "pkg_label": "आईडी (127 = ऑटो):",
+      "btn_ok": "इस्तीफ़ा देना",
+      "key": {
+        "testkey": "परीक्षणकुंजी",
+        "platform": "प्लैटफ़ॉर्म",
+        "media": "मिडिया",
+        "shared": "साझा"
+      },
+      "desc": {
+        "testkey": "डिफ़ॉल्ट परीक्षण कुंजी - अधिकांश ऐप्स के लिए काम करती है",
+        "platform": "प्लेटफ़ॉर्म कुंजी - Android सिस्टम ऐप्स",
+        "media": "मीडिया कुंजी - सिस्टम मीडिया ऐप्स",
+        "shared": "साझा कुंजी - साझा पुस्तकालय"
+      }
+    },
+    "clone": {
+      "title": "क्लोन ऐप",
+      "header": "क्लोन: {name}",
+      "orig_pkg": "मूल Package:",
+      "new_pkg": "नया Package:",
+      "new_name": "नया नाम:",
+      "hint": "💡 क्लोन किया गया ऐप मूल के साथ चलता है। अलग-अलग हस्ताक्षर की आवश्यकता है (स्वत: हस्ताक्षर करने के लिए टेस्टकी का उपयोग करें)।",
+      "btn_ok": "क्लोन",
+      "suffix_pkg": ".क्लोन",
+      "suffix_name": "(क्लोन)",
+      "warn_empty_pkg": "अमान्य package",
+      "warn_regex_pkg": "Package अक्षर से प्रारंभ होना चाहिए और इसमें केवल अक्षर, संख्याएँ, बिंदु शामिल होने चाहिए।",
+      "warn_same_pkg": "नया package मूल से भिन्न होना चाहिए।"
+    },
+    "patch_config": {
+      "title": "{name} कॉन्फ़िगर करें",
+      "btn_ok": "ठीक है",
+      "btn_cancel": "रद्द करना"
+    },
+    "wizard": {
+      "title": "LP-PC Suite विज़ार्ड",
+      "header": "आप क्या करना चाहते हैं?",
+      "btn_ok": "शुरू",
+      "btn_cancel": "बाहर निकलना",
+      "opt": {
+        "iap_dex": "🎮 निःशुल्क गेम खेलें (IAP बायपास)",
+        "ads_full_offline": "🚫विज्ञापन हटाएं",
+        "license_extreme": "🔑 सशुल्क ऐप्स का निःशुल्क उपयोग करें",
+        "multi_full": "⭐ पूर्ण पैच (सभी)"
+      }
+    },
+    "ads_patch": {
+      "title": "विज्ञापन हटाएँ - {name}",
+      "choose_mode": "<b>विज्ञापन मोड चुनें:</b>",
+      "opt_remove": "मैनिफ़ेस्ट से विज्ञापन गतिविधियाँ हटाएँ",
+      "opt_offline": "मॉड्यूल को ऑफ़लाइन सोचें",
+      "opt_links": "smali से विज्ञापन URL हटाएँ",
+      "opt_full_offline": "पूर्ण ऑफ़लाइन (संयुक्त)",
+      "btn_apply": "आवेदन करना",
+      "btn_cancel": "रद्द करना"
+    },
+    "license": {
+      "title": "लाइसेंस हटाएं - {name}",
+      "header": "<b>लाइसेंस मोड चुनें:</b>",
+      "btn_apply": "आवेदन करना",
+      "opt": {
+        "auto": "स्वतः - पैच अनुमति दें/अनुमति न दें",
+        "dex": "ऑटो Dex - न्यूनतम संस्करण",
+        "extreme": "चरम - बाइटकोड पैटर्न",
+        "reverse": "रिवर्स ऑटो - सर्वरमैनेज्डपॉलिसी",
+        "amazon": "अमेज़न बाज़ार",
+        "samsung": "सैमसंग अनुप्रयोग"
+      }
+    },
+    "iap_mode": {
+      "title": "IAP अनुकरण मोड",
+      "header": "<b>IAP विधि चुनें:</b>",
+      "btn_ok": "जारी रखना",
+      "opt": {
+        "dex": "पुन: संयोजन Dex - मौन और स्वचालित",
+        "proxy": "प्रॉक्सी सर्वर - ADB + पीसी प्रॉक्सी की आवश्यकता है",
+        "aidl": "AIDL प्रॉक्सी - APK में सेवा एम्बेड करता है"
+      }
+    },
+    "iap_manager": {
+      "title": "IAP लेनदेन प्रबंधक",
+      "refresh": "🔄 ताज़ा करें",
+      "delete": "🗑 हटाएं",
+      "repeat": "▶ दोहराएँ",
+      "repeated": "दोहराया गया"
+    },
+    "lpzip": {
+      "title": "कस्टम पैच बिल्डर",
+      "header": "एक कस्टम .txt / .lpzip पैच लिखें",
+      "name": "पैच नाम:",
+      "description": "विवरण:",
+      "desc_ph": "यह पैच क्या करता है (वैकल्पिक)",
+      "mask_hint": "खोज में मुखौटे: ** * ? <reg> <label> <any>। प्रत्येक पंक्ति एक खोज→प्रतिस्थापन है; समान लक्ष्य फ़ाइल वाली पंक्तियों को एक अनुभाग में समूहीकृत किया जाता है।",
+      "col_target": "लक्ष्य फाइल",
+      "col_search": "खोज",
+      "col_replace": "प्रतिस्थापित करें",
+      "add_row": "➕ पंक्ति जोड़ें",
+      "del_row": "➖ पंक्ति हटाएँ",
+      "format": "प्रारूप:",
+      "btn_save": "पैच सहेजें",
+      "file_filter": "पैच फ़ाइलें (*.lpzip *.txt);;सभी फ़ाइलें (*.*)",
+      "warn_no_name": "कृपया एक पैच नाम दर्ज करें.",
+      "warn_no_ops": "लक्ष्य फ़ाइल और खोज पाठ के साथ कम से कम एक पंक्ति जोड़ें।",
+      "warn_write_failed": "पैच लिखने में विफल: {path}"
+    }
+  },
+  "exception_hook": {
+    "title": "अनपेक्षित त्रुटि",
+    "logged_to": "लॉग इन पर लिखा गया है: \n{path}\n\n एप्लिकेशन अस्थिर हो सकता है। कृपया डेवलपर को लॉग भेजें."
+  },
+  "toolbox_menu": {
+    "no_patch_selected": "कोई पैच चयनित नहीं",
+    "modded_playstore_title": "संशोधित Play Store",
+    "modded_playstore_msg": "इस सुविधा के लिए एक संशोधित Play Store APK की आवश्यकता है। \nकृपया इसे किसी विश्वसनीय स्रोत से मैन्युअल रूप से डाउनलोड करें।",
+    "root_title": "Root",
+    "root_ok": "डिवाइस में पहले से ही root है",
+    "root_missing": "कोई root / ADB गायब नहीं है",
+    "title": "🧰 टूलबॉक्स",
+    "patch_to_android": "🔧 Android पर पैच करें",
+    "sig_always_true": "हस्ताक्षर सत्यापन हमेशा सत्य होता है",
+    "disable_apk_sig": ".apk हस्ताक्षर सत्यापन अक्षम करें",
+    "disable_zip_sig": "Zip हस्ताक्षर सत्यापन अक्षम करें",
+    "apply_selected": "▶ चयनित पैच लागू करें",
+    "run_test": "✔ पैच के लिए परीक्षण चलाएँ",
+    "install_modded_playstore": "📦 संशोधित Google Play स्टोर स्थापित करें",
+    "force_root_check": "🔓 फोर्स सेट root चेक",
+    "xposed_settings": "🧩Xposed सेटिंग्स",
+    "xposed_iap": "IAP और LVL अनुकरण का समर्थन करें",
+    "xposed_enable": "Xposed मॉड्यूल सक्षम करें",
+    "batch_operations": "📚 बैच संचालन",
+    "backup_selected": "💾 बैकअप चयनित APK",
+    "remove_iap": "🗑 सहेजी गई IAP खरीदारी हटाएं",
+    "tools": "🛠उपकरण",
+    "install_supersu": "सुपरएसयू स्थापित करें",
+    "install_busybox": "BusyBox इंस्टॉल/अपडेट करें",
+    "clear_dalvik": "डाल्विक कैश साफ़ करें",
+    "move_to_system": "ऐप को /system/app/ पर ले जाएं",
+    "clone_app": "📱 क्लोन ऐप",
+    "disable_billing": "⚙️ Google बिलिंग अनुकरण अक्षम करें",
+    "change_directory": "📂 निर्देशिका बदलें",
+    "download_patches": "🌐कस्टम पैच डाउनलोड करें",
+    "tool_ok": "✅ {tool} समाप्त",
+    "tool_failed_title": "सिस्टम टूल",
+    "tool_failed": "{tool} नहीं चल सका:\n{reason}",
+    "import_lpzip": "📥कस्टम पैच आयात करें (.lpzip)",
+    "bootlist_manager": "🔁 बूटलिस्ट प्रबंधक",
+    "bootlist_empty": "बूटलिस्ट खाली है.",
+    "bootlist_count": "बूटलिस्ट प्रविष्टियाँ: {count}",
+    "lpzip_builder": "🛠️ कस्टम पैच बिल्डर",
+    "export_settings": "📤निर्यात सेटिंग्स",
+    "import_settings": "📥आयात सेटिंग्स",
+    "settings_io_failed_title": "सेटिंग्स I/O विफल",
+    "settings_io_warn_title": "चेतावनियों के साथ सेटिंग्स आयात की गईं",
+    "download_patch_url": "🌐 URL से पैच डाउनलोड करें",
+    "search_community": "🔍 सामुदायिक पैच खोजें"
+  },
+  "ui_mode": {
+    "label": "तरीका",
+    "beginner": "शुरुआती",
+    "mitigative": "सुरक्षित",
+    "advanced": "विकसित",
+    "tooltip": "चुनें कि इंटरफ़ेस कितना विवरण दिखाता है",
+    "beginner_hint": "केवल सबसे सुरक्षित, सबसे सामान्य क्रियाएँ ही दिखाई जाती हैं।",
+    "mitigative_hint": "जोखिम चेतावनियों के साथ उन्नत कार्रवाइयां जोड़ता है।",
+    "advanced_hint": "प्रत्येक क्रिया और उन्नत विकल्प दिखाता है।",
+    "caution_badge": "⚠",
+    "danger_badge": "⛔",
+    "backup_reminder": "पैचिंग से पहले APK का बैकअप लेने की अनुशंसा की जाती है। जारी रखना?"
+  },
+  "actions": {
+    "open_rebuild": "संशोधित APK बनाएं",
+    "remove_license": "लाइसेंस सत्यापन हटाएँ",
+    "remove_ads": "Google विज्ञापन हटाएँ",
+    "iap_emulation": "इन-ऐप खरीदारी अनुकरण",
+    "apply_custom_patch": "कस्टम पैच लागू करें",
+    "change_perms": "अनुमतियाँ बदलें",
+    "resign": "APK इस्तीफा दें",
+    "backup": "बैकअप ऐप",
+    "launch": "ऐप लॉन्च करें",
+    "info": "अनुप्रयोग की जानकारी",
+    "license_auto": "लाइसेंस हटाएं (स्वतः)",
+    "ads_remove": "विज्ञापन हटाएँ",
+    "iap_dex": "IAP DEX के माध्यम से",
+    "custom": "कस्टम पैच",
+    "sig_disable": "हस्ताक्षर जांच अक्षम करें",
+    "sig_integrity": "सत्यनिष्ठा जाँच हटाएँ",
+    "sig_fake_archive": "नकली हस्ताक्षर (संग्रह)",
+    "aidl_proxy": "AIDL प्रॉक्सी",
+    "clone": "क्लोन ऐप",
+    "compatible_patches": "इस ऐप के लिए संगत कस्टम पैच ढूंढें और लागू करें",
+    "sig_killer": "हस्ताक्षर सत्यापन हत्यारा"
+  },
+  "app_controller": {
+    "detected_bundle": "पता लगाया गया बंडल: {name}",
+    "converting_bundle": ".apk में कनवर्ट किया जा रहा है...",
+    "converted": "परिवर्तित: {path}",
+    "convert_failed_title": "रूपांतरित विफल",
+    "convert_failed_msg": "बंडल परिवर्तित नहीं किया जा सकता:\n{error}",
+    "loaded": "लोड किया गया: {name}",
+    "selected": "चयनित: {path}",
+    "analyzing": "विश्लेषण कर रहा हूँ...",
+    "analysis_done": "विश्लेषण पूरा हुआ. विशेषताएं: {features}",
+    "analysis_error": "विश्लेषण त्रुटि: {error}",
+    "no_apk_title": "कोई APK चयनित नहीं",
+    "no_apk_msg": "कृपया पहले APK चुनें।",
+    "no_apk_msg_browse": "कृपया पहले APK चुनें (APK ब्राउज़ करें)।",
+    "starting_pipeline": "आरंभिक पाइपलाइन: मोड={mode}",
+    "pipeline_success": "सफलता! आउटपुट: {output}",
+    "pipeline_success_status": "पूर्ण: {output}",
+    "pipeline_failed": "पैच विफल.",
+    "pipeline_failed_status": "पैच विफल",
+    "launch_requires_adb": "लॉन्च केवल ADB + कनेक्टेड डिवाइस के साथ काम करता है।",
+    "unknown_action": "अज्ञात क्रिया: '{action}'",
+    "rebuild_submit": "मोड सबमिट करें='{modes}'",
+    "rebuild_no_mode": "कोई मोड चयनित नहीं",
+    "rebuild_mix_special": "विशेष मोड ({special}) को सामान्य ({normal}) के साथ नहीं मिलाया जा सकता। पहले सामान्य पाइपलाइन चलाना।",
+    "rebuild_multi_special": "प्रति रन केवल एक विशेष मोड। छोड़ना: {skipped}",
+    "rebuild_open_picker": "अनुमति पिकर खोलना",
+    "rebuild_open_resign": "इस्तीफा संवाद खुल रहा है",
+    "rebuild_open_clone": "क्लोन संवाद खुल रहा है",
+    "missing_module": "गुम मॉड्यूल",
+    "load_module_failed": "{module}:\n{error} लोड करने में विफल",
+    "error_title": "गलती",
+    "picker_loading": "APK से अनुमतियाँ लोड हो रही हैं...",
+    "picker_found": "{count} अनुमति मिली",
+    "picker_cancelled": "कोई अनुमति चयनित नहीं",
+    "picker_selected": "{count} अनुमति हटा दी जाएगी:",
+    "workspace_title": "कार्यस्थान",
+    "workspace_missing": "कार्यस्थान फ़ोल्डर अभी तक मौजूद नहीं है:\n{path}",
+    "load_apps_failed": "ऐप्स लोड नहीं कर सकते: {error}",
+    "no_adb_demo": "डेमो डेटा का उपयोग करते हुए ADB के माध्यम से कोई ऐप नहीं मिला।",
+    "apps_loaded": "डिवाइस से {count} ऐप्स लोड किए गए",
+    "demo_loaded": "लोड किए गए {count} डेमो ऐप्स (डिवाइस ADB के माध्यम से कनेक्ट नहीं है)",
+    "download_title": "📥 APK डाउनलोड करें",
+    "download_header": "अनेक स्रोतों से APK डाउनलोड करें",
+    "download_enter_pkg": "package नाम या Google Play URL दर्ज करें:",
+    "download_search_hint": "ऐप नाम, package, या Google Play URL द्वारा खोजें:",
+    "download_search_placeholder": "ऐप का नाम, package, या Google Play URL",
+    "download_source_play": "Google Play",
+    "download_searching": "खोज रहे हैं...",
+    "download_no_results": "कोई ऐप्स नहीं मिला.",
+    "download_search_failed": "खोज विफल: {error}",
+    "download_results": "परिणाम: {count}",
+    "download_source_apkpure": "APKPure (APK)",
+    "download_source_apkpure_xapk": "APKPure (XAPK)",
+    "download_source_fdroid": "F-Droid",
+    "download_resolve_failed": "{query} से package नाम का समाधान नहीं किया जा सका",
+    "download_direct_hint": "वैकल्पिक - एक सीधा .apk / .xapk URL चयनित स्रोत को ओवरराइड करता है।",
+    "download_source": "स्रोत:",
+    "download_direct_url": "या सीधा URL (.apk / .xapk) पेस्ट करें:",
+    "download_search": "🔍 खोजें",
+    "download_btn": "📥 डाउनलोड करें",
+    "cancel": "रद्द करना",
+    "download_info": "नाम: {title}\nPackage: {package}\nडेवलपर: {developer}\nसंस्करण: {version}\nआकार: {size}\nइंस्टॉल: {installs}\nरेटिंग: {score}\nविवरण: {description}",
+    "download_no_info": "कोई ऐप जानकारी नहीं मिली.",
+    "download_missing_input": "कृपया package नाम या URL दर्ज करें।",
+    "download_failed_title": "डाउनलोड विफल",
+    "download_failed_msg": "APK डाउनलोड नहीं किया जा सकता. कृपया कोई अन्य स्रोत आज़माएँ.",
+    "download_error_title": "डाउनलोड त्रुटि",
+    "downloaded": "डाउनलोड किया गया: {name}",
+    "custom_patch_title": "कस्टम पैच चुनें",
+    "browse_dialog_title": "APK / XAPK / APKS चुनें",
+    "open_permission_picker": "अनुमति पिकर संवाद खुल रहा है",
+    "open_resign": "इस्तीफा संवाद खुल रहा है",
+    "open_clone": "क्लोन संवाद खुल रहा है",
+    "no_device_msg": "ADB के माध्यम से कोई उपकरण कनेक्ट नहीं है।",
+    "backup_failed": "बैकअप विफल: {reason}",
+    "backup_ok": "बैकअप सहेजा गया: {path}",
+    "reinstall_no_backup": "{package} के लिए कोई बैकअप नहीं मिला. पहले बैकअप का उपयोग करें.",
+    "reinstall_ok": "{package} को पुनः स्थापित किया गया",
+    "reinstall_failed": "पुनः स्थापित करना विफल: {reason}"
+  },
+  "colors": {
+    "license": "लाइसेंस",
+    "ads": "विज्ञापन",
+    "custom_patch": "कस्टम पैच",
+    "system_boot": "सिस्टम बूट",
+    "system": "प्रणाली",
+    "protected": "संरक्षित",
+    "iap": "इन-ऐप खरीदारी",
+    "clean": "साफ"
+  },
+  "menu_of_patches": {
+    "title": "पैच का मेनू - {name}",
+    "detected": "पता चला:",
+    "other": "अन्य:",
+    "create_apk": "🔨 संशोधित APK बनाएं",
+    "iap_emulation": "💳 IAP अनुकरण",
+    "app_info": "ℹ ऐप की जानकारी",
+    "compatible_patches": "🌐इस ऐप के लिए कस्टम पैच"
+  },
+  "menu_of_patches_tree": {
+    "title": "पैच का मेनू (पेड़) - {name}",
+    "hint": "किसी क्रिया को चलाने के लिए डबल-क्लिक करें",
+    "root": "📋पैच का मेनू",
+    "create_modified": "🔨 संशोधित APK फ़ाइल बनाएं",
+    "multi_patch": "📦 मल्टी-पैच (कई चुनें)",
+    "license_header": "🔑 ऐप का कोई लाइसेंस सत्यापन नहीं है",
+    "license_auto": "ऑटो मोड",
+    "license_dex": "ऑटो मोड (dex)",
+    "license_reverse": "रिवर्स मोड",
+    "license_extreme": "चरम विधा",
+    "ads_header": "🚫 ऐप में कोई Google विज्ञापन नहीं है",
+    "ads_remove": "विज्ञापन गतिविधि हटाएँ",
+    "ads_offline": "ऑफ़लाइन मोड",
+    "ads_links": "विज्ञापन URL हटाएँ",
+    "ads_full_offline": "पूर्ण ऑफ़लाइन",
+    "iap_header": "💳 InApp और LVL का अनुकरण करें",
+    "iap_dex": "पुन: संयोजन Dex",
+    "iap_proxy": "प्रॉक्सी सर्वर",
+    "iap_aidl": "AIDL प्रॉक्सी",
+    "misc": "⚙️ अन्य",
+    "change_perms": "अनुमतियाँ बदलें",
+    "resign": "APK इस्तीफा दें",
+    "custom": "कस्टम पैच",
+    "direct_actions": "🎯 सीधी कार्रवाई",
+    "remove_license": "🔑 लाइसेंस सत्यापन हटाएं",
+    "remove_ads": "🚫Google विज्ञापन हटाएं",
+    "iap_emulation": "💳 IAP अनुकरण",
+    "apply_custom_patch": "📄कस्टम पैच लागू करें",
+    "other": "ℹ️ अन्य",
+    "backup": "💾 बैकअप ऐप",
+    "launch": "▶ ऐप लॉन्च करें",
+    "app_info": "ℹ ऐप की जानकारी",
+    "compatible_patches": "🌐इस ऐप के लिए कस्टम पैच"
+  },
+  "preview_dialog": {
+    "title": "परिवर्तनों का पूर्वावलोकन करें",
+    "header": "लागू किए जाने वाले <b>पैच:</b>",
+    "mode_line": "मोड: {mode}",
+    "build": "निर्माण जारी रखें",
+    "back": "पीछे"
+  },
+  "permission_picker": {
+    "title": "अनुमतियाँ प्रबंधित करें - {name}",
+    "found": "<span style='color:#8b949e;'>AndroidManifest.xml में <b style='color:#58a6ff;'>{count}</b> अनुमतियाँ मिलीं। <b>Tick</b> वे अनुमतियाँ जो आप चाहते हैं <b style='color:#f85149;'>REMOVE</b>.</span>",
+    "preset_dangerous": "🔴 केवल खतरनाक",
+    "preset_safe": "🟢 सामान्य + हस्ताक्षर",
+    "preset_all": "✔️ सभी का चयन करें",
+    "preset_none": "✖️ सभी को अचयनित करें",
+    "col_permission": "अनुमति",
+    "col_desc": "विवरण",
+    "selected_header": "🗑️ हटा दिया जाएगा:",
+    "selected_empty": "(कोई अनुमति चयनित नहीं)",
+    "summary": "चयनित: {count} अनुमति(अनुमतियाँ)",
+    "warn_internet": "⚠️ इंटरनेट को हटाने के लिए चुना गया - ऐप नेटवर्क एक्सेस खो सकता है।",
+    "warn_billing": "⚠️ हटाने के लिए बिलिंग चयनित - IAP काम नहीं करेगा।",
+    "no_selection_title": "कुछ भी चयनित नहीं",
+    "no_selection_msg": "आपने हटाने के लिए कोई अनुमति नहीं चुनी है.",
+    "confirm_title": "अनुमति हटाने की पुष्टि करें",
+    "confirm_body": "आप <b>{count}</b> अनुमति हटा देंगे:\n\n{list}",
+    "confirm_warning": "\n\n<b style='color:#f85149;'>⚠️ चेतावनी: </b> आप महत्वपूर्ण अनुमतियाँ हटा रहे हैं: <b>{perms}</b>। ऐप काम करना बंद कर सकता है.",
+    "no_desc": "(कोई विवरण नहीं)",
+    "btn_apply": "🗑️ चयनित अनुमतियाँ हटाएँ",
+    "cat": {
+      "dangerous": "🔴 खतरनाक - रनटाइम अनुमति की आवश्यकता है",
+      "special": "🟠 विशेष - संवेदनशील सिस्टम एक्सेस",
+      "normal": "🟢 सामान्य - इंस्टाल होने पर स्वचालित रूप से अनुमति दी जाती है",
+      "signature": "⚙️ हस्ताक्षर - समान हस्ताक्षर की आवश्यकता है",
+      "other": "❔ अन्य - डेटाबेस में नहीं"
+    }
+  },
+  "rebuild_dialog": {
+    "title": "संशोधित APK - {name} बनाएं",
+    "header": "{name} के लिए पैच चुनें",
+    "extra_header": "<b>अतिरिक्त विकल्प:</b>",
+    "advanced": "उन्नत विकल्प",
+    "key_type": "हस्ताक्षर कुंजी प्रकार:",
+    "forced_pkg": "जबरन Package आईडी (127=ऑटो):",
+    "config_tip": "मोड कॉन्फ़िगर करें",
+    "btn_preview": "🔍पूर्वावलोकन",
+    "btn_build": "🛠पुनर्निर्माण करें",
+    "no_selection_title": "कुछ भी चयनित नहीं",
+    "no_selection_msg": "कृपया कम से कम 1 पैच चुनें",
+    "patch": {
+      "license": "🔑 लाइसेंस सत्यापन हटाएं",
+      "ads": "🚫Google विज्ञापन हटाएं",
+      "iap": "💳 इनऐप खरीदारी का अनुकरण करें",
+      "change_perms": "⚙️ अनुमतियाँ बदलें",
+      "custom": "📄कस्टम पैच (.txt/.lpzip)",
+      "resign": "✍️ APK इस्तीफा दें"
+    },
+    "opt": {
+      "license": {
+        "auto": "ऑटो मोड",
+        "dex": "ऑटो मोड (dex)",
+        "extreme": "एक्सट्रीम (बाइटकोड पैटर्न)",
+        "reverse": "रिवर्स (रिवर्स ऑटो)"
+      },
+      "ads": {
+        "remove": "विज्ञापन गतिविधि हटाएँ",
+        "offline": "ब्रेक विज्ञापन पहचान (ऑफ़लाइन)",
+        "links": "विज्ञापन लिंक हटाएँ",
+        "full_offline": "पूर्ण ऑफ़लाइन मोड"
+      },
+      "iap": {
+        "dex": "पुन: संयोजन Dex",
+        "proxy": "प्रॉक्सी सर्वर",
+        "aidl": "AIDL प्रॉक्सी"
+      }
+    },
+    "extra": {
+      "save_purchase": "💾 IAP लेनदेन सहेजें",
+      "auto_repeat": "🔄 स्वत: दोहराएँ IAP",
+      "sig_disable": "🔓 स्व-हस्ताक्षर अक्षम करें",
+      "sig_integrity": "🛡️ अखंडता जांच छोड़ें",
+      "sig_fake_archive": "📦 नकली पुरालेख",
+      "sig_killer": "☠️ सिग्नेचर किलर"
+    }
+  },
+  "rebuild_tree": {
+    "title": "पुनर्निर्माण (वृक्ष) - {name}",
+    "package_line": "Package: {package}",
+    "summary": "चयनित: {count} पैच",
+    "advanced": "उन्नत विकल्प",
+    "key_type": "हस्ताक्षर कुंजी प्रकार:",
+    "forced_pkg": "जबरन Package आईडी (127=ऑटो):",
+    "root": "📦 पैच चुनें",
+    "btn_preview": "🔍पूर्वावलोकन",
+    "btn_select_all": "✔️ सभी का चयन करें",
+    "btn_deselect": "✖️ सभी को अचयनित करें",
+    "btn_build": "🛠पुनर्निर्माण करें",
+    "no_selection_title": "कुछ भी चयनित नहीं",
+    "no_selection_msg": "कृपया कम से कम 1 पैच चुनें",
+    "group": {
+      "license": "🔑लाइसेंस",
+      "ads": "🚫विज्ञापन",
+      "iap": "💳IAP",
+      "other": "⚙️ अन्य"
+    },
+    "license": {
+      "auto": "ऑटो मोड",
+      "dex": "ऑटो मोड (dex)",
+      "reverse": "रिवर्स",
+      "extreme": "चरम",
+      "amazon": "अमेज़न बाज़ार",
+      "samsung": "सैमसंग अनुप्रयोग"
+    },
+    "ads": {
+      "remove": "गतिविधि हटाएँ",
+      "offline": "ऑफ़लाइन मोड",
+      "links": "यूआरएल हटाएं",
+      "full_offline": "पूर्ण ऑफ़लाइन"
+    },
+    "iap": {
+      "dex": "पुन: संयोजन Dex",
+      "proxy": "प्रॉक्सी सर्वर",
+      "aidl": "AIDL प्रॉक्सी"
+    },
+    "other": {
+      "change_perms": "अनुमतियाँ बदलें",
+      "resign": "APK इस्तीफा दें",
+      "custom": "कस्टम पैच",
+      "sig_disable": "सिग अक्षम करें",
+      "sig_integrity": "सिग वफ़ादारी",
+      "sig_killer": "सिग किलर"
+    }
+  },
+  "log_widget": {
+    "ctx_copy": "📋कॉपी",
+    "ctx_copy_all": "📋 सभी को कॉपी करें",
+    "ctx_save": "💾 लॉग सहेजें...",
+    "save_title": "लॉग सहेजें",
+    "save_failed_title": "सहेजें विफल",
+    "save_failed_msg": "लॉग सहेजने में विफल: {error}"
+  },
+  "run_gui": {
+    "update_title": "🎉 एक नया अपडेट उपलब्ध है",
+    "update_open": "डाउनलोड पेज खोलें",
+    "update_later": "बाद में"
+  },
+  "findings": {
+    "not_detected": "का पता नहीं चला",
+    "not_available": "उपलब्ध नहीं है",
+    "watermark": {
+      "title": "LP-PC Suite पैच किया गया",
+      "desc": "{date} पर पैच किया गया"
+    },
+    "custom_patch": {
+      "title": "कस्टम पैच उपलब्ध है",
+      "desc": "{count} पैच मिला"
+    },
+    "no_custom_patch": {
+      "title": "कस्टम पैच",
+      "desc": "उपलब्ध नहीं है"
+    },
+    "system_boot": {
+      "title": "सिस्टम स्टार्टअप ऐप",
+      "desc": "बूट समय पर प्रारंभ होता है"
+    },
+    "system": {
+      "title": "सिस्टम अनुप्रयोग",
+      "desc": "पहले से इंस्टॉल किया गया सिस्टम ऐप"
+    },
+    "permissions": {
+      "title": "खतरनाक अनुमतियाँ",
+      "desc": "{count} खतरनाक अनुमतियाँ"
+    },
+    "components": {
+      "title": "ऐप घटक",
+      "desc": "गतिविधियाँ: {activities}, सेवाएँ: {services}, रिसीवर: {receivers}, प्रदाता: {providers}"
+    },
+    "ads": {
+      "title": "Google विज्ञापनों का पता चला",
+      "desc": "विज्ञापन नेटवर्क: {networks}"
+    },
+    "no_ads": {
+      "title": "Google विज्ञापन",
+      "desc": "का पता नहीं चला"
+    },
+    "iap": {
+      "title": "इनऐप खरीदारी उपलब्ध है",
+      "desc_manifest": "मेनिफेस्ट बिलिंग अनुमति का अनुरोध करता है",
+      "desc_class": "{vendor} - वर्ग {name}"
+    },
+    "no_iap": {
+      "title": "इनऐप खरीदारी",
+      "desc": "का पता नहीं चला"
+    },
+    "repack_testkey": {
+      "title": "परीक्षण-कुंजी हस्ताक्षर",
+      "desc": "APK को AOSP परीक्षण कुंजी के साथ हस्ताक्षरित किया गया है - जो कि पुन: हस्ताक्षरित या संशोधित बिल्ड का विशिष्ट है।"
+    },
+    "repack_v1_only": {
+      "title": "v1-केवल हस्ताक्षर",
+      "desc": "APK में केवल v1 (JAR) हस्ताक्षर है - कोई v2/v3 APK साइनिंग ब्लॉक नहीं है। हस्ताक्षर-स्तरीय अखंडता जाँच कमज़ोर हैं।"
+    },
+    "license": {
+      "title": "लाइसेंस सत्यापन मिला",
+      "desc_class": "कक्षा: {name}",
+      "desc_activity": "गतिविधि: {name}"
+    },
+    "license_packed": {
+      "title": "लाइसेंस (PairIP पैक)",
+      "desc": "पेयरआईपी लाइसेंस जांच - मूल वीएम। स्थैतिक पैचिंग प्रभावी नहीं हो सकती है."
+    },
+    "license_pairip": {
+      "title": "लाइसेंस (PairIP पैक)",
+      "desc": "पेयरआईपी लाइसेंस जांच: {name} - मूल वीएम - स्थिर रूप से पैच करने योग्य नहीं"
+    },
+    "no_license": {
+      "title": "लाइसेंस सत्यापन",
+      "desc": "का पता नहीं चला"
+    },
+    "native_root": {
+      "title": "मूल Root का पता लगाना",
+      "desc": "मूल पुस्तकालयों में root-पहचान मार्कर होते हैं: {markers}"
+    },
+    "native_drm": {
+      "title": "मूल डीआरएम/लाइसेंस",
+      "desc": "मूल DRM/लाइसेंस मार्कर मौजूद: {markers} - लाइसेंस बाईपास मूल चेक पर लागू नहीं हो सकता है।"
+    },
+    "native_packer": {
+      "title": "नेटिव पैकर/वीएम",
+      "desc": "पुस्तकालयों में मूल पैकर/वीएम मार्कर: {markers}"
+    },
+    "packer": {
+      "title": "पैक्ड: {name}",
+      "desc_obfuscation": "APK में अस्पष्टता है - पैच चल सकता है लेकिन विश्लेषक के परिणाम कम सटीक हो सकते हैं।",
+      "desc_protector": "APK एक कठोर रक्षक द्वारा पैक किया गया। License/iap/ads patches may patch 0 files (silent fail) because the protection logic lives in the native VM (lib*.so). Consider using an unpacking tool first, or accept partial patching.",
+      "desc_readable": "APK has a packer shell but app code is still readable — patch license/iap/ads should apply. निपटने के लिए रणनीति/तर्कसंगत देखें।"
+    },
+    "no_packer": {
+      "title": "पैकर/रक्षक",
+      "desc": "का पता नहीं चला"
+    },
+    "root_detection": {
+      "title": "Root पता लगाना",
+      "desc_yes": "हां - root के लिए ऐप कोड जांच (मिलान: {matches})",
+      "desc_sdk": "नहीं - ऐप कोड root की जांच नहीं करता है; इसके लिए केवल बंडल SDKs जांच ({sdks})",
+      "desc_strings": "नहीं - ऐप कोड root की जाँच नहीं करता है; only incidental root-related strings were found",
+      "desc_no": "कोई root पता नहीं चला"
+    },
+    "lp_detection": {
+      "title": "Lucky Patcher पता लगाना",
+      "desc_no": "कोई एलपी कलाकृतियाँ नहीं मिलीं"
+    },
+    "lp_detected": {
+      "title": "Lucky Patcher का पता चला",
+      "desc": "हाँ - यह APK Lucky Patcher या एक एलपी क्लोन है (मिलान: {matches})"
+    },
+    "protected": {
+      "title": "संरक्षित",
+      "desc": "पैच नहीं किया जा सकता"
+    }
+  },
+  "unpack": {
+    "running": "एन्क्रिप्टेड पेलोड ({packer}) को अनपैक किया जा रहा है...",
+    "progress": "अब तक {count} dex पुनर्प्राप्त किया गया",
+    "success": "अनपैक्ड {count} dex? APK को साफ करने के लिए दोबारा पैक किया गया",
+    "no_device": "कोई उपकरण/Frida उपलब्ध नहीं है? खोल नहीं सकते",
+    "failed": "अनपैक विफल: {error}",
+    "repacked": "दोबारा पैक किए गए (डिक्रिप्टेड) ​​APK पर जारी है",
+    "disabled": "रनटाइम अनपैकर अक्षम",
+    "skip": "पेलोड एन्क्रिप्टेड? पुनर्प्राप्त करने के लिए किसी कनेक्टेड डिवाइस के साथ --unpack पास करें",
+    "title": "रनटाइम अनपैकर"
+  },
+  "compatible_patches": {
+    "title": "{name} के लिए कस्टम पैच",
+    "header": "{package} के लिए संगत पैच",
+    "empty": "इस ऐप के लिए कोई संगत कस्टम पैच नहीं मिला।",
+    "apply": "⬇ डाउनलोड करें और आवेदन करें",
+    "manual": "🌐 URL से डाउनलोड करें...",
+    "close": "बंद करना",
+    "searching": "संगत पैच के लिए patch.chhelpus.com खोजा जा रहा है...",
+    "found": "{count} संगत पैच मिला",
+    "none_log": "कोई संगत कस्टम पैच नहीं मिला.",
+    "downloading": "यहां से पैच डाउनलोड करना और लगाना: {url}",
+    "download_failed": "पैच डाउनलोड विफल: {url}",
+    "applied": "कस्टम पैच लागू: {path}",
+    "no_identity": "लोड किए गए ऐप की पहचान नहीं की जा सकती (package/नाम अज्ञात)।",
+    "error": "संगत-पैच खोज विफल: {error}"
+  }
+}

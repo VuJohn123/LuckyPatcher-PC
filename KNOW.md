@@ -683,25 +683,39 @@ otherwise the full suite hangs at that test.
 
 ## 11. i18n (`core/i18n.py`)
 
-- Files: `assets/i18n/{vi,en}.json`, **nested dicts only** (dots split by
-  `_lookup`; flat keys with dots in the name will NOT resolve — this bug was
-  fixed once; keep nested).
+- Registry: `assets/i18n/languages.json` — `code`, English `name`,
+  `native_name`, `rtl`. `core.i18n.LANGUAGES` / `SUPPORTED_LANGUAGES` derive
+  from it; the toolbar combo shows native names and stores codes in item data.
+- Files: `assets/i18n/<code>.json`, **16 locales**, 741 keys each, **nested
+  dicts only** (dots split by `_lookup`; flat keys with dots in the name will
+  NOT resolve — this bug was fixed once; keep nested).
 - Fallback chain: current lang → `en` → **key itself** (`t("foo.bar") == "foo.bar"`
   if missing; no crash).
 - Format: `t("k", **fmt)` uses `.format(**fmt)`; on `KeyError`/`ValueError`
   returns raw string (so `{invalid` never crashes).
-- Env `LP_LANG` sets default (default `vi`); `set_language()` runtime-switchable.
-- `available_languages()` lists JSON files present, fallback `[vi,en]`.
+- Env `LP_LANG` sets the initial language; unsupported codes are ignored with a
+  warning. `set_language()` is runtime-switchable and persists to
+  `workspace/language.json` (inert under pytest).
+- Arabic is RTL; `MainWindow._apply_language_direction()` sets
+  `QApplication.setLayoutDirection`.
+- `available_languages()` lists manifest codes that have a JSON file.
 - `_lookup` returns `None` for non-string values (int/dict treated as missing →
   fallback).
 - Thread-safe via `RLock`; translations lazily loaded per lang.
 
-Current schema (`assets/i18n/*.json`): `main_window, sidebar, toolbar, status,
-log_panel, detail, switches, dialog.{common,resign,clone,patch_config,wizard}`.
+Sync tooling: `src/core/i18n_sync.py` + `tools/scripts/i18n_sync.py`.
+```bat
+python tools/scripts/i18n_sync.py check
+python tools/scripts/i18n_sync.py sync
+python tools/scripts/i18n_sync.py add fr --name French --native Français
+```
+`check` validates key parity, placeholders, HTML tags, duplicate keys,
+manifest/file consistency, and literal `t("...")` keys. `src/tests/test_i18n_sync.py`
+runs it under pytest; CI also calls the CLI.
 
-New UI string → add key to **both** `vi.json` and `en.json` (nested) + use
-`t()` in code. `test_i18n_dialog_coverage.py::test_vi_en_have_same_key_set`
-enforces parity.
+New UI string → add the key to `en.json`, then run `sync` so every locale gets
+it (English fallback until translated), then `check`. Never edit locale key
+sets by hand.
 
 ---
 

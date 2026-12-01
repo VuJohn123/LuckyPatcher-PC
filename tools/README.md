@@ -42,6 +42,23 @@ Se:
 - adb (optional - cai APK len thiet bi)
 - openssl + keytool (optional - sign voi platform/media/shared keys)
 
+## Translation catalog
+
+`assets/i18n/languages.json` registers every locale (code, English name,
+native name, RTL). Locale JSON files must have the same 741 keys.
+
+```bat
+python tools/scripts/i18n_sync.py check
+python tools/scripts/i18n_sync.py sync
+python tools/scripts/i18n_sync.py add fr --name French --native Français
+```
+
+- `check` validates key parity, placeholders, HTML tags, duplicate keys,
+  manifest/file consistency, and literal `t("...")` keys.
+- `sync` adds missing keys from `en.json`, prunes removed keys, and restores
+  canonical order/format.
+- `add` scaffolds a new locale from `en.json` and registers it.
+
 ## ⚠️ Quan trọng: Signing Keys
 
 **Các file trong `tools/keys/` hiện tại là PLACEHOLDERS (9-17 bytes).**

@@ -1,22 +1,34 @@
-"""Test i18n language persistence + SUPPORTED_LANGUAGES constant."""
+"""Test i18n language persistence + language manifest."""
 from __future__ import annotations
 
 import json
 
 from core import i18n
+from core.i18n import is_rtl
 
 
 class TestSupportedLanguages:
-    def test_constant_is_canonical(self):
-        assert i18n.SUPPORTED_LANGUAGES == (
-            "vi", "en", "zh", "ru", "es", "pt", "tr", "id",
-        )
+    def test_constant_matches_manifest(self):
+        codes = tuple(language.code for language in i18n.LANGUAGES)
+        assert codes == i18n.SUPPORTED_LANGUAGES
+        assert i18n.SUPPORTED_LANGUAGES[0] == "en"
+        assert "ar" in i18n.SUPPORTED_LANGUAGES
+        assert len(i18n.SUPPORTED_LANGUAGES) == 16
 
     def test_available_languages_matches_files(self):
         langs = i18n.available_languages()
-        # Every canonical language has a JSON file.
         for code in i18n.SUPPORTED_LANGUAGES:
             assert code in langs
+
+    def test_rtl_flags(self):
+        assert is_rtl("ar") is True
+        assert is_rtl("en") is False
+        assert is_rtl("ja") is False
+
+    def test_set_language_ignores_unknown(self):
+        before = i18n.get_language()
+        i18n.set_language("xx")
+        assert i18n.get_language() == before
 
 
 class TestPersistence:

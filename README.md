@@ -8,7 +8,7 @@ reverse-engineering research. Not affiliated with ChelpuS.
   (with readability fusion), native `.so` triage, signature/integrity, dangerous permissions.
 - **Real patching** — multi-mode pipeline (license / ads / IAP / signature / resign / clone …)
   with smali, hex-pattern and proxy backends, then re-sign and repack.
-- **Full GUI** — 8 languages, progressive UI modes, resizable log, drag-and-drop, Toolbox,
+- **Full GUI** — 16 languages, progressive UI modes, resizable log, drag-and-drop, Toolbox,
   per-app backup/reinstall, opt-in LP-exact colors.
 - **Honest degradation** — device/root-bound features (modded Play Store, Xposed, SuperSU…)
   report failure with guidance instead of faking success.
@@ -84,7 +84,7 @@ src/
   ui/                      PyQt6 widgets, dialogs, Toolbox
   mcp/ plugins/ watchers/  MCP server, plugin system, inbox watcher
   pipelines/               one-click backup, smart IAP
-assets/i18n/               8 language files (en, vi, zh, ru, es, pt, tr, id)
+assets/i18n/               16 language files + languages.json registry
 tools/                     bundled binaries + keys
 ```
 
@@ -94,6 +94,7 @@ tools/                     bundled binaries + keys
 pytest -v                 src/tests
 ruff check src
 mypy src --ignore-missing-imports
+python tools/scripts/i18n_sync.py check
 ```
 
 ## Disclaimer

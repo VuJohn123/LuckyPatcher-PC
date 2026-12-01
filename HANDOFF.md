@@ -24,7 +24,7 @@ LP-PC Suite is the desktop port of **Lucky Patcher v12.10.4** (mobile). It analy
 ```
 LuckyPatcher-PC/
 ├── .github/workflows/ci.yml       # CI + GitHub Releases automation
-├── assets/i18n/                   # 8 language files (267 keys each)
+├── assets/i18n/                   # 16 language files (741 keys each) + languages.json
 │   ├── en.json  vi.json  zh.json  tr.json
 │   ├── ru.json  pt.json  id.json  es.json
 ├── tools/keys/                    # Real AOSP signing keys (from LP-DeCodes)
@@ -178,28 +178,33 @@ From LP-DeCodes: `Proxy server for inapp purchases_1.0.6_1/smali/com` — extern
 ## 5. Internationalization (i18n)
 
 ### 5.1 Files
-`assets/i18n/*.json` — 8 languages, **267 keys each**, identical key structures.
+`assets/i18n/languages.json` — language registry (code, English name, native name, RTL flag).
 
-| File | Status |
-|------|--------|
-| `en.json` | Complete (source/translation) |
-| `vi.json` | Complete (source) |
-| `zh.json` | **Translated** (was English placeholders) |
-| `tr.json` | **Translated** (was English placeholders) |
-| `ru.json` | **Translated** (was English placeholders) |
-| `pt.json` | **Translated** (was English placeholders) |
-| `id.json` | **Translated** (was English placeholders) |
-| `es.json` | **Translated** (was English placeholders) |
+`assets/i18n/*.json` — **16 locales, 741 keys each**, identical key structures:
+`en, vi, zh, ru, es, pt, tr, id, fr, de, it, ja, ko, ar, hi, th`.
+`ar` is right-to-left; the toolbar combo shows each language's native name.
 
-### 5.2 Behavior
-- **Default language:** `en` (changed from `vi` — English is now the default/fallback)
+### 5.2 Adding Keys / Languages
+```bat
+python tools/scripts/i18n_sync.py check
+python tools/scripts/i18n_sync.py sync
+python tools/scripts/i18n_sync.py add fr --name French --native Français
+```
+`sync` adds missing keys from `en.json`, prunes removed keys, and restores
+canonical order/format. `check` validates key parity, placeholders, HTML tags,
+duplicate keys, manifest/file consistency, and literal `t("...")` usage.
+`src/tests/test_i18n_sync.py` runs the same validation in pytest.
+
+### 5.3 Behavior
+- **Default language:** `en`
 - Fallback chain: current lang → `en` → source string
 - Env override: `LP_LANG=vi|en|...`
-- Runtime switch: `set_language("en")` + emit `language_changed`
+- Runtime switch: `set_language("en")` + native-name combo
+- RTL: switching to Arabic sets `QApplication` layout direction to RTL
 - `t("main_window.title")` → `"LP-PC Suite v5 – Professional Modding Tool"`
 - `t("status.loaded", count=5)` → `"Đã tải 5 ứng dụng"`
 
-### 5.3 Key Sections
+### 5.4 Key Sections
 - `main_window.*` — window title, toolbar, sidebar
 - `toolbar.*` — browse, download, workspace, reload, toolbox
 - `sidebar.*` — app list labels
@@ -208,7 +213,7 @@ From LP-DeCodes: `Proxy server for inapp purchases_1.0.6_1/smali/com` — extern
 - `actions.*` — patch action names
 - `dialog.*` — all dialog strings
 
-### 5.4 Known Issue
+### 5.5 Known Issue
 Log output from analyzer still shows Vietnamese strings in some places — the analyzer's internal log messages are hardcoded in Vietnamese. The GUI text itself is properly localized via `t()`.
 
 ---
@@ -220,7 +225,7 @@ Log output from analyzer still shows Vietnamese strings in some places — the a
 - Toolbar: 📁 Browse APK · 📥 Download APK · 📂 Workspace · 🔄 Reload · 🧰 Toolbox
 - **Toolbox button IS present** (verified via offscreen Qt test — last toolbar widget is `🧰 Toolbox`)
 - `_on_toolbox_clicked()` opens `ToolboxMenu` at button position
-- Language combo at index 249; `_on_language_changed` at line 515
+- Language combo in the toolbar (native names, code in item data); `_on_language_changed` applies RTL direction
 - `tb.setMinimumWidth(860)` for toolbox visibility
 
 ### 6.2 Toolbox Menu (`src/ui/toolbox_menu.py`)
@@ -323,7 +328,7 @@ All previously uncommitted work has been committed in `c273589`:
 
 1. **Exercise ADB modules** against a real Android device (all modules are import-verified)
 2. **Add real device tests** for ODEX patching, Patch to Android, BootList, Widgets, Xposed
-3. **Expand i18n** beyond 8 languages if community demand exists
+3. **Expand i18n** beyond 16 languages if community demand exists
 4. **HANDOFF.md** is the canonical architecture reference — update it when adding new modules
 
 ---

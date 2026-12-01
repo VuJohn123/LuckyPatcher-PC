@@ -1,0 +1,943 @@
+{
+  "main_window": {
+    "title": "LP-PC Suite v5 – เครื่องมือ Modding ระดับมืออาชีพ",
+    "startup_log": "LP-PC Suite v{version} เริ่มต้นแล้ว",
+    "ready_log": "พร้อมสำหรับการเชื่อมต่ออุปกรณ์ APK หรือ ADB",
+    "tools_placeholder": "เข้าถึงเครื่องมือระบบ ยูทิลิตี้การแพตช์ และแพตช์ชุมชนได้อย่างรวดเร็ว",
+    "system_patch_title": "แพทช์ระบบ",
+    "system_patch_msg": "แพตช์ระบบต้องการ root + ADB.\nอยู่ระหว่างการพัฒนา",
+    "test_patch_log": "[Toolbox] วิ่งทดสอบแพทช์...",
+    "closing_log": "ปิด LP-PC Suite",
+    "safety_detected": "<b>ตรวจพบ <span style='color:#f85149;'>{reason}</span> เกินขีดจำกัดเวลา {count}!</b>",
+    "safety_details": "<b>รายละเอียด:</b>",
+    "safety_continue": "เพิ่มเกณฑ์ +5% และดำเนินการต่อ",
+    "safety_stop": "หยุดท่อได้อย่างปลอดภัย",
+    "download_patch_title": "ดาวน์โหลดแพทช์ที่กำหนดเอง",
+    "download_patch_prompt": "URL ของแพตช์แบบกำหนดเอง (.txt / .lpzip):",
+    "download_patch_log": "จะดาวน์โหลดแพทช์ที่กำหนดเอง: {url}",
+    "safety_choice_log": "ผู้ใช้ [Safety] เลือก {user_choice}",
+    "tools_title": "<b style='font-size:16px;'>🧰 เครื่องมือและระบบแพทช์</b>",
+    "patch_file_filter": "ไฟล์แพตช์ (*.txt *.lpzip);;ไฟล์ทั้งหมด (*.*)",
+    "lpzip_selected_log": "ไฟล์แพทช์ที่เลือก: {path}",
+    "lpzip_saved_log": "บันทึกแพตช์แบบกำหนดเองแล้ว: {path}",
+    "lpzip_saved_status": "บันทึกแพทช์ที่กำหนดเองแล้ว",
+    "settings_file_filter": "ไฟล์กำหนดค่า (*.yaml *.yml *.json);;ไฟล์ทั้งหมด (*.*)",
+    "settings_exported_log": "การตั้งค่าที่ส่งออก: {path}",
+    "settings_exported_status": "ส่งออกการตั้งค่าแล้ว",
+    "settings_export_failed": "การส่งออกล้มเหลว: {reason}",
+    "settings_imported_log": "การตั้งค่าที่นำเข้า: {path}",
+    "settings_imported_status": "นำเข้าการตั้งค่าแล้ว",
+    "settings_import_failed": "การนำเข้าล้มเหลว: {reason}",
+    "settings_import_warnings": "นำเข้าโดยมีคำเตือน {count}:",
+    "patch_url_prompt": "ป้อน HTTPS URL ของแพตช์ .lpzip / .txt:",
+    "patch_url_downloading": "กำลังดาวน์โหลดแพตช์จาก URL: {url}",
+    "patch_url_downloaded": "ดาวน์โหลดแพตช์: {path}",
+    "patch_url_failed": "การดาวน์โหลดล้มเหลว (ถูกบล็อกหรือไม่สามารถเข้าถึงได้): {url}",
+    "community_search_prompt": "ค้นหา patch.chelpus.com เพื่อหาแพทช์:",
+    "community_searching": "กำลังค้นหาแพตช์ชุมชน: {query}",
+    "community_no_results": "ไม่พบแพตช์ชุมชนสำหรับ: {query}",
+    "community_results": "พบแพตช์ชุมชน {count}",
+    "community_downloading": "กำลังดาวน์โหลดการจับคู่อันดับต้นๆ: {name}",
+    "community_download_failed": "ดาวน์โหลดล้มเหลว: {name}",
+    "community_downloaded": "ดาวน์โหลดแพตช์ชุมชนแล้ว: {path}"
+  },
+  "sidebar": {
+    "logo": "🛠LP-PC Suite",
+    "apps": "📱 แอพที่ติดตั้ง",
+    "detail": "🔍 APK รายละเอียด",
+    "tools": "⚙️เครื่องมือ",
+    "version": "เวอร์ชัน 5.0.0"
+  },
+  "toolbar": {
+    "search_placeholder": "🔍 ค้นหาแอป...",
+    "filter_all": "ทั้งหมด",
+    "filter_license": "การตรวจสอบใบอนุญาต",
+    "filter_ads": "โฆษณา",
+    "filter_custom": "แพทช์ที่กำหนดเอง",
+    "filter_system": "ระบบ",
+    "browse": "📁 เรียกดู APK",
+    "download": "📥 ดาวน์โหลด APK",
+    "workspace": "📂 พื้นที่ทำงาน",
+    "reload": "🔄 โหลดซ้ำ",
+    "toolbox": "🧰 กล่องเครื่องมือ"
+  },
+  "status": {
+    "ready": "พร้อม",
+    "loaded": "โหลดแล้ว: {name}",
+    "completed": "เสร็จสมบูรณ์: {output}",
+    "failed": "แพทช์ล้มเหลว",
+    "loaded_apps": "โหลดแอป {count} จากอุปกรณ์แล้ว",
+    "loaded_demo": "โหลดแอปสาธิต {count} แล้ว (ไม่มีอุปกรณ์ ADB)"
+  },
+  "log_panel": {
+    "title": "📋 บันทึกกิจกรรม",
+    "clear": "ชัดเจน",
+    "expand_tooltip": "ขยาย / ยุบแผงบันทึก",
+    "copy": "สำเนา",
+    "copy_all": "คัดลอกทั้งหมด",
+    "save": "บันทึกบันทึก"
+  },
+  "app_list": {
+    "name": "ชื่อ",
+    "package": "Package",
+    "version": "เวอร์ชัน",
+    "size": "ขนาด",
+    "license": "ใบอนุญาต",
+    "ads": "โฆษณา",
+    "iap": "การซื้อในแอป",
+    "custom": "กำหนดเอง",
+    "system": "ระบบ",
+    "status_original": "ต้นฉบับ",
+    "status_patched": "แพตช์แล้ว",
+    "status_backup": "สำรองข้อมูลแล้ว",
+    "context_patch": "แพทช์",
+    "context_backup": "💾 สำรองข้อมูล APK",
+    "context_restore": "คืนค่า",
+    "context_uninstall": "ถอนการติดตั้ง",
+    "context_open_folder": "เปิดโฟลเดอร์",
+    "context_copy_package": "คัดลอก Package",
+    "context_copy_path": "คัดลอกเส้นทาง",
+    "patched_by_lppc": "แพตช์โดย LP-PC Suite",
+    "tooltip_colors": "สี:",
+    "tooltip_patched": "🍀 แพทช์แล้ว",
+    "context_open_patches": "🧩 เปิดเมนูของแพทช์",
+    "context_rebuild": "🔨 สร้าง APK ที่ดัดแปลงแล้ว",
+    "context_copy_package_name": "📋 คัดลอกชื่อ Package",
+    "context_copy_app_name": "📋 คัดลอกชื่อแอป",
+    "context_copy_both": "📋 คัดลอกทั้งสองอย่าง (ชื่อ + Package)",
+    "context_copy_apk_path": "📋 คัดลอกเส้นทาง APK",
+    "odex_changed": "ODEX เปลี่ยนไป",
+    "context_reinstall": "♻️ติดตั้งใหม่"
+  },
+  "detail_panel": {
+    "title": "รายละเอียด APK",
+    "tabs": {
+      "info": "ข้อมูล",
+      "analysis": "การวิเคราะห์",
+      "patches": "แพทช์",
+      "manifest": "ประจักษ์",
+      "signatures": "ลายเซ็น",
+      "dex": "DEX"
+    },
+    "fields": {
+      "package_name": "ชื่อ Package",
+      "version_name": "ชื่อเวอร์ชัน",
+      "version_code": "รหัสเวอร์ชัน",
+      "min_sdk": "ขั้นต่ำ SDK",
+      "target_sdk": "เป้าหมาย SDK",
+      "size": "ขนาดไฟล์",
+      "sha256": "SHA256",
+      "signature": "ลายเซ็น",
+      "install_location": "สถานที่ติดตั้ง"
+    },
+    "analysis": {
+      "license_detected": "ตรวจพบการตรวจสอบใบอนุญาต",
+      "ads_detected": "ตรวจพบไลบรารีโฆษณา",
+      "iap_detected": "ตรวจพบ IAP",
+      "root_detected": "ตรวจพบการตรวจสอบ Root",
+      "packer_detected": "ตรวจพบผู้บรรจุหีบห่อ",
+      "custom_patches": "มีแพทช์ที่กำหนดเอง",
+      "no_issues": "ไม่พบปัญหา"
+    },
+    "colors": {
+      "green": "แพตช์ได้",
+      "yellow": "แพตช์ได้บางส่วน",
+      "orange": "ยาก",
+      "red": "ไม่สามารถแพตช์ได้ / Packer",
+      "gray": "ไม่ทราบ"
+    }
+  },
+  "patch_dialog": {
+    "title": "ตัวเลือกแพทช์",
+    "modes": {
+      "license": "ใบอนุญาต",
+      "ads": "โฆษณา",
+      "iap": "IAP",
+      "signature": "ลายเซ็น",
+      "custom": "กำหนดเอง",
+      "backup": "สำรองข้อมูล",
+      "clone": "โคลน"
+    },
+    "license_modes": {
+      "auto": "อัตโนมัติ (DEX)",
+      "reverse_auto": "ย้อนกลับอัตโนมัติ",
+      "extreme": "สุดขีด",
+      "amazon": "อเมซอน DRM",
+      "samsung": "ซัมซุง IAP"
+    },
+    "ads_modes": {
+      "remove_links": "ลบลิงก์",
+      "break_receiver": "ตัวรับแบ่ง",
+      "offline": "โหมดออฟไลน์",
+      "full_offline": "ออฟไลน์เต็มรูปแบบ"
+    },
+    "iap_modes": {
+      "dex": "แพตช์ DEX",
+      "proxy": "โหมดพร็อกซี"
+    },
+    "signature_modes": {
+      "disable_verify": "ปิดการใช้งานการตรวจสอบ",
+      "remove_integrity": "ลบความซื่อสัตย์",
+      "fake_archive": "เอกสารสำคัญปลอม"
+    },
+    "key_type": "คีย์การลงนาม",
+    "key_types": {
+      "testkey": "รหัสทดสอบ",
+      "platform": "คีย์แพลตฟอร์ม",
+      "media": "มีเดียคีย์",
+      "shared": "รหัสที่ใช้ร่วมกัน"
+    },
+    "buttons": {
+      "patch": "เริ่มแพทช์",
+      "cancel": "ยกเลิก",
+      "advanced": "ขั้นสูง"
+    }
+  },
+  "messages": {
+    "no_device": "ไม่พบอุปกรณ์ เชื่อมต่ออุปกรณ์ Android และเปิดใช้งานการดีบัก USB",
+    "no_root": "จำเป็นต้องเข้าถึง Root ให้สิทธิ์เข้าถึง Root แล้วลองอีกครั้ง",
+    "patch_success": "แพทช์สำเร็จ! เอาท์พุต: {path}",
+    "patch_failed": "โปรแกรมแก้ไขล้มเหลว: {error}",
+    "install_success": "ติดตั้งสำเร็จ",
+    "install_failed": "การติดตั้งล้มเหลว: {error}",
+    "download_started": "กำลังเริ่มดาวน์โหลด...",
+    "download_completed": "ดาวน์โหลดเสร็จสิ้น: {path}",
+    "download_failed": "ดาวน์โหลดล้มเหลว: {error}",
+    "analysis_complete": "การวิเคราะห์เสร็จสมบูรณ์",
+    "confirm_uninstall": "ถอนการติดตั้ง {name} หรือไม่",
+    "confirm_restore": "กู้คืน {name} ดั้งเดิมหรือไม่"
+  },
+  "mcp": {
+    "server_started": "เซิร์ฟเวอร์ MCP เริ่มต้นแล้ว",
+    "server_stopped": "เซิร์ฟเวอร์ MCP หยุดทำงาน",
+    "client_connected": "ไคลเอ็นต์ที่เชื่อมต่อ: {name}",
+    "tool_called": "เครื่องมือที่เรียกว่า: {tool}"
+  },
+  "adb_features": {
+    "odex_patching": "การแพตช์ ODEX",
+    "patch_to_android": "แพทช์เป็น Android",
+    "modded_play_store": "ดัดแปลง Play Store แล้ว",
+    "bootlist": "รายการบูต",
+    "widgets": "วิดเจ็ต",
+    "lpzip_import": "นำเข้า lpzip",
+    "xposed_install": "ติดตั้งโมดูล Xposed",
+    "require_root": "ต้องใช้ Root",
+    "require_api21": "ต้องใช้ Android 5.0+ (API 21+)",
+    "deploying": "กำลังทำให้ใช้งานได้...",
+    "deployed": "ปรับใช้แล้ว",
+    "reboot_required": "จำเป็นต้องรีบูต"
+  },
+  "settings": {
+    "title": "การตั้งค่า",
+    "language": "ภาษา",
+    "theme": "ธีม",
+    "auto_update": "อัปเดตอัตโนมัติ",
+    "backup_before_patch": "สำรองข้อมูลก่อนแพทช์",
+    "verify_signatures": "ตรวจสอบลายเซ็น",
+    "log_level": "ระดับบันทึก",
+    "max_log_lines": "เส้นบันทึกสูงสุด"
+  },
+  "toolbox": {
+    "title": "กล่องเครื่องมือ",
+    "tools": {
+      "permission_changer": "ผู้เปลี่ยนสิทธิ์",
+      "gms_spoofer": "ผู้ปลอมแปลง GMS",
+      "event_logger": "บันทึกเหตุการณ์",
+      "custom_patches": "แพทช์ที่กำหนดเอง",
+      "patch_downloader": "โปรแกรมดาวน์โหลดแพทช์",
+      "apk_downloader": "โปรแกรมดาวน์โหลด APK",
+      "batch_patcher": "แบทช์แพตช์เชอร์",
+      "signature_tools": "เครื่องมือลายเซ็น",
+      "resource_editor": "ตัวแก้ไขทรัพยากร",
+      "manifest_editor": "บรรณาธิการประกาศ"
+    }
+  },
+  "progress": {
+    "analyzing": "กำลังวิเคราะห์...",
+    "decompiling": "กำลังถอดรหัส...",
+    "patching": "กำลังแพตช์...",
+    "recompiling": "กำลังคอมไพล์ใหม่...",
+    "signing": "กำลังลงนาม...",
+    "installing": "กำลังติดตั้ง...",
+    "downloading": "กำลังดาวน์โหลด...",
+    "extracting": "กำลังแตกข้อมูล...",
+    "completed": "สมบูรณ์",
+    "cancelled": "ยกเลิก"
+  },
+  "detail": {
+    "back": "← ย้อนกลับ",
+    "rebuild_btn": "🔨 สร้าง APK ที่แก้ไขแล้ว (สร้างใหม่)",
+    "menu_btn": "📋 เมนูแพทช์",
+    "features_title": "🔍 คุณสมบัติที่ตรวจพบ",
+    "quick_actions": "🛠 การดำเนินการด่วน",
+    "action_remove_license": "🔑 ลบการตรวจสอบใบอนุญาต",
+    "action_remove_ads": "🚫 ลบโฆษณา Google",
+    "action_iap": "💳 จำลอง IAP (สร้างใหม่)",
+    "action_custom": "📄 แพทช์แบบกำหนดเอง",
+    "action_perms": "⚙️ เปลี่ยนสิทธิ์",
+    "action_resign": "✍️ เซ็นสัญญาใหม่ APK",
+    "color": {
+      "green": "🟢 ใบอนุญาต",
+      "yellow": "🟡 แพทช์แบบกำหนดเอง",
+      "blue": "🔵 โฆษณา",
+      "purple": "🟣 ระบบ (บูต)",
+      "orange": "🟠 แอประบบ",
+      "red": "🔴 ได้รับการคุ้มครอง",
+      "white": "⚪ ไม่มีพิเศษ",
+      "cyan": "🔵 โฆษณา",
+      "magenta": "🟣 ระบบ (บูต)"
+    },
+    "ctx_copy": "📋 คัดลอก",
+    "ctx_copy_all": "📋 คัดลอกรายละเอียดทั้งหมด",
+    "ctx_copy_package": "📋 คัดลอกชื่อ Package",
+    "ctx_copy_app_name": "📋 คัดลอกชื่อแอป",
+    "ctx_copy_version": "📋 เวอร์ชันคัดลอก",
+    "ctx_copy_sha256": "📋 คัดลอก SHA256",
+    "label_package": "Package:",
+    "label_version": "เวอร์ชัน:",
+    "label_size": "ขนาด:",
+    "label_sha256": "SHA256:"
+  },
+  "switches": {
+    "billing": "💰 การเรียกเก็บเงิน",
+    "proxy": "🌐 หนังสือมอบฉันทะ",
+    "autorepeat": "🔄 ทำซ้ำอัตโนมัติ",
+    "save": "💾 บันทึก",
+    "reset": "♻️รีเซ็ต",
+    "billing_tip": "เปิด/ปิดการจำลองการเรียกเก็บเงิน Google",
+    "proxy_tip": "เปิด/ปิดใช้งานพร็อกซี IAP ในเครื่อง",
+    "autorepeat_tip": "ทำซ้ำธุรกรรม IAP ที่บันทึกไว้โดยอัตโนมัติ",
+    "save_tip": "บันทึกธุรกรรม IAP เพื่อเล่นซ้ำในภายหลัง",
+    "on": "บน",
+    "off": "ปิด",
+    "reset_tip": "รีเซ็ตสวิตช์ทั้งหมดเป็นค่าเริ่มต้น"
+  },
+  "dialog": {
+    "common": {
+      "ok": "ตกลง",
+      "cancel": "ยกเลิก",
+      "close": "ปิด",
+      "error": "ข้อผิดพลาด",
+      "warning_title": "⚠️ คำเตือนเพื่อความปลอดภัย",
+      "continue": "ดำเนินการต่อ",
+      "stop": "หยุด"
+    },
+    "resign": {
+      "title": "ลงนาม APK อีกครั้ง",
+      "header": "เลือกคีย์การลงนามและการกำหนดค่า",
+      "key_group": "ประเภทคีย์",
+      "pkg_group": "รหัส Package บังคับ",
+      "pkg_label": "ไอดี (127 = อัตโนมัติ):",
+      "btn_ok": "ลงชื่ออีกครั้ง",
+      "key": {
+        "testkey": "คีย์ทดสอบ",
+        "platform": "แพลตฟอร์ม",
+        "media": "สื่อ",
+        "shared": "แบ่งปัน"
+      },
+      "desc": {
+        "testkey": "รหัสทดสอบเริ่มต้น — ใช้ได้กับแอปส่วนใหญ่",
+        "platform": "รหัสแพลตฟอร์ม — แอประบบ Android",
+        "media": "ปุ่มสื่อ — แอพสื่อระบบ",
+        "shared": "รหัสที่ใช้ร่วมกัน - ไลบรารีที่ใช้ร่วมกัน"
+      }
+    },
+    "clone": {
+      "title": "แอปโคลน",
+      "header": "โคลน: {name}",
+      "orig_pkg": "ต้นฉบับ Package:",
+      "new_pkg": "ใหม่ Package:",
+      "new_name": "ชื่อใหม่:",
+      "hint": "💡 แอปโคลนทำงานควบคู่ไปกับต้นฉบับ ต้องการลายเซ็นที่แตกต่างกัน (ใช้ปุ่มทดสอบเพื่อลงชื่ออัตโนมัติ)",
+      "btn_ok": "โคลน",
+      "suffix_pkg": ".โคลน",
+      "suffix_name": "(โคลน)",
+      "warn_empty_pkg": "package ไม่ถูกต้อง",
+      "warn_regex_pkg": "Package ต้องขึ้นต้นด้วยตัวอักษรและประกอบด้วยตัวอักษร ตัวเลข และจุดเท่านั้น",
+      "warn_same_pkg": "package ใหม่จะต้องแตกต่างจากเดิม"
+    },
+    "patch_config": {
+      "title": "กำหนดค่า {name}",
+      "btn_ok": "ตกลง",
+      "btn_cancel": "ยกเลิก"
+    },
+    "wizard": {
+      "title": "ตัวช่วยสร้าง LP-PC Suite",
+      "header": "คุณต้องการทำอะไร?",
+      "btn_ok": "เริ่ม",
+      "btn_cancel": "ออก",
+      "opt": {
+        "iap_dex": "เล่นเกมฟรี (บายพาส IAP)",
+        "ads_full_offline": "🚫 ลบโฆษณา",
+        "license_extreme": "🔑 ใช้แอปแบบชำระเงินฟรี",
+        "multi_full": "⭐ แพทช์เต็ม (ทั้งหมด)"
+      }
+    },
+    "ads_patch": {
+      "title": "ลบโฆษณา - {name}",
+      "choose_mode": "<b>เลือกโหมดโฆษณา:</b>",
+      "opt_remove": "ลบกิจกรรมโฆษณาออกจากรายการ",
+      "opt_offline": "ทำให้โมดูลคิดแบบออฟไลน์",
+      "opt_links": "ลบ URL โฆษณาออกจาก smali",
+      "opt_full_offline": "ออฟไลน์เต็มรูปแบบ (รวมกัน)",
+      "btn_apply": "นำมาใช้",
+      "btn_cancel": "ยกเลิก"
+    },
+    "license": {
+      "title": "ลบใบอนุญาต - {name}",
+      "header": "<b>เลือกโหมดใบอนุญาต:</b>",
+      "btn_apply": "นำมาใช้",
+      "opt": {
+        "auto": "อัตโนมัติ — อนุญาตแพตช์/dontAllow",
+        "dex": "Auto Dex — เวอร์ชันขั้นต่ำ",
+        "extreme": "สุดขีด - รูปแบบรหัสไบต์",
+        "reverse": "ย้อนกลับอัตโนมัติ — ServerManagedPolicy",
+        "amazon": "ตลาดอเมซอน",
+        "samsung": "แอพซัมซุง"
+      }
+    },
+    "iap_mode": {
+      "title": "โหมดการจำลอง IAP",
+      "header": "<b>เลือกวิธี IAP:</b>",
+      "btn_ok": "ดำเนินการต่อ",
+      "opt": {
+        "dex": "ประกอบกลับ Dex — เงียบและอัตโนมัติ",
+        "proxy": "พร็อกซีเซิร์ฟเวอร์ — ต้องใช้พร็อกซี ADB + PC",
+        "aidl": "AIDL Proxy — ฝังบริการลงใน APK"
+      }
+    },
+    "iap_manager": {
+      "title": "ผู้จัดการธุรกรรม IAP",
+      "refresh": "🔄 รีเฟรช",
+      "delete": "🗑 ลบ",
+      "repeat": "▶ ทำซ้ำ",
+      "repeated": "ซ้ำแล้วซ้ำเล่า"
+    },
+    "lpzip": {
+      "title": "ตัวสร้างแพทช์แบบกำหนดเอง",
+      "header": "สร้างแพตช์ .txt / .lpzip แบบกำหนดเอง",
+      "name": "ชื่อแพทช์:",
+      "description": "คำอธิบาย:",
+      "desc_ph": "แพตช์นี้ทำอะไรได้บ้าง (ไม่บังคับ)",
+      "mask_hint": "มาสก์ในการค้นหา: ** * ? <reg> <label> <any>. แต่ละแถวคือการค้นหาหนึ่งครั้ง → แทนที่; แถวที่มีไฟล์เป้าหมายเดียวกันจะถูกจัดกลุ่มเป็นส่วนหนึ่ง",
+      "col_target": "ไฟล์เป้าหมาย",
+      "col_search": "ค้นหา",
+      "col_replace": "แทนที่",
+      "add_row": "➕ เพิ่มแถว",
+      "del_row": "➖ ลบแถว",
+      "format": "รูปแบบ:",
+      "btn_save": "บันทึกแพทช์",
+      "file_filter": "ไฟล์แพตช์ (*.lpzip *.txt);;ไฟล์ทั้งหมด (*.*)",
+      "warn_no_name": "กรุณากรอกชื่อแพทช์",
+      "warn_no_ops": "เพิ่มอย่างน้อยหนึ่งแถวด้วยไฟล์เป้าหมายและข้อความค้นหา",
+      "warn_write_failed": "ไม่สามารถเขียนแพตช์: {path}"
+    }
+  },
+  "exception_hook": {
+    "title": "ข้อผิดพลาดที่ไม่คาดคิด",
+    "logged_to": "บันทึกที่เขียนไปที่:\n{path}\n\nแอปพลิเคชันอาจไม่เสถียร กรุณาส่งบันทึกไปยังนักพัฒนา"
+  },
+  "toolbox_menu": {
+    "no_patch_selected": "ไม่ได้เลือกแพทช์",
+    "modded_playstore_title": "ดัดแปลง Play Store แล้ว",
+    "modded_playstore_msg": "คุณสมบัตินี้ต้องใช้ Play Store APK.\n ที่ได้รับการดัดแปลง โปรดดาวน์โหลดด้วยตนเองจากแหล่งที่เชื่อถือได้",
+    "root_title": "Root",
+    "root_ok": "อุปกรณ์มี root อยู่แล้ว",
+    "root_missing": "ไม่มี root / ADB หายไป",
+    "title": "🧰 กล่องเครื่องมือ",
+    "patch_to_android": "???? แพตช์เป็น Android",
+    "sig_always_true": "การตรวจสอบลายเซ็นเป็นจริงเสมอ",
+    "disable_apk_sig": "ปิดใช้งานการตรวจสอบลายเซ็น .apk",
+    "disable_zip_sig": "ปิดใช้งานการตรวจสอบลายเซ็น Zip",
+    "apply_selected": "▶ ใช้แพตช์ที่เลือก",
+    "run_test": "✔รันการทดสอบสำหรับแพทช์",
+    "install_modded_playstore": "📦 ติดตั้งร้านค้า Modded Google Play",
+    "force_root_check": "🔓 บังคับตั้งค่าการตรวจสอบ root",
+    "xposed_settings": "🧩 การตั้งค่า Xposed",
+    "xposed_iap": "รองรับการจำลอง IAP และ LVL",
+    "xposed_enable": "เปิดใช้งานโมดูล Xposed",
+    "batch_operations": "📚 การดำเนินการเป็นชุด",
+    "backup_selected": "💾 สำรองข้อมูลที่เลือก APK",
+    "remove_iap": "🗑 ลบการซื้อ IAP ที่บันทึกไว้",
+    "tools": "🛠 เครื่องมือ",
+    "install_supersu": "ติดตั้ง SuperSU",
+    "install_busybox": "ติดตั้ง/อัพเดต BusyBox",
+    "clear_dalvik": "ล้างแคช Dalvik",
+    "move_to_system": "ย้ายแอปไปที่ /system/app/",
+    "clone_app": "📱 แอปโคลน",
+    "disable_billing": "⚙️ ปิดใช้งานการจำลองการเรียกเก็บเงิน Google",
+    "change_directory": "📂 เปลี่ยนไดเรกทอรี",
+    "download_patches": "🌐 ดาวน์โหลดแพตช์แบบกำหนดเอง",
+    "tool_ok": "✅{tool} เสร็จเรียบร้อย",
+    "tool_failed_title": "เครื่องมือระบบ",
+    "tool_failed": "{tool} ไม่สามารถรันได้:\n{reason}",
+    "import_lpzip": "📥 นำเข้าแพทช์ที่กำหนดเอง (.lpzip)",
+    "bootlist_manager": "🔁 ตัวจัดการรายการบูต",
+    "bootlist_empty": "BootList ว่างเปล่า",
+    "bootlist_count": "รายการ BootList: {count}",
+    "lpzip_builder": "🛠️ ตัวสร้างแพทช์แบบกำหนดเอง",
+    "export_settings": "📤 การตั้งค่าการส่งออก",
+    "import_settings": "📥 การตั้งค่าการนำเข้า",
+    "settings_io_failed_title": "การตั้งค่า I/O ล้มเหลว",
+    "settings_io_warn_title": "การตั้งค่าที่นำเข้าพร้อมคำเตือน",
+    "download_patch_url": "🌐 ดาวน์โหลดแพตช์จาก URL",
+    "search_community": "🔍 ค้นหาแพตช์ชุมชน"
+  },
+  "ui_mode": {
+    "label": "โหมด",
+    "beginner": "ระดับเริ่มต้น",
+    "mitigative": "ปลอดภัย",
+    "advanced": "ขั้นสูง",
+    "tooltip": "เลือกรายละเอียดที่อินเทอร์เฟซจะแสดง",
+    "beginner_hint": "ระบบจะแสดงเฉพาะการดำเนินการที่ปลอดภัยที่สุดและพบบ่อยที่สุดเท่านั้น",
+    "mitigative_hint": "เพิ่มการดำเนินการขั้นสูงพร้อมคำเตือนความเสี่ยง",
+    "advanced_hint": "แสดงทุกการกระทำและตัวเลือกขั้นสูง",
+    "caution_badge": "⚠",
+    "danger_badge": "➡",
+    "backup_reminder": "แนะนำให้สำรองข้อมูล APK ก่อนที่จะแพตช์ ดำเนินการต่อ?"
+  },
+  "actions": {
+    "open_rebuild": "สร้าง APK ที่แก้ไขแล้ว",
+    "remove_license": "ลบการตรวจสอบใบอนุญาต",
+    "remove_ads": "ลบโฆษณา Google",
+    "iap_emulation": "การจำลองการซื้อในแอป",
+    "apply_custom_patch": "ใช้แพทช์ที่กำหนดเอง",
+    "change_perms": "เปลี่ยนสิทธิ์",
+    "resign": "ลาออก APK",
+    "backup": "แอพสำรองข้อมูล",
+    "launch": "เปิดแอป",
+    "info": "ข้อมูลแอพ",
+    "license_auto": "ลบใบอนุญาต (อัตโนมัติ)",
+    "ads_remove": "ลบโฆษณา",
+    "iap_dex": "IAP ผ่าน DEX",
+    "custom": "แพทช์ที่กำหนดเอง",
+    "sig_disable": "ปิดการใช้งานการตรวจสอบลายเซ็น",
+    "sig_integrity": "ลบการตรวจสอบความสมบูรณ์",
+    "sig_fake_archive": "ลายเซ็นปลอม (เก็บถาวร)",
+    "aidl_proxy": "พร็อกซี AIDL",
+    "clone": "แอปโคลน",
+    "compatible_patches": "ค้นหาและใช้แพตช์แบบกำหนดเองที่เข้ากันได้สำหรับแอปนี้",
+    "sig_killer": "นักฆ่าการยืนยันลายเซ็น"
+  },
+  "app_controller": {
+    "detected_bundle": "บันเดิลที่ตรวจพบ: {name}",
+    "converting_bundle": "กำลังแปลงเป็น .apk...",
+    "converted": "แปลงแล้ว: {path}",
+    "convert_failed_title": "การแปลงล้มเหลว",
+    "convert_failed_msg": "ไม่สามารถแปลงบันเดิล:\n{error}",
+    "loaded": "โหลดแล้ว: {name}",
+    "selected": "เลือกแล้ว: {path}",
+    "analyzing": "กำลังวิเคราะห์...",
+    "analysis_done": "การวิเคราะห์เสร็จสมบูรณ์ คุณสมบัติ: {features}",
+    "analysis_error": "ข้อผิดพลาดในการวิเคราะห์: {error}",
+    "no_apk_title": "ไม่ได้เลือก APK",
+    "no_apk_msg": "โปรดเลือก APK ก่อน",
+    "no_apk_msg_browse": "โปรดเลือก APK ก่อน (เรียกดู APK)",
+    "starting_pipeline": "ไปป์ไลน์เริ่มต้น: mode={mode}",
+    "pipeline_success": "ความสำเร็จ! เอาท์พุต: {output}",
+    "pipeline_success_status": "เสร็จสมบูรณ์: {output}",
+    "pipeline_failed": "แพทช์ล้มเหลว",
+    "pipeline_failed_status": "แพทช์ล้มเหลว",
+    "launch_requires_adb": "การเปิดตัวใช้งานได้กับ ADB + อุปกรณ์ที่เชื่อมต่อเท่านั้น",
+    "unknown_action": "การกระทำที่ไม่รู้จัก: '{action}'",
+    "rebuild_submit": "ส่งโหมด='{modes}'",
+    "rebuild_no_mode": "ไม่ได้เลือกโหมด",
+    "rebuild_mix_special": "โหมดพิเศษ ({special}) ไม่สามารถผสมกับโหมดปกติ ({normal}) ได้ วิ่งไปป์ไลน์ปกติก่อน",
+    "rebuild_multi_special": "โหมดพิเศษเพียงหนึ่งโหมดต่อการวิ่งเท่านั้น การข้าม: {skipped}",
+    "rebuild_open_picker": "กำลังเปิดเครื่องมือเลือกสิทธิ์",
+    "rebuild_open_resign": "กำลังเปิดกล่องโต้ตอบลาออก",
+    "rebuild_open_clone": "กำลังเปิดกล่องโต้ตอบโคลน",
+    "missing_module": "โมดูลหายไป",
+    "load_module_failed": "โหลด {module}:\n{error} ไม่สำเร็จ",
+    "error_title": "ข้อผิดพลาด",
+    "picker_loading": "กำลังโหลดการอนุญาตจาก APK...",
+    "picker_found": "พบการอนุญาต {count}",
+    "picker_cancelled": "ไม่ได้เลือกการอนุญาต",
+    "picker_selected": "สิทธิ์ {count} จะถูกลบออก:",
+    "workspace_title": "พื้นที่ทำงาน",
+    "workspace_missing": "โฟลเดอร์พื้นที่ทำงานยังไม่มี:\n{path}",
+    "load_apps_failed": "ไม่สามารถโหลดแอปได้: {error}",
+    "no_adb_demo": "ไม่พบแอปผ่าน ADB — โดยใช้ข้อมูลสาธิต",
+    "apps_loaded": "โหลดแอป {count} จากอุปกรณ์แล้ว",
+    "demo_loaded": "โหลดแอปสาธิต {count} แล้ว (อุปกรณ์ไม่ได้เชื่อมต่อผ่าน ADB)",
+    "download_title": "📥 ดาวน์โหลด APK",
+    "download_header": "ดาวน์โหลด APK จากหลายแหล่ง",
+    "download_enter_pkg": "ป้อนชื่อ package หรือ Google Play URL:",
+    "download_search_hint": "ค้นหาตามชื่อแอป package หรือ Google Play URL:",
+    "download_search_placeholder": "ชื่อแอป package หรือ Google Play URL",
+    "download_source_play": "Google Play",
+    "download_searching": "กำลังค้นหา...",
+    "download_no_results": "ไม่พบแอป",
+    "download_search_failed": "การค้นหาล้มเหลว: {error}",
+    "download_results": "ผลลัพธ์: {count}",
+    "download_source_apkpure": "APKPure (APK)",
+    "download_source_apkpure_xapk": "APKPure (XAPK)",
+    "download_source_fdroid": "F-Droid",
+    "download_resolve_failed": "ไม่สามารถแก้ไขชื่อ package จาก: {query}",
+    "download_direct_hint": "ไม่บังคับ — .apk / .xapk URL โดยตรงจะแทนที่แหล่งข้อมูลที่เลือก",
+    "download_source": "แหล่งที่มา:",
+    "download_direct_url": "หรือวางโดยตรง URL (.apk / .xapk):",
+    "download_search": "🔍 ค้นหา",
+    "download_btn": "📥 ดาวน์โหลด",
+    "cancel": "ยกเลิก",
+    "download_info": "ชื่อ: {title}\nPackage: {package}\nผู้พัฒนา: {developer}\nเวอร์ชัน: {version}\nขนาด: {size}\nการติดตั้ง: {installs}\nการให้คะแนน: {score}\nคำอธิบาย: {description}",
+    "download_no_info": "ไม่พบข้อมูลแอป",
+    "download_missing_input": "โปรดป้อนชื่อ package หรือ URL",
+    "download_failed_title": "ดาวน์โหลดล้มเหลว",
+    "download_failed_msg": "ไม่สามารถดาวน์โหลด APK โปรดลองแหล่งอื่น",
+    "download_error_title": "ดาวน์โหลดผิดพลาด",
+    "downloaded": "ดาวน์โหลดแล้ว: {name}",
+    "custom_patch_title": "เลือกแพทช์ที่กำหนดเอง",
+    "browse_dialog_title": "เลือก APK / XAPK / APKS",
+    "open_permission_picker": "กำลังเปิดกล่องโต้ตอบเครื่องมือเลือกสิทธิ์",
+    "open_resign": "กำลังเปิดกล่องโต้ตอบลาออก",
+    "open_clone": "กำลังเปิดกล่องโต้ตอบโคลน",
+    "no_device_msg": "ไม่มีอุปกรณ์ที่เชื่อมต่อผ่าน ADB",
+    "backup_failed": "การสำรองข้อมูลล้มเหลว: {reason}",
+    "backup_ok": "บันทึกข้อมูลสำรองแล้ว: {path}",
+    "reinstall_no_backup": "ไม่พบข้อมูลสำรองสำหรับ {package} ใช้การสำรองข้อมูลก่อน",
+    "reinstall_ok": "ติดตั้ง {package} อีกครั้ง",
+    "reinstall_failed": "การติดตั้งใหม่ล้มเหลว: {reason}"
+  },
+  "colors": {
+    "license": "ใบอนุญาต",
+    "ads": "โฆษณา",
+    "custom_patch": "แพทช์ที่กำหนดเอง",
+    "system_boot": "บูตระบบ",
+    "system": "ระบบ",
+    "protected": "ได้รับการคุ้มครอง",
+    "iap": "การซื้อในแอป",
+    "clean": "ทำความสะอาด"
+  },
+  "menu_of_patches": {
+    "title": "เมนูของแพทช์ - {name}",
+    "detected": "ตรวจพบ:",
+    "other": "อื่น:",
+    "create_apk": "🔨 สร้าง APK ที่ดัดแปลงแล้ว",
+    "iap_emulation": "💳 การจำลอง IAP",
+    "app_info": "ℹ ข้อมูลแอป",
+    "compatible_patches": "🌐 แพตช์แบบกำหนดเองสำหรับแอปนี้"
+  },
+  "menu_of_patches_tree": {
+    "title": "เมนูของแพทช์ (ต้นไม้) - {name}",
+    "hint": "ดับเบิลคลิกเพื่อดำเนินการ",
+    "root": "📋 เมนูแพทช์",
+    "create_modified": "🔨 สร้างไฟล์ APK ที่แก้ไขแล้ว",
+    "multi_patch": "📦 หลายแพทช์ (เลือกหลายรายการ)",
+    "license_header": "🔑 แอปไม่มีการตรวจสอบใบอนุญาต",
+    "license_auto": "โหมดอัตโนมัติ",
+    "license_dex": "โหมดอัตโนมัติ (dex)",
+    "license_reverse": "โหมดย้อนกลับ",
+    "license_extreme": "โหมดสุดขีด",
+    "ads_header": "🚫 แอปไม่มีโฆษณา Google",
+    "ads_remove": "ลบกิจกรรมโฆษณา",
+    "ads_offline": "โหมดออฟไลน์",
+    "ads_links": "ลบ URL โฆษณา",
+    "ads_full_offline": "เต็มครับ",
+    "iap_header": "💳 จำลอง InApp & LVL",
+    "iap_dex": "ประกอบกลับ Dex",
+    "iap_proxy": "พร็อกซีเซิร์ฟเวอร์",
+    "iap_aidl": "พร็อกซี AIDL",
+    "misc": "⚙️อื่นๆ",
+    "change_perms": "เปลี่ยนสิทธิ์",
+    "resign": "ลาออก APK",
+    "custom": "แพทช์ที่กำหนดเอง",
+    "direct_actions": "🎯 การดำเนินการโดยตรง",
+    "remove_license": "🔑 ลบการตรวจสอบใบอนุญาต",
+    "remove_ads": "🚫 ลบโฆษณา Google",
+    "iap_emulation": "💳 การจำลอง IAP",
+    "apply_custom_patch": "📄 ใช้แพทช์ที่กำหนดเอง",
+    "other": "ℹ️อื่นๆ",
+    "backup": "💾 แอพสำรอง",
+    "launch": "▶ เปิดแอป",
+    "app_info": "ℹ ข้อมูลแอป",
+    "compatible_patches": "🌐 แพตช์แบบกำหนดเองสำหรับแอปนี้"
+  },
+  "preview_dialog": {
+    "title": "ดูตัวอย่างการเปลี่ยนแปลง",
+    "header": "<b>Patches ที่จะใช้:</b>",
+    "mode_line": "โหมด: {mode}",
+    "build": "สร้างต่อ",
+    "back": "กลับ"
+  },
+  "permission_picker": {
+    "title": "จัดการสิทธิ์ - {name}",
+    "found": "<span style='color:#8b949e;'>Found <b style='color:#58a6ff;'>{count}</b> สิทธิ์ใน AndroidManifest.xml <b>Tick</b> สิทธิ์ที่คุณต้องการ <b style='color:#f85149;'>REMOVE</b>.</span>",
+    "preset_dangerous": "🔴 อันตรายเท่านั้น",
+    "preset_safe": "🟢 ปกติ + ลายเซ็น",
+    "preset_all": "✔️เลือกทั้งหมด",
+    "preset_none": "✖️ยกเลิกการเลือกทั้งหมด",
+    "col_permission": "การอนุญาต",
+    "col_desc": "คำอธิบาย",
+    "selected_header": "🗑️ จะถูกลบออก:",
+    "selected_empty": "(ไม่ได้เลือกสิทธิ์)",
+    "summary": "ที่เลือก: สิทธิ์ {count}",
+    "warn_internet": "⚠️ เลือกอินเทอร์เน็ตเพื่อลบ — แอปอาจสูญเสียการเข้าถึงเครือข่าย",
+    "warn_billing": "⚠️ การเรียกเก็บเงินที่เลือกไว้เพื่อลบ — IAP จะไม่ทำงาน",
+    "no_selection_title": "ไม่มีสิ่งใดถูกเลือก",
+    "no_selection_msg": "คุณยังไม่ได้เลือกการอนุญาตใด ๆ ที่จะลบ",
+    "confirm_title": "ยืนยันการลบการอนุญาต",
+    "confirm_body": "คุณจะลบสิทธิ์ <b>{count}</b>:\n\n{list}",
+    "confirm_warning": "\n\n<b style='color:#f85149;'> คำเตือน: </b> คุณกำลังลบสิทธิ์ที่สำคัญ: <b>{perms}</b> แอพอาจหยุดทำงาน",
+    "no_desc": "(ไม่มีคำอธิบาย)",
+    "btn_apply": "🗑️ ลบการอนุญาตที่เลือก",
+    "cat": {
+      "dangerous": "🔴 อันตราย — ต้องได้รับอนุญาตรันไทม์",
+      "special": "🟠 พิเศษ — การเข้าถึงระบบที่ละเอียดอ่อน",
+      "normal": "🟢 ปกติ — ได้รับโดยอัตโนมัติเมื่อติดตั้ง",
+      "signature": "⚙️ ลายเซ็น — ต้องใช้ลายเซ็นเดียวกัน",
+      "other": "❔ อื่นๆ — ไม่ได้อยู่ในฐานข้อมูล"
+    }
+  },
+  "rebuild_dialog": {
+    "title": "สร้าง APK ที่แก้ไขแล้ว - {name}",
+    "header": "เลือกแพตช์สำหรับ {name}",
+    "extra_header": "<b>ตัวเลือกเพิ่มเติม:</b>",
+    "advanced": "ตัวเลือกขั้นสูง",
+    "key_type": "ประเภทคีย์ลายเซ็น:",
+    "forced_pkg": "ID บังคับ Package (127=อัตโนมัติ):",
+    "config_tip": "กำหนดค่าโหมด",
+    "btn_preview": "🔍 ดูตัวอย่าง",
+    "btn_build": "🛠 สร้างใหม่",
+    "no_selection_title": "ไม่มีสิ่งใดถูกเลือก",
+    "no_selection_msg": "กรุณาเลือกอย่างน้อย 1 แพทช์",
+    "patch": {
+      "license": "🔑 ลบการตรวจสอบใบอนุญาต",
+      "ads": "🚫 ลบโฆษณา Google",
+      "iap": "💳 จำลองการซื้อในแอป",
+      "change_perms": "⚙️ เปลี่ยนการอนุญาต",
+      "custom": "📄 แพทช์แบบกำหนดเอง (.txt/.lpzip)",
+      "resign": "✍️ลาออก APK"
+    },
+    "opt": {
+      "license": {
+        "auto": "โหมดอัตโนมัติ",
+        "dex": "โหมดอัตโนมัติ (dex)",
+        "extreme": "สุดขีด (รูปแบบ Bytecode)",
+        "reverse": "ย้อนกลับ (ย้อนกลับอัตโนมัติ)"
+      },
+      "ads": {
+        "remove": "ลบกิจกรรมโฆษณา",
+        "offline": "การตรวจจับโฆษณาหยุด (ออฟไลน์)",
+        "links": "ลบลิงค์โฆษณา",
+        "full_offline": "โหมดออฟไลน์เต็มรูปแบบ"
+      },
+      "iap": {
+        "dex": "ประกอบกลับ Dex",
+        "proxy": "พร็อกซีเซิร์ฟเวอร์",
+        "aidl": "พร็อกซี AIDL"
+      }
+    },
+    "extra": {
+      "save_purchase": "💾 บันทึกธุรกรรม IAP",
+      "auto_repeat": "🔄 ทำซ้ำอัตโนมัติ IAP",
+      "sig_disable": "🔓 ปิดการใช้งานลายเซ็นตนเอง",
+      "sig_integrity": "🛡️ ข้ามการตรวจสอบความสมบูรณ์",
+      "sig_fake_archive": "📦 ไฟล์เก็บถาวรปลอม",
+      "sig_killer": "☠️ นักฆ่าลายเซ็นต์"
+    }
+  },
+  "rebuild_tree": {
+    "title": "สร้างใหม่ (ต้นไม้) - {name}",
+    "package_line": "Package: {package}",
+    "summary": "ที่เลือก: แพตช์ {count}",
+    "advanced": "ตัวเลือกขั้นสูง",
+    "key_type": "ประเภทคีย์ลายเซ็น:",
+    "forced_pkg": "ID บังคับ Package (127=อัตโนมัติ):",
+    "root": "📦 เลือกแพตช์",
+    "btn_preview": "🔍 ดูตัวอย่าง",
+    "btn_select_all": "✔️เลือกทั้งหมด",
+    "btn_deselect": "✖️ยกเลิกการเลือกทั้งหมด",
+    "btn_build": "🛠 สร้างใหม่",
+    "no_selection_title": "ไม่มีสิ่งใดถูกเลือก",
+    "no_selection_msg": "กรุณาเลือกอย่างน้อย 1 แพทช์",
+    "group": {
+      "license": "🔑 ใบอนุญาต",
+      "ads": "🚫 โฆษณา",
+      "iap": "💳IAP",
+      "other": "⚙️อื่นๆ"
+    },
+    "license": {
+      "auto": "โหมดอัตโนมัติ",
+      "dex": "โหมดอัตโนมัติ (dex)",
+      "reverse": "ย้อนกลับ",
+      "extreme": "สุดขีด",
+      "amazon": "ตลาดอเมซอน",
+      "samsung": "แอพซัมซุง"
+    },
+    "ads": {
+      "remove": "ลบกิจกรรม",
+      "offline": "โหมดออฟไลน์",
+      "links": "ลบ URL",
+      "full_offline": "เต็มครับ"
+    },
+    "iap": {
+      "dex": "ประกอบกลับ Dex",
+      "proxy": "พร็อกซีเซิร์ฟเวอร์",
+      "aidl": "พร็อกซี AIDL"
+    },
+    "other": {
+      "change_perms": "เปลี่ยนสิทธิ์",
+      "resign": "ลาออก APK",
+      "custom": "แพทช์ที่กำหนดเอง",
+      "sig_disable": "ปิดการใช้งานซิก",
+      "sig_integrity": "ความซื่อสัตย์ของซิก",
+      "sig_killer": "ซิก คิลเลอร์"
+    }
+  },
+  "log_widget": {
+    "ctx_copy": "📋 คัดลอก",
+    "ctx_copy_all": "📋 คัดลอกทั้งหมด",
+    "ctx_save": "💾 บันทึกบันทึก...",
+    "save_title": "บันทึกบันทึก",
+    "save_failed_title": "บันทึกล้มเหลว",
+    "save_failed_msg": "ไม่สามารถบันทึกบันทึก: {error}"
+  },
+  "run_gui": {
+    "update_title": "🎉 มีการอัปเดตใหม่แล้ว",
+    "update_open": "เปิดหน้าดาวน์โหลด",
+    "update_later": "ภายหลัง"
+  },
+  "findings": {
+    "not_detected": "ตรวจไม่พบ",
+    "not_available": "ไม่สามารถใช้ได้",
+    "watermark": {
+      "title": "LP-PC Suite ได้รับการแก้ไขแล้ว",
+      "desc": "แพตช์แล้วบน {date}"
+    },
+    "custom_patch": {
+      "title": "มีแพทช์ที่กำหนดเอง",
+      "desc": "พบแพตช์ {count}"
+    },
+    "no_custom_patch": {
+      "title": "แพทช์ที่กำหนดเอง",
+      "desc": "ไม่สามารถใช้ได้"
+    },
+    "system_boot": {
+      "title": "แอปเริ่มต้นระบบ",
+      "desc": "เริ่มต้นในเวลาบูต"
+    },
+    "system": {
+      "title": "แอปพลิเคชันระบบ",
+      "desc": "แอประบบที่ติดตั้งไว้ล่วงหน้า"
+    },
+    "permissions": {
+      "title": "สิทธิ์ที่เป็นอันตราย",
+      "desc": "{count} การอนุญาตที่เป็นอันตราย"
+    },
+    "components": {
+      "title": "ส่วนประกอบของแอป",
+      "desc": "กิจกรรม: {activities}, บริการ: {services}, ตัวรับ: {receivers}, ผู้ให้บริการ: {providers}"
+    },
+    "ads": {
+      "title": "ตรวจพบโฆษณา Google",
+      "desc": "เครือข่ายโฆษณา: {networks}"
+    },
+    "no_ads": {
+      "title": "โฆษณา Google",
+      "desc": "ตรวจไม่พบ"
+    },
+    "iap": {
+      "title": "มีการซื้อ InApp",
+      "desc_manifest": "รายการขออนุญาตเรียกเก็บเงิน",
+      "desc_class": "{vendor} — คลาส {name}"
+    },
+    "no_iap": {
+      "title": "การซื้อในแอป",
+      "desc": "ตรวจไม่พบ"
+    },
+    "repack_testkey": {
+      "title": "ลายเซ็นคีย์ทดสอบ",
+      "desc": "APK ได้รับการลงนามด้วยคีย์ทดสอบ AOSP — โดยทั่วไปเป็นบิลด์ที่ลงนามใหม่หรือดัดแปลง"
+    },
+    "repack_v1_only": {
+      "title": "ลายเซ็น v1 เท่านั้น",
+      "desc": "APK มีเพียงลายเซ็น v1 (JAR) เท่านั้น — ไม่มี v2/v3 APK Signing Block การตรวจสอบความสมบูรณ์ระดับลายเซ็นนั้นอ่อนแอกว่า"
+    },
+    "license": {
+      "title": "พบการตรวจสอบใบอนุญาต",
+      "desc_class": "คลาส: {name}",
+      "desc_activity": "กิจกรรม: {name}"
+    },
+    "license_packed": {
+      "title": "ใบอนุญาต (บรรจุคู่ IP)",
+      "desc": "การตรวจสอบใบอนุญาตคู่ IP — VM ดั้งเดิม การแพตช์แบบคงที่อาจไม่ได้ผล"
+    },
+    "license_pairip": {
+      "title": "ใบอนุญาต (บรรจุคู่ IP)",
+      "desc": "การตรวจสอบใบอนุญาตคู่ IP: {name} — VM ดั้งเดิม — ไม่สามารถแพตช์แบบคงที่ได้"
+    },
+    "no_license": {
+      "title": "การตรวจสอบใบอนุญาต",
+      "desc": "ตรวจไม่พบ"
+    },
+    "native_root": {
+      "title": "การตรวจจับ Root ดั้งเดิม",
+      "desc": "ไลบรารีดั้งเดิมมีเครื่องหมายการตรวจจับ root: {markers}"
+    },
+    "native_drm": {
+      "title": "DRM ดั้งเดิม / ใบอนุญาต",
+      "desc": "มีเครื่องหมาย DRM/ใบอนุญาตดั้งเดิม: {markers} — การเลี่ยงใบอนุญาตอาจใช้ไม่ได้กับการตรวจสอบดั้งเดิม"
+    },
+    "native_packer": {
+      "title": "เนทิฟแพคเกอร์ / VM",
+      "desc": "ตัวทำเครื่องหมายเนทิฟแพ็คเกอร์/VM ในไลบรารี: {markers}"
+    },
+    "packer": {
+      "title": "บรรจุ: {name}",
+      "desc_obfuscation": "APK มีความสับสน — แพตช์อาจทำงาน แต่ผลลัพธ์ของตัววิเคราะห์อาจมีความแม่นยำน้อยลง",
+      "desc_protector": "APK บรรจุด้วยตัวป้องกันแบบแข็ง License/iap/ads patch อาจแพตช์ 0 ไฟล์ (ล้มเหลวแบบเงียบ) เนื่องจากตรรกะการป้องกันอยู่ใน VM ดั้งเดิม (lib*.so) พิจารณาใช้เครื่องมือแกะกล่องออกก่อน หรือยอมรับการแพตช์บางส่วน",
+      "desc_readable": "APK มี Packer Shell แต่โค้ดของแอปยังคงอ่านได้ — ควรใช้ใบอนุญาตแพตช์/iap/โฆษณา ดูกลยุทธ์/เหตุผลในการจัดการ"
+    },
+    "no_packer": {
+      "title": "บรรจุหีบห่อ/ป้องกัน",
+      "desc": "ตรวจไม่พบ"
+    },
+    "root_detection": {
+      "title": "การตรวจจับ Root",
+      "desc_yes": "ใช่ — ตรวจสอบโค้ดของแอปสำหรับ root (ตรงกัน: {matches})",
+      "desc_sdk": "ไม่ — รหัสแอปไม่ได้ตรวจสอบ root โพรบ SDK ที่รวมมาเท่านั้นสำหรับมัน ({sdks})",
+      "desc_strings": "ไม่ — รหัสแอปไม่ได้ตรวจสอบ root พบเฉพาะสตริงที่เกี่ยวข้องกับ root โดยบังเอิญเท่านั้น",
+      "desc_no": "ไม่พบการตรวจจับ root"
+    },
+    "lp_detection": {
+      "title": "การตรวจจับ Lucky Patcher",
+      "desc_no": "ไม่พบสิ่งประดิษฐ์ LP"
+    },
+    "lp_detected": {
+      "title": "ตรวจพบ Lucky Patcher",
+      "desc": "ใช่ — APK นี้คือ Lucky Patcher หรือ LP clone (ตรงกัน: {matches})"
+    },
+    "protected": {
+      "title": "ได้รับการคุ้มครอง",
+      "desc": "ไม่สามารถแพทช์ได้"
+    }
+  },
+  "unpack": {
+    "running": "กำลังคลายแพย์โหลดที่เข้ารหัส ({packer})...",
+    "progress": "กู้คืน {count} dex แล้ว",
+    "success": "แกะ {count} dex ออกมาแล้ว ? บรรจุใหม่เพื่อทำความสะอาด APK",
+    "no_device": "ไม่มีอุปกรณ์/Frida ใช้งานได้ ? ไม่สามารถแกะออกได้",
+    "failed": "การแตกไฟล์ล้มเหลว: {error}",
+    "repacked": "ดำเนินการต่อในการรีแพ็ก (ถอดรหัส) APK",
+    "disabled": "ปิดใช้ตัวแตกแพ็กรันไทม์แล้ว",
+    "skip": "เพย์โหลดถูกเข้ารหัส ? pass --unpack ด้วยอุปกรณ์ที่เชื่อมต่อเพื่อกู้คืน",
+    "title": "รันไทม์ Unpacker"
+  },
+  "compatible_patches": {
+    "title": "แพตช์แบบกำหนดเองสำหรับ {name}",
+    "header": "แพตช์ที่เข้ากันได้สำหรับ {package}",
+    "empty": "ไม่พบแพตช์แบบกำหนดเองที่เข้ากันได้สำหรับแอปนี้",
+    "apply": "⬇ ดาวน์โหลดและสมัคร",
+    "manual": "🌐 ดาวน์โหลดจาก URL…",
+    "close": "ปิด",
+    "searching": "กำลังค้นหา patch.chelpus.com เพื่อหาแพตช์ที่เข้ากันได้...",
+    "found": "พบแพตช์ที่เข้ากันได้กับ {count}",
+    "none_log": "ไม่พบแพตช์แบบกำหนดเองที่เข้ากันได้",
+    "downloading": "ดาวน์โหลดและใช้แพตช์จาก: {url}",
+    "download_failed": "ดาวน์โหลดแพตช์ล้มเหลว: {url}",
+    "applied": "ใช้แพตช์แบบกำหนดเองแล้ว: {path}",
+    "no_identity": "ไม่สามารถระบุแอปที่โหลดได้ (package/ไม่ทราบชื่อ)",
+    "error": "การค้นพบแพตช์ที่เข้ากันได้ล้มเหลว: {error}"
+  }
+}

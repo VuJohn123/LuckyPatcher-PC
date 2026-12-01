@@ -1,0 +1,943 @@
+{
+  "main_window": {
+    "title": "LP-PC Suite v5 – Outil de modification professionnel",
+    "startup_log": "LP-PC Suite v{version} démarré",
+    "ready_log": "Prêt pour une connexion d'appareil APK ou ADB",
+    "tools_placeholder": "Accès rapide aux outils système, aux utilitaires de correctifs et aux correctifs communautaires.",
+    "system_patch_title": "Correctif système",
+    "system_patch_msg": "Le correctif système nécessite le développement de root + ADB.\nUnder.",
+    "test_patch_log": "[Toolbox] Exécution du correctif de test...",
+    "closing_log": "Fermeture LP-PC Suite",
+    "safety_detected": "<b>Détection <span style='color:#f85149;'>{reason}</span> dépassant le seuil {count} temps(s) !</b>",
+    "safety_details": "<b>Détails :</b>",
+    "safety_continue": "relever le seuil de +5% et continuer",
+    "safety_stop": "arrêter le pipeline en toute sécurité",
+    "download_patch_title": "Télécharger le correctif personnalisé",
+    "download_patch_prompt": "URL du patch personnalisé (.txt / .lpzip) :",
+    "download_patch_log": "Va télécharger le correctif personnalisé : {url}",
+    "safety_choice_log": "[Safety] L'utilisateur a choisi {user_choice}",
+    "tools_title": "<b style='font-size:16px;'>🧰 Outils et correctifs système</b>",
+    "patch_file_filter": "Fichiers de correctifs (*.txt *.lpzip);;Tous les fichiers (*.*)",
+    "lpzip_selected_log": "Fichier de correctif sélectionné : {path}",
+    "lpzip_saved_log": "Correctif personnalisé enregistré : {path}",
+    "lpzip_saved_status": "Patch personnalisé enregistré",
+    "settings_file_filter": "Fichiers de configuration (*.yaml *.yml *.json);;Tous les fichiers (*.*)",
+    "settings_exported_log": "Paramètres exportés : {path}",
+    "settings_exported_status": "Paramètres exportés",
+    "settings_export_failed": "Échec de l'exportation : {reason}",
+    "settings_imported_log": "Paramètres importés : {path}",
+    "settings_imported_status": "Paramètres importés",
+    "settings_import_failed": "Échec de l'importation : {reason}",
+    "settings_import_warnings": "Importé avec les avertissements {count} :",
+    "patch_url_prompt": "Saisissez le HTTPS URL d'un patch .lpzip/.txt :",
+    "patch_url_downloading": "Téléchargement du correctif depuis URL : {url}",
+    "patch_url_downloaded": "Patch téléchargé : {path}",
+    "patch_url_failed": "Échec du téléchargement (bloqué ou inaccessible) : {url}",
+    "community_search_prompt": "Recherchez un correctif sur patch.chelpus.com :",
+    "community_searching": "Recherche de correctifs communautaires : {query}",
+    "community_no_results": "Aucun correctif communautaire trouvé pour : {query}",
+    "community_results": "Correctifs communautaires {count} trouvés",
+    "community_downloading": "Téléchargement du meilleur match : {name}",
+    "community_download_failed": "Échec du téléchargement : {name}",
+    "community_downloaded": "Patch communautaire téléchargé : {path}"
+  },
+  "sidebar": {
+    "logo": "🛠LP-PC Suite",
+    "apps": "📱 Applications installées",
+    "detail": "🔍 APK Détail",
+    "tools": "⚙️ Outils",
+    "version": "v5.0.0"
+  },
+  "toolbar": {
+    "search_placeholder": "🔍 Rechercher des applications...",
+    "filter_all": "Tous",
+    "filter_license": "Vérification de licence",
+    "filter_ads": "Annonces",
+    "filter_custom": "Correctif personnalisé",
+    "filter_system": "Système",
+    "browse": "📁 Parcourir APK",
+    "download": "📥 Téléchargez APK",
+    "workspace": "📂 Espace de travail",
+    "reload": "🔄 Recharger",
+    "toolbox": "🧰 Boîte à outils"
+  },
+  "status": {
+    "ready": "Prêt",
+    "loaded": "Chargé : {name}",
+    "completed": "Terminé : {output}",
+    "failed": "Le correctif a échoué",
+    "loaded_apps": "Applications {count} chargées depuis l'appareil",
+    "loaded_demo": "Applications de démonstration {count} chargées (pas d'appareil ADB)"
+  },
+  "log_panel": {
+    "title": "📋 Journal d'activité",
+    "clear": "Clair",
+    "expand_tooltip": "Développer/réduire le panneau de journal",
+    "copy": "Copie",
+    "copy_all": "Copier tout",
+    "save": "Enregistrer le journal"
+  },
+  "app_list": {
+    "name": "Nom",
+    "package": "Package",
+    "version": "Version",
+    "size": "Taille",
+    "license": "Licence",
+    "ads": "Annonces",
+    "iap": "Achats intégrés",
+    "custom": "Coutume",
+    "system": "Système",
+    "status_original": "Original",
+    "status_patched": "Patché",
+    "status_backup": "Sauvegarde",
+    "context_patch": "Correctif",
+    "context_backup": "💾 Sauvegarde APK",
+    "context_restore": "Restaurer",
+    "context_uninstall": "Désinstaller",
+    "context_open_folder": "Ouvrir le dossier",
+    "context_copy_package": "Copier Package",
+    "context_copy_path": "Copier le chemin",
+    "patched_by_lppc": "Patché par LP-PC Suite",
+    "tooltip_colors": "Couleurs:",
+    "tooltip_patched": "🍀 Patché",
+    "context_open_patches": "🧩 Ouvrir le menu des correctifs",
+    "context_rebuild": "🔨 Créer un APK modifié",
+    "context_copy_package_name": "📋 Copier le nom Package",
+    "context_copy_app_name": "📋 Copier le nom de l'application",
+    "context_copy_both": "📋 Copiez les deux (Nom + Package)",
+    "context_copy_apk_path": "📋 Copier le chemin APK",
+    "odex_changed": "ODEX modifié",
+    "context_reinstall": "♻️ Réinstaller"
+  },
+  "detail_panel": {
+    "title": "APK Détails",
+    "tabs": {
+      "info": "Informations",
+      "analysis": "Analyse",
+      "patches": "Correctifs",
+      "manifest": "Manifeste",
+      "signatures": "Signature",
+      "dex": "DEX"
+    },
+    "fields": {
+      "package_name": "Nom Package",
+      "version_name": "Nom de la version",
+      "version_code": "Code de version",
+      "min_sdk": "Min SDK",
+      "target_sdk": "Cible SDK",
+      "size": "Taille du fichier",
+      "sha256": "SHA256",
+      "signature": "Signature",
+      "install_location": "Emplacement d'installation"
+    },
+    "analysis": {
+      "license_detected": "Vérification de licence détectée",
+      "ads_detected": "Bibliothèques d'annonces détectées",
+      "iap_detected": "IAP détecté",
+      "root_detected": "Contrôles Root détectés",
+      "packer_detected": "Packer détecté",
+      "custom_patches": "Correctifs personnalisés disponibles",
+      "no_issues": "Aucun problème détecté"
+    },
+    "colors": {
+      "green": "Patchable",
+      "yellow": "Partiellement patchable",
+      "orange": "Difficile",
+      "red": "Non patchable / Packer",
+      "gray": "Inconnu"
+    }
+  },
+  "patch_dialog": {
+    "title": "Options de correctifs",
+    "modes": {
+      "license": "Licence",
+      "ads": "Annonces",
+      "iap": "IAP",
+      "signature": "Signature",
+      "custom": "Coutume",
+      "backup": "Sauvegarde",
+      "clone": "Cloner"
+    },
+    "license_modes": {
+      "auto": "Automatique (DEX)",
+      "reverse_auto": "Marche arrière automatique",
+      "extreme": "Extrême",
+      "amazon": "Amazon DRM",
+      "samsung": "Samsung IAP"
+    },
+    "ads_modes": {
+      "remove_links": "Supprimer les liens",
+      "break_receiver": "Casser le récepteur",
+      "offline": "Mode hors ligne",
+      "full_offline": "Complètement hors ligne"
+    },
+    "iap_modes": {
+      "dex": "Correctif DEX",
+      "proxy": "Mode proxy"
+    },
+    "signature_modes": {
+      "disable_verify": "Désactiver la vérification",
+      "remove_integrity": "Supprimer l'intégrité",
+      "fake_archive": "Fausses archives"
+    },
+    "key_type": "Clé de signature",
+    "key_types": {
+      "testkey": "Clé de test",
+      "platform": "Clé de plateforme",
+      "media": "Clé multimédia",
+      "shared": "Clé partagée"
+    },
+    "buttons": {
+      "patch": "Démarrer le correctif",
+      "cancel": "Annuler",
+      "advanced": "Avancé"
+    }
+  },
+  "messages": {
+    "no_device": "Aucun appareil détecté. Connectez un appareil Android et activez le débogage USB.",
+    "no_root": "Accès Root requis. Accordez l'accès à Root et réessayez.",
+    "patch_success": "Patch réussi ! Sortie : {path}",
+    "patch_failed": "Échec du correctif : {error}",
+    "install_success": "Installation réussie",
+    "install_failed": "Échec de l'installation : {error}",
+    "download_started": "Démarrage du téléchargement...",
+    "download_completed": "Téléchargement terminé : {path}",
+    "download_failed": "Échec du téléchargement : {error}",
+    "analysis_complete": "Analyse terminée",
+    "confirm_uninstall": "Désinstaller {name} ?",
+    "confirm_restore": "Restaurer le {name} d'origine ?"
+  },
+  "mcp": {
+    "server_started": "Le serveur MCP a démarré",
+    "server_stopped": "Le serveur MCP s'est arrêté",
+    "client_connected": "Client connecté : {name}",
+    "tool_called": "Outil appelé : {tool}"
+  },
+  "adb_features": {
+    "odex_patching": "Correctif ODEX",
+    "patch_to_android": "Correctif pour Android",
+    "modded_play_store": "Play Store modifié",
+    "bootlist": "Liste de démarrage",
+    "widgets": "Widgets",
+    "lpzip_import": "Importer lpzip",
+    "xposed_install": "Installer le module Xposed",
+    "require_root": "Nécessite Root",
+    "require_api21": "Nécessite Android 5.0+ (API 21+)",
+    "deploying": "Déploiement...",
+    "deployed": "Déployé",
+    "reboot_required": "Redémarrage requis"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "language": "Langue",
+    "theme": "Thème",
+    "auto_update": "Mise à jour automatique",
+    "backup_before_patch": "Sauvegarde avant le correctif",
+    "verify_signatures": "Vérifier les signatures",
+    "log_level": "Niveau de journalisation",
+    "max_log_lines": "Lignes de journal maximales"
+  },
+  "toolbox": {
+    "title": "Boîte à outils",
+    "tools": {
+      "permission_changer": "Changeur d'autorisation",
+      "gms_spoofer": "Spoofer GMS",
+      "event_logger": "Enregistreur d'événements",
+      "custom_patches": "Correctifs personnalisés",
+      "patch_downloader": "Téléchargeur de correctifs",
+      "apk_downloader": "Téléchargeur APK",
+      "batch_patcher": "Patcheur par lots",
+      "signature_tools": "Outils de signature",
+      "resource_editor": "Éditeur de ressources",
+      "manifest_editor": "Éditeur de manifeste"
+    }
+  },
+  "progress": {
+    "analyzing": "Analyser...",
+    "decompiling": "Décompilation...",
+    "patching": "Mise à jour...",
+    "recompiling": "Recompilation...",
+    "signing": "Signature...",
+    "installing": "Installation...",
+    "downloading": "Téléchargement...",
+    "extracting": "Extraction...",
+    "completed": "Complété",
+    "cancelled": "Annulé"
+  },
+  "detail": {
+    "back": "← Retour",
+    "rebuild_btn": "🔨 Créer un APK modifié (reconstruire)",
+    "menu_btn": "📋 Menu des correctifs",
+    "features_title": "🔍 Fonctionnalités détectées",
+    "quick_actions": "🛠 Actions rapides",
+    "action_remove_license": "🔑 Supprimer la vérification de la licence",
+    "action_remove_ads": "🚫 Supprimer les publicités Google",
+    "action_iap": "💳 Émuler IAP (Reconstruire)",
+    "action_custom": "📄 Patch personnalisé",
+    "action_perms": "⚙️ Modifier les autorisations",
+    "action_resign": "✍️ Re-signer APK",
+    "color": {
+      "green": "🟢 Licence",
+      "yellow": "🟡 Patch personnalisé",
+      "blue": "🔵 Annonces",
+      "purple": "🟣 Système (démarrage)",
+      "orange": "🟠 Application système",
+      "red": "🔴 Protégé",
+      "white": "⚪ Pas de spécial",
+      "cyan": "🔵 Annonces",
+      "magenta": "🟣 Système (démarrage)"
+    },
+    "ctx_copy": "📋 Copie",
+    "ctx_copy_all": "📋 Copiez tous les détails",
+    "ctx_copy_package": "📋 Copier le nom Package",
+    "ctx_copy_app_name": "📋 Copier le nom de l'application",
+    "ctx_copy_version": "📋 Copier la version",
+    "ctx_copy_sha256": "📋 Copier SHA256",
+    "label_package": "Package :",
+    "label_version": "Version:",
+    "label_size": "Taille:",
+    "label_sha256": "SHA256 :"
+  },
+  "switches": {
+    "billing": "💰 Facturation",
+    "proxy": "🌐 Proxy",
+    "autorepeat": "🔄 Répétition automatique",
+    "save": "💾 Enregistrer",
+    "reset": "♻️ Réinitialiser",
+    "billing_tip": "Activer/désactiver l'émulation de facturation Google",
+    "proxy_tip": "Activer/désactiver le proxy IAP local",
+    "autorepeat_tip": "Répétition automatique des transactions IAP enregistrées",
+    "save_tip": "Enregistrez les transactions IAP pour une relecture ultérieure",
+    "on": "SUR",
+    "off": "DÉSACTIVÉ",
+    "reset_tip": "Réinitialiser tous les commutateurs aux valeurs par défaut"
+  },
+  "dialog": {
+    "common": {
+      "ok": "D'ACCORD",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "error": "Erreur",
+      "warning_title": "⚠️ Avertissement de sécurité",
+      "continue": "Continuer",
+      "stop": "Arrêt"
+    },
+    "resign": {
+      "title": "Signer à nouveau APK",
+      "header": "Sélectionnez la clé de signature et la configuration",
+      "key_group": "Type de clé",
+      "pkg_group": "ID Package forcé",
+      "pkg_label": "ID (127 = automatique) :",
+      "btn_ok": "Démissionner",
+      "key": {
+        "testkey": "clé de test",
+        "platform": "plate-forme",
+        "media": "médias",
+        "shared": "commun"
+      },
+      "desc": {
+        "testkey": "Clé de test par défaut – fonctionne pour la plupart des applications",
+        "platform": "Clé de plate-forme – Applications système Android",
+        "media": "Clé multimédia – applications multimédias du système",
+        "shared": "Clé partagée – bibliothèques partagées"
+      }
+    },
+    "clone": {
+      "title": "Cloner l'application",
+      "header": "Cloner : {name}",
+      "orig_pkg": "Package d'origine :",
+      "new_pkg": "Nouveau Package :",
+      "new_name": "Nouveau nom :",
+      "hint": "💡 L'application clonée s'exécute aux côtés de l'original. Nécessite une signature différente (utilisez testkey pour signer automatiquement).",
+      "btn_ok": "Cloner",
+      "suffix_pkg": ".cloner",
+      "suffix_name": "(Cloner)",
+      "warn_empty_pkg": "package invalide",
+      "warn_regex_pkg": "Package doit commencer par une lettre et contenir uniquement des lettres, des chiffres et des points.",
+      "warn_same_pkg": "Le nouveau package doit différer de l'original."
+    },
+    "patch_config": {
+      "title": "Configurer {name}",
+      "btn_ok": "D'ACCORD",
+      "btn_cancel": "Annuler"
+    },
+    "wizard": {
+      "title": "Assistant LP-PC Suite",
+      "header": "Qu'est-ce que vous voulez faire?",
+      "btn_ok": "Commencer",
+      "btn_cancel": "Sortie",
+      "opt": {
+        "iap_dex": "🎮 Jouez à des jeux gratuitement (contournement IAP)",
+        "ads_full_offline": "🚫 Supprimer les publicités",
+        "license_extreme": "🔑 Utilisez gratuitement les applications payantes",
+        "multi_full": "⭐ Patch complet (tous)"
+      }
+    },
+    "ads_patch": {
+      "title": "Supprimer les publicités - {name}",
+      "choose_mode": "<b>Choisissez le mode annonces : </b>",
+      "opt_remove": "Supprimer les activités publicitaires du manifeste",
+      "opt_offline": "Faire réfléchir le module hors ligne",
+      "opt_links": "Supprimer les URL d'annonces de smali",
+      "opt_full_offline": "Hors ligne complet (combiné)",
+      "btn_apply": "Appliquer",
+      "btn_cancel": "Annuler"
+    },
+    "license": {
+      "title": "Supprimer la licence - {name}",
+      "header": "<b>Choisissez le mode de licence : </b>",
+      "btn_apply": "Appliquer",
+      "opt": {
+        "auto": "Auto – correctif autoriser/dontAllow",
+        "dex": "Auto Dex — version minimale",
+        "extreme": "Extrême – modèle de bytecode",
+        "reverse": "Inversion automatique — ServerManagedPolicy",
+        "amazon": "Marché Amazone",
+        "samsung": "Applications Samsung"
+      }
+    },
+    "iap_mode": {
+      "title": "Mode d'émulation IAP",
+      "header": "<b>Choisissez la méthode IAP : </b>",
+      "btn_ok": "Continuer",
+      "opt": {
+        "dex": "Remontage Dex — silencieux et automatique",
+        "proxy": "Serveur proxy – nécessite ADB + proxy PC",
+        "aidl": "Proxy AIDL – intègre le service dans APK"
+      }
+    },
+    "iap_manager": {
+      "title": "Gestionnaire de transactions IAP",
+      "refresh": "🔄 Actualiser",
+      "delete": "🗑 Supprimer",
+      "repeat": "▶ Répéter",
+      "repeated": "Répété"
+    },
+    "lpzip": {
+      "title": "Générateur de correctifs personnalisés",
+      "header": "Créez un patch .txt / .lpzip personnalisé",
+      "name": "Nom du correctif :",
+      "description": "Description:",
+      "desc_ph": "Ce que fait ce patch (facultatif)",
+      "mask_hint": "Masques recherchés : ** * ? <reg> <label> <any>. Chaque ligne est une recherche → remplacement ; les lignes avec le même fichier cible sont regroupées en une seule section.",
+      "col_target": "Fichier cible",
+      "col_search": "Recherche",
+      "col_replace": "Remplacer",
+      "add_row": "➕ Ajouter une ligne",
+      "del_row": "➖ Supprimer la ligne",
+      "format": "Format:",
+      "btn_save": "Enregistrer le correctif",
+      "file_filter": "Fichiers de correctifs (*.lpzip *.txt);;Tous les fichiers (*.*)",
+      "warn_no_name": "Veuillez saisir un nom de correctif.",
+      "warn_no_ops": "Ajoutez au moins une ligne avec un fichier cible et recherchez du texte.",
+      "warn_write_failed": "Échec de l'écriture du correctif : {path}"
+    }
+  },
+  "exception_hook": {
+    "title": "Erreur inattendue",
+    "logged_to": "Journal écrit dans : \n{path}\n\nL'application est peut-être instable. Veuillez envoyer le journal au développeur."
+  },
+  "toolbox_menu": {
+    "no_patch_selected": "Aucun patch sélectionné",
+    "modded_playstore_title": "Play Store modifié",
+    "modded_playstore_msg": "Cette fonctionnalité nécessite un Play Store APK.\n modifié. Veuillez le télécharger manuellement à partir d'une source fiable.",
+    "root_title": "Root",
+    "root_ok": "L'appareil possède déjà root",
+    "root_missing": "Aucun root / ADB manquant",
+    "title": "🧰 Boîte à outils",
+    "patch_to_android": "🔧 Correctif vers Android",
+    "sig_always_true": "Vérification de la signature toujours vraie",
+    "disable_apk_sig": "Désactiver la vérification de la signature .apk",
+    "disable_zip_sig": "Désactiver la vérification de signature Zip",
+    "apply_selected": "▶ Appliquer les correctifs sélectionnés",
+    "run_test": "✔ Exécuter le test pour le correctif",
+    "install_modded_playstore": "📦 Installez la boutique Modded Google Play",
+    "force_root_check": "🔓 Forcer la vérification de root",
+    "xposed_settings": "🧩 Paramètres Xposed",
+    "xposed_iap": "Prise en charge de l'émulation IAP et LVL",
+    "xposed_enable": "Activer le module Xposed",
+    "batch_operations": "📚 Opérations par lots",
+    "backup_selected": "💾 Sauvegarde sélectionnée APK",
+    "remove_iap": "🗑 Supprimer les achats IAP enregistrés",
+    "tools": "🛠 Outils",
+    "install_supersu": "Installer SuperSU",
+    "install_busybox": "Installer/mettre à jour BusyBox",
+    "clear_dalvik": "Effacer le cache de Dalvik",
+    "move_to_system": "Déplacer l'application vers /system/app/",
+    "clone_app": "📱 Cloner l'application",
+    "disable_billing": "⚙️ Désactiver l'émulation de facturation Google",
+    "change_directory": "📂 Changer de répertoire",
+    "download_patches": "🌐 Téléchargez des correctifs personnalisés",
+    "tool_ok": "✅ {tool} terminé",
+    "tool_failed_title": "Outil système",
+    "tool_failed": "{tool} n'a pas pu s'exécuter : \n{reason}",
+    "import_lpzip": "📥 Importer un patch personnalisé (.lpzip)",
+    "bootlist_manager": "🔁 Gestionnaire de liste de démarrage",
+    "bootlist_empty": "La liste de démarrage est vide.",
+    "bootlist_count": "Entrées de la liste de démarrage : {count}",
+    "lpzip_builder": "🛠️ Générateur de correctifs personnalisés",
+    "export_settings": "📤 Paramètres d'exportation",
+    "import_settings": "📥 Paramètres d'importation",
+    "settings_io_failed_title": "Échec des E/S des paramètres",
+    "settings_io_warn_title": "Paramètres importés avec avertissements",
+    "download_patch_url": "🌐 Téléchargez le correctif depuis URL",
+    "search_community": "🔍 Rechercher des correctifs communautaires"
+  },
+  "ui_mode": {
+    "label": "Mode",
+    "beginner": "Débutant",
+    "mitigative": "Sûr",
+    "advanced": "Avancé",
+    "tooltip": "Choisissez le niveau de détail affiché par l'interface",
+    "beginner_hint": "Seules les actions les plus sûres et les plus courantes sont affichées.",
+    "mitigative_hint": "Ajoute des actions avancées avec des avertissements de risque.",
+    "advanced_hint": "Affiche chaque action et option avancée.",
+    "caution_badge": "⚠",
+    "danger_badge": "⛔",
+    "backup_reminder": "Il est recommandé de sauvegarder le APK avant l'application des correctifs. Continuer?"
+  },
+  "actions": {
+    "open_rebuild": "Créer un APK modifié",
+    "remove_license": "Supprimer la vérification de la licence",
+    "remove_ads": "Supprimer les publicités Google",
+    "iap_emulation": "Émulation d'achat intégré",
+    "apply_custom_patch": "Appliquer un correctif personnalisé",
+    "change_perms": "Modifier les autorisations",
+    "resign": "Démissionner APK",
+    "backup": "Application de sauvegarde",
+    "launch": "Lancer l'application",
+    "info": "Informations sur l'application",
+    "license_auto": "Supprimer la licence (auto)",
+    "ads_remove": "Supprimer les publicités",
+    "iap_dex": "IAP via DEX",
+    "custom": "Correctif personnalisé",
+    "sig_disable": "Désactiver la vérification de signature",
+    "sig_integrity": "Supprimer le contrôle d'intégrité",
+    "sig_fake_archive": "Fausse signature (archives)",
+    "aidl_proxy": "AIDL Proxy",
+    "clone": "Cloner l'application",
+    "compatible_patches": "Recherchez et appliquez des correctifs personnalisés compatibles pour cette application",
+    "sig_killer": "Tueur de vérification de signature"
+  },
+  "app_controller": {
+    "detected_bundle": "Offre groupée détectée : {name}",
+    "converting_bundle": "Conversion en .apk...",
+    "converted": "Converti : {path}",
+    "convert_failed_title": "Échec de la conversion",
+    "convert_failed_msg": "Impossible de convertir l'ensemble : \n{error}",
+    "loaded": "Chargé : {name}",
+    "selected": "Sélectionné : {path}",
+    "analyzing": "Analyser...",
+    "analysis_done": "Analyse terminée. Caractéristiques : {features}",
+    "analysis_error": "Erreur d'analyse : {error}",
+    "no_apk_title": "Non APK sélectionné",
+    "no_apk_msg": "Veuillez d'abord sélectionner un APK.",
+    "no_apk_msg_browse": "Veuillez d'abord sélectionner un APK (Parcourir APK).",
+    "starting_pipeline": "Démarrage du pipeline : mode={mode}",
+    "pipeline_success": "Succès! Sortie : {output}",
+    "pipeline_success_status": "Terminé : {output}",
+    "pipeline_failed": "Le correctif a échoué.",
+    "pipeline_failed_status": "Le correctif a échoué",
+    "launch_requires_adb": "Le lancement ne fonctionne qu'avec ADB + un appareil connecté.",
+    "unknown_action": "Action inconnue : '{action}'",
+    "rebuild_submit": "Modes de soumission = '{modes}'",
+    "rebuild_no_mode": "Aucun mode sélectionné",
+    "rebuild_mix_special": "Les modes spéciaux ({special}) ne peuvent pas être mélangés avec les modes normaux ({normal}). Exécuter d'abord le pipeline normal.",
+    "rebuild_multi_special": "Un seul mode spécial par course. Sauter : {skipped}",
+    "rebuild_open_picker": "Sélecteur d'autorisation d'ouverture",
+    "rebuild_open_resign": "Ouverture de la boîte de dialogue Démissionner",
+    "rebuild_open_clone": "Ouverture de la boîte de dialogue Cloner",
+    "missing_module": "Module manquant",
+    "load_module_failed": "Échec du chargement de {module} : \n{error}",
+    "error_title": "Erreur",
+    "picker_loading": "Chargement des autorisations depuis APK...",
+    "picker_found": "Autorisation(s) {count} trouvée(s)",
+    "picker_cancelled": "Aucune autorisation sélectionnée",
+    "picker_selected": "Les autorisations {count} seront supprimées :",
+    "workspace_title": "Espace de travail",
+    "workspace_missing": "Le dossier Workspace n'existe pas encore :\n{path}",
+    "load_apps_failed": "Impossible de charger les applications : {error}",
+    "no_adb_demo": "Aucune application trouvée via ADB — en utilisant les données de démonstration.",
+    "apps_loaded": "Applications {count} chargées depuis l'appareil",
+    "demo_loaded": "Applications de démonstration {count} chargées (appareil non connecté via ADB)",
+    "download_title": "📥 Téléchargez APK",
+    "download_header": "Téléchargez APK à partir de plusieurs sources",
+    "download_enter_pkg": "Entrez le nom package ou Google Play URL :",
+    "download_search_hint": "Recherchez par nom d'application, package ou Google Play URL :",
+    "download_search_placeholder": "Nom de l'application, package ou Google Play URL",
+    "download_source_play": "Google Play",
+    "download_searching": "Recherche…",
+    "download_no_results": "Aucune application trouvée.",
+    "download_search_failed": "Échec de la recherche : {error}",
+    "download_results": "Résultats : {count}",
+    "download_source_apkpure": "APKPure (APK)",
+    "download_source_apkpure_xapk": "APKPure (XAPK)",
+    "download_source_fdroid": "F-Droid",
+    "download_resolve_failed": "Impossible de résoudre un nom package à partir de : {query}",
+    "download_direct_hint": "Facultatif : un .apk / .xapk URL direct remplace la source sélectionnée.",
+    "download_source": "Source:",
+    "download_direct_url": "Ou collez un URL direct (.apk / .xapk) :",
+    "download_search": "🔍 Recherche",
+    "download_btn": "📥 Télécharger",
+    "cancel": "Annuler",
+    "download_info": "Nom : {title}QZ9ZQQPackage : {package}\nDéveloppeur : {developer}\nVersion : {version}QZ12ZQQTaille : {size}QZ13ZQQInstallations : {installs}\nNote : {score}\nDescription : {description}",
+    "download_no_info": "Aucune information sur l'application trouvée.",
+    "download_missing_input": "Veuillez saisir un nom package ou URL.",
+    "download_failed_title": "Échec du téléchargement",
+    "download_failed_msg": "Impossible de télécharger APK. Veuillez essayer une autre source.",
+    "download_error_title": "Erreur de téléchargement",
+    "downloaded": "Téléchargé : {name}",
+    "custom_patch_title": "Sélectionnez un correctif personnalisé",
+    "browse_dialog_title": "Sélectionnez APK / XAPK / APKS",
+    "open_permission_picker": "Ouverture de la boîte de dialogue Sélecteur d'autorisations",
+    "open_resign": "Ouverture de la boîte de dialogue Démissionner",
+    "open_clone": "Ouverture de la boîte de dialogue Cloner",
+    "no_device_msg": "Aucun appareil connecté via ADB.",
+    "backup_failed": "Échec de la sauvegarde : {reason}",
+    "backup_ok": "Sauvegarde enregistrée : {path}",
+    "reinstall_no_backup": "Aucune sauvegarde trouvée pour {package}. Utilisez d'abord la sauvegarde.",
+    "reinstall_ok": "{package} réinstallé",
+    "reinstall_failed": "Échec de la réinstallation : {reason}"
+  },
+  "colors": {
+    "license": "Licence",
+    "ads": "Annonces",
+    "custom_patch": "Correctif personnalisé",
+    "system_boot": "Démarrage du système",
+    "system": "Système",
+    "protected": "Protégé",
+    "iap": "Achats intégrés",
+    "clean": "Faire le ménage"
+  },
+  "menu_of_patches": {
+    "title": "Menu des correctifs - {name}",
+    "detected": "Détecté :",
+    "other": "Autre:",
+    "create_apk": "🔨 Créer un APK modifié",
+    "iap_emulation": "💳 Émulation IAP",
+    "app_info": "ℹ Informations sur l'application",
+    "compatible_patches": "🌐 Correctifs personnalisés pour cette application"
+  },
+  "menu_of_patches_tree": {
+    "title": "Menu des correctifs (arborescence) - {name}",
+    "hint": "Double-cliquez pour exécuter une action",
+    "root": "📋 Menu des correctifs",
+    "create_modified": "🔨 Créer un fichier APK modifié",
+    "multi_patch": "📦 Multi-patch (sélectionnez-en plusieurs)",
+    "license_header": "🔑 L'application n'a pas de vérification de licence",
+    "license_auto": "Mode automatique",
+    "license_dex": "Mode automatique (dex)",
+    "license_reverse": "Mode inverse",
+    "license_extreme": "Mode extrême",
+    "ads_header": "🚫 L'application n'a pas de publicité Google",
+    "ads_remove": "Supprimer l'activité publicitaire",
+    "ads_offline": "Mode hors ligne",
+    "ads_links": "Supprimer les URL d'annonces",
+    "ads_full_offline": "Complètement hors ligne",
+    "iap_header": "💳 Émuler InApp et LVL",
+    "iap_dex": "Remontage Dex",
+    "iap_proxy": "Serveur proxy",
+    "iap_aidl": "AIDL Proxy",
+    "misc": "⚙️ Autre",
+    "change_perms": "Modifier les autorisations",
+    "resign": "Démissionner APK",
+    "custom": "Correctif personnalisé",
+    "direct_actions": "🎯 Actions directes",
+    "remove_license": "🔑 Supprimer la vérification de la licence",
+    "remove_ads": "🚫 Supprimer les publicités Google",
+    "iap_emulation": "💳 Émulation IAP",
+    "apply_custom_patch": "📄 Appliquer un patch personnalisé",
+    "other": "ℹ️ Autre",
+    "backup": "💾 Application de sauvegarde",
+    "launch": "▶ Lancer l'application",
+    "app_info": "ℹ Informations sur l'application",
+    "compatible_patches": "🌐 Correctifs personnalisés pour cette application"
+  },
+  "preview_dialog": {
+    "title": "Aperçu des modifications",
+    "header": "<b>Corrections à appliquer :</b>",
+    "mode_line": "Mode : {mode}",
+    "build": "Continuer la construction",
+    "back": "Dos"
+  },
+  "permission_picker": {
+    "title": "Gérer les autorisations - {name}",
+    "found": "<span style='color:#8b949e;'>Autorisations <b style='color:#58a6ff;'>{count}</b> trouvées dans AndroidManifest.xml. <b>Tick</b> les autorisations que vous souhaitez <b style='color:#f85149;'>REMOVE</b>.</span>",
+    "preset_dangerous": "🔴 Dangereux uniquement",
+    "preset_safe": "🟢 Normal + Signature",
+    "preset_all": "✔️ Sélectionner tout",
+    "preset_none": "✖️ Tout désélectionner",
+    "col_permission": "Autorisation",
+    "col_desc": "Description",
+    "selected_header": "🗑️ Seront supprimés :",
+    "selected_empty": "(Aucune autorisation sélectionnée)",
+    "summary": "Sélectionné : autorisation(s) {count}",
+    "warn_internet": "⚠️ INTERNET sélectionné pour la suppression — l'application peut perdre l'accès au réseau.",
+    "warn_billing": "⚠️ FACTURATION sélectionné pour suppression – IAP ne fonctionnera pas.",
+    "no_selection_title": "Rien de sélectionné",
+    "no_selection_msg": "Vous n'avez sélectionné aucune autorisation à supprimer.",
+    "confirm_title": "Confirmer la suppression de l'autorisation",
+    "confirm_body": "Vous supprimerez les autorisations <b>{count}</b> : \n\n{list}.",
+    "confirm_warning": "\n\n<b style='color:#f85149;'>⚠️ AVERTISSEMENT : </b> Vous supprimez des autorisations importantes : <b>{perms}</b>. L'application peut cesser de fonctionner.",
+    "no_desc": "(Pas de description)",
+    "btn_apply": "🗑️ Supprimer les autorisations sélectionnées",
+    "cat": {
+      "dangerous": "🔴 DANGEREUX — Nécessite une autorisation d'exécution",
+      "special": "🟠 SPÉCIAL — Accès sensible au système",
+      "normal": "🟢 NORMAL — Accordé automatiquement lors de l'installation",
+      "signature": "⚙️ SIGNATURE — Nécessite la même signature",
+      "other": "❔ AUTRE — Pas dans la base de données"
+    }
+  },
+  "rebuild_dialog": {
+    "title": "Créer un APK modifié - {name}",
+    "header": "Choisissez les correctifs pour {name}",
+    "extra_header": "<b>Options supplémentaires :</b>",
+    "advanced": "Options avancées",
+    "key_type": "Type de clé de signature :",
+    "forced_pkg": "ID Package forcé (127=auto) :",
+    "config_tip": "Mode configuration",
+    "btn_preview": "🔍 Aperçu",
+    "btn_build": "🛠 Reconstruire",
+    "no_selection_title": "Rien de sélectionné",
+    "no_selection_msg": "Veuillez sélectionner au moins 1 patch",
+    "patch": {
+      "license": "🔑 Supprimer la vérification de la licence",
+      "ads": "🚫 Supprimer les publicités Google",
+      "iap": "💳 Émuler l'achat InApp",
+      "change_perms": "⚙️ Modifier les autorisations",
+      "custom": "📄 Patch personnalisé (.txt/.lpzip)",
+      "resign": "✍️ Démissionnez APK"
+    },
+    "opt": {
+      "license": {
+        "auto": "Mode automatique",
+        "dex": "Mode automatique (dex)",
+        "extreme": "Extrême (modèle de bytecode)",
+        "reverse": "Marche arrière (marche arrière automatique)"
+      },
+      "ads": {
+        "remove": "Supprimer l'activité publicitaire",
+        "offline": "Détection des pauses publicitaires (hors ligne)",
+        "links": "Supprimer les liens publicitaires",
+        "full_offline": "Mode hors ligne complet"
+      },
+      "iap": {
+        "dex": "Remontage Dex",
+        "proxy": "Serveur proxy",
+        "aidl": "AIDL Proxy"
+      }
+    },
+    "extra": {
+      "save_purchase": "💾 Enregistrez les transactions IAP",
+      "auto_repeat": "🔄 Répétition automatique IAP",
+      "sig_disable": "🔓 Désactiver l'auto-signature",
+      "sig_integrity": "🛡️ Ignorer la vérification d'intégrité",
+      "sig_fake_archive": "📦 Fausses archives",
+      "sig_killer": "☠️ Tueur de signatures"
+    }
+  },
+  "rebuild_tree": {
+    "title": "Reconstruire (Arbre) - {name}",
+    "package_line": "Package : {package}",
+    "summary": "Sélectionné : correctifs {count}",
+    "advanced": "Options avancées",
+    "key_type": "Type de clé de signature :",
+    "forced_pkg": "ID Package forcé (127=auto) :",
+    "root": "📦 Sélectionnez les correctifs",
+    "btn_preview": "🔍 Aperçu",
+    "btn_select_all": "✔️ Sélectionner tout",
+    "btn_deselect": "✖️ Tout désélectionner",
+    "btn_build": "🛠 Reconstruire",
+    "no_selection_title": "Rien de sélectionné",
+    "no_selection_msg": "Veuillez sélectionner au moins 1 patch",
+    "group": {
+      "license": "🔑 Licence",
+      "ads": "🚫 Annonces",
+      "iap": "💳IAP",
+      "other": "⚙️ Autre"
+    },
+    "license": {
+      "auto": "Mode automatique",
+      "dex": "Mode automatique (dex)",
+      "reverse": "Inverse",
+      "extreme": "Extrême",
+      "amazon": "Marché Amazone",
+      "samsung": "Applications Samsung"
+    },
+    "ads": {
+      "remove": "Supprimer l'activité",
+      "offline": "Mode hors ligne",
+      "links": "Supprimer les URL",
+      "full_offline": "Complètement hors ligne"
+    },
+    "iap": {
+      "dex": "Remontage Dex",
+      "proxy": "Serveur proxy",
+      "aidl": "AIDL Proxy"
+    },
+    "other": {
+      "change_perms": "Modifier les autorisations",
+      "resign": "Démissionner APK",
+      "custom": "Correctif personnalisé",
+      "sig_disable": "Signature désactivée",
+      "sig_integrity": "Intégrité des signatures",
+      "sig_killer": "Sig Tueur"
+    }
+  },
+  "log_widget": {
+    "ctx_copy": "📋 Copie",
+    "ctx_copy_all": "📋 Copier tout",
+    "ctx_save": "💾 Enregistrer le journal...",
+    "save_title": "Enregistrer le journal",
+    "save_failed_title": "Échec de l'enregistrement",
+    "save_failed_msg": "Échec de l'enregistrement du journal : {error}"
+  },
+  "run_gui": {
+    "update_title": "🎉 Une nouvelle mise à jour est disponible",
+    "update_open": "Ouvrir la page de téléchargement",
+    "update_later": "Plus tard"
+  },
+  "findings": {
+    "not_detected": "Non détecté",
+    "not_available": "Pas disponible",
+    "watermark": {
+      "title": "LP-PC Suite corrigé",
+      "desc": "Patché sur {date}"
+    },
+    "custom_patch": {
+      "title": "Patch personnalisé disponible",
+      "desc": "Correctif(s) {count} trouvé(s)"
+    },
+    "no_custom_patch": {
+      "title": "Correctif personnalisé",
+      "desc": "Pas disponible"
+    },
+    "system_boot": {
+      "title": "Application de démarrage du système",
+      "desc": "Commence au moment du démarrage"
+    },
+    "system": {
+      "title": "Application système",
+      "desc": "Application système préinstallée"
+    },
+    "permissions": {
+      "title": "Autorisations dangereuses",
+      "desc": "{count} autorisation(s) dangereuse(s)"
+    },
+    "components": {
+      "title": "Composants de l'application",
+      "desc": "Activités : {activities}, Services : {services}, Récepteurs : {receivers}, Fournisseurs : {providers}"
+    },
+    "ads": {
+      "title": "Annonces Google détectées",
+      "desc": "Réseaux publicitaires : {networks}"
+    },
+    "no_ads": {
+      "title": "Annonces Google",
+      "desc": "Non détecté"
+    },
+    "iap": {
+      "title": "Achats InApp disponibles",
+      "desc_manifest": "Le manifeste demande l’autorisation de BILLING",
+      "desc_class": "{vendor} — classe {name}"
+    },
+    "no_iap": {
+      "title": "Achats InApp",
+      "desc": "Non détecté"
+    },
+    "repack_testkey": {
+      "title": "Signature de clé de test",
+      "desc": "APK est signé avec la clé de test AOSP – typique d'une version re-signée ou modifiée."
+    },
+    "repack_v1_only": {
+      "title": "Signature v1 uniquement",
+      "desc": "APK n'a qu'une signature v1 (JAR) — pas de bloc de signature APK v2/v3. Les contrôles d’intégrité au niveau des signatures sont plus faibles."
+    },
+    "license": {
+      "title": "Vérification de licence trouvée",
+      "desc_class": "Classe : {name}",
+      "desc_activity": "Activité : {name}"
+    },
+    "license_packed": {
+      "title": "Licence (PairIP emballé)",
+      "desc": "Vérification de la licence PairIP – VM native. Les correctifs statiques peuvent ne pas être efficaces."
+    },
+    "license_pairip": {
+      "title": "Licence (PairIP emballé)",
+      "desc": "Vérification de la licence PairIP : {name} — VM native — non patchable de manière statique"
+    },
+    "no_license": {
+      "title": "Vérification de la licence",
+      "desc": "Non détecté"
+    },
+    "native_root": {
+      "title": "Détection native Root",
+      "desc": "Les bibliothèques natives contiennent des marqueurs de détection root : {markers}"
+    },
+    "native_drm": {
+      "title": "DRM natif / Licence",
+      "desc": "Marqueurs DRM/licence natifs présents : {markers} — le contournement de licence peut ne pas s'appliquer aux contrôles natifs."
+    },
+    "native_packer": {
+      "title": "Packeur natif/VM",
+      "desc": "Marqueurs natifs packer/VM dans les bibliothèques : {markers}"
+    },
+    "packer": {
+      "title": "Emballé : {name}",
+      "desc_obfuscation": "APK est obscurci : le correctif peut s'exécuter mais les résultats de l'analyseur peuvent être moins précis.",
+      "desc_protector": "APK emballé dans un protecteur rigide. Les correctifs License/iap/ads peuvent corriger 0 fichier (échec silencieux) car la logique de protection réside dans la VM native (lib*.so). Pensez d'abord à utiliser un outil de décompression ou acceptez l'application de correctifs partiels.",
+      "desc_readable": "APK a un shell packer mais le code de l'application est toujours lisible — la licence de correctif/iap/ads devrait s'appliquer. Voir Stratégie/Justification pour la gestion."
+    },
+    "no_packer": {
+      "title": "Emballeur / Protecteur",
+      "desc": "Non détecté"
+    },
+    "root_detection": {
+      "title": "Détection Root",
+      "desc_yes": "Oui : vérification du code de l'application pour root (correspondance : {matches})",
+      "desc_sdk": "Non : le code de l'application ne vérifie pas root ; seule la sonde SDK fournie pour cela ({sdks})",
+      "desc_strings": "Non : le code de l'application ne vérifie pas root ; seules les chaînes accessoires liées à root ont été trouvées",
+      "desc_no": "Aucune détection root détectée"
+    },
+    "lp_detection": {
+      "title": "Détection Lucky Patcher",
+      "desc_no": "Aucun artefact LP détecté"
+    },
+    "lp_detected": {
+      "title": "Lucky Patcher détecté",
+      "desc": "Oui — ce APK est Lucky Patcher ou un clone LP (correspondant : {matches})"
+    },
+    "protected": {
+      "title": "Protégé",
+      "desc": "Impossible de patcher"
+    }
+  },
+  "unpack": {
+    "running": "Déballage de la charge utile chiffrée ({packer})...",
+    "progress": "{count} dex récupéré jusqu'à présent",
+    "success": "Déballé {count} dex ? reconditionné pour nettoyer APK",
+    "no_device": "Aucun appareil/Frida disponible ? impossible de déballer",
+    "failed": "Échec du déballage : {error}",
+    "repacked": "Continuation sur APK reconditionné (déchiffré)",
+    "disabled": "Décompresseur d'exécution désactivé",
+    "skip": "Charge utile chiffrée ? pass --unpack avec un appareil connecté pour récupérer",
+    "title": "Décompresseur d'exécution"
+  },
+  "compatible_patches": {
+    "title": "Correctifs personnalisés pour {name}",
+    "header": "Correctifs compatibles pour {package}",
+    "empty": "Aucun correctif personnalisé compatible trouvé pour cette application.",
+    "apply": "⬇ Téléchargez et postulez",
+    "manual": "🌐 Télécharger depuis URL…",
+    "close": "Fermer",
+    "searching": "Recherche sur patch.chelpus.com de correctifs compatibles...",
+    "found": "Correctifs compatibles {count} trouvés",
+    "none_log": "Aucun correctif personnalisé compatible trouvé.",
+    "downloading": "Téléchargement et application du correctif depuis : {url}",
+    "download_failed": "Échec du téléchargement du correctif : {url}",
+    "applied": "Correctif personnalisé appliqué : {path}",
+    "no_identity": "Impossible d'identifier l'application chargée (package/nom inconnu).",
+    "error": "Échec de la découverte des correctifs compatibles : {error}"
+  }
+}

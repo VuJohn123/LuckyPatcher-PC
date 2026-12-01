@@ -14,6 +14,7 @@ import contextlib
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtGui import QFont, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (
+    QApplication,
     QComboBox,
     QFrame,
     QHBoxLayout,
@@ -32,7 +33,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from core.i18n import SUPPORTED_LANGUAGES, t
+from core.i18n import SUPPORTED_LANGUAGES, get_language_info, is_rtl, t
 from core.version import VERSION
 
 from .apk_detail_widget import APKDetailWidget
@@ -50,7 +51,6 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(t("main_window.title"))
 
         # Responsive sizing
-        from PyQt6.QtWidgets import QApplication
         screen = QApplication.primaryScreen()
         if screen:
             avail = screen.availableGeometry()
@@ -65,6 +65,7 @@ class MainWindow(QMainWindow):
 
         self.controller = AppController(self)
         self._build_ui()
+        self._apply_language_direction(self.controller.get_language())
         self._wire_controller()
         self._wire_toolbox()
         self._install_shortcuts()
@@ -241,19 +242,16 @@ class MainWindow(QMainWindow):
         tb.addWidget(self.btn_download)
 
         # Language selector
-        lang_codes = list(SUPPORTED_LANGUAGES)
         self.lang_combo = QComboBox()
-        self.lang_combo.addItems([
-            t(f"lang_names.{code}") for code in lang_codes
-        ])
+        for code in SUPPORTED_LANGUAGES:
+            info = get_language_info(code)
+            if info is not None:
+                self.lang_combo.addItem(info.native_name, code)
         current_lang = self.controller.get_language()
-        try:
-            idx = lang_codes.index(current_lang)
-            self.lang_combo.setCurrentIndex(idx)
-        except ValueError:
-            self.lang_combo.setCurrentIndex(0)
+        index = self.lang_combo.findData(current_lang)
+        self.lang_combo.setCurrentIndex(index if index >= 0 else 0)
         self.lang_combo.currentIndexChanged.connect(self._on_language_changed)
-        self.lang_combo.setFixedWidth(140)
+        self.lang_combo.setFixedWidth(170)
         tb.addWidget(self.lang_combo)
 
         # UI mode selector — Beginner / Safe / Advanced progressive disclosure
@@ -588,6 +586,16 @@ class MainWindow(QMainWindow):
     # ============================================================
     # EVENT HANDLERS
     # ============================================================
+    def _apply_language_direction(self, lang: str) -> None:
+        app = QApplication.instance()
+        if not isinstance(app, QApplication):
+            return
+        app.setLayoutDirection(
+            Qt.LayoutDirection.RightToLeft
+            if is_rtl(lang)
+            else Qt.LayoutDirection.LeftToRight
+        )
+
     def _on_browse_clicked(self) -> None:
         self.controller.browse_apk()
 
@@ -595,9 +603,11 @@ class MainWindow(QMainWindow):
         self.controller.download_apk_dialog()
 
     def _on_language_changed(self, index: int) -> None:
-        lang_codes = list(SUPPORTED_LANGUAGES)
-        lang = lang_codes[index]
+        lang = str(self.lang_combo.itemData(index) or "")
+        if not lang:
+            return
         self.controller.set_language(lang)
+        self._apply_language_direction(lang)
         # Update UI text
         self.setWindowTitle(t("main_window.title"))
         self.btn_apps.setText(t("sidebar.apps"))

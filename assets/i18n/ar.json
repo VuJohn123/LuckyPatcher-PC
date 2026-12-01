@@ -1,0 +1,943 @@
+{
+  "main_window": {
+    "title": "LP-PC Suite v5 – أداة التعديل الاحترافية",
+    "startup_log": "بدأ LP-PC Suite v{version}",
+    "ready_log": "جاهز للاتصال بجهاز APK أو ADB",
+    "tools_placeholder": "الوصول السريع إلى أدوات النظام وأدوات التصحيح وتصحيحات المجتمع.",
+    "system_patch_title": "تصحيح النظام",
+    "system_patch_msg": "يتطلب تصحيح النظام تطوير root + ADB.\nU.",
+    "test_patch_log": "[Toolbox] تشغيل تصحيح الاختبار...",
+    "closing_log": "إغلاق LP-PC Suite",
+    "safety_detected": "<b>تم اكتشاف <span style='color:#f85149;'>{reason}</span> يتجاوز الحد الأقصى للوقت (الأوقات) {count}!</b>",
+    "safety_details": "<b> التفاصيل: </b>",
+    "safety_continue": "ارفع الحد بنسبة +5% واستمر",
+    "safety_stop": "إيقاف خط الأنابيب بأمان",
+    "download_patch_title": "تنزيل التصحيح المخصص",
+    "download_patch_prompt": "URL للتصحيح المخصص (.txt / .lpzip):",
+    "download_patch_log": "سيتم تنزيل التصحيح المخصص: {url}",
+    "safety_choice_log": "[Safety] اختار المستخدم {user_choice}",
+    "tools_title": "<b style='font-size:16px;'>🧰 الأدوات وتصحيحات النظام</b>",
+    "patch_file_filter": "ملفات التصحيح (*.txt *.lpzip)؛؛جميع الملفات (*.*)",
+    "lpzip_selected_log": "ملف التصحيح المحدد: {path}",
+    "lpzip_saved_log": "تم حفظ التصحيح المخصص: {path}",
+    "lpzip_saved_status": "تم حفظ التصحيح المخصص",
+    "settings_file_filter": "ملفات التكوين (*.yaml *.yml *.json)؛؛جميع الملفات (*.*)",
+    "settings_exported_log": "الإعدادات المصدرة: {path}",
+    "settings_exported_status": "تم تصدير الإعدادات",
+    "settings_export_failed": "فشل التصدير: {reason}",
+    "settings_imported_log": "الإعدادات المستوردة: {path}",
+    "settings_imported_status": "تم استيراد الإعدادات",
+    "settings_import_failed": "فشل الاستيراد: {reason}",
+    "settings_import_warnings": "تم الاستيراد مع تحذير (تحذيرات) {count}:",
+    "patch_url_prompt": "أدخل HTTPS URL لتصحيح .lpzip / .txt:",
+    "patch_url_downloading": "تنزيل التصحيح من URL: {url}",
+    "patch_url_downloaded": "تم تنزيل التصحيح: {path}",
+    "patch_url_failed": "فشل التنزيل (محظور أو غير قابل للوصول): {url}",
+    "community_search_prompt": "ابحث في patch.chelpus.com عن التصحيح:",
+    "community_searching": "البحث في تصحيحات المجتمع: {query}",
+    "community_no_results": "لم يتم العثور على تصحيحات مجتمعية لـ: {query}",
+    "community_results": "تم العثور على تصحيح (تصحيحات) مجتمع {count}",
+    "community_downloading": "تنزيل أعلى مباراة: {name}",
+    "community_download_failed": "فشل التنزيل: {name}",
+    "community_downloaded": "تم تنزيل تصحيح المجتمع: {path}"
+  },
+  "sidebar": {
+    "logo": "🛠LP-PC Suite",
+    "apps": "📱 التطبيقات المثبتة",
+    "detail": "🔍 التفاصيل APK",
+    "tools": "⚙️ الأدوات",
+    "version": "v5.0.0"
+  },
+  "toolbar": {
+    "search_placeholder": "🔍 تطبيقات البحث...",
+    "filter_all": "الجميع",
+    "filter_license": "فحص الترخيص",
+    "filter_ads": "إعلانات",
+    "filter_custom": "التصحيح المخصص",
+    "filter_system": "نظام",
+    "browse": "📁 تصفح APK",
+    "download": "📥 تحميل APK",
+    "workspace": "📂 مساحة العمل",
+    "reload": "🔄 إعادة التحميل",
+    "toolbox": "🧰 صندوق الأدوات"
+  },
+  "status": {
+    "ready": "مستعد",
+    "loaded": "محملة: {name}",
+    "completed": "اكتمل: {output}",
+    "failed": "فشل التصحيح",
+    "loaded_apps": "تم تحميل تطبيقات {count} من الجهاز",
+    "loaded_demo": "التطبيقات التجريبية {count} المحملة (لا يوجد جهاز ADB)"
+  },
+  "log_panel": {
+    "title": "📋 سجل النشاط",
+    "clear": "واضح",
+    "expand_tooltip": "توسيع/طي لوحة السجل",
+    "copy": "ينسخ",
+    "copy_all": "نسخ الكل",
+    "save": "حفظ السجل"
+  },
+  "app_list": {
+    "name": "اسم",
+    "package": "Package",
+    "version": "إصدار",
+    "size": "مقاس",
+    "license": "رخصة",
+    "ads": "إعلانات",
+    "iap": "عمليات الشراء داخل التطبيق",
+    "custom": "مخصص",
+    "system": "نظام",
+    "status_original": "إبداعي",
+    "status_patched": "مصححة",
+    "status_backup": "نسخة احتياطية",
+    "context_patch": "رقعة",
+    "context_backup": "💾 النسخ الاحتياطي APK",
+    "context_restore": "يعيد",
+    "context_uninstall": "إلغاء التثبيت",
+    "context_open_folder": "افتح المجلد",
+    "context_copy_package": "انسخ Package",
+    "context_copy_path": "نسخ المسار",
+    "patched_by_lppc": "مصححة بواسطة LP-PC Suite",
+    "tooltip_colors": "الألوان:",
+    "tooltip_patched": "🍀 مصححة",
+    "context_open_patches": "🧩 افتح قائمة التصحيحات",
+    "context_rebuild": "🔨 إنشاء APK المعدلة",
+    "context_copy_package_name": "📋 انسخ الاسم Package",
+    "context_copy_app_name": "📋 انسخ اسم التطبيق",
+    "context_copy_both": "📋 انسخ كلا من (الاسم + Package)",
+    "context_copy_apk_path": "📋 انسخ مسار APK",
+    "odex_changed": "تم تغيير ODEX",
+    "context_reinstall": "♻️ إعادة التثبيت"
+  },
+  "detail_panel": {
+    "title": "تفاصيل APK",
+    "tabs": {
+      "info": "معلومات",
+      "analysis": "تحليل",
+      "patches": "بقع",
+      "manifest": "يظهر",
+      "signatures": "التوقيعات",
+      "dex": "DEX"
+    },
+    "fields": {
+      "package_name": "الاسم Package",
+      "version_name": "اسم الإصدار",
+      "version_code": "رمز الإصدار",
+      "min_sdk": "الحد الأدنى SDK",
+      "target_sdk": "الهدف SDK",
+      "size": "حجم الملف",
+      "sha256": "SHA256",
+      "signature": "إمضاء",
+      "install_location": "موقع التثبيت"
+    },
+    "analysis": {
+      "license_detected": "تم الكشف عن التحقق من الترخيص",
+      "ads_detected": "تم اكتشاف مكتبات إعلانية",
+      "iap_detected": "تم الكشف عن IAP",
+      "root_detected": "تم اكتشاف عمليات فحص Root",
+      "packer_detected": "تم الكشف عن باكر",
+      "custom_patches": "تصحيحات مخصصة متاحة",
+      "no_issues": "لم يتم اكتشاف أية مشكلات"
+    },
+    "colors": {
+      "green": "قابل للتصحيح",
+      "yellow": "قابل للتصحيح جزئيًا",
+      "orange": "صعب",
+      "red": "غير قابل للتصحيح / باكر",
+      "gray": "مجهول"
+    }
+  },
+  "patch_dialog": {
+    "title": "خيارات التصحيح",
+    "modes": {
+      "license": "رخصة",
+      "ads": "إعلانات",
+      "iap": "IAP",
+      "signature": "إمضاء",
+      "custom": "مخصص",
+      "backup": "النسخ الاحتياطي",
+      "clone": "استنساخ"
+    },
+    "license_modes": {
+      "auto": "تلقائي (DEX)",
+      "reverse_auto": "عكس السيارات",
+      "extreme": "أقصى",
+      "amazon": "إدارة الحقوق الرقمية في أمازون",
+      "samsung": "سامسونج IAP"
+    },
+    "ads_modes": {
+      "remove_links": "إزالة الروابط",
+      "break_receiver": "كسر المتلقي",
+      "offline": "وضع غير متصل بالشبكة",
+      "full_offline": "كامل غير متصل"
+    },
+    "iap_modes": {
+      "dex": "التصحيح DEX",
+      "proxy": "وضع الوكيل"
+    },
+    "signature_modes": {
+      "disable_verify": "تعطيل التحقق",
+      "remove_integrity": "إزالة النزاهة",
+      "fake_archive": "الأرشيف وهمية"
+    },
+    "key_type": "مفتاح التوقيع",
+    "key_types": {
+      "testkey": "مفتاح الاختبار",
+      "platform": "مفتاح المنصة",
+      "media": "مفتاح الوسائط",
+      "shared": "المفتاح المشترك"
+    },
+    "buttons": {
+      "patch": "ابدأ التصحيح",
+      "cancel": "يلغي",
+      "advanced": "متقدم"
+    }
+  },
+  "messages": {
+    "no_device": "لم يتم اكتشاف أي جهاز. قم بتوصيل جهاز Android وقم بتمكين تصحيح أخطاء USB.",
+    "no_root": "الوصول إلى Root مطلوب. امنح حق الوصول إلى Root وحاول مرة أخرى.",
+    "patch_success": "التصحيح ناجح! الإخراج: {path}",
+    "patch_failed": "فشل التصحيح: {error}",
+    "install_success": "تم التثبيت بنجاح",
+    "install_failed": "فشل التثبيت: {error}",
+    "download_started": "جارٍ بدء التنزيل...",
+    "download_completed": "اكتمل التنزيل: {path}",
+    "download_failed": "فشل التنزيل: {error}",
+    "analysis_complete": "اكتمل التحليل",
+    "confirm_uninstall": "إلغاء تثبيت {name}؟",
+    "confirm_restore": "استعادة {name} الأصلي؟"
+  },
+  "mcp": {
+    "server_started": "بدأ خادم MCP",
+    "server_stopped": "توقف خادم MCP",
+    "client_connected": "العميل المتصل: {name}",
+    "tool_called": "أداة تسمى: {tool}"
+  },
+  "adb_features": {
+    "odex_patching": "الترقيع ODEX",
+    "patch_to_android": "التصحيح إلى Android",
+    "modded_play_store": "تعديل Play Store",
+    "bootlist": "قائمة التمهيد",
+    "widgets": "الحاجيات",
+    "lpzip_import": "استيراد lpzip",
+    "xposed_install": "تثبيت وحدة Xposed",
+    "require_root": "يتطلب Root",
+    "require_api21": "يتطلب Android 5.0+ (API 21+)",
+    "deploying": "جارٍ النشر...",
+    "deployed": "تم النشر",
+    "reboot_required": "إعادة التشغيل مطلوبة"
+  },
+  "settings": {
+    "title": "إعدادات",
+    "language": "لغة",
+    "theme": "سمة",
+    "auto_update": "التحديث التلقائي",
+    "backup_before_patch": "النسخ الاحتياطي قبل التصحيح",
+    "verify_signatures": "التحقق من التوقيعات",
+    "log_level": "مستوى السجل",
+    "max_log_lines": "الحد الأقصى لخطوط السجل"
+  },
+  "toolbox": {
+    "title": "صندوق الأدوات",
+    "tools": {
+      "permission_changer": "مغير الإذن",
+      "gms_spoofer": "جي إم إس سبوفر",
+      "event_logger": "مسجل الأحداث",
+      "custom_patches": "بقع مخصصة",
+      "patch_downloader": "تنزيل التصحيح",
+      "apk_downloader": "تنزيل APK",
+      "batch_patcher": "دفعة الرقع",
+      "signature_tools": "أدوات التوقيع",
+      "resource_editor": "محرر الموارد",
+      "manifest_editor": "محرر البيان"
+    }
+  },
+  "progress": {
+    "analyzing": "جارٍ التحليل...",
+    "decompiling": "جارٍ فك الترجمة...",
+    "patching": "الترقيع...",
+    "recompiling": "جارٍ إعادة الترجمة...",
+    "signing": "جارٍ التوقيع...",
+    "installing": "جارٍ التثبيت...",
+    "downloading": "جارٍ التنزيل...",
+    "extracting": "استخراج...",
+    "completed": "مكتمل",
+    "cancelled": "تم الإلغاء"
+  },
+  "detail": {
+    "back": "← العودة",
+    "rebuild_btn": "🔨 إنشاء APK المعدل (إعادة البناء)",
+    "menu_btn": "📋 قائمة التصحيحات",
+    "features_title": "🔍 الميزات المكتشفة",
+    "quick_actions": "🛠 إجراءات سريعة",
+    "action_remove_license": "🔑 إزالة التحقق من الترخيص",
+    "action_remove_ads": "🚫 إزالة إعلانات Google",
+    "action_iap": "💳 محاكاة IAP (إعادة البناء)",
+    "action_custom": "📄 التصحيح المخصص",
+    "action_perms": "⚙️ تغيير الأذونات",
+    "action_resign": "✍️ إعادة التوقيع APK",
+    "color": {
+      "green": "🟢 الترخيص",
+      "yellow": "🟡 تصحيح مخصص",
+      "blue": "🔵 اعلانات",
+      "purple": "🟣 النظام (التمهيد)",
+      "orange": "🟠 تطبيق النظام",
+      "red": "🔴 محمي",
+      "white": "⚪ لا يوجد خاص",
+      "cyan": "🔵 اعلانات",
+      "magenta": "🟣 النظام (التمهيد)"
+    },
+    "ctx_copy": "📋 نسخ",
+    "ctx_copy_all": "📋 انسخ كافة التفاصيل",
+    "ctx_copy_package": "📋 انسخ الاسم Package",
+    "ctx_copy_app_name": "📋 انسخ اسم التطبيق",
+    "ctx_copy_version": "📋 نسخ النسخة",
+    "ctx_copy_sha256": "📋 نسخ SHA256",
+    "label_package": "Package:",
+    "label_version": "إصدار:",
+    "label_size": "مقاس:",
+    "label_sha256": "SHA256:"
+  },
+  "switches": {
+    "billing": "💰 الفواتير",
+    "proxy": "🌐 الوكيل",
+    "autorepeat": "🔄 التكرار التلقائي",
+    "save": "💾 حفظ",
+    "reset": "♻️ إعادة تعيين",
+    "billing_tip": "تمكين/تعطيل محاكاة الفوترة Google",
+    "proxy_tip": "تمكين/تعطيل وكيل IAP المحلي",
+    "autorepeat_tip": "التكرار التلقائي لمعاملات IAP المحفوظة",
+    "save_tip": "احفظ معاملات IAP لإعادة تشغيلها لاحقًا",
+    "on": "على",
+    "off": "عن",
+    "reset_tip": "إعادة تعيين جميع المفاتيح إلى الإعدادات الافتراضية"
+  },
+  "dialog": {
+    "common": {
+      "ok": "نعم",
+      "cancel": "يلغي",
+      "close": "يغلق",
+      "error": "خطأ",
+      "warning_title": "⚠️ تحذير للسلامة",
+      "continue": "يكمل",
+      "stop": "قف"
+    },
+    "resign": {
+      "title": "إعادة التوقيع على APK",
+      "header": "حدد مفتاح التوقيع والتكوين",
+      "key_group": "نوع المفتاح",
+      "pkg_group": "معرف Package القسري",
+      "pkg_label": "المعرف (127 = تلقائي):",
+      "btn_ok": "إعادة التوقيع",
+      "key": {
+        "testkey": "مفتاح الاختبار",
+        "platform": "منصة",
+        "media": "وسائط",
+        "shared": "مشترك"
+      },
+      "desc": {
+        "testkey": "مفتاح الاختبار الافتراضي — يعمل مع معظم التطبيقات",
+        "platform": "مفتاح النظام الأساسي — تطبيقات النظام Android",
+        "media": "مفتاح الوسائط - تطبيقات وسائط النظام",
+        "shared": "المفتاح المشترك – المكتبات المشتركة"
+      }
+    },
+    "clone": {
+      "title": "تطبيق استنساخ",
+      "header": "استنساخ: {name}",
+      "orig_pkg": "Package الأصلي:",
+      "new_pkg": "Package الجديد:",
+      "new_name": "الاسم الجديد:",
+      "hint": "💡 يعمل التطبيق المستنسخ جنبًا إلى جنب مع التطبيق الأصلي. يحتاج إلى توقيع مختلف (استخدم مفتاح الاختبار للتوقيع التلقائي).",
+      "btn_ok": "استنساخ",
+      "suffix_pkg": ".استنساخ",
+      "suffix_name": "(استنساخ)",
+      "warn_empty_pkg": "package غير صالح",
+      "warn_regex_pkg": "Package يجب أن يبدأ بحرف ويحتوي فقط على أحرف وأرقام ونقاط.",
+      "warn_same_pkg": "يجب أن يختلف package الجديد عن الأصل."
+    },
+    "patch_config": {
+      "title": "تكوين {name}",
+      "btn_ok": "نعم",
+      "btn_cancel": "يلغي"
+    },
+    "wizard": {
+      "title": "معالج LP-PC Suite",
+      "header": "ماذا تريد أن تفعل؟",
+      "btn_ok": "يبدأ",
+      "btn_cancel": "مخرج",
+      "opt": {
+        "iap_dex": "🎮 العب الألعاب مجانًا (تجاوز IAP)",
+        "ads_full_offline": "🚫 إزالة الإعلانات",
+        "license_extreme": "🔑 استخدم التطبيقات المدفوعة مجانًا",
+        "multi_full": "⭐ التصحيح الكامل (الكل)"
+      }
+    },
+    "ads_patch": {
+      "title": "إزالة الإعلانات - {name}",
+      "choose_mode": "<b>اختر وضع الإعلانات:</b>",
+      "opt_remove": "إزالة الأنشطة الإعلانية من البيان",
+      "opt_offline": "اجعل الوحدة تفكر في وضع عدم الاتصال",
+      "opt_links": "قم بإزالة عناوين URL للإعلانات من smali",
+      "opt_full_offline": "كامل دون اتصال بالإنترنت (مدمج)",
+      "btn_apply": "يتقدم",
+      "btn_cancel": "يلغي"
+    },
+    "license": {
+      "title": "إزالة الترخيص - {name}",
+      "header": "<b>اختر وضع الترخيص:</b>",
+      "btn_apply": "يتقدم",
+      "opt": {
+        "auto": "تلقائي - السماح بالتصحيح/عدم السماح",
+        "dex": "Auto Dex — الإصدار الأدنى",
+        "extreme": "المدقع - نمط البايت كود",
+        "reverse": "عكس تلقائي - ServerManagedPolicy",
+        "amazon": "سوق أمازون",
+        "samsung": "تطبيقات سامسونج"
+      }
+    },
+    "iap_mode": {
+      "title": "وضع مضاهاة IAP",
+      "header": "<b>اختر طريقة IAP:</b>",
+      "btn_ok": "يكمل",
+      "opt": {
+        "dex": "إعادة التجميع Dex — صامت وتلقائي",
+        "proxy": "الخادم الوكيل - يتطلب وكيل ADB + الكمبيوتر الشخصي",
+        "aidl": "وكيل AIDL - يدمج الخدمة في APK"
+      }
+    },
+    "iap_manager": {
+      "title": "IAP مدير المعاملات",
+      "refresh": "🔄 تحديث",
+      "delete": "🗑حذف",
+      "repeat": "◀ كرر",
+      "repeated": "متكرر"
+    },
+    "lpzip": {
+      "title": "منشئ التصحيح المخصص",
+      "header": "قم بتأليف تصحيح .txt / .lpzip مخصص",
+      "name": "اسم التصحيح:",
+      "description": "وصف:",
+      "desc_ph": "ما يفعله هذا التصحيح (اختياري)",
+      "mask_hint": "الأقنعة في البحث: ** * ? <reg> <label> <any>. كل صف عبارة عن بحث واحد → استبدال؛ يتم تجميع الصفوف التي لها نفس الملف الهدف في قسم واحد.",
+      "col_target": "الملف المستهدف",
+      "col_search": "يبحث",
+      "col_replace": "يستبدل",
+      "add_row": "➕ إضافة صف",
+      "del_row": "➖ حذف الصف",
+      "format": "شكل:",
+      "btn_save": "حفظ التصحيح",
+      "file_filter": "ملفات التصحيح (*.lpzip *.txt)؛؛جميع الملفات (*.*)",
+      "warn_no_name": "الرجاء إدخال اسم التصحيح.",
+      "warn_no_ops": "أضف صفًا واحدًا على الأقل يحتوي على ملف هدف ونص بحث.",
+      "warn_write_failed": "فشل في كتابة التصحيح: {path}"
+    }
+  },
+  "exception_hook": {
+    "title": "خطأ غير متوقع",
+    "logged_to": "السجل المكتوب إلى: \n{path}\n\n قد يكون التطبيق غير مستقر. يرجى إرسال السجل إلى المطور."
+  },
+  "toolbox_menu": {
+    "no_patch_selected": "لم يتم تحديد التصحيح",
+    "modded_playstore_title": "تعديل Play Store",
+    "modded_playstore_msg": "تتطلب هذه الميزة تعديل Play Store APK.\nيرجى تنزيله يدويًا من مصدر موثوق.",
+    "root_title": "Root",
+    "root_ok": "الجهاز يحتوي بالفعل على root",
+    "root_missing": "لا يوجد root / ADB مفقود",
+    "title": "🧰 صندوق الأدوات",
+    "patch_to_android": "🔧 التصحيح إلى Android",
+    "sig_always_true": "التحقق من التوقيع صحيح دائمًا",
+    "disable_apk_sig": "تعطيل .apk التحقق من التوقيع",
+    "disable_zip_sig": "تعطيل التحقق من التوقيع Zip",
+    "apply_selected": "◀ تطبيق التصحيحات المحددة",
+    "run_test": "✔ تشغيل اختبار التصحيح",
+    "install_modded_playstore": "📦 قم بتثبيت متجر Google Play المعدل",
+    "force_root_check": "🔓 فرض فحص root",
+    "xposed_settings": "🧩 إعدادات Xposed",
+    "xposed_iap": "دعم محاكاة IAP وLVL",
+    "xposed_enable": "تمكين وحدة Xposed",
+    "batch_operations": "📚 العمليات الدفعية",
+    "backup_selected": "💾 تم تحديد النسخ الاحتياطي APK",
+    "remove_iap": "🗑 قم بإزالة مشتريات IAP المحفوظة",
+    "tools": "🛠 الأدوات",
+    "install_supersu": "تثبيت سوبرسو",
+    "install_busybox": "تثبيت/تحديث BusyBox",
+    "clear_dalvik": "مسح ذاكرة التخزين المؤقت Dalvik",
+    "move_to_system": "انقل التطبيق إلى /system/app/",
+    "clone_app": "📱 استنساخ التطبيق",
+    "disable_billing": "⚙️ تعطيل محاكاة الفواتير Google",
+    "change_directory": "📂 تغيير الدليل",
+    "download_patches": "🌐 قم بتنزيل التصحيحات المخصصة",
+    "tool_ok": "✅انتهى {tool}",
+    "tool_failed_title": "أداة النظام",
+    "tool_failed": "تعذر تشغيل {tool}:\n{reason}",
+    "import_lpzip": "📥 استيراد تصحيح مخصص (.lpzip)",
+    "bootlist_manager": "🔁 مدير قائمة التشغيل",
+    "bootlist_empty": "قائمة التمهيد فارغة.",
+    "bootlist_count": "إدخالات قائمة التمهيد: {count}",
+    "lpzip_builder": "🛠️ منشئ التصحيح المخصص",
+    "export_settings": "📤 إعدادات التصدير",
+    "import_settings": "📥 إعدادات الاستيراد",
+    "settings_io_failed_title": "فشل الإدخال/الإخراج في الإعدادات",
+    "settings_io_warn_title": "الإعدادات المستوردة مع التحذيرات",
+    "download_patch_url": "🌐 قم بتنزيل التصحيح من URL",
+    "search_community": "🔍 البحث في تصحيحات المجتمع"
+  },
+  "ui_mode": {
+    "label": "وضع",
+    "beginner": "مبتدئ",
+    "mitigative": "آمن",
+    "advanced": "متقدم",
+    "tooltip": "اختر مقدار التفاصيل التي تظهرها الواجهة",
+    "beginner_hint": "يتم عرض الإجراءات الأكثر أمانًا والأكثر شيوعًا فقط.",
+    "mitigative_hint": "يضيف إجراءات متقدمة مع تحذيرات المخاطر.",
+    "advanced_hint": "يظهر كل إجراء وخيار متقدم.",
+    "caution_badge": "⚠",
+    "danger_badge": "⛔",
+    "backup_reminder": "يوصى بعمل نسخة احتياطية من APK قبل التصحيح. يكمل؟"
+  },
+  "actions": {
+    "open_rebuild": "إنشاء تعديل APK",
+    "remove_license": "إزالة التحقق من الترخيص",
+    "remove_ads": "إزالة إعلانات Google",
+    "iap_emulation": "محاكاة الشراء داخل التطبيق",
+    "apply_custom_patch": "تطبيق التصحيح المخصص",
+    "change_perms": "تغيير الأذونات",
+    "resign": "استقالة APK",
+    "backup": "تطبيق النسخ الاحتياطي",
+    "launch": "إطلاق التطبيق",
+    "info": "معلومات التطبيق",
+    "license_auto": "إزالة الترخيص (تلقائي)",
+    "ads_remove": "إزالة الإعلانات",
+    "iap_dex": "IAP عبر DEX",
+    "custom": "التصحيح المخصص",
+    "sig_disable": "تعطيل التحقق من التوقيع",
+    "sig_integrity": "إزالة التحقق من النزاهة",
+    "sig_fake_archive": "التوقيع المزيف (أرشيف)",
+    "aidl_proxy": "وكيل AIDL",
+    "clone": "تطبيق استنساخ",
+    "compatible_patches": "ابحث عن التصحيحات المخصصة المتوافقة لهذا التطبيق وقم بتطبيقها",
+    "sig_killer": "قاتل التحقق من التوقيع"
+  },
+  "app_controller": {
+    "detected_bundle": "الحزمة المكتشفة: {name}",
+    "converting_bundle": "جار التحويل إلى .apk...",
+    "converted": "تم التحويل: {path}",
+    "convert_failed_title": "فشل التحويل",
+    "convert_failed_msg": "لا يمكن تحويل الحزمة: \n{error}",
+    "loaded": "محملة: {name}",
+    "selected": "المحدد: {path}",
+    "analyzing": "جارٍ التحليل...",
+    "analysis_done": "اكتمل التحليل. الميزات: {features}",
+    "analysis_error": "خطأ التحليل: {error}",
+    "no_apk_title": "لم يتم تحديد APK",
+    "no_apk_msg": "الرجاء تحديد APK أولاً.",
+    "no_apk_msg_browse": "الرجاء تحديد APK أولاً (تصفح APK).",
+    "starting_pipeline": "خط أنابيب البداية: الوضع = {mode}",
+    "pipeline_success": "نجاح! الإخراج: {output}",
+    "pipeline_success_status": "اكتمل: {output}",
+    "pipeline_failed": "فشل التصحيح.",
+    "pipeline_failed_status": "فشل التصحيح",
+    "launch_requires_adb": "يعمل التشغيل فقط مع ADB + جهاز متصل.",
+    "unknown_action": "إجراء غير معروف: '{action}'",
+    "rebuild_submit": "إرسال الأوضاع='{modes}'",
+    "rebuild_no_mode": "لم يتم تحديد أي وضع",
+    "rebuild_mix_special": "لا يمكن خلط الأوضاع الخاصة ({special}) مع الأوضاع العادية ({normal}). تشغيل خط الأنابيب العادي أولاً.",
+    "rebuild_multi_special": "وضع خاص واحد فقط لكل تشغيل. التخطي: {skipped}",
+    "rebuild_open_picker": "فتح منتقي الأذونات",
+    "rebuild_open_resign": "جارٍ فتح مربع حوار الاستقالة",
+    "rebuild_open_clone": "جارٍ فتح مربع حوار الاستنساخ",
+    "missing_module": "الوحدة النمطية مفقودة",
+    "load_module_failed": "فشل تحميل {module}:\n{error}",
+    "error_title": "خطأ",
+    "picker_loading": "جارٍ تحميل الأذونات من APK...",
+    "picker_found": "تم العثور على إذن (أذونات) {count}",
+    "picker_cancelled": "لم يتم تحديد أي إذن",
+    "picker_selected": "ستتم إزالة إذن (أذونات) {count}:",
+    "workspace_title": "مساحة العمل",
+    "workspace_missing": "مجلد مساحة العمل غير موجود بعد:\n{path}",
+    "load_apps_failed": "لا يمكن تحميل التطبيقات: {error}",
+    "no_adb_demo": "لم يتم العثور على تطبيقات عبر ADB — باستخدام البيانات التجريبية.",
+    "apps_loaded": "تم تحميل تطبيقات {count} من الجهاز",
+    "demo_loaded": "التطبيقات التجريبية {count} المحملة (الجهاز غير متصل عبر ADB)",
+    "download_title": "📥 تحميل APK",
+    "download_header": "قم بتنزيل APK من مصادر متعددة",
+    "download_enter_pkg": "أدخل اسم package أو Google Play URL:",
+    "download_search_hint": "البحث حسب اسم التطبيق، package، أو Google Play URL:",
+    "download_search_placeholder": "اسم التطبيق، package، أو Google Play URL",
+    "download_source_play": "Google Play",
+    "download_searching": "البحث…",
+    "download_no_results": "لم يتم العثور على أي تطبيقات.",
+    "download_search_failed": "فشل البحث: {error}",
+    "download_results": "النتائج: {count}",
+    "download_source_apkpure": "APKPure (APK)",
+    "download_source_apkpure_xapk": "APKPure (XAPK)",
+    "download_source_fdroid": "F-Droid",
+    "download_resolve_failed": "تعذر حل اسم package من: {query}",
+    "download_direct_hint": "اختياري — يتجاوز .apk / .xapk URL المصدر المحدد.",
+    "download_source": "مصدر:",
+    "download_direct_url": "أو الصق URL مباشر (.apk / .xapk):",
+    "download_search": "🔍 بحث",
+    "download_btn": "📥 تحميل",
+    "cancel": "يلغي",
+    "download_info": "الاسم: {title}\nPackage: {package}\n المطور: {developer}\n الإصدار: {version}\n الحجم: {size}\n عمليات التثبيت: {installs}\nالتقييم: {score}\n الوصف: {description}",
+    "download_no_info": "لم يتم العثور على معلومات التطبيق.",
+    "download_missing_input": "الرجاء إدخال اسم package أو URL.",
+    "download_failed_title": "فشل التنزيل",
+    "download_failed_msg": "لا يمكن تحميل APK. يرجى تجربة مصدر آخر.",
+    "download_error_title": "خطأ في التنزيل",
+    "downloaded": "تم التنزيل: {name}",
+    "custom_patch_title": "حدد التصحيح المخصص",
+    "browse_dialog_title": "حدد APK / XAPK / APKS",
+    "open_permission_picker": "فتح مربع حوار منتقي الأذونات",
+    "open_resign": "جارٍ فتح مربع حوار الاستقالة",
+    "open_clone": "جارٍ فتح مربع حوار الاستنساخ",
+    "no_device_msg": "لا يوجد جهاز متصل عبر ADB.",
+    "backup_failed": "فشل النسخ الاحتياطي: {reason}",
+    "backup_ok": "تم حفظ النسخة الاحتياطية: {path}",
+    "reinstall_no_backup": "لم يتم العثور على نسخة احتياطية لـ {package}. استخدم النسخ الاحتياطي أولاً.",
+    "reinstall_ok": "إعادة تثبيت {package}",
+    "reinstall_failed": "فشلت عملية إعادة التثبيت: {reason}"
+  },
+  "colors": {
+    "license": "رخصة",
+    "ads": "إعلانات",
+    "custom_patch": "التصحيح المخصص",
+    "system_boot": "تمهيد النظام",
+    "system": "نظام",
+    "protected": "محمي",
+    "iap": "عمليات الشراء داخل التطبيق",
+    "clean": "ينظف"
+  },
+  "menu_of_patches": {
+    "title": "قائمة التصحيحات - {name}",
+    "detected": "مُكتَشَف:",
+    "other": "آخر:",
+    "create_apk": "🔨 إنشاء APK المعدلة",
+    "iap_emulation": "💳 مضاهاة IAP",
+    "app_info": "ℹ معلومات التطبيق",
+    "compatible_patches": "🌐 تصحيحات مخصصة لهذا التطبيق"
+  },
+  "menu_of_patches_tree": {
+    "title": "قائمة التصحيحات (الشجرة) - {name}",
+    "hint": "انقر نقرًا مزدوجًا لتشغيل الإجراء",
+    "root": "📋 قائمة التصحيحات",
+    "create_modified": "🔨 إنشاء ملف APK المعدل",
+    "multi_patch": "📦 تصحيح متعدد (اختر العديد)",
+    "license_header": "🔑 التطبيق لا يحتوي على التحقق من الترخيص",
+    "license_auto": "الوضع التلقائي",
+    "license_dex": "الوضع التلقائي (dex)",
+    "license_reverse": "الوضع العكسي",
+    "license_extreme": "الوضع المتطرف",
+    "ads_header": "🚫 التطبيق لا يحتوي على إعلانات Google",
+    "ads_remove": "إزالة النشاط الإعلاني",
+    "ads_offline": "وضع غير متصل بالشبكة",
+    "ads_links": "إزالة عناوين URL للإعلانات",
+    "ads_full_offline": "كامل حاليا",
+    "iap_header": "💳 محاكاة InApp وLVL",
+    "iap_dex": "إعادة التجميع Dex",
+    "iap_proxy": "الخادم الوكيل",
+    "iap_aidl": "وكيل AIDL",
+    "misc": "⚙️ أخرى",
+    "change_perms": "تغيير الأذونات",
+    "resign": "استقالة APK",
+    "custom": "التصحيح المخصص",
+    "direct_actions": "🎯 الإجراءات المباشرة",
+    "remove_license": "🔑 إزالة التحقق من الترخيص",
+    "remove_ads": "🚫 إزالة إعلانات Google",
+    "iap_emulation": "💳 مضاهاة IAP",
+    "apply_custom_patch": "📄 تطبيق التصحيح المخصص",
+    "other": "ℹ️ أخرى",
+    "backup": "💾 تطبيق النسخ الاحتياطي",
+    "launch": "◀ إطلاق التطبيق",
+    "app_info": "ℹ معلومات التطبيق",
+    "compatible_patches": "🌐 تصحيحات مخصصة لهذا التطبيق"
+  },
+  "preview_dialog": {
+    "title": "معاينة التغييرات",
+    "header": "<b>التصحيحات التي سيتم تطبيقها: </b>",
+    "mode_line": "الوضع: {mode}",
+    "build": "مواصلة البناء",
+    "back": "خلف"
+  },
+  "permission_picker": {
+    "title": "إدارة الأذونات - {name}",
+    "found": "<span style='color:#8b949e;'> تم العثور على أذونات <b style='color:#58a6ff;'>{count}</b> في AndroidManifest.xml. <b>Tick</b> الأذونات التي تريدها <b style='color:#f85149;'>REMOVE</b>.</span>",
+    "preset_dangerous": "🔴 خطير فقط",
+    "preset_safe": "🟢 عادي + التوقيع",
+    "preset_all": "✔️ حدد الكل",
+    "preset_none": "✖️ قم بإلغاء تحديد الكل",
+    "col_permission": "إذن",
+    "col_desc": "وصف",
+    "selected_header": "🗑️ ستتم إزالته:",
+    "selected_empty": "(لم يتم تحديد أي أذونات)",
+    "summary": "تم التحديد: إذن (أذونات) {count}",
+    "warn_internet": "⚠️ تم تحديد الإنترنت للإزالة - قد يفقد التطبيق الوصول إلى الشبكة.",
+    "warn_billing": "⚠️ تم تحديد الفاتورة للإزالة — لن يعمل IAP.",
+    "no_selection_title": "لا شيء محدد",
+    "no_selection_msg": "لم تقم بتحديد أية أذونات لإزالتها.",
+    "confirm_title": "تأكيد إزالة الإذن",
+    "confirm_body": "سوف تقوم بإزالة إذن (أذونات) <b>{count}</b>:\n\n{list}",
+    "confirm_warning": "\n\n<b style='color:#f85149;'>⚠️ تحذير: </b> أنت تقوم بإزالة الأذونات المهمة: <b>{perms}</b>. قد يتوقف التطبيق عن العمل.",
+    "no_desc": "(بدون وصف)",
+    "btn_apply": "🗑️ إزالة الأذونات المحددة",
+    "cat": {
+      "dangerous": "🔴 خطير - يتطلب إذن وقت التشغيل",
+      "special": "🟠 خاص — الوصول الحساس للنظام",
+      "normal": "🟢 عادي — يتم منحه تلقائيًا عند التثبيت",
+      "signature": "⚙️ التوقيع — يتطلب نفس التوقيع",
+      "other": "❔ أخرى - غير موجودة في قاعدة البيانات"
+    }
+  },
+  "rebuild_dialog": {
+    "title": "إنشاء تعديل APK - {name}",
+    "header": "اختر تصحيحات لـ {name}",
+    "extra_header": "<b>خيارات إضافية:</b>",
+    "advanced": "خيارات متقدمة",
+    "key_type": "نوع مفتاح التوقيع:",
+    "forced_pkg": "معرف Package القسري (127=تلقائي):",
+    "config_tip": "وضع التكوين",
+    "btn_preview": "🔍 المعاينة",
+    "btn_build": "🛠 إعادة البناء",
+    "no_selection_title": "لا شيء محدد",
+    "no_selection_msg": "الرجاء تحديد تصحيح واحد على الأقل",
+    "patch": {
+      "license": "🔑 إزالة التحقق من الترخيص",
+      "ads": "🚫 إزالة إعلانات Google",
+      "iap": "💳 محاكاة شراء InApp",
+      "change_perms": "⚙️ تغيير الأذونات",
+      "custom": "📄 تصحيح مخصص (.txt/.lpzip)",
+      "resign": "✍️ استقالة APK"
+    },
+    "opt": {
+      "license": {
+        "auto": "الوضع التلقائي",
+        "dex": "الوضع التلقائي (dex)",
+        "extreme": "المدقع (نمط Bytecode)",
+        "reverse": "عكسي (عكس تلقائي)"
+      },
+      "ads": {
+        "remove": "إزالة النشاط الإعلاني",
+        "offline": "كشف الإعلانات (غير متصل)",
+        "links": "إزالة الروابط الإعلانية",
+        "full_offline": "وضع غير متصل بالشبكة بالكامل"
+      },
+      "iap": {
+        "dex": "إعادة التجميع Dex",
+        "proxy": "الخادم الوكيل",
+        "aidl": "وكيل AIDL"
+      }
+    },
+    "extra": {
+      "save_purchase": "💾 حفظ معاملات IAP",
+      "auto_repeat": "🔄 التكرار التلقائي IAP",
+      "sig_disable": "🔓 تعطيل التوقيع الذاتي",
+      "sig_integrity": "🛡️ تخطي التحقق من النزاهة",
+      "sig_fake_archive": "📦 أرشيف مزيف",
+      "sig_killer": "☠️قاتل التوقيع"
+    }
+  },
+  "rebuild_tree": {
+    "title": "إعادة البناء (الشجرة) - {name}",
+    "package_line": "Package: {package}",
+    "summary": "المحدد: تصحيح (تصحيحات) {count}",
+    "advanced": "خيارات متقدمة",
+    "key_type": "نوع مفتاح التوقيع:",
+    "forced_pkg": "معرف Package القسري (127=تلقائي):",
+    "root": "📦 حدد التصحيحات",
+    "btn_preview": "🔍 المعاينة",
+    "btn_select_all": "✔️ حدد الكل",
+    "btn_deselect": "✖️ قم بإلغاء تحديد الكل",
+    "btn_build": "🛠 إعادة البناء",
+    "no_selection_title": "لا شيء محدد",
+    "no_selection_msg": "الرجاء تحديد تصحيح واحد على الأقل",
+    "group": {
+      "license": "🔑 الترخيص",
+      "ads": "🚫 الإعلانات",
+      "iap": "💳IAP",
+      "other": "⚙️ أخرى"
+    },
+    "license": {
+      "auto": "الوضع التلقائي",
+      "dex": "الوضع التلقائي (dex)",
+      "reverse": "يعكس",
+      "extreme": "أقصى",
+      "amazon": "سوق أمازون",
+      "samsung": "تطبيقات سامسونج"
+    },
+    "ads": {
+      "remove": "إزالة النشاط",
+      "offline": "وضع غير متصل بالشبكة",
+      "links": "إزالة عناوين URL",
+      "full_offline": "كامل حاليا"
+    },
+    "iap": {
+      "dex": "إعادة التجميع Dex",
+      "proxy": "الخادم الوكيل",
+      "aidl": "وكيل AIDL"
+    },
+    "other": {
+      "change_perms": "تغيير الأذونات",
+      "resign": "استقالة APK",
+      "custom": "التصحيح المخصص",
+      "sig_disable": "سيج تعطيل",
+      "sig_integrity": "سيج النزاهة",
+      "sig_killer": "سيج كيلر"
+    }
+  },
+  "log_widget": {
+    "ctx_copy": "📋 نسخ",
+    "ctx_copy_all": "📋 نسخ الكل",
+    "ctx_save": "💾 حفظ السجل...",
+    "save_title": "حفظ السجل",
+    "save_failed_title": "فشل الحفظ",
+    "save_failed_msg": "فشل حفظ السجل: {error}"
+  },
+  "run_gui": {
+    "update_title": "🎉 يتوفر تحديث جديد",
+    "update_open": "افتح صفحة التنزيل",
+    "update_later": "لاحقاً"
+  },
+  "findings": {
+    "not_detected": "لم يتم الكشف عنها",
+    "not_available": "غير متوفر",
+    "watermark": {
+      "title": "LP-PC Suite مصححة",
+      "desc": "مصححة على {date}"
+    },
+    "custom_patch": {
+      "title": "التصحيح المخصص متاح",
+      "desc": "تم العثور على تصحيح (تصحيحات) {count}"
+    },
+    "no_custom_patch": {
+      "title": "التصحيح المخصص",
+      "desc": "غير متوفر"
+    },
+    "system_boot": {
+      "title": "تطبيق بدء تشغيل النظام",
+      "desc": "يبدأ في وقت التمهيد"
+    },
+    "system": {
+      "title": "تطبيق النظام",
+      "desc": "تطبيق النظام المثبت مسبقًا"
+    },
+    "permissions": {
+      "title": "أذونات خطيرة",
+      "desc": "{count} الأذونات الخطيرة"
+    },
+    "components": {
+      "title": "مكونات التطبيق",
+      "desc": "الأنشطة: {activities}، الخدمات: {services}، أجهزة الاستقبال: {receivers}، المزودون: {providers}"
+    },
+    "ads": {
+      "title": "تم اكتشاف إعلانات Google",
+      "desc": "شبكات الإعلانات: {networks}"
+    },
+    "no_ads": {
+      "title": "إعلانات Google",
+      "desc": "لم يتم الكشف عنها"
+    },
+    "iap": {
+      "title": "مشتريات InApp متاحة",
+      "desc_manifest": "بيان طلبات إذن الفواتير",
+      "desc_class": "{vendor} — فئة {name}"
+    },
+    "no_iap": {
+      "title": "مشتريات داخل التطبيق",
+      "desc": "لم يتم الكشف عنها"
+    },
+    "repack_testkey": {
+      "title": "توقيع مفتاح الاختبار",
+      "desc": "تم توقيع APK باستخدام مفتاح اختبار AOSP - وهو نموذج نموذجي للبنية المعاد توقيعها أو المعدلة."
+    },
+    "repack_v1_only": {
+      "title": "التوقيع v1 فقط",
+      "desc": "يحتوي APK على توقيع v1 (JAR) فقط — ولا يحتوي على كتلة توقيع v2/v3 APK. تعد عمليات التحقق من سلامة مستوى التوقيع أضعف."
+    },
+    "license": {
+      "title": "تم العثور على التحقق من الترخيص",
+      "desc_class": "الفئة: {name}",
+      "desc_activity": "النشاط: {name}"
+    },
+    "license_packed": {
+      "title": "الترخيص (PairIP معبأة)",
+      "desc": "التحقق من ترخيص PairIP — جهاز افتراضي أصلي. قد لا يكون التصحيح الثابت فعالاً."
+    },
+    "license_pairip": {
+      "title": "الترخيص (PairIP معبأة)",
+      "desc": "التحقق من ترخيص PairIP: {name} — جهاز افتراضي أصلي — غير قابل للتصحيح بشكل ثابت"
+    },
+    "no_license": {
+      "title": "التحقق من الترخيص",
+      "desc": "لم يتم الكشف عنها"
+    },
+    "native_root": {
+      "title": "كشف Root الأصلي",
+      "desc": "تحتوي المكتبات الأصلية على علامات اكتشاف root: {markers}"
+    },
+    "native_drm": {
+      "title": "إدارة الحقوق الرقمية / الترخيص الأصلي",
+      "desc": "علامات ترخيص/إدارة الحقوق الرقمية الأصلية موجودة: {markers} - قد لا يتم تطبيق تجاوز الترخيص على عمليات التحقق الأصلية."
+    },
+    "native_packer": {
+      "title": "باكر الأصلي / VM",
+      "desc": "علامات الحزم/VM الأصلية في المكتبات: {markers}"
+    },
+    "packer": {
+      "title": "معبأة: {name}",
+      "desc_obfuscation": "APK به تشويش — قد يتم تشغيل التصحيح ولكن نتائج المحلل قد تكون أقل دقة.",
+      "desc_protector": "APK معبأة بواسطة حامي صلب. قد تقوم تصحيحات الترخيص/iap/الإعلانات بتصحيح 0 ملف (فشل صامت) لأن منطق الحماية موجود في الجهاز الافتراضي الأصلي (lib*.so). فكر في استخدام أداة التفريغ أولاً، أو اقبل التصحيح الجزئي.",
+      "desc_readable": "يحتوي APK على غلاف باكر ولكن رمز التطبيق لا يزال قابلاً للقراءة - يجب تطبيق ترخيص التصحيح/iap/الإعلانات. راجع الإستراتيجية/الأساس المنطقي للتعامل."
+    },
+    "no_packer": {
+      "title": "باكر / حامي",
+      "desc": "لم يتم الكشف عنها"
+    },
+    "root_detection": {
+      "title": "كشف Root",
+      "desc_yes": "نعم - يتحقق رمز التطبيق من root (المطابق: {matches})",
+      "desc_sdk": "لا — رمز التطبيق لا يتحقق من root؛ فقط SDKs المجمعة تفحصها ({sdks})",
+      "desc_strings": "لا — رمز التطبيق لا يتحقق من root؛ تم العثور على السلاسل العرضية المتعلقة بـ root فقط",
+      "desc_no": "لم يتم اكتشاف اكتشاف root"
+    },
+    "lp_detection": {
+      "title": "كشف Lucky Patcher",
+      "desc_no": "لم يتم اكتشاف أي عناصر LP"
+    },
+    "lp_detected": {
+      "title": "تم الكشف عن Lucky Patcher",
+      "desc": "نعم - APK هذا هو Lucky Patcher أو نسخة LP (مطابق: {matches})"
+    },
+    "protected": {
+      "title": "محمي",
+      "desc": "لا يمكن التصحيح"
+    }
+  },
+  "unpack": {
+    "running": "تفريغ الحمولة المشفرة ({packer})...",
+    "progress": "تم استرداد {count} dex حتى الآن",
+    "success": "تفكيك {count} dex ؟ إعادة تعبئتها لتنظيف APK",
+    "no_device": "لا يوجد جهاز/Frida متاح؟ لا يمكن تفريغ",
+    "failed": "فشل التفريغ: {error}",
+    "repacked": "الاستمرار في إعادة تعبئتها (فك تشفيرها) APK",
+    "disabled": "تم تعطيل أداة فك الحزم الخاصة بوقت التشغيل",
+    "skip": "الحمولة مشفرة؟ تمرير --unpack باستخدام جهاز متصل للاسترداد",
+    "title": "وقت التشغيل Unpacker"
+  },
+  "compatible_patches": {
+    "title": "تصحيحات مخصصة لـ {name}",
+    "header": "التصحيحات المتوافقة مع {package}",
+    "empty": "لم يتم العثور على تصحيحات مخصصة متوافقة لهذا التطبيق.",
+    "apply": "⬇ تنزيل وتطبيق",
+    "manual": "🌐 التحميل من URL…",
+    "close": "يغلق",
+    "searching": "جارٍ البحث في patch.chelpus.com عن التصحيحات المتوافقة...",
+    "found": "تم العثور على التصحيح (التصحيحات) المتوافقة مع {count}",
+    "none_log": "لم يتم العثور على تصحيحات مخصصة متوافقة.",
+    "downloading": "تنزيل التصحيح وتطبيقه من: {url}",
+    "download_failed": "فشل تنزيل التصحيح: {url}",
+    "applied": "تم تطبيق التصحيح المخصص: {path}",
+    "no_identity": "لا يمكن التعرف على التطبيق الذي تم تحميله (package/الاسم غير معروف).",
+    "error": "فشل اكتشاف التصحيح المتوافق: {error}"
+  }
+}

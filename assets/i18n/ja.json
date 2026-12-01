@@ -1,0 +1,943 @@
+{
+  "main_window": {
+    "title": "LP-PC Suite v5 – プロフェッショナルな改造ツール",
+    "startup_log": "LP-PC Suite v{version} が開始されました",
+    "ready_log": "APK または ADB デバイス接続の準備ができました",
+    "tools_placeholder": "システム ツール、パッチ適用ユーティリティ、コミュニティ パッチにすばやくアクセスできます。",
+    "system_patch_title": "システムパッチ",
+    "system_patch_msg": "システムパッチにはroot + ADB.\nが必要です開発中。",
+    "test_patch_log": "[Toolbox] テスト パッチを実行しています...",
+    "closing_log": "LP-PC Suite を終了します",
+    "safety_detected": "<b><span style='color:#f85149;'>{reason}</span> がしきい値 {count} 時間超過を検出しました!</b>",
+    "safety_details": "<b>詳細:</b>",
+    "safety_continue": "しきい値を +5% 上げて続行します",
+    "safety_stop": "パイプラインを安全に停止する",
+    "download_patch_title": "カスタムパッチをダウンロード",
+    "download_patch_prompt": "カスタム パッチの URL (.txt / .lpzip):",
+    "download_patch_log": "カスタム パッチをダウンロードします: {url}",
+    "safety_choice_log": "[Safety] ユーザーが {user_choice} を選択しました",
+    "tools_title": "<b style='font-size:16px;'>🧰 ツールとシステム パッチ</b>",
+    "patch_file_filter": "パッチ ファイル (*.txt *.lpzip);;すべてのファイル (*.*)",
+    "lpzip_selected_log": "選択したパッチ ファイル: {path}",
+    "lpzip_saved_log": "保存されたカスタム パッチ: {path}",
+    "lpzip_saved_status": "カスタムパッチが保存されました",
+    "settings_file_filter": "構成ファイル (*.yaml *.yml *.json);;すべてのファイル (*.*)",
+    "settings_exported_log": "エクスポートされた設定: {path}",
+    "settings_exported_status": "設定がエクスポートされました",
+    "settings_export_failed": "エクスポートに失敗しました: {reason}",
+    "settings_imported_log": "インポートされた設定: {path}",
+    "settings_imported_status": "インポートされた設定",
+    "settings_import_failed": "インポートに失敗しました: {reason}",
+    "settings_import_warnings": "{count} 警告付きでインポートされました:",
+    "patch_url_prompt": ".lpzip / .txt パッチの HTTPS URL を入力します。",
+    "patch_url_downloading": "URL からパッチをダウンロードしています: {url}",
+    "patch_url_downloaded": "ダウンロードされたパッチ: {path}",
+    "patch_url_failed": "ダウンロードに失敗しました (ブロックまたは到達不能): {url}",
+    "community_search_prompt": "patch.chelpus.com でパッチを検索してください。",
+    "community_searching": "コミュニティ パッチの検索: {query}",
+    "community_no_results": "次のコミュニティ パッチが見つかりません: {query}",
+    "community_results": "{count} コミュニティ パッチが見つかりました",
+    "community_downloading": "トップマッチをダウンロード中: {name}",
+    "community_download_failed": "ダウンロードに失敗しました: {name}",
+    "community_downloaded": "ダウンロードされたコミュニティ パッチ: {path}"
+  },
+  "sidebar": {
+    "logo": "🛠 LP-PC Suite",
+    "apps": "📱 インストールされているアプリ",
+    "detail": "🔍 APK 詳細",
+    "tools": "⚙️ツール",
+    "version": "v5.0.0"
+  },
+  "toolbar": {
+    "search_placeholder": "🔍 アプリを検索...",
+    "filter_all": "全て",
+    "filter_license": "ライセンスチェック",
+    "filter_ads": "広告",
+    "filter_custom": "カスタムパッチ",
+    "filter_system": "システム",
+    "browse": "📁 APK を閲覧",
+    "download": "📥 APKをダウンロード",
+    "workspace": "📂 ワークスペース",
+    "reload": "🔄リロード",
+    "toolbox": "🧰 ツールボックス"
+  },
+  "status": {
+    "ready": "準備ができて",
+    "loaded": "ロード済み: {name}",
+    "completed": "完了: {output}",
+    "failed": "パッチが失敗しました",
+    "loaded_apps": "デバイスから {count} アプリをロードしました",
+    "loaded_demo": "ロードされた {count} デモ アプリ (ADB デバイスなし)"
+  },
+  "log_panel": {
+    "title": "📋 アクティビティログ",
+    "clear": "クリア",
+    "expand_tooltip": "ログパネルの展開/折りたたみ",
+    "copy": "コピー",
+    "copy_all": "すべてコピー",
+    "save": "ログの保存"
+  },
+  "app_list": {
+    "name": "名前",
+    "package": "Package",
+    "version": "バージョン",
+    "size": "サイズ",
+    "license": "ライセンス",
+    "ads": "広告",
+    "iap": "アプリ内購入",
+    "custom": "カスタム",
+    "system": "システム",
+    "status_original": "オリジナル",
+    "status_patched": "パッチ適用済み",
+    "status_backup": "バックアップ済み",
+    "context_patch": "パッチ",
+    "context_backup": "💾 バックアップ APK",
+    "context_restore": "復元する",
+    "context_uninstall": "アンインストール",
+    "context_open_folder": "フォルダーを開く",
+    "context_copy_package": "Packageをコピーする",
+    "context_copy_path": "パスのコピー",
+    "patched_by_lppc": "LP-PC Suite によってパッチが適用されました",
+    "tooltip_colors": "色：",
+    "tooltip_patched": "🍀 パッチ適用済み",
+    "context_open_patches": "🧩 パッチのメニューを開く",
+    "context_rebuild": "🔨 変更された APK を作成する",
+    "context_copy_package_name": "📋 Package 名前をコピー",
+    "context_copy_app_name": "📋 アプリ名をコピー",
+    "context_copy_both": "📋 両方コピー (名前 + Package)",
+    "context_copy_apk_path": "📋 APK パスをコピー",
+    "odex_changed": "ODEX が変更されました",
+    "context_reinstall": "♻️再インストール"
+  },
+  "detail_panel": {
+    "title": "APK の詳細",
+    "tabs": {
+      "info": "情報",
+      "analysis": "分析",
+      "patches": "パッチ",
+      "manifest": "マニフェスト",
+      "signatures": "署名",
+      "dex": "DEX"
+    },
+    "fields": {
+      "package_name": "Package 名前",
+      "version_name": "バージョン名",
+      "version_code": "バージョンコード",
+      "min_sdk": "最小SDK",
+      "target_sdk": "ターゲットSDK",
+      "size": "ファイルサイズ",
+      "sha256": "SHA256",
+      "signature": "サイン",
+      "install_location": "設置場所"
+    },
+    "analysis": {
+      "license_detected": "ライセンス認証が検出されました",
+      "ads_detected": "広告ライブラリが検出されました",
+      "iap_detected": "IAP が検出されました",
+      "root_detected": "Root チェックが検出されました",
+      "packer_detected": "パッカーが検出されました",
+      "custom_patches": "カスタムパッチが利用可能",
+      "no_issues": "問題は検出されませんでした"
+    },
+    "colors": {
+      "green": "パッチ可能",
+      "yellow": "部分的にパッチ適用可能",
+      "orange": "難しい",
+      "red": "パッチ不可能 / パッカー",
+      "gray": "未知"
+    }
+  },
+  "patch_dialog": {
+    "title": "パッチオプション",
+    "modes": {
+      "license": "ライセンス",
+      "ads": "広告",
+      "iap": "IAP",
+      "signature": "サイン",
+      "custom": "カスタム",
+      "backup": "バックアップ",
+      "clone": "クローン"
+    },
+    "license_modes": {
+      "auto": "自動 (DEX)",
+      "reverse_auto": "リバースオート",
+      "extreme": "過激",
+      "amazon": "アマゾンDRM",
+      "samsung": "サムスン IAP"
+    },
+    "ads_modes": {
+      "remove_links": "リンクを削除する",
+      "break_receiver": "ブレイクレシーバー",
+      "offline": "オフラインモード",
+      "full_offline": "完全なオフライン"
+    },
+    "iap_modes": {
+      "dex": "DEX パッチ",
+      "proxy": "プロキシモード"
+    },
+    "signature_modes": {
+      "disable_verify": "検証を無効にする",
+      "remove_integrity": "整合性の削除",
+      "fake_archive": "フェイクアーカイブ"
+    },
+    "key_type": "署名キー",
+    "key_types": {
+      "testkey": "テストキー",
+      "platform": "プラットフォームキー",
+      "media": "メディアキー",
+      "shared": "共有キー"
+    },
+    "buttons": {
+      "patch": "スタートパッチ",
+      "cancel": "キャンセル",
+      "advanced": "高度な"
+    }
+  },
+  "messages": {
+    "no_device": "デバイスが検出されませんでした。 Android デバイスを接続し、USB デバッグを有効にします。",
+    "no_root": "Root アクセスが必要です。 Root にアクセスを許可して、再試行してください。",
+    "patch_success": "パッチが成功しました!出力: {path}",
+    "patch_failed": "パッチ失敗: {error}",
+    "install_success": "インストール成功",
+    "install_failed": "インストールに失敗しました: {error}",
+    "download_started": "ダウンロードを開始しています...",
+    "download_completed": "ダウンロード完了: {path}",
+    "download_failed": "ダウンロードに失敗しました: {error}",
+    "analysis_complete": "分析完了",
+    "confirm_uninstall": "{name} をアンインストールしますか?",
+    "confirm_restore": "元の {name} を復元しますか?"
+  },
+  "mcp": {
+    "server_started": "MCPサーバーが起動しました",
+    "server_stopped": "MCPサーバーが停止しました",
+    "client_connected": "接続されたクライアント: {name}",
+    "tool_called": "ツールという名前: {tool}"
+  },
+  "adb_features": {
+    "odex_patching": "ODEX パッチ適用",
+    "patch_to_android": "Android へのパッチ",
+    "modded_play_store": "改造されたPlay Store",
+    "bootlist": "ブートリスト",
+    "widgets": "ウィジェット",
+    "lpzip_import": "lpzipをインポートする",
+    "xposed_install": "Xposedモジュールをインストールする",
+    "require_root": "Root が必要です",
+    "require_api21": "Android 5.0+ (API 21+) が必要です",
+    "deploying": "導入中...",
+    "deployed": "導入済み",
+    "reboot_required": "再起動が必要です"
+  },
+  "settings": {
+    "title": "設定",
+    "language": "言語",
+    "theme": "テーマ",
+    "auto_update": "自動更新",
+    "backup_before_patch": "パッチ前のバックアップ",
+    "verify_signatures": "署名の検証",
+    "log_level": "ログレベル",
+    "max_log_lines": "最大ログ行数"
+  },
+  "toolbox": {
+    "title": "ツールボックス",
+    "tools": {
+      "permission_changer": "権限変更者",
+      "gms_spoofer": "GMS スプーファー",
+      "event_logger": "イベントロガー",
+      "custom_patches": "カスタムパッチ",
+      "patch_downloader": "パッチダウンローダー",
+      "apk_downloader": "APK ダウンローダー",
+      "batch_patcher": "バッチパッチャー",
+      "signature_tools": "署名ツール",
+      "resource_editor": "リソースエディター",
+      "manifest_editor": "マニフェストエディター"
+    }
+  },
+  "progress": {
+    "analyzing": "分析中...",
+    "decompiling": "逆コンパイル中...",
+    "patching": "パッチ適用中...",
+    "recompiling": "再コンパイル中...",
+    "signing": "署名中...",
+    "installing": "インストール中...",
+    "downloading": "ダウンロード中...",
+    "extracting": "抽出中...",
+    "completed": "完了",
+    "cancelled": "キャンセル"
+  },
+  "detail": {
+    "back": "← 戻る",
+    "rebuild_btn": "🔨 修正された APK を作成 (再構築)",
+    "menu_btn": "📋 パッチのメニュー",
+    "features_title": "🔍 検出された特徴",
+    "quick_actions": "🛠 クイックアクション",
+    "action_remove_license": "🔑 ライセンス認証を削除する",
+    "action_remove_ads": "🚫 Google 広告を削除",
+    "action_iap": "💳 IAP をエミュレート (リビルド)",
+    "action_custom": "📄 カスタムパッチ",
+    "action_perms": "⚙️ 権限を変更する",
+    "action_resign": "✍️ APK に再署名します",
+    "color": {
+      "green": "🟢 ライセンス",
+      "yellow": "🟡 カスタムパッチ",
+      "blue": "🔵 広告",
+      "purple": "🟣 システム (ブート)",
+      "orange": "🟠 システムアプリ",
+      "red": "🔴保護されています",
+      "white": "⚪特になし",
+      "cyan": "🔵 広告",
+      "magenta": "🟣 システム (ブート)"
+    },
+    "ctx_copy": "📋 コピー",
+    "ctx_copy_all": "📋 すべての詳細をコピー",
+    "ctx_copy_package": "📋 Package 名前をコピー",
+    "ctx_copy_app_name": "📋 アプリ名をコピー",
+    "ctx_copy_version": "📋 バージョンをコピー",
+    "ctx_copy_sha256": "📋 SHA256をコピー",
+    "label_package": "Package:",
+    "label_version": "バージョン:",
+    "label_size": "サイズ：",
+    "label_sha256": "SHA256:"
+  },
+  "switches": {
+    "billing": "💰 請求",
+    "proxy": "🌐 プロキシ",
+    "autorepeat": "🔄 自動繰り返し",
+    "save": "💾保存",
+    "reset": "♻️リセット",
+    "billing_tip": "Google 課金エミュレーションの有効化/無効化",
+    "proxy_tip": "ローカル IAP プロキシを有効/無効にする",
+    "autorepeat_tip": "保存された IAP トランザクションを自動的に繰り返す",
+    "save_tip": "後で再生できるように IAP トランザクションを保存します",
+    "on": "の上",
+    "off": "オフ",
+    "reset_tip": "すべてのスイッチをデフォルトにリセットします"
+  },
+  "dialog": {
+    "common": {
+      "ok": "わかりました",
+      "cancel": "キャンセル",
+      "close": "近い",
+      "error": "エラー",
+      "warning_title": "⚠️ 安全上の警告",
+      "continue": "続く",
+      "stop": "停止"
+    },
+    "resign": {
+      "title": "APK に再署名します",
+      "header": "署名キーと構成を選択します",
+      "key_group": "キーの種類",
+      "pkg_group": "強制 Package ID",
+      "pkg_label": "ID (127 = 自動):",
+      "btn_ok": "辞任する",
+      "key": {
+        "testkey": "テストキー",
+        "platform": "プラットフォーム",
+        "media": "メディア",
+        "shared": "共有"
+      },
+      "desc": {
+        "testkey": "デフォルトのテストキー - ほとんどのアプリで機能します",
+        "platform": "プラットフォーム キー — Android システム アプリ",
+        "media": "メディアキー — システムメディアアプリ",
+        "shared": "共有キー — 共有ライブラリ"
+      }
+    },
+    "clone": {
+      "title": "アプリのクローンを作成する",
+      "header": "クローン: {name}",
+      "orig_pkg": "元の Package:",
+      "new_pkg": "新しいPackage:",
+      "new_name": "新しい名前:",
+      "hint": "💡 クローン化されたアプリはオリジナルと並行して実行されます。別の署名が必要です (自動署名するには testkey を使用します)。",
+      "btn_ok": "クローン",
+      "suffix_pkg": "。クローン",
+      "suffix_name": "（クローン）",
+      "warn_empty_pkg": "無効な package",
+      "warn_regex_pkg": "Package は文字で始まり、文字、数字、ドットのみを含む必要があります。",
+      "warn_same_pkg": "新しい package はオリジナルとは異なる必要があります。"
+    },
+    "patch_config": {
+      "title": "{name} を構成する",
+      "btn_ok": "わかりました",
+      "btn_cancel": "キャンセル"
+    },
+    "wizard": {
+      "title": "LP-PC Suite ウィザード",
+      "header": "あなたは何をしたいですか？",
+      "btn_ok": "始める",
+      "btn_cancel": "出口",
+      "opt": {
+        "iap_dex": "🎮 ゲームを無料でプレイ (IAP バイパス)",
+        "ads_full_offline": "🚫 広告を削除する",
+        "license_extreme": "🔑 有料アプリを無料で使用する",
+        "multi_full": "⭐ フルパッチ (すべて)"
+      }
+    },
+    "ads_patch": {
+      "title": "広告を削除 - {name}",
+      "choose_mode": "<b>広告モードを選択:</b>",
+      "opt_remove": "マニフェストから広告アクティビティを削除する",
+      "opt_offline": "モジュールをオフラインで認識させる",
+      "opt_links": "smali から広告 URL を削除します",
+      "opt_full_offline": "完全なオフライン (組み合わせ)",
+      "btn_apply": "適用する",
+      "btn_cancel": "キャンセル"
+    },
+    "license": {
+      "title": "ライセンスの削除 - {name}",
+      "header": "<b>ライセンス モードを選択:</b>",
+      "btn_apply": "適用する",
+      "opt": {
+        "auto": "自動 — パッチの許可/禁止",
+        "dex": "自動 Dex — 最小バージョン",
+        "extreme": "Extreme — バイトコード パターン",
+        "reverse": "逆自動 — サーバー管理ポリシー",
+        "amazon": "アマゾンマーケット",
+        "samsung": "サムスンのアプリ"
+      }
+    },
+    "iap_mode": {
+      "title": "IAP エミュレーション モード",
+      "header": "<b>IAP メソッドを選択:</b>",
+      "btn_ok": "続く",
+      "opt": {
+        "dex": "再組み立て Dex — サイレントかつ自動",
+        "proxy": "プロキシ サーバー - ADB + PC プロキシが必要",
+        "aidl": "AIDL プロキシ — APK にサービスを埋め込みます"
+      }
+    },
+    "iap_manager": {
+      "title": "IAP トランザクション マネージャー",
+      "refresh": "🔄リフレッシュ",
+      "delete": "🗑 削除",
+      "repeat": "▶ リピート",
+      "repeated": "繰り返し"
+    },
+    "lpzip": {
+      "title": "カスタムパッチビルダー",
+      "header": "カスタム .txt / .lpzip パッチを作成する",
+      "name": "パッチ名:",
+      "description": "説明：",
+      "desc_ph": "このパッチの機能 (オプション)",
+      "mask_hint": "検索中のマスク: ** * ? <reg> <label> <any>。各行は 1 つの検索→置換です。同じターゲット ファイルを持つ行は 1 つのセクションにグループ化されます。",
+      "col_target": "対象ファイル",
+      "col_search": "検索",
+      "col_replace": "交換する",
+      "add_row": "➕ 行を追加",
+      "del_row": "➖ 行の削除",
+      "format": "形式：",
+      "btn_save": "パッチを保存する",
+      "file_filter": "パッチ ファイル (*.lpzip *.txt);;すべてのファイル (*.*)",
+      "warn_no_name": "パッチ名を入力してください。",
+      "warn_no_ops": "ターゲット ファイルと検索テキストを含む行を少なくとも 1 行追加します。",
+      "warn_write_failed": "パッチの書き込みに失敗しました: {path}"
+    }
+  },
+  "exception_hook": {
+    "title": "予期しないエラー",
+    "logged_to": "ログの書き込み先:\n{path}\n\nアプリケーションが不安定である可能性があります。ログを開発者に送信してください。"
+  },
+  "toolbox_menu": {
+    "no_patch_selected": "パッチが選択されていません",
+    "modded_playstore_title": "改造されたPlay Store",
+    "modded_playstore_msg": "この機能には、改造された Play Store APK.\n が必要です。信頼できるソースから手動でダウンロードしてください。",
+    "root_title": "Root",
+    "root_ok": "デバイスにはすでに root があります",
+    "root_missing": "root / ADB がありません",
+    "title": "🧰 ツールボックス",
+    "patch_to_android": "🔧 Android にパッチを適用する",
+    "sig_always_true": "署名検証は常に True",
+    "disable_apk_sig": ".apk 署名検証を無効にする",
+    "disable_zip_sig": "Zip 署名検証を無効にする",
+    "apply_selected": "▶ 選択したパッチを適用する",
+    "run_test": "✔ パッチのテストを実行",
+    "install_modded_playstore": "📦 Modded Google Play ストアをインストールする",
+    "force_root_check": "🔓 root チェックを強制的に設定",
+    "xposed_settings": "🧩 Xposed 設定",
+    "xposed_iap": "IAP および LVL エミュレーションをサポート",
+    "xposed_enable": "Xposedモジュールを有効にする",
+    "batch_operations": "📚 バッチ操作",
+    "backup_selected": "💾 選択した APK をバックアップします",
+    "remove_iap": "🗑 保存した IAP の購入を削除する",
+    "tools": "🛠 ツール",
+    "install_supersu": "SuperSU をインストールする",
+    "install_busybox": "BusyBox のインストール/アップデート",
+    "clear_dalvik": "Dalvik キャッシュをクリアする",
+    "move_to_system": "アプリを /system/app/ に移動",
+    "clone_app": "📱 アプリのクローンを作成",
+    "disable_billing": "⚙️ Google 請求エミュレーションを無効にする",
+    "change_directory": "📂 ディレクトリを変更する",
+    "download_patches": "🌐 カスタムパッチをダウンロード",
+    "tool_ok": "✅ {tool} 終了",
+    "tool_failed_title": "システムツール",
+    "tool_failed": "{tool} を実行できませんでした:\n{reason}",
+    "import_lpzip": "📥 カスタムパッチ (.lpzip) をインポート",
+    "bootlist_manager": "🔁 ブートリストマネージャー",
+    "bootlist_empty": "ブートリストが空です。",
+    "bootlist_count": "ブートリスト エントリ: {count}",
+    "lpzip_builder": "🛠️ カスタムパッチビルダー",
+    "export_settings": "📤 設定のエクスポート",
+    "import_settings": "📥設定のインポート",
+    "settings_io_failed_title": "設定 I/O に失敗しました",
+    "settings_io_warn_title": "警告付きでインポートされた設定",
+    "download_patch_url": "🌐 URL からパッチをダウンロード",
+    "search_community": "🔍 コミュニティパッチを検索"
+  },
+  "ui_mode": {
+    "label": "モード",
+    "beginner": "初心者",
+    "mitigative": "安全",
+    "advanced": "高度な",
+    "tooltip": "インターフェイスに表示される詳細の程度を選択します",
+    "beginner_hint": "最も安全で最も一般的なアクションのみが示されています。",
+    "mitigative_hint": "リスク警告を伴う高度なアクションを追加します。",
+    "advanced_hint": "すべてのアクションと詳細オプションを表示します。",
+    "caution_badge": "⚠",
+    "danger_badge": "⛔",
+    "backup_reminder": "パッチを適用する前に APK をバックアップすることをお勧めします。続く？"
+  },
+  "actions": {
+    "open_rebuild": "変更された APK を作成する",
+    "remove_license": "ライセンス認証の削除",
+    "remove_ads": "Google 広告を削除する",
+    "iap_emulation": "アプリ内購入エミュレーション",
+    "apply_custom_patch": "カスタムパッチを適用する",
+    "change_perms": "権限の変更",
+    "resign": "辞任 APK",
+    "backup": "バックアップアプリ",
+    "launch": "アプリを起動する",
+    "info": "アプリ情報",
+    "license_auto": "ライセンスの削除 (自動)",
+    "ads_remove": "広告を削除する",
+    "iap_dex": "IAP (DEX 経由)",
+    "custom": "カスタムパッチ",
+    "sig_disable": "署名チェックを無効にする",
+    "sig_integrity": "整合性チェックの削除",
+    "sig_fake_archive": "偽の署名 (アーカイブ)",
+    "aidl_proxy": "AIDL プロキシ",
+    "clone": "アプリのクローンを作成する",
+    "compatible_patches": "このアプリと互換性のあるカスタム パッチを見つけて適用します",
+    "sig_killer": "署名検証キラー"
+  },
+  "app_controller": {
+    "detected_bundle": "検出されたバンドル: {name}",
+    "converting_bundle": ".apk に変換中...",
+    "converted": "変換済み: {path}",
+    "convert_failed_title": "変換に失敗しました",
+    "convert_failed_msg": "バンドルを変換できません:\n{error}",
+    "loaded": "ロード済み: {name}",
+    "selected": "選択済み: {path}",
+    "analyzing": "分析中...",
+    "analysis_done": "分析が完了しました。特徴: {features}",
+    "analysis_error": "分析エラー: {error}",
+    "no_apk_title": "APK が選択されていません",
+    "no_apk_msg": "最初に APK を選択してください。",
+    "no_apk_msg_browse": "最初に APK を選択してください (APK を参照)。",
+    "starting_pipeline": "パイプラインの開始: mode={mode}",
+    "pipeline_success": "成功！出力: {output}",
+    "pipeline_success_status": "完了: {output}",
+    "pipeline_failed": "パッチが失敗しました。",
+    "pipeline_failed_status": "パッチが失敗しました",
+    "launch_requires_adb": "起動は ADB + 接続されたデバイスでのみ機能します。",
+    "unknown_action": "不明なアクション: '{action}'",
+    "rebuild_submit": "送信モード='{modes}'",
+    "rebuild_no_mode": "モードが選択されていません",
+    "rebuild_mix_special": "特殊モード ({special}) を通常モード ({normal}) と混合することはできません。最初に通常のパイプラインを実行します。",
+    "rebuild_multi_special": "特別モードは 1 回の実行につき 1 つだけです。スキップ: {skipped}",
+    "rebuild_open_picker": "権限ピッカーを開く",
+    "rebuild_open_resign": "辞任ダイアログを開く",
+    "rebuild_open_clone": "「クローン」ダイアログを開く",
+    "missing_module": "モジュールがありません",
+    "load_module_failed": "{module}:\n{error} のロードに失敗しました",
+    "error_title": "エラー",
+    "picker_loading": "APK から権限を読み込み中...",
+    "picker_found": "{count} 権限が見つかりました",
+    "picker_cancelled": "権限が選択されていません",
+    "picker_selected": "{count} 権限が削除されます:",
+    "workspace_title": "ワークスペース",
+    "workspace_missing": "ワークスペース フォルダーがまだ存在しません:\n{path}",
+    "load_apps_failed": "アプリを読み込めません: {error}",
+    "no_adb_demo": "ADB 経由でアプリが見つかりません — デモ データを使用しています。",
+    "apps_loaded": "デバイスから {count} アプリをロードしました",
+    "demo_loaded": "ロードされた {count} デモ アプリ (ADB 経由で接続されていないデバイス)",
+    "download_title": "📥 APKをダウンロード",
+    "download_header": "複数のソースから APK をダウンロード",
+    "download_enter_pkg": "package 名または Google Play URL を入力してください:",
+    "download_search_hint": "アプリ名、package、または Google Play URL で検索します。",
+    "download_search_placeholder": "アプリ名、package または Google Play URL",
+    "download_source_play": "Google Play",
+    "download_searching": "検索中…",
+    "download_no_results": "アプリが見つかりませんでした。",
+    "download_search_failed": "検索に失敗しました: {error}",
+    "download_results": "結果: {count}",
+    "download_source_apkpure": "APKPure (APK)",
+    "download_source_apkpure_xapk": "APKPure (XAPK)",
+    "download_source_fdroid": "F-Droid",
+    "download_resolve_failed": "package 名を次から解決できませんでした: {query}",
+    "download_direct_hint": "オプション — 直接の .apk / .xapk URL は、選択したソースをオーバーライドします。",
+    "download_source": "ソース：",
+    "download_direct_url": "または、直接 URL (.apk / .xapk) を貼り付けます。",
+    "download_search": "🔍 検索",
+    "download_btn": "📥 ダウンロード",
+    "cancel": "キャンセル",
+    "download_info": "名前: {title}\nPackage: {package}\n開発者: {developer}Q\nバージョン: {version}\nサイズ: {size}\nインストール数: {installs}\n評価: {score}\n説明: {description}",
+    "download_no_info": "アプリ情報が見つかりませんでした。",
+    "download_missing_input": "package 名または URL を入力してください。",
+    "download_failed_title": "ダウンロードに失敗しました",
+    "download_failed_msg": "APK をダウンロードできません。別のソースをお試しください。",
+    "download_error_title": "ダウンロードエラー",
+    "downloaded": "ダウンロード済み: {name}",
+    "custom_patch_title": "カスタムパッチを選択",
+    "browse_dialog_title": "APK / XAPK / APKS を選択してください",
+    "open_permission_picker": "権限ピッカーダイアログを開く",
+    "open_resign": "辞任ダイアログを開く",
+    "open_clone": "「クローン」ダイアログを開く",
+    "no_device_msg": "ADB 経由で接続されているデバイスはありません。",
+    "backup_failed": "バックアップ失敗: {reason}",
+    "backup_ok": "保存されたバックアップ: {path}",
+    "reinstall_no_backup": "{package} のバックアップが見つかりません。まずバックアップを使用してください。",
+    "reinstall_ok": "{package}を再インストールしました",
+    "reinstall_failed": "再インストールに失敗しました: {reason}"
+  },
+  "colors": {
+    "license": "ライセンス",
+    "ads": "広告",
+    "custom_patch": "カスタムパッチ",
+    "system_boot": "システムブート",
+    "system": "システム",
+    "protected": "保護されています",
+    "iap": "アプリ内購入",
+    "clean": "クリーン"
+  },
+  "menu_of_patches": {
+    "title": "パッチのメニュー - {name}",
+    "detected": "検出されました:",
+    "other": "他の：",
+    "create_apk": "🔨 変更された APK を作成する",
+    "iap_emulation": "💳 IAP エミュレーション",
+    "app_info": "ℹ アプリ情報",
+    "compatible_patches": "🌐 このアプリのカスタムパッチ"
+  },
+  "menu_of_patches_tree": {
+    "title": "パッチのメニュー (ツリー) - {name}",
+    "hint": "ダブルクリックしてアクションを実行します",
+    "root": "📋 パッチのメニュー",
+    "create_modified": "🔨 変更された APK ファイルを作成する",
+    "multi_patch": "📦 マルチパッチ (多数選択)",
+    "license_header": "🔑 アプリにはライセンス認証がありません",
+    "license_auto": "オートモード",
+    "license_dex": "自動モード (dex)",
+    "license_reverse": "リバースモード",
+    "license_extreme": "エクストリームモード",
+    "ads_header": "🚫 アプリには Google 広告がありません",
+    "ads_remove": "広告アクティビティを削除する",
+    "ads_offline": "オフラインモード",
+    "ads_links": "広告の URL を削除する",
+    "ads_full_offline": "完全オフライン",
+    "iap_header": "💳 InApp と LVL をエミュレート",
+    "iap_dex": "再組み立て Dex",
+    "iap_proxy": "プロキシサーバー",
+    "iap_aidl": "AIDL プロキシ",
+    "misc": "⚙️その他",
+    "change_perms": "権限の変更",
+    "resign": "辞任 APK",
+    "custom": "カスタムパッチ",
+    "direct_actions": "🎯 直接的なアクション",
+    "remove_license": "🔑 ライセンス認証を削除する",
+    "remove_ads": "🚫 Google 広告を削除",
+    "iap_emulation": "💳 IAP エミュレーション",
+    "apply_custom_patch": "📄 カスタムパッチを適用する",
+    "other": "ℹ️その他",
+    "backup": "💾バックアップアプリ",
+    "launch": "▶ アプリを起動",
+    "app_info": "ℹ アプリ情報",
+    "compatible_patches": "🌐 このアプリのカスタムパッチ"
+  },
+  "preview_dialog": {
+    "title": "変更のプレビュー",
+    "header": "<b>適用するパッチ:</b>",
+    "mode_line": "モード: {mode}",
+    "build": "ビルドを続行",
+    "back": "戻る"
+  },
+  "permission_picker": {
+    "title": "権限の管理 - {name}",
+    "found": "<span style='color:#8b949e;'>AndroidManifest.xml で <b style='color:#58a6ff;'>{count}</b> 権限が見つかりました。 <b></b> したい権限にチェックを入れます <b style='color:#f85149;'>REMOVE</b>.</span>",
+    "preset_dangerous": "🔴危険のみ",
+    "preset_safe": "🟢 通常+署名",
+    "preset_all": "✔️ すべて選択してください",
+    "preset_none": "✖️ すべての選択を解除します",
+    "col_permission": "許可",
+    "col_desc": "説明",
+    "selected_header": "🗑️ 削除されます:",
+    "selected_empty": "(権限が選択されていません)",
+    "summary": "選択済み: {count} 権限",
+    "warn_internet": "⚠️ 削除対象としてインターネットが選択されました — アプリはネットワーク アクセスを失う可能性があります。",
+    "warn_billing": "⚠️ 削除対象として選択された請求 — IAP は機能しません。",
+    "no_selection_title": "何も選択されていません",
+    "no_selection_msg": "削除する権限が選択されていません。",
+    "confirm_title": "権限の削除を確認する",
+    "confirm_body": "<b>Q{count}</b> 権限を削除します:\n\n{list}",
+    "confirm_warning": "\n\n<b style='color:#f85149;'>⚠️ 警告:</b> 重要な権限を削除しています: <b>{perms}</b>。アプリが動作しなくなる可能性があります。",
+    "no_desc": "(説明なし)",
+    "btn_apply": "🗑️ 選択した権限を削除します",
+    "cat": {
+      "dangerous": "🔴 危険 — 実行時権限が必要です",
+      "special": "🟠 特別 — 機密システムへのアクセス",
+      "normal": "🟢 NORMAL — インストール時に自動的に付与されます",
+      "signature": "⚙️ 署名 — 同じ署名が必要です",
+      "other": "❔ その他 — データベースにありません"
+    }
+  },
+  "rebuild_dialog": {
+    "title": "変更された APK を作成 - {name}",
+    "header": "{name} のパッチを選択してください",
+    "extra_header": "<b>追加オプション:</b>",
+    "advanced": "詳細オプション",
+    "key_type": "署名キーのタイプ:",
+    "forced_pkg": "強制 Package ID (127=自動):",
+    "config_tip": "設定モード",
+    "btn_preview": "🔍 プレビュー",
+    "btn_build": "🛠 再構築",
+    "no_selection_title": "何も選択されていません",
+    "no_selection_msg": "少なくとも 1 つのパッチを選択してください",
+    "patch": {
+      "license": "🔑 ライセンス認証を削除する",
+      "ads": "🚫 Google 広告を削除",
+      "iap": "💳App内購入をエミュレートする",
+      "change_perms": "⚙️ 権限を変更する",
+      "custom": "📄 カスタムパッチ (.txt/.lpzip)",
+      "resign": "✍️ 辞任 APK"
+    },
+    "opt": {
+      "license": {
+        "auto": "オートモード",
+        "dex": "自動モード (dex)",
+        "extreme": "エクストリーム (バイトコード パターン)",
+        "reverse": "リバース（リバースオート）"
+      },
+      "ads": {
+        "remove": "広告アクティビティを削除する",
+        "offline": "広告検出を中断 (オフライン)",
+        "links": "広告リンクを削除する",
+        "full_offline": "完全オフラインモード"
+      },
+      "iap": {
+        "dex": "再組み立て Dex",
+        "proxy": "プロキシサーバー",
+        "aidl": "AIDL プロキシ"
+      }
+    },
+    "extra": {
+      "save_purchase": "💾 IAP トランザクションを保存する",
+      "auto_repeat": "🔄 自動リピート IAP",
+      "sig_disable": "🔓 自己署名を無効にする",
+      "sig_integrity": "🛡️ 整合性チェックをスキップ",
+      "sig_fake_archive": "📦 偽のアーカイブ",
+      "sig_killer": "☠️ シグネチャーキラー"
+    }
+  },
+  "rebuild_tree": {
+    "title": "再構築 (ツリー) - {name}",
+    "package_line": "Package: {package}",
+    "summary": "選択済み: {count} パッチ",
+    "advanced": "詳細オプション",
+    "key_type": "署名キーのタイプ:",
+    "forced_pkg": "強制 Package ID (127=自動):",
+    "root": "📦 パッチを選択",
+    "btn_preview": "🔍 プレビュー",
+    "btn_select_all": "✔️ すべて選択してください",
+    "btn_deselect": "✖️ すべての選択を解除します",
+    "btn_build": "🛠 再構築",
+    "no_selection_title": "何も選択されていません",
+    "no_selection_msg": "少なくとも 1 つのパッチを選択してください",
+    "group": {
+      "license": "🔑ライセンス",
+      "ads": "🚫 広告",
+      "iap": "💳IAP",
+      "other": "⚙️その他"
+    },
+    "license": {
+      "auto": "オートモード",
+      "dex": "自動モード (dex)",
+      "reverse": "逆行する",
+      "extreme": "過激",
+      "amazon": "アマゾンマーケット",
+      "samsung": "サムスンのアプリ"
+    },
+    "ads": {
+      "remove": "アクティビティの削除",
+      "offline": "オフラインモード",
+      "links": "URLを削除する",
+      "full_offline": "完全オフライン"
+    },
+    "iap": {
+      "dex": "再組み立て Dex",
+      "proxy": "プロキシサーバー",
+      "aidl": "AIDL プロキシ"
+    },
+    "other": {
+      "change_perms": "権限の変更",
+      "resign": "辞任 APK",
+      "custom": "カスタムパッチ",
+      "sig_disable": "署名の無効化",
+      "sig_integrity": "署名の整合性",
+      "sig_killer": "シグキラー"
+    }
+  },
+  "log_widget": {
+    "ctx_copy": "📋 コピー",
+    "ctx_copy_all": "📋 すべてコピー",
+    "ctx_save": "💾 ログを保存...",
+    "save_title": "ログの保存",
+    "save_failed_title": "保存に失敗しました",
+    "save_failed_msg": "ログの保存に失敗しました: {error}"
+  },
+  "run_gui": {
+    "update_title": "🎉 新しいアップデートが利用可能です",
+    "update_open": "ダウンロードページを開く",
+    "update_later": "後で"
+  },
+  "findings": {
+    "not_detected": "検出されませんでした",
+    "not_available": "利用不可",
+    "watermark": {
+      "title": "LP-PC Suite パッチ適用済み",
+      "desc": "{date} にパッチを適用しました"
+    },
+    "custom_patch": {
+      "title": "カスタムパッチが利用可能",
+      "desc": "{count} パッチが見つかりました"
+    },
+    "no_custom_patch": {
+      "title": "カスタムパッチ",
+      "desc": "利用不可"
+    },
+    "system_boot": {
+      "title": "システム起動アプリ",
+      "desc": "起動時に開始"
+    },
+    "system": {
+      "title": "システムアプリケーション",
+      "desc": "プリインストールされたシステムアプリ"
+    },
+    "permissions": {
+      "title": "危険な権限",
+      "desc": "{count} 危険な権限"
+    },
+    "components": {
+      "title": "アプリのコンポーネント",
+      "desc": "アクティビティ: {activities}、サービス: {services}、レシーバー: {receivers}、プロバイダー: {providers}"
+    },
+    "ads": {
+      "title": "Google 広告が検出されました",
+      "desc": "広告ネットワーク: {networks}"
+    },
+    "no_ads": {
+      "title": "Google 広告",
+      "desc": "検出されませんでした"
+    },
+    "iap": {
+      "title": "App内購入が利用可能",
+      "desc_manifest": "マニフェストは BILLING 権限を要求します",
+      "desc_class": "{vendor} — クラス {name}"
+    },
+    "no_iap": {
+      "title": "アプリ内購入",
+      "desc": "検出されませんでした"
+    },
+    "repack_testkey": {
+      "title": "テストキーの署名",
+      "desc": "APK は、AOSP テスト キーで署名されています。これは、再署名または改造されたビルドの典型です。"
+    },
+    "repack_v1_only": {
+      "title": "v1 のみの署名",
+      "desc": "APK には v1 (JAR) 署名のみがあり、v2/v3 APK 署名ブロックはありません。署名レベルの整合性チェックは弱くなります。"
+    },
+    "license": {
+      "title": "ライセンス認証が見つかりました",
+      "desc_class": "クラス: {name}",
+      "desc_activity": "アクティビティ: {name}"
+    },
+    "license_packed": {
+      "title": "ライセンス（PairIPパック）",
+      "desc": "PairIP ライセンス チェック - ネイティブ VM。静的パッチ適用が効果的でない可能性があります。"
+    },
+    "license_pairip": {
+      "title": "ライセンス（PairIPパック）",
+      "desc": "PairIP ライセンス チェック: {name} — ネイティブ VM — 静的にパッチ適用可能ではありません"
+    },
+    "no_license": {
+      "title": "ライセンスの検証",
+      "desc": "検出されませんでした"
+    },
+    "native_root": {
+      "title": "ネイティブ Root の検出",
+      "desc": "ネイティブ ライブラリには root 検出マーカーが含まれています: {markers}"
+    },
+    "native_drm": {
+      "title": "ネイティブ DRM / ライセンス",
+      "desc": "ネイティブ DRM/ライセンス マーカーが存在します: {markers} — ライセンス バイパスはネイティブ チェックに適用されない場合があります。"
+    },
+    "native_packer": {
+      "title": "ネイティブ パッカー / VM",
+      "desc": "ライブラリ内のネイティブ パッカー/VM マーカー: {markers}"
+    },
+    "packer": {
+      "title": "梱包時: {name}",
+      "desc_obfuscation": "APK には難読化があります。パッチは実行できますが、アナライザーの結果の精度が低くなる可能性があります。",
+      "desc_protector": "APKはハードプロテクターで梱包されています。保護ロジックがネイティブ VM (lib*.so) 内に存在するため、License/iap/ads パッチは 0 ファイルにパッチを適用する可能性があります (サイレント フェール)。まず解凍ツールの使用を検討するか、部分的なパッチ適用を受け入れます。",
+      "desc_readable": "APK にはパッカー シェルがありますが、アプリ コードは引き続き読み取り可能です。パッチ ライセンス/iap/ads を適用する必要があります。処理の戦略/理論的根拠を参照してください。"
+    },
+    "no_packer": {
+      "title": "パッカー/プロテクター",
+      "desc": "検出されませんでした"
+    },
+    "root_detection": {
+      "title": "Root 検出",
+      "desc_yes": "はい — アプリコードは root をチェックします (一致: {matches})",
+      "desc_sdk": "いいえ — アプリコードは root をチェックしません。バンドルされた SDK のみがプローブします ({sdks})",
+      "desc_strings": "いいえ — アプリコードは root をチェックしません。付随的な root 関連の文字列のみが見つかりました",
+      "desc_no": "root 検出が検出されませんでした"
+    },
+    "lp_detection": {
+      "title": "Lucky Patcher 検出",
+      "desc_no": "LP アーティファクトは検出されませんでした"
+    },
+    "lp_detected": {
+      "title": "Lucky Patcher が検出されました",
+      "desc": "はい - この APK は Lucky Patcher または LP クローンです (一致: {matches})"
+    },
+    "protected": {
+      "title": "保護されています",
+      "desc": "パッチを適用できません"
+    }
+  },
+  "unpack": {
+    "running": "暗号化されたペイロード ({packer}) を解凍しています...",
+    "progress": "これまでに {count} dex を回収しました",
+    "success": "開梱済み {count} dex ? APK をきれいにするために再梱包しました",
+    "no_device": "利用可能なデバイス/Frida はありませんか?開梱できません",
+    "failed": "解凍に失敗しました: {error}",
+    "repacked": "再パックされた (復号化された) APK の続き",
+    "disabled": "ランタイムアンパッカーが無効になっています",
+    "skip": "ペイロードは暗号化されていますか? pass --unpack を接続したデバイスで復元します",
+    "title": "ランタイムアンパッカー"
+  },
+  "compatible_patches": {
+    "title": "{name} のカスタム パッチ",
+    "header": "{package} の互換パッチ",
+    "empty": "このアプリには互換性のあるカスタム パッチが見つかりません。",
+    "apply": "⬇ ダウンロードして申し込む",
+    "manual": "🌐 URL からダウンロード…",
+    "close": "近い",
+    "searching": "patch.chelpus.com で互換性のあるパッチを検索しています...",
+    "found": "{count} 互換パッチが見つかりました",
+    "none_log": "互換性のあるカスタム パッチが見つかりません。",
+    "downloading": "パッチのダウンロードと適用: {url}",
+    "download_failed": "パッチのダウンロードに失敗しました: {url}",
+    "applied": "適用されたカスタム パッチ: {path}",
+    "no_identity": "ロードされたアプリを識別できません (package/名前不明)。",
+    "error": "互換性のあるパッチの検出に失敗しました: {error}"
+  }
+}

@@ -6,7 +6,7 @@ Mock controller.load_device_apps() để tránh ADB.
 from __future__ import annotations
 
 import pytest
-from PyQt6.QtCore import QMimeData, QUrl
+from PyQt6.QtCore import QMimeData, Qt, QUrl
 
 from ui.main_window import MainWindow
 
@@ -46,6 +46,45 @@ class TestConstruction:
         assert window.btn_apps is not None
         assert window.btn_detail is not None
         assert window.btn_tools is not None
+
+
+# ============================================================
+# Language selection
+# ============================================================
+class TestLanguageSelection:
+    def test_combo_lists_all_manifest_languages(self, window):
+        from core.i18n import SUPPORTED_LANGUAGES
+        codes = [
+            window.lang_combo.itemData(i)
+            for i in range(window.lang_combo.count())
+        ]
+        assert codes == list(SUPPORTED_LANGUAGES)
+        assert codes[0] == "en"
+
+    def test_combo_uses_native_names(self, window):
+        assert window.lang_combo.currentText() == "English"
+        for code, native in (
+            ("ja", "日本語"),
+            ("ar", "العربية"),
+            ("hi", "हिन्दी"),
+            ("th", "ไทย"),
+        ):
+            index = window.lang_combo.findData(code)
+            assert index >= 0
+            assert window.lang_combo.itemText(index) == native
+
+    def test_switching_to_arabic_sets_rtl(self, window):
+        from PyQt6.QtWidgets import QApplication
+        app = QApplication.instance()
+        assert isinstance(app, QApplication)
+
+        window.lang_combo.setCurrentIndex(window.lang_combo.findData("ar"))
+        assert window.controller.get_language() == "ar"
+        assert app.layoutDirection() == Qt.LayoutDirection.RightToLeft
+
+        window.lang_combo.setCurrentIndex(window.lang_combo.findData("en"))
+        assert window.controller.get_language() == "en"
+        assert app.layoutDirection() == Qt.LayoutDirection.LeftToRight
 
 
 # ============================================================

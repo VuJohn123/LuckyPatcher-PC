@@ -798,16 +798,6 @@
     "update_open": "Open download page",
     "update_later": "Later"
   },
-  "lang_names": {
-    "vi": "Vietnamese",
-    "en": "English",
-    "zh": "Chinese",
-    "ru": "Russian",
-    "es": "Spanish",
-    "pt": "Portuguese",
-    "tr": "Turkish",
-    "id": "Indonesian"
-  },
   "findings": {
     "not_detected": "Not detected",
     "not_available": "Not available",
