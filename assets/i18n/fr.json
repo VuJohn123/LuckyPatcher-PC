@@ -939,5 +939,9 @@
     "applied": "Correctif personnalisé appliqué : {path}",
     "no_identity": "Impossible d'identifier l'application chargée (package/nom inconnu).",
     "error": "Échec de la découverte des correctifs compatibles : {error}"
+  },
+  "tools": {
+    "setup_title": "Configuration des outils",
+    "setup_failed": "Certains outils n'ont pas pu être téléchargés : {tools}. Exécutez `python tools/scripts/fetch_tools.py`, puis redémarrez."
   }
 }

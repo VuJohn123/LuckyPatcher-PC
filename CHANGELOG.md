@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- feat(tools): download missing Java tools (apktool, smali, baksmali, uber-apk-signer; optional bundletool) from official GitHub releases - auto-installed at GUI/CLI start, or via `python tools/scripts/fetch_tools.py`; downloads are ZIP-validated and atomic, and a missing tool now fails with an actionable message instead of a raw `java` error. GDA stays optional/proprietary.
+- docs: correct the "bundled tools" claims (README, DEPLOYMENT, tools README) - JARs are git-ignored and fetched, not shipped.
 - feat(download): real APK download flow - search Google Play and F-Droid directly, show result cards with app info, resolve names/packages/store URLs, download APKPure APK/XAPK and F-Droid packages, validate archives, and keep the flow off the UI thread via signals.
 - feat(i18n): expand from 8 to 16 locales (`fr, de, it, ja, ko, ar, hi, th`) with full 741-key translations; add `assets/i18n/languages.json` registry (code, English name, native name, RTL) that drives `SUPPORTED_LANGUAGES` and the native-name toolbar combo.
 - feat(i18n): Arabic RTL layout switching; retire the duplicated `lang_names.*` keys.

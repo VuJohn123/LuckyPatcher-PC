@@ -939,5 +939,9 @@
     "applied": "Benutzerdefinierter Patch angewendet: {path}",
     "no_identity": "Die geladene App kann nicht identifiziert werden (package/Name unbekannt).",
     "error": "Die Erkennung des kompatiblen Patches ist fehlgeschlagen: {error}"
+  },
+  "tools": {
+    "setup_title": "Tools-Setup",
+    "setup_failed": "Einige Tools konnten nicht heruntergeladen werden: {tools}. Führen Sie „python tools/scripts/fetch_tools.py“ aus und starten Sie dann neu."
   }
 }

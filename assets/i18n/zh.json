@@ -939,5 +939,9 @@
     "applied": "已应用自定义补丁：{path}",
     "no_identity": "无法识别已加载的应用（包名/名称未知）。",
     "error": "兼容补丁发现失败：{error}"
+  },
+  "tools": {
+    "setup_title": "工具设置",
+    "setup_failed": "部分工具无法下载：{tools}。运行“python tools/scripts/fetch_tools.py”，然后重新启动。"
   }
 }

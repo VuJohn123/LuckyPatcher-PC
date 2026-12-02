@@ -4,13 +4,13 @@
 
 ```
 tools/
-|-- bin/                     # Executables & JARs
+|-- bin/                     # Executables & JARs (git-ignored, downloaded)
 |   |-- apktool.jar          # Decompile / recompile APK
 |   |-- baksmali.jar         # Dex -> Smali (fallback)
 |   |-- smali.jar            # Smali -> Dex (fallback)
 |   |-- uber-apk-signer.jar  # Sign APK
-|   |-- bundletool.jar       # AAB -> APK
-|   `-- GDA/                 # GDA.exe + runtime
+|   |-- bundletool.jar       # AAB -> APK (optional)
+|   `-- GDA/                 # GDA.exe + runtime (optional, proprietary)
 |-- keys/                    # AOSP signing keys
 |   |-- testkey.pk8, testkey.x509.pem
 |   |-- platform.pk8, platform.x509.pem
@@ -18,15 +18,22 @@ tools/
 |   `-- shared.pk8, shared.x509.pem
 |-- proxy_service/           # AIDL proxy smali (IAP emulation)
 |-- scripts/
-|   `-- extract_bundletool.py
+|   |-- fetch_tools.py       # Download missing JARs
+|   |-- extract_bundletool.py
+|   `-- setup.ps1
 `-- README.md
 ```
 
 ## Setup lan dau
 
 ```cmd
-python tools\reorganize.py
+python tools\scripts\fetch_tools.py
 ```
+
+Tai apktool, smali, baksmali, uber-apk-signer tu GitHub releases (them
+`--all` cho bundletool). GDA khong tai duoc — dat thu cong vao `tools/bin/GDA/`.
+
+`tools\reorganize.py` chi can khi ban co san JAR/zip trong `tools/` (legacy).
 
 Se:
 1. Tao bin/, di chuyen JARs vao
@@ -45,7 +52,7 @@ Se:
 ## Translation catalog
 
 `assets/i18n/languages.json` registers every locale (code, English name,
-native name, RTL). Locale JSON files must have the same 741 keys.
+native name, RTL). Locale JSON files must have the same 743 keys.
 
 ```bat
 python tools/scripts/i18n_sync.py check

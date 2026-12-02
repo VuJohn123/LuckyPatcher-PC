@@ -2,7 +2,7 @@
 
 ## Environments
 - Python 3.11 (`.venv` via uv), Java 8+, Windows 10/11.
-- Tools: `tools/bin/*.jar`, `tools/keys/*.pk8/.x509.pem` (git-ignored, fetch via `tools/scripts/setup.ps1` + `tools/reorganize.py`).
+- Tools: `tools/bin/*.jar`, `tools/keys/*.pk8/.x509.pem` (git-ignored). JARs are fetched by `tools/scripts/fetch_tools.py` (called from `tools/scripts/setup.ps1`); GDA is optional/proprietary.
 
 ## Install
 ```bat

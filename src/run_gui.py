@@ -144,6 +144,8 @@ from core.smali_utils import JSON_FAST, RE_ENGINE  # noqa: E402
 from ui.main_window import MainWindow  # noqa: E402
 from ui.styles import MATERIAL_DARK_STYLE  # noqa: E402
 
+logger = logging.getLogger(__name__)
+
 
 def setup_logging() -> None:
     logging.basicConfig(
@@ -157,6 +159,10 @@ def setup_logging() -> None:
 
 class _UpdaterBridge(QObject):
     update_available = pyqtSignal(object)
+
+
+class _ToolSetupBridge(QObject):
+    failed = pyqtSignal(list)
 
 
 def _check_for_updates(bridge: _UpdaterBridge, window: MainWindow) -> None:
@@ -195,6 +201,43 @@ def _show_update_dialog(window: MainWindow, info) -> None:
         QDesktopServices.openUrl(QUrl(info.download_url))
 
 
+def _auto_install_tools(window: MainWindow) -> None:
+    """Download missing Java tools in the background; report failures."""
+    import threading
+
+    from core.tool_setup import ensure_tools, failed_tools
+
+    def _notify(failed: list[str]) -> None:
+        from PyQt6.QtWidgets import QMessageBox
+
+        from core.i18n import t
+
+        box = QMessageBox(window)
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setWindowTitle(t("tools.setup_title"))
+        box.setText(t("tools.setup_failed", tools=", ".join(failed)))
+        box.setStandardButtons(QMessageBox.StandardButton.Ok)
+        box.exec()
+
+    bridge = _ToolSetupBridge()
+    bridge.failed.connect(_notify)
+
+    def worker() -> None:
+        try:
+            result = ensure_tools(log=logger.info)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("Tool setup failed: %s", e)
+            return
+        failed = failed_tools(result)
+        if failed:
+            logger.warning(
+                "Tools missing after setup: %s", ", ".join(failed)
+            )
+            bridge.failed.emit(failed)
+
+    threading.Thread(target=worker, daemon=True).start()
+
+
 def main() -> int:
     _setup_environment()
     _setup_high_dpi()
@@ -220,6 +263,7 @@ def main() -> int:
 
     from PyQt6.QtCore import QTimer
     QTimer.singleShot(1000, lambda: _check_for_updates(bridge, window))
+    QTimer.singleShot(1200, lambda: _auto_install_tools(window))
 
     return app.exec()
 

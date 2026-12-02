@@ -939,5 +939,9 @@
     "applied": "Custom patch applied: {path}",
     "no_identity": "Cannot identify the loaded app (package/name unknown).",
     "error": "Compatible-patch discovery failed: {error}"
+  },
+  "tools": {
+    "setup_title": "Tools setup",
+    "setup_failed": "Some tools could not be downloaded: {tools}. Run `python tools/scripts/fetch_tools.py`, then restart."
   }
 }

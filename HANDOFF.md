@@ -24,10 +24,13 @@ LP-PC Suite is the desktop port of **Lucky Patcher v12.10.4** (mobile). It analy
 ```
 LuckyPatcher-PC/
 ├── .github/workflows/ci.yml       # CI + GitHub Releases automation
-├── assets/i18n/                   # 16 language files (741 keys each) + languages.json
+├── assets/i18n/                   # 16 language files (743 keys each) + languages.json
 │   ├── en.json  vi.json  zh.json  tr.json
 │   ├── ru.json  pt.json  id.json  es.json
-├── tools/keys/                    # Real AOSP signing keys (from LP-DeCodes)
+├── tools/
+│   ├── bin/                       # Java tools (git-ignored; fetch_tools.py)
+│   ├── scripts/fetch_tools.py     # Download missing JARs from GitHub
+│   ├── keys/                      # Real AOSP signing keys (from LP-DeCodes)
 │   ├── testkey.pk8  testkey.x509.pem
 │   ├── platform.pk8 platform.x509.pem
 │   ├── media.pk8   media.x509.pem
@@ -180,7 +183,7 @@ From LP-DeCodes: `Proxy server for inapp purchases_1.0.6_1/smali/com` — extern
 ### 5.1 Files
 `assets/i18n/languages.json` — language registry (code, English name, native name, RTL flag).
 
-`assets/i18n/*.json` — **16 locales, 741 keys each**, identical key structures:
+`assets/i18n/*.json` — **16 locales, 743 keys each**, identical key structures:
 `en, vi, zh, ru, es, pt, tr, id, fr, de, it, ja, ko, ar, hi, th`.
 `ar` is right-to-left; the toolbar combo shows each language's native name.
 
@@ -262,6 +265,9 @@ python -m pytest src/tests/ -q --tb=short --timeout=300
 # Lint
 ruff check src/
 
+# Download Java tools (apktool/smali/baksmali/signer; --all adds bundletool)
+python tools/scripts/fetch_tools.py
+
 # Type check (mypy)
 mypy src/core/ src/patcher/ src/scanner/ src/ui/ src/adb/ src/mcp/ src/plugins/
 
@@ -288,7 +294,7 @@ python src/main.py --apk Test.apk --output workspace/output
 
 ### 7.4 CI/CD (`.github/workflows/ci.yml`)
 - GitHub Actions workflow
-- Runs: ruff check + mypy + pytest
+- Runs: ruff check + mypy + pytest + `i18n_sync.py check`
 - **Release automation:** generates .zip + changelogs on each commit (GitHub Releases)
 
 ---

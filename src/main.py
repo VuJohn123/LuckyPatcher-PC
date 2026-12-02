@@ -1288,12 +1288,32 @@ def main() -> int:
         "--unpack-device", dest="unpack_device", default=None,
         help="ADB/Frida device serial to unpack on (default: auto).",
     )
+    parser.add_argument(
+        "--no-tool-download", action="store_true",
+        help="Do not auto-download missing Java tools (apktool/smali/...).",
+    )
 
     args = parser.parse_args()
 
     if not args.apk:
         parser.print_help()
         return 1
+
+    if not args.no_tool_download:
+        from core.tool_setup import ensure_tools, failed_tools
+
+        result = ensure_tools(log=print)
+        failed = failed_tools(result)
+        if failed:
+            print(
+                "[!] Missing tools: " + ", ".join(failed),
+                file=sys.stderr,
+            )
+            print(
+                "[!] Run: python tools/scripts/fetch_tools.py",
+                file=sys.stderr,
+            )
+            return 1
 
     if args.custom_patch:
         os.environ["LP_CUSTOM_PATCH"] = args.custom_patch

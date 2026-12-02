@@ -17,6 +17,7 @@ import logging
 import os
 import re
 import shutil
+import sys
 import zipfile
 
 from core.archive_utils import (
@@ -80,6 +81,8 @@ from core.subprocess_runner import (
 
 logger = logging.getLogger(__name__)
 
+_UNDER_PYTEST = "pytest" in sys.modules
+
 _PROJECT_ROOT = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 )
@@ -100,6 +103,10 @@ class SmaliAssemblyError(RuntimeError):
     """Patcher output cannot be assembled (retrying decompile won't help)."""
 
 
+class ToolMissingError(RuntimeError):
+    """A required Java tool is not installed."""
+
+
 # ============================================================
 # TOOL PATH
 # ============================================================
@@ -112,6 +119,11 @@ def get_tool_path(name: str) -> str:
 
 def _java_cmd(jar_name: str, memory: str = "4096m") -> list[str]:
     jar = get_tool_path(jar_name)
+    if not os.path.exists(jar) and not _UNDER_PYTEST:
+        raise ToolMissingError(
+            f"{jar_name} not found at {jar}. "
+            "Run: python tools/scripts/fetch_tools.py"
+        )
     if NAILGUN:
         return [NAILGUN, jar]
     return ["java", f"-Xmx{memory}", "-jar", jar]

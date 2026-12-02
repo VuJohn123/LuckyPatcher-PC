@@ -74,7 +74,8 @@ class TestRepoCatalog:
     def test_report_is_clean(self):
         report = validate_catalog()
         assert report.ok, report.errors[:20]
-        assert report.key_count == 741
+        base = flatten(load_json(I18N_DIR / f"{BASE_LANG}.json"))
+        assert report.key_count == len(base)
         assert tuple(report.languages) == SUPPORTED_LANGUAGES
         assert report.coverage["en"] == 100.0
 

@@ -18,7 +18,7 @@ reverse-engineering research. Not affiliated with ChelpuS.
 - Python **3.11–3.12**
 - **Java 8+** (apktool / signing)
 - `adb` optional (device features only)
-- Bundled tools in `tools/bin/` and `tools/keys/`
+- Java tools are **not bundled** — fetched on first run (or `python tools/scripts/fetch_tools.py`); signing keys live in `tools/keys/`
 
 ## Setup
 
@@ -26,6 +26,7 @@ reverse-engineering research. Not affiliated with ChelpuS.
 uv venv --python 3.11 --seed
 uv pip install -r requirements.txt
 uv pip install pytest pytest-cov pytest-timeout pytest-qt
+python tools\scripts\fetch_tools.py
 ```
 
 ## Usage
@@ -85,7 +86,7 @@ src/
   mcp/ plugins/ watchers/  MCP server, plugin system, inbox watcher
   pipelines/               one-click backup, smart IAP
 assets/i18n/               16 language files + languages.json registry
-tools/                     bundled binaries + keys
+tools/                     downloaded binaries + keys
 ```
 
 ## Test / Lint

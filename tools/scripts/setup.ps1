@@ -23,7 +23,14 @@ uv pip sync requirements.txt
 uv pip install pytest pytest-cov pytest-timeout pytest-qt
 Write-Host "[OK] Deps installed"
 
-# 4. Windows Defender exclusion (CRITICAL)
+# 4. Java tools (not committed — fetched from official GitHub releases)
+Write-Host "[*] Downloading Java tools..."
+python tools\scripts\fetch_tools.py
+if ($LASTEXITCODE -ne 0) {
+    Write-Warning "Tool download failed. Re-run: python tools\scripts\fetch_tools.py"
+}
+
+# 5. Windows Defender exclusion (CRITICAL)
 $wsPath = (Resolve-Path "workspace" -ErrorAction SilentlyContinue).Path
 $toolsPath = (Resolve-Path "tools" -ErrorAction SilentlyContinue).Path
 if ($wsPath) {
@@ -35,7 +42,7 @@ if ($toolsPath) {
     Add-MpPreference -ExclusionPath $toolsPath -ErrorAction SilentlyContinue
 }
 
-# 5. Verify
+# 6. Verify
 Write-Host "[*] Running smoke test..."
 pytest src/tests/test_trace_context.py -v --no-header -q
 

@@ -939,5 +939,9 @@
     "applied": "適用されたカスタム パッチ: {path}",
     "no_identity": "ロードされたアプリを識別できません (package/名前不明)。",
     "error": "互換性のあるパッチの検出に失敗しました: {error}"
+  },
+  "tools": {
+    "setup_title": "ツールのセットアップ",
+    "setup_failed": "いくつかのツールをダウンロードできませんでした: {tools}。 `python tools/scripts/fetch_tools.py` を実行し、再起動します。"
   }
 }

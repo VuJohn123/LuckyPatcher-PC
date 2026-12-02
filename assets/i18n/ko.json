@@ -939,5 +939,9 @@
     "applied": "커스텀 패치 적용 : {path}",
     "no_identity": "로드된 앱을 식별할 수 없습니다(package/이름 알 수 없음).",
     "error": "호환 패치 검색 실패: {error}"
+  },
+  "tools": {
+    "setup_title": "도구 설정",
+    "setup_failed": "일부 도구를 다운로드할 수 없습니다: {tools}. `python tools/scripts/fetch_tools.py`를 실행한 다음 다시 시작하세요."
   }
 }

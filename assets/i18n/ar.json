@@ -939,5 +939,9 @@
     "applied": "تم تطبيق التصحيح المخصص: {path}",
     "no_identity": "لا يمكن التعرف على التطبيق الذي تم تحميله (package/الاسم غير معروف).",
     "error": "فشل اكتشاف التصحيح المتوافق: {error}"
+  },
+  "tools": {
+    "setup_title": "إعداد الأدوات",
+    "setup_failed": "لا يمكن تنزيل بعض الأدوات: {tools}. قم بتشغيل `python tools/scripts/fetch_tools.py`، ثم أعد تشغيله."
   }
 }

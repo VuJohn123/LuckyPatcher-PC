@@ -939,5 +939,9 @@
     "applied": "कस्टम पैच लागू: {path}",
     "no_identity": "लोड किए गए ऐप की पहचान नहीं की जा सकती (package/नाम अज्ञात)।",
     "error": "संगत-पैच खोज विफल: {error}"
+  },
+  "tools": {
+    "setup_title": "उपकरण सेटअप",
+    "setup_failed": "कुछ उपकरण डाउनलोड नहीं किये जा सके: {tools}. `python tools/scripts/fetch_tools.py` चलाएँ, फिर पुनरारंभ करें।"
   }
 }

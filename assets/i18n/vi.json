@@ -939,5 +939,9 @@
     "applied": "Đã áp dụng bản vá tùy chỉnh: {path}",
     "no_identity": "Không thể nhận diện ứng dụng đã tải (không rõ package/tên).",
     "error": "Dò tìm bản vá tương thích thất bại: {error}"
+  },
+  "tools": {
+    "setup_title": "Thiết lập công cụ",
+    "setup_failed": "Một số công cụ không thể tải xuống: {tools}. Chạy `python tools/scripts/fetch_tools.py`, sau đó khởi động lại."
   }
 }
