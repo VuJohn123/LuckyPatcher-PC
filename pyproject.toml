@@ -32,6 +32,7 @@ dev = [
 
 [project.scripts]
 lp-pc = "src.main:main"
+lp-pc-mcp = "src.mcp.server:main"
 
 # ============================================================
 # UV: NON-PACKAGE MODE — chỉ quản lý deps, không build wheel

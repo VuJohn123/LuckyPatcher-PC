@@ -67,10 +67,26 @@ class TestFeatureEnableDisable:
         assert btn is not None
         assert not btn.isEnabled()
 
-    def test_custom_button_disabled(self, dialog):
-        btn = _find_button(dialog, "Custom Patch")
-        assert btn is not None
-        assert not btn.isEnabled()
+    def test_custom_button_hidden_without_finding(self, qtbot):
+        # Issue #4: the "Custom Patch" button is not rendered at all when the
+        # APK has no custom-patch finding (rather than shown disabled). Compare
+        # against an otherwise-identical dialog that *does* have the finding.
+        base = [{"type": "license", "color": "green", "description": "L"}]
+        with_custom = MenuOfPatchesDialog(
+            "App", "com.x",
+            findings=[*base, {
+                "type": "custom_patch", "color": "yellow",
+                "description": "C",
+            }],
+        )
+        without_custom = MenuOfPatchesDialog(
+            "App", "com.x", findings=base,
+        )
+        qtbot.addWidget(with_custom)
+        qtbot.addWidget(without_custom)
+        n_with = len(with_custom.findChildren(QPushButton))
+        n_without = len(without_custom.findChildren(QPushButton))
+        assert n_with == n_without + 1
 
     def test_rebuild_always_enabled(self, dialog):
         btn = _find_button(dialog, "Create Modified")

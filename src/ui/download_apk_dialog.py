@@ -7,19 +7,31 @@ from typing import Any
 
 from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtWidgets import (
+    QAbstractItemView,
     QComboBox,
     QDialog,
     QHBoxLayout,
+    QHeaderView,
     QLabel,
     QLineEdit,
-    QListWidget,
-    QListWidgetItem,
     QPushButton,
+    QTableWidget,
+    QTableWidgetItem,
     QTextEdit,
     QVBoxLayout,
 )
 
 from core.i18n import t
+
+# Column order for the results table (Issue #3).
+_COL_APP = 0
+_COL_PACKAGE = 1
+_COL_VERSION = 2
+_COL_DEVELOPER = 3
+_COL_SIZE = 4
+_COL_SCORE = 5
+_COL_SOURCE = 6
+_COLUMNS = 7
 
 _SEARCH_SOURCES = (
     ("play", "app_controller.download_source_play"),
@@ -98,11 +110,41 @@ class DownloadApkDialog(QDialog):
         self.search_status.setWordWrap(True)
         layout.addWidget(self.search_status)
 
-        self.results_list = QListWidget()
-        self.results_list.setMaximumHeight(180)
-        self.results_list.setVisible(False)
-        self.results_list.currentItemChanged.connect(self._on_result_changed)
-        layout.addWidget(self.results_list)
+        self.results_table = QTableWidget(0, _COLUMNS)
+        self.results_table.setHorizontalHeaderLabels([
+            t("app_controller.download_col_app"),
+            t("app_controller.download_col_package"),
+            t("app_controller.download_col_version"),
+            t("app_controller.download_col_developer"),
+            t("app_controller.download_col_size"),
+            t("app_controller.download_col_score"),
+            t("app_controller.download_col_source"),
+        ])
+        vheader = self.results_table.verticalHeader()
+        if vheader is not None:
+            vheader.setVisible(False)
+        self.results_table.setEditTriggers(
+            QAbstractItemView.EditTrigger.NoEditTriggers
+        )
+        self.results_table.setSelectionBehavior(
+            QAbstractItemView.SelectionBehavior.SelectRows
+        )
+        self.results_table.setSelectionMode(
+            QAbstractItemView.SelectionMode.SingleSelection
+        )
+        hheader = self.results_table.horizontalHeader()
+        if hheader is not None:
+            hheader.setStretchLastSection(True)
+            hheader.setSectionResizeMode(
+                _COL_APP, QHeaderView.ResizeMode.Stretch
+            )
+        self.results_table.setMaximumHeight(180)
+        self.results_table.setVisible(False)
+        self.results_table.itemSelectionChanged.connect(
+            self._on_selection_changed
+        )
+        self._results_source = "play"
+        layout.addWidget(self.results_table)
 
         self.info_text = QTextEdit()
         self.info_text.setReadOnly(True)
@@ -166,8 +208,8 @@ class DownloadApkDialog(QDialog):
         generation = self._search_generation
         self.search_button.setEnabled(False)
         self.search_status.setText(t("app_controller.download_searching"))
-        self.results_list.clear()
-        self.results_list.setVisible(False)
+        self.results_table.setRowCount(0)
+        self.results_table.setVisible(False)
         self._results = []
 
         threading.Thread(
@@ -191,7 +233,7 @@ class DownloadApkDialog(QDialog):
         if generation != self._search_generation:
             return
         self.search_button.setEnabled(True)
-        self.results_list.clear()
+        self.results_table.setRowCount(0)
         self._results = []
 
         if error:
@@ -206,28 +248,50 @@ class DownloadApkDialog(QDialog):
             return
 
         self._results = list(results)
+        self._results_source = str(self.source_combo.currentData() or "play")
+        source_label = t(f"app_controller.download_source_{self._results_source}")
         for result in self._results:
             package = str(result.get("package") or "")
             title = str(result.get("title") or package)
-            item = QListWidgetItem(f"{title}\n{package}")
-            item.setData(Qt.ItemDataRole.UserRole, package)
-            self.results_list.addItem(item)
-        self.results_list.setVisible(True)
+            row = self.results_table.rowCount()
+            self.results_table.insertRow(row)
+            cells = [
+                title, package, "—", "—", "—", "—", source_label,
+            ]
+            for col, value in enumerate(cells):
+                item = QTableWidgetItem(value)
+                if col == _COL_PACKAGE:
+                    item.setData(Qt.ItemDataRole.UserRole, package)
+                self.results_table.setItem(row, col, item)
+        self.results_table.setVisible(True)
         self.search_status.setText(
             t("app_controller.download_results", count=len(self._results))
         )
-        self.results_list.setCurrentRow(0)
+        self._select_row(0)
+
+    def _select_row(self, row: int) -> None:
+        """Select a row programmatically without re-triggering selection logic."""
+        if row < 0 or row >= self.results_table.rowCount():
+            return
+        self.results_table.selectRow(row)
+
+    def _current_row(self) -> int:
+        model = self.results_table.selectionModel()
+        if model is None:
+            return -1
+        rows = model.selectedRows()
+        return rows[0].row() if rows else -1
 
     def _on_query_edited(self, _text: str) -> None:
         # A hand-edited query no longer refers to the selected result.
-        self.results_list.setCurrentItem(None)
+        self.results_table.clearSelection()
 
-    def _on_result_changed(
-        self, current: QListWidgetItem | None, _previous: QListWidgetItem | None,
-    ) -> None:
-        if current is None:
+    def _on_selection_changed(self) -> None:
+        row = self._current_row()
+        if row < 0:
             return
-        package = str(current.data(Qt.ItemDataRole.UserRole) or "")
+        item = self.results_table.item(row, _COL_PACKAGE)
+        package = str(item.data(Qt.ItemDataRole.UserRole) or "") if item else ""
         if not package:
             return
         self.search_input.setText(package)
@@ -277,12 +341,32 @@ class DownloadApkDialog(QDialog):
             score=info.get("score") or "—",
             description=info.get("description") or "—",
         ))
+        self._fill_row_info(info)
+
+    def _fill_row_info(self, info: dict) -> None:
+        """Populate version/developer/size/score columns for the current row."""
+        row = self._current_row()
+        if row < 0:
+            return
+        values = {
+            _COL_VERSION: str(info.get("version") or "—"),
+            _COL_DEVELOPER: str(info.get("developer") or "—"),
+            _COL_SIZE: str(info.get("size") or "—"),
+            _COL_SCORE: str(info.get("score") or "—"),
+        }
+        for col, value in values.items():
+            item = self.results_table.item(row, col)
+            if item is not None:
+                item.setText(value)
 
     # ============================================================
     # DOWNLOAD
     # ============================================================
     def selected_package(self) -> str:
-        item = self.results_list.currentItem()
+        row = self._current_row()
+        if row < 0:
+            return ""
+        item = self.results_table.item(row, _COL_PACKAGE)
         if item is None:
             return ""
         return str(item.data(Qt.ItemDataRole.UserRole) or "")

@@ -917,11 +917,24 @@ class AppController(QObject):
             self.log_message.emit(t("app_controller.load_apps_failed", error=e))
             apps = []
 
+        # Issue #5: drop entries with a blank name or package so the list never
+        # shows empty/placeholder rows.
+        apps = [
+            app for app in apps
+            if str(app.get("name", "")).strip()
+            and str(app.get("package", "")).strip()
+        ]
+
         if not apps:
             self.log_message.emit(
                 t("app_controller.no_adb_demo")
             )
-            self._load_demo_apps()
+            # Demo apps are opt-in only (LP_UI_DEMO_APPS=1) so a fresh machine
+            # with no device shows an honest empty list instead of fake apps.
+            if os.environ.get(
+                "LP_UI_DEMO_APPS", ""
+            ).strip().lower() in ("1", "true", "yes", "on"):
+                self._load_demo_apps()
             return
 
         for app in apps:
@@ -965,6 +978,11 @@ class AppController(QObject):
             ("Spotify Music", "com.spotify.music", ["blue"]),
             ("Solid Explorer", "pl.solidexplorer2",
              ["green", "yellow"]),
+        ]
+        # Filter blank name/package as a safeguard (Issue #5).
+        demo = [
+            (name, pkg, colors) for name, pkg, colors in demo
+            if name.strip() and pkg.strip()
         ]
         for name, pkg, colors in demo:
             self.window.app_list.add_app(name, pkg, colors)

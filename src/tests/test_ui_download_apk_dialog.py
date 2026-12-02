@@ -59,7 +59,7 @@ class TestConstruction:
 
     def test_results_and_info_hidden(self, dialog):
         dlg, _ = dialog
-        assert dlg.results_list.isHidden()
+        assert dlg.results_table.isHidden()
         assert dlg.info_text.isHidden()
 
     def test_download_sources(self, dialog):
@@ -69,6 +69,11 @@ class TestConstruction:
             for i in range(dlg.download_source.count())
         ]
         assert sources == ["apkpure", "apkpure_xapk", "fdroid"]
+
+    def test_results_table_columns(self, dialog):
+        dlg, _ = dialog
+        # Issue #3: results render as a 7-column table.
+        assert dlg.results_table.columnCount() == 7
 
     def test_search_sources(self, dialog):
         dlg, _ = dialog
@@ -88,8 +93,8 @@ class TestSearch:
         with patch.object(dlg, "_fetch_info"):
             dlg._on_search_done(0, RESULTS, "")
 
-        assert dlg.results_list.count() == 2
-        assert not dlg.results_list.isHidden()
+        assert dlg.results_table.rowCount() == 2
+        assert not dlg.results_table.isHidden()
         assert dlg.search_input.text() == "com.whatsapp"
         assert dlg.selected_package() == "com.whatsapp"
 
@@ -107,7 +112,7 @@ class TestSearch:
     def test_empty_results_shows_message(self, dialog):
         dlg, _ = dialog
         dlg._on_search_done(0, [], "")
-        assert dlg.results_list.count() == 0
+        assert dlg.results_table.rowCount() == 0
         assert dlg.search_status.text() == t(
             "app_controller.download_no_results"
         )
@@ -121,7 +126,7 @@ class TestSearch:
         dlg, _ = dialog
         dlg._search_generation = 2
         dlg._on_search_done(1, RESULTS, "")
-        assert dlg.results_list.count() == 0
+        assert dlg.results_table.rowCount() == 0
 
     def test_search_without_query_shows_hint(self, dialog):
         dlg, fake = dialog
@@ -148,11 +153,11 @@ class TestSearch:
         dlg, _ = dialog
         with patch.object(dlg, "_fetch_info"):
             dlg._on_search_done(0, RESULTS, "")
-        assert dlg.results_list.count() == 2
+        assert dlg.results_table.rowCount() == 2
         dlg.search_input.setText("telegram")
         with patch.object(dlg, "_search_worker"):
             dlg._on_search()
-        assert dlg.results_list.count() == 0
+        assert dlg.results_table.rowCount() == 0
 
 
 # ============================================================
@@ -179,6 +184,15 @@ class TestInfo:
         dlg._info_generation = 2
         dlg._on_info_done(1, INFO, "")
         assert dlg.info_text.isHidden()
+
+    def test_info_fills_selected_row(self, dialog):
+        dlg, _ = dialog
+        with patch.object(dlg, "_fetch_info"):
+            dlg._on_search_done(0, RESULTS, "")
+        dlg._on_info_done(0, INFO, "")
+        # Row 0 (com.whatsapp) should now show developer + score columns.
+        assert dlg.results_table.item(0, 3).text() == "WhatsApp LLC"
+        assert dlg.results_table.item(0, 5).text() == "4.6"
 
 
 # ============================================================

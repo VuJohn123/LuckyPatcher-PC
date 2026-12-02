@@ -180,3 +180,26 @@ class TestReset:
         panel.btn_billing.setChecked(False)
         panel.btn_reset.click()
         assert panel.btn_billing.isChecked() is True
+
+
+# ============================================================
+# Device gating (Issue #7)
+# ============================================================
+class TestDeviceGating:
+    def test_no_device_disables_billing_and_proxy(self, panel):
+        panel.set_device_connected(False)
+        assert not panel.btn_billing.isEnabled()
+        assert not panel.btn_proxy.isEnabled()
+        # Local-only toggles stay available.
+        assert panel.btn_autorepeat.isEnabled()
+        assert panel.btn_save.isEnabled()
+
+    def test_device_connected_enables_billing_and_proxy(self, panel):
+        panel.set_device_connected(True)
+        assert panel.btn_billing.isEnabled()
+        assert panel.btn_proxy.isEnabled()
+
+    def test_no_device_sets_tooltip(self, panel):
+        from core.i18n import t
+        panel.set_device_connected(False)
+        assert panel.btn_billing.toolTip() == t("switches.no_device")

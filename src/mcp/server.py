@@ -322,49 +322,54 @@ class MCPServer:
         }
 
     async def run_stdio(self):
-        """Run server over stdio (for MCP clients)."""
+        """Run server over stdio (for MCP clients).
+
+        stdin is read on a background thread and handed to the event loop via
+        an ``asyncio.Queue``. This avoids ``loop.connect_read_pipe``, which is
+        unreliable on Windows' Proactor event loop (the primary platform), and
+        keeps the JSON-RPC loop fully async.
+        """
         logger.info(f"Starting MCP server: {self.config.name} v{self.config.version}")
 
-        # Read from stdin line by line
         loop = asyncio.get_event_loop()
-        reader = asyncio.StreamReader()
-        protocol = asyncio.StreamReaderProtocol(reader)
-        await loop.connect_read_pipe(lambda: protocol, sys.stdin)
+        queue: asyncio.Queue[str | None] = asyncio.Queue()
 
-        writer_transport, writer_protocol = await loop.connect_write_pipe(
-            asyncio.streams.FlowControlMixin, sys.stdout
-        )
-        writer = asyncio.StreamWriter(writer_transport, writer_protocol, reader, loop)
+        def _reader() -> None:
+            try:
+                for line in sys.stdin:
+                    loop.call_soon_threadsafe(queue.put_nowait, line)
+            finally:
+                loop.call_soon_threadsafe(queue.put_nowait, None)
 
-        try:
-            while True:
-                line = await reader.readline()
-                if not line:
-                    break
+        import threading
 
-                line = line.decode('utf-8').strip()
-                if not line:
-                    continue
+        threading.Thread(target=_reader, daemon=True).start()
 
-                try:
-                    request = json.loads(line)
-                except json.JSONDecodeError as e:
-                    response = self._error_response(None, PARSE_ERROR, f"Parse error: {e}")
-                    await self._send_response(writer, response)
-                    continue
+        while True:
+            line = await queue.get()
+            if line is None:
+                break
 
-                response = await self.handle_request(request)
-                if response is not None:
-                    await self._send_response(writer, response)
-        finally:
-            writer.close()
-            await writer.wait_closed()
+            line = line.strip()
+            if not line:
+                continue
 
-    async def _send_response(self, writer: asyncio.StreamWriter, response: dict):
-        """Send JSON-RPC response."""
+            try:
+                request = json.loads(line)
+            except json.JSONDecodeError as e:
+                response = self._error_response(None, PARSE_ERROR, f"Parse error: {e}")
+                self._write_stdout(response)
+                continue
+
+            response = await self.handle_request(request)
+            if response is not None:
+                self._write_stdout(response)
+
+    def _write_stdout(self, response: dict) -> None:
+        """Write a single JSON-RPC response line to stdout and flush."""
         data = json.dumps(response, ensure_ascii=False) + "\n"
-        writer.write(data.encode('utf-8'))
-        await writer.drain()
+        sys.stdout.write(data)
+        sys.stdout.flush()
 
 
 async def run_mcp_server(config: MCPServerConfig | None = None):

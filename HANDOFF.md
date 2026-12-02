@@ -5,7 +5,7 @@
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
 **Test suite:** 2329 passed, 8 skipped in ~335s (one frida access-violation traceback is pre-existing noise; the test passes)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean across 315 source files  
-**i18n:** 16 locales × 743 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 768 keys, `i18n_sync.py check` OK
 
 ---
 
@@ -143,7 +143,7 @@ Package obfuscation: `ru.aaaaaban.installer` → `ru.hhklsyty.wlkllqrcq`
 
 ### 3.4 MCP Server (`src/mcp/`)
 
-JSON-RPC 2.0 over stdio. Exposes LP-PC Suite to AI agents (Claude, GPT, etc.). **Complete but not launched** — no CLI entry point, no GUI toggle. To make it usable, add `python -m src.mcp.server` entry and/or a GUI "Start AI Agent (MCP)" switch.
+JSON-RPC 2.0 over stdio. Exposes LP-PC Suite to AI agents (Claude, GPT, etc.). **Now launchable** — `python -m src.mcp` (or `python -m src.mcp.server`, or the `lp-pc-mcp` console script) starts the stdio server, and the GUI Tools page has a "🤖 Start AI Agent (MCP)" action that spawns it in a new console. The stdio loop reads stdin on a background thread (Windows-safe; avoids the Proactor `connect_read_pipe` failure).
 
 - `server.py`: MCPServer, MCPServerConfig, run_mcp_server, JSONRPCError
 - `tools.py`: TOOL_SCHEMAS, register_tools (analyze_apk, patch_apk, rebuild_apk, install_apk, download_custom_patch, list_devices, get_device_info, execute_adb_shell, manage_patches)
@@ -195,7 +195,7 @@ Pipeline flow (src/main.py): decompile → packer_bypass → patches → hex_pat
 
 ## 5. Internationalization (i18n)
 
-**Files:** `assets/i18n/languages.json` (registry) + `assets/i18n/<code>.json` (16 locales: en, vi, zh, ru, es, pt, tr, id, fr, de, it, ja, ko, ar, hi, th). **743 keys each** — includes new `tools.*` keys (`tools.setup_title`, `tools.setup_failed`). `ar` is RTL.
+**Files:** `assets/i18n/languages.json` (registry) + `assets/i18n/<code>.json` (16 locales: en, vi, zh, ru, es, pt, tr, id, fr, de, it, ja, ko, ar, hi, th). **768 keys each** — includes `tools.*` keys, the new `main_window.tools_*` / `main_window.mcp_*` / `main_window.device_*` keys, and `switches.no_device`. `ar` is RTL.
 
 **Commands:**
 ```bat
@@ -272,13 +272,13 @@ GitHub Actions: ruff check + mypy + pytest + `i18n_sync.py check`. Release autom
 | # | Issue | Location | Suggested Fix |
 |---|-------|----------|---------------|
 | 1 | **No ADB device** — ADB modules import-verified but never functionally exercised | `src/adb/` | Exercise against a real device; add device-gated tests |
-| 2 | **Tools table missing** — Tools page is static buttons, no name/version/status table | `src/ui/main_window.py` `_build_tools_page` | Wire `tool_updater.check_all_updates()` into a real table; add "Check updates" button |
-| 3 | **Download results not a table** — results as `{title}\n{package}` blobs, no split columns/coloring | `src/ui/download_apk_dialog.py` | Replace `QListWidget` with `QTableWidget` (App \| Package \| Version \| Developer \| Size \| Score \| Source) |
-| 4 | **Custom patch button rendered when hidden** — disabled instead of not shown | `src/ui/menu_of_patches.py` `_add_button` | Skip adding `apply_custom_patch` when `not has_custom` |
-| 5 | **Blank/demo apps shown** when no ADB device | `src/ui/app_controller.py` `_load_demo_apps` | Filter empty name/package; only load real device apps |
-| 6 | **Vietnamese corrupted string** — `vi.json` `main_window.tools_placeholder` has mojibake `?` chars | `assets/i18n/vi.json` | Restore: `Truy cập nhanh các công cụ hệ thống, tiện ích và bản cập nhật.` |
-| 7 | **Switches not ADB-gated** — Billing/Proxy toggles work without a connected phone | `src/ui/switches_panel.py` | Disable toggles when `device_bridge.list_devices()` is empty; enable on connect |
-| 8 | **MCP not launched** — server complete but no entry point / GUI toggle | `src/mcp/`, `pyproject.toml` | Add `python -m src.mcp.server` entry; add GUI "Start AI Agent (MCP)" switch |
+| 2 | ~~**Tools table missing**~~ **RESOLVED** — Tools page now has a real Tool/Installed/Latest/Status `QTableWidget` + "Check Updates" button (runs `tool_updater.check_all_updates()` off the UI thread) | `src/ui/main_window.py` `_build_tools_page` / `_populate_tools_table` / `_on_check_tools_updates` | Done |
+| 3 | ~~**Download results not a table**~~ **RESOLVED** — results now render in a 7-column `QTableWidget` (App \| Package \| Version \| Developer \| Size \| Score \| Source); info fetch fills the row | `src/ui/download_apk_dialog.py` | Done |
+| 4 | ~~**Custom patch button rendered when hidden**~~ **RESOLVED** — `_add_button(..., visible=...)` skips `apply_custom_patch` entirely when `not has_custom` | `src/ui/menu_of_patches.py` `_add_button` | Done |
+| 5 | ~~**Blank/demo apps shown**~~ **RESOLVED** — blank name/package entries filtered; demo apps are opt-in only (`LP_UI_DEMO_APPS=1`) so a device-less machine shows an honest empty list | `src/ui/app_controller.py` `load_device_apps` / `_load_demo_apps` | Done |
+| 6 | ~~**Vietnamese corrupted string**~~ **RESOLVED** — `vi.json` `main_window.tools_placeholder` restored | `assets/i18n/vi.json` | Done |
+| 7 | ~~**Switches not ADB-gated**~~ **RESOLVED** — Billing/Proxy toggles disabled when `device_bridge.list_devices()` is empty; re-evaluated on startup + Reload via `MainWindow._refresh_device_gate()` | `src/ui/switches_panel.py` `set_device_connected` | Done |
+| 8 | ~~**MCP not launched**~~ **RESOLVED** — added `python -m src.mcp` / `python -m src.mcp.server` (`src/mcp/__main__.py`), `lp-pc-mcp` console script, and a GUI "🤖 Start AI Agent (MCP)" action; stdio loop reworked to read stdin on a thread (Windows-safe) | `src/mcp/`, `pyproject.toml`, `src/ui/main_window.py` `_on_start_mcp` | Done |
 
 ### 8.1 Blocked (by design)
 - Truly encrypted payloads (PairIP/Tencent/360): `src/unpacker/` provides a runtime dex dumper (Frida + ART hooks) — runs when fusion reports `UNPACK_REQUIRED` and device+frida reachable; degrades honestly without a device.
@@ -288,6 +288,17 @@ GitHub Actions: ruff check + mypy + pytest + `i18n_sync.py check`. Release autom
 ---
 
 ## 9. Completed Work (committed to origin/main)
+
+### Unreleased — Known Issues #2–#8 resolved (UI tables, ADB gating, MCP launch)
+- **#2 Tools table** (`src/ui/main_window.py`): `_build_tools_page` now renders a `QTableWidget` (Tool / Installed / Latest / Status) + "🔄 Check Updates" button. `_on_check_tools_updates` runs `tool_updater.check_all_updates()` on a worker thread and marshals results back via the new `_tools_updates_ready` signal (`_tools_update_done`).
+- **#3 Download table** (`src/ui/download_apk_dialog.py`): replaced `QListWidget` with a 7-column `QTableWidget` (App / Package / Version / Developer / Size / Score / Source); `_fill_row_info` populates the selected row when app info arrives.
+- **#4 Custom patch visibility** (`src/ui/menu_of_patches.py`): `_add_button(..., visible=...)` now skips `apply_custom_patch` entirely when `not has_custom`.
+- **#5 Blank/demo apps** (`src/ui/app_controller.py`): blank name/package entries filtered; demo apps opt-in only via `LP_UI_DEMO_APPS=1`.
+- **#6 vi.json** (`assets/i18n/vi.json`): restored `main_window.tools_placeholder` (mojibake removed).
+- **#7 ADB-gated switches** (`src/ui/switches_panel.py`): `set_device_connected()` disables Billing/Proxy when no device; `MainWindow._refresh_device_gate()` re-checks on startup + Reload.
+- **#8 MCP launch** (`src/mcp/__main__.py`, `src/mcp/server.py`, `pyproject.toml`, `src/ui/main_window.py`): `python -m src.mcp` / `python -m src.mcp.server` / `lp-pc-mcp` + GUI "🤖 Start AI Agent (MCP)" action (`_on_start_mcp`); `run_stdio` reworked to read stdin on a thread (Windows Proactor-safe) and write responses directly.
+- **i18n:** 25 new keys (768 total) synced across all 16 locales; `i18n_sync.py check` OK.
+- **Tests:** new `src/tests/test_mcp_entry.py` + added cases for tools table, device gating, download table, custom-patch visibility. `ruff`/`mypy` clean on all touched files.
 
 ### Commit `97f326a` — Fix AOSP key signing + smali/baksmali download fallback
 - `src/core/sign_with_key.py`: `_pk8_to_p12()` DER→PEM conversion; added uber-apk-signer (v1+v2+v3) fallback; updated module docstring
@@ -312,10 +323,14 @@ GitHub Actions: ruff check + mypy + pytest + `i18n_sync.py check`. Release autom
 
 ## 10. Next Steps (for future AI agents)
 
-1. **Fix Known Issues #2–#7** (tools table, download table, custom patch visibility, blank apps, vi string, ADB-gated switches)
-2. **Launch MCP/AI Agent** (#8) — add entry point + GUI toggle
-3. **Exercise ADB modules** against a real Android device
-4. **Update HANDOFF.md** when adding new modules — it is the canonical architecture reference
+1. ~~**Fix Known Issues #2–#7**~~ **DONE** (tools table, download table, custom patch visibility, blank apps, vi string, ADB-gated switches).
+2. ~~**Launch MCP/AI Agent** (#8)~~ **DONE** — `python -m src.mcp` (+ `lp-pc-mcp`), GUI "Start AI Agent (MCP)" action, Windows-safe stdio loop.
+3. **Exercise ADB modules** against a real Android device (Issue #1 — still open).
+4. **Update HANDOFF.md** when adding new modules — it is the canonical architecture reference.
+
+> Note: `test_ui_main_window.py::TestToolbarLayout::test_no_overflow_at_1280` fails in
+> font-less/offscreen environments (missing Qt fonts widen text); it fails on pristine
+> `main` too and is unrelated to the UI changes above.
 
 ---
 

@@ -126,7 +126,7 @@ class MenuOfPatchesDialog(QDialog):
 
         self._add_button(
             layout, t("actions.custom"),
-            "apply_custom_patch", enabled=has_custom,
+            "apply_custom_patch", enabled=has_custom, visible=has_custom,
         )
 
         self._add_button(
@@ -196,6 +196,7 @@ class MenuOfPatchesDialog(QDialog):
         label: str,
         action: str,
         enabled: bool = True,
+        visible: bool = True,
     ) -> None:
         from core.ui_mode import (
             RiskLevel,
@@ -203,6 +204,11 @@ class MenuOfPatchesDialog(QDialog):
             action_visible,
             get_ui_mode,
         )
+
+        # A button can be hidden entirely (e.g. "Apply Custom Patch" when the
+        # APK has no custom-patch finding) rather than merely disabled.
+        if not visible:
+            return
 
         mode = get_ui_mode()
         if not action_visible(action, mode):

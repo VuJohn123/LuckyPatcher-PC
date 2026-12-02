@@ -52,7 +52,7 @@ Se:
 ## Translation catalog
 
 `assets/i18n/languages.json` registers every locale (code, English name,
-native name, RTL). Locale JSON files must have the same 743 keys.
+native name, RTL). Locale JSON files must have the same 768 keys.
 
 ```bat
 python tools/scripts/i18n_sync.py check

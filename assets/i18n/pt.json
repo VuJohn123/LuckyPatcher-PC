@@ -39,7 +39,24 @@
     "community_results": "{count} patch(s) encontrado(s)",
     "community_downloading": "Baixando o melhor resultado: {name}",
     "community_download_failed": "Falha no download: {name}",
-    "community_downloaded": "Patch baixado: {path}"
+    "community_downloaded": "Patch baixado: {path}",
+    "device_connected": "[i] ADB device connected — device tools enabled",
+    "device_disconnected": "[i] No ADB device — device tools disabled",
+    "tools_check_updates": "🔄 Check Updates",
+    "tools_checking": "Checking tool versions…",
+    "tools_col_tool": "Tool",
+    "tools_col_installed": "Installed",
+    "tools_col_latest": "Latest",
+    "tools_col_status": "Status",
+    "tools_status_ok": "Up to date",
+    "tools_status_update": "Update available",
+    "tools_status_missing": "Not installed",
+    "tools_status_unknown": "Unknown",
+    "tools_up_to_date": "All tools are up to date",
+    "tools_updates_found": "{count} tool update(s) available",
+    "mcp_start": "🤖 Start AI Agent (MCP)",
+    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
     "logo": "🛠 LP-PC Suite",
@@ -310,7 +327,8 @@
     "save_tip": "Salvar transações IAP para reproduzir depois",
     "on": "SIM",
     "off": "NÃO",
-    "reset_tip": "Redefinir todos os switches para o padrão"
+    "reset_tip": "Redefinir todos os switches para o padrão",
+    "no_device": "Connect an ADB device to enable device-side emulation"
   },
   "dialog": {
     "common": {
@@ -570,6 +588,13 @@
     "download_no_results": "Nenhum app encontrado.",
     "download_search_failed": "Falha na pesquisa: {error}",
     "download_results": "Resultados: {count}",
+    "download_col_app": "App",
+    "download_col_package": "Package",
+    "download_col_version": "Version",
+    "download_col_developer": "Developer",
+    "download_col_size": "Size",
+    "download_col_score": "Score",
+    "download_col_source": "Source",
     "download_source_apkpure": "APKPure (APK)",
     "download_source_apkpure_xapk": "APKPure (XAPK)",
     "download_source_fdroid": "F-Droid",

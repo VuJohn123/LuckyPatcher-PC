@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import contextlib
 
-from PyQt6.QtCore import QSize, Qt
+from PyQt6.QtCore import QSize, Qt, pyqtSignal
 from PyQt6.QtGui import QFont, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (
     QApplication,
@@ -46,6 +46,9 @@ from .toolbox_menu import ToolboxMenu
 
 class MainWindow(QMainWindow):
 
+    # Worker → UI thread marshalling for the tools update check (Issue #2).
+    _tools_updates_ready = pyqtSignal(list)
+
     def __init__(self):
         super().__init__()
         self.setWindowTitle(t("main_window.title"))
@@ -69,12 +72,12 @@ class MainWindow(QMainWindow):
         self._wire_controller()
         self._wire_toolbox()
         self._install_shortcuts()
+        self._tools_updates_ready.connect(self._tools_update_done)
 
         self._on_log(t("main_window.startup_log", version=VERSION))
-        self._on_log(
-            t("main_window.ready_log")
-        )
+        self._on_log(t("main_window.ready_log"))
         self.controller.load_device_apps()
+        self._refresh_device_gate()
 
     # ============================================================
     # UI CONSTRUCTION
@@ -366,7 +369,13 @@ class MainWindow(QMainWindow):
         return page
 
     def _build_tools_page(self) -> QWidget:
-        from PyQt6.QtWidgets import QGridLayout, QScrollArea
+        from PyQt6.QtWidgets import (
+            QAbstractItemView,
+            QGridLayout,
+            QHeaderView,
+            QScrollArea,
+            QTableWidget,
+        )
 
         page = QWidget()
         layout = QVBoxLayout(page)
@@ -381,6 +390,62 @@ class MainWindow(QMainWindow):
         desc.setStyleSheet("color: #8b949e; font-size: 12px;")
         desc.setWordWrap(True)
         layout.addWidget(desc)
+
+        # === Java tools table (Issue #2): name / installed / latest / status ===
+        tools_header = QHBoxLayout()
+        tools_header.addWidget(QLabel(
+            f"<b style='color:#58a6ff;'>{t('toolbox_menu.tools')}</b>"
+        ))
+        tools_header.addStretch()
+        self.btn_check_tools = QPushButton(t("main_window.tools_check_updates"))
+        self.btn_check_tools.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_check_tools.setStyleSheet(
+            "QPushButton {"
+            "  background-color: #21262d; color: #c9d1d9;"
+            "  border: 1px solid #30363d; border-radius: 6px;"
+            "  padding: 6px 14px;"
+            "}"
+            "QPushButton:hover { border-color: #58a6ff; color: #f0f6fc; }"
+        )
+        self.btn_check_tools.clicked.connect(self._on_check_tools_updates)
+        tools_header.addWidget(self.btn_check_tools)
+        layout.addLayout(tools_header)
+
+        self.tools_table = QTableWidget(0, 4)
+        self.tools_table.setHorizontalHeaderLabels([
+            t("main_window.tools_col_tool"),
+            t("main_window.tools_col_installed"),
+            t("main_window.tools_col_latest"),
+            t("main_window.tools_col_status"),
+        ])
+        vheader = self.tools_table.verticalHeader()
+        if vheader is not None:
+            vheader.setVisible(False)
+        self.tools_table.setEditTriggers(
+            QAbstractItemView.EditTrigger.NoEditTriggers
+        )
+        self.tools_table.setSelectionMode(
+            QAbstractItemView.SelectionMode.NoSelection
+        )
+        hheader = self.tools_table.horizontalHeader()
+        if hheader is not None:
+            hheader.setStretchLastSection(True)
+            hheader.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        self.tools_table.setMaximumHeight(200)
+        self.tools_table.setStyleSheet(
+            "QTableWidget {"
+            "  background-color: #0d1117; color: #c9d1d9;"
+            "  border: 1px solid #30363d; border-radius: 6px;"
+            "  gridline-color: #21262d;"
+            "}"
+            "QHeaderView::section {"
+            "  background-color: #161b22; color: #8b949e;"
+            "  border: none; border-bottom: 1px solid #30363d;"
+            "  padding: 4px 8px; font-size: 11px;"
+            "}"
+        )
+        layout.addWidget(self.tools_table)
+        self._populate_tools_table()
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -428,6 +493,7 @@ class MainWindow(QMainWindow):
             ("settings.title", [
                 ("📤", "toolbox_menu.export_settings", self._on_export_settings),
                 ("📥", "toolbox_menu.import_settings", self._on_import_settings),
+                ("🤖", "main_window.mcp_start", self._on_start_mcp),
             ]),
         ]
 
@@ -463,6 +529,111 @@ class MainWindow(QMainWindow):
         scroll.setWidget(body)
         layout.addWidget(scroll, 1)
         return page
+
+    # ------------------------------------------------------------
+    def _populate_tools_table(self) -> None:
+        """Fill the tools table with installed/latest status per tool.
+
+        Initial pass is cheap (no subprocess, no network): it only checks
+        whether each JAR is present. The "Check Updates" button runs the
+        version comparison (which spawns ``java --version`` and hits the
+        GitHub API) off the UI thread.
+        """
+        from PyQt6.QtWidgets import QTableWidgetItem
+
+        from core import tool_setup
+
+        table = self.tools_table
+        table.setRowCount(0)
+        for spec in tool_setup.TOOL_SPECS:
+            row = table.rowCount()
+            table.insertRow(row)
+            installed = tool_setup.is_installed(spec)
+            name_item = QTableWidgetItem(spec.key)
+            inst_item = QTableWidgetItem(
+                "✓" if installed else "—"
+            )
+            latest_item = QTableWidgetItem("—")
+            status_item = QTableWidgetItem(
+                t("main_window.tools_status_ok")
+                if installed
+                else t("main_window.tools_status_missing")
+            )
+            table.setItem(row, 0, name_item)
+            table.setItem(row, 1, inst_item)
+            table.setItem(row, 2, latest_item)
+            table.setItem(row, 3, status_item)
+
+    def _on_check_tools_updates(self) -> None:
+        from core import tool_setup
+
+        self.btn_check_tools.setEnabled(False)
+        self._tools_error = ""
+        self._on_log(t("main_window.tools_checking"))
+
+        def _worker():
+            from core import tool_updater
+
+            tools_dir = str(tool_setup.tools_root())
+            try:
+                updates = tool_updater.check_all_updates(
+                    tools_dir, log_callback=lambda _m: None
+                )
+            except Exception as e:  # pragma: no cover - defensive
+                self._tools_error = str(e)
+                updates = []
+            self._tools_updates_ready.emit(updates)
+
+        import threading
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _tools_update_done(self, updates: list) -> None:
+        """Apply update-check results to the table (runs on the UI thread)."""
+        from PyQt6.QtWidgets import QTableWidgetItem
+
+        from core import tool_setup, tool_updater
+
+        self.btn_check_tools.setEnabled(True)
+        error = getattr(self, "_tools_error", "")
+        if error:
+            self._on_log(t("main_window.mcp_failed", reason=error))
+        update_map = {u.name: u for u in updates}
+
+        # Rebuild rows with version detail from the updater registry.
+        table = self.tools_table
+        table.setRowCount(0)
+        for name, cfg in tool_updater._TOOL_REGISTRY.items():
+            jar = tool_setup.tool_path(name)
+            installed_ver = (
+                tool_updater._detect_local_version(
+                    jar, cfg
+                ) if jar.exists() else ""
+            )
+            info = update_map.get(name)
+            latest_ver = info.latest if info else ""
+            if not jar.exists():
+                status = t("main_window.tools_status_missing")
+            elif info is not None:
+                status = t("main_window.tools_status_update")
+            elif installed_ver:
+                status = t("main_window.tools_status_ok")
+            else:
+                status = t("main_window.tools_status_unknown")
+
+            row = table.rowCount()
+            table.insertRow(row)
+            table.setItem(row, 0, QTableWidgetItem(name))
+            table.setItem(row, 1, QTableWidgetItem(installed_ver or "—"))
+            table.setItem(row, 2, QTableWidgetItem(latest_ver or "—"))
+            table.setItem(row, 3, QTableWidgetItem(status))
+
+        if updates:
+            self._on_log(
+                t("main_window.tools_updates_found", count=len(updates))
+            )
+        else:
+            self._on_log(t("main_window.tools_up_to_date"))
 
     # ------------------------------------------------------------
     def _build_log_panel(self) -> QWidget:
@@ -673,6 +844,16 @@ class MainWindow(QMainWindow):
     def _on_reload_clicked(self) -> None:
         self.app_list.clear_all()
         self.controller.load_device_apps()
+        self._refresh_device_gate()
+
+    def _refresh_device_gate(self) -> None:
+        """Re-evaluate ADB device presence and gate the switches panel (Issue #7)."""
+        connected = SwitchesPanel._detect_device()
+        self.switches_panel.set_device_connected(connected)
+        if connected:
+            self._on_log(t("main_window.device_connected"))
+        else:
+            self._on_log(t("main_window.device_disconnected"))
 
     def _on_toolbox_clicked(self) -> None:
         btn = self.btn_toolbox
@@ -898,6 +1079,29 @@ class MainWindow(QMainWindow):
             self.status_bar.showMessage(
                 t("main_window.settings_imported_status")
             )
+
+    def _on_start_mcp(self) -> None:
+        import subprocess
+        import sys
+        from pathlib import Path
+
+        project_root = Path(__file__).resolve().parent.parent
+        cmd = [sys.executable, "-m", "src.mcp.server"]
+        try:
+            creation = 0
+            if sys.platform == "win32":
+                creation = getattr(subprocess, "CREATE_NEW_CONSOLE", 0)
+            subprocess.Popen(cmd, cwd=str(project_root), creationflags=creation)
+        except Exception as e:
+            self._on_log(t("main_window.mcp_failed", reason=str(e)))
+            QMessageBox.warning(
+                self,
+                t("main_window.mcp_start"),
+                t("main_window.mcp_failed", reason=str(e)),
+            )
+            return
+        self._on_log(t("main_window.mcp_started"))
+        self.status_bar.showMessage(t("main_window.mcp_started"))
 
     def _on_download_patch_url(self) -> None:
         from PyQt6.QtWidgets import QInputDialog

@@ -158,6 +158,42 @@ class TestToolsPage:
         assert buttons
         assert all(b.isEnabled() and b.text() for b in buttons)
 
+    def test_tools_table_present(self, window):
+        # Issue #2: the tools page exposes a real name/status table.
+        from PyQt6.QtWidgets import QTableWidget
+        assert hasattr(window, "tools_table")
+        assert isinstance(window.tools_table, QTableWidget)
+        assert window.tools_table.columnCount() == 4
+        assert window.tools_table.rowCount() >= 1
+
+    def test_check_tools_button_present(self, window):
+        assert hasattr(window, "btn_check_tools")
+        assert window.btn_check_tools.text()
+
+    def test_tools_update_done_populates_rows(self, window):
+        # Simulate an update-check result and confirm rows render with versions.
+        from core.tool_updater import ToolUpdateInfo
+
+        window._tools_error = ""
+        window._tools_update_done([
+            ToolUpdateInfo(
+                name="apktool", installed="2.9.0", latest="2.10.0",
+                update_available=True, download_url="http://x",
+            ),
+        ])
+        assert window.tools_table.rowCount() >= 1
+        # Status text for apktool should reflect an available update.
+        texts = {
+            window.tools_table.item(r, 0).text(): window.tools_table.item(r, 3).text()
+            for r in range(window.tools_table.rowCount())
+        }
+        from core.i18n import t
+        assert texts.get("apktool") == t("main_window.tools_status_update")
+
+    def test_mcp_start_handler_exists(self, window):
+        # Issue #8: GUI exposes a "Start AI Agent (MCP)" action.
+        assert callable(getattr(window, "_on_start_mcp", None))
+
 
 # ============================================================
 # Toolbar layout

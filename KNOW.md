@@ -686,7 +686,7 @@ otherwise the full suite hangs at that test.
 - Registry: `assets/i18n/languages.json` — `code`, English `name`,
   `native_name`, `rtl`. `core.i18n.LANGUAGES` / `SUPPORTED_LANGUAGES` derive
   from it; the toolbar combo shows native names and stores codes in item data.
-- Files: `assets/i18n/<code>.json`, **16 locales**, 743 keys each, **nested
+- Files: `assets/i18n/<code>.json`, **16 locales**, 768 keys each, **nested
   dicts only** (dots split by `_lookup`; flat keys with dots in the name will
   NOT resolve — this bug was fixed once; keep nested).
 - Fallback chain: current lang → `en` → **key itself** (`t("foo.bar") == "foo.bar"`

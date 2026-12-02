@@ -129,6 +129,36 @@ class SwitchesPanel(QWidget):
         self.btn_reset.clicked.connect(self._reset)
         layout.addWidget(self.btn_reset)
 
+        # Issue #7: Billing/Proxy emulation runs on a connected device, so the
+        # toggles are gated on ADB device presence. Auto-Repeat/Save are local
+        # replay settings and stay available.
+        self.set_device_connected(self._detect_device())
+
+    # ------------------------------------------------------------
+    @staticmethod
+    def _detect_device() -> bool:
+        """True when at least one ADB device is connected (never raises)."""
+        try:
+            from core import device_bridge
+
+            return bool(device_bridge.list_devices())
+        except Exception:
+            return False
+
+    def set_device_connected(self, connected: bool) -> None:
+        """Enable the device-dependent toggles only when a device is present."""
+        self._device_connected = bool(connected)
+        for btn in (self.btn_billing, self.btn_proxy):
+            btn.setEnabled(self._device_connected)
+            if self._device_connected:
+                btn.setToolTip(
+                    t("switches.billing_tip")
+                    if btn is self.btn_billing
+                    else t("switches.proxy_tip")
+                )
+            else:
+                btn.setToolTip(t("switches.no_device"))
+
     def _toggle_billing(self, on: bool) -> None:
         try:
             if hasattr(self.iap, "billing_enabled"):
