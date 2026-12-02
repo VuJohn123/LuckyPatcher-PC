@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- fix(signer): AOSP `.pk8` keys are DER-encoded - convert to PEM before `openssl pkcs12` (signing with platform/media/shared/testkey previously failed with "Could not find or decode private key"); add uber-apk-signer (v1+v2+v3) as a fallback when `apksigner`/`keytool` are absent (JRE-only installs). Verified end-to-end: a real APK signed with the bundled AOSP keys reports `signature verified [v2, v3]`.
+- fix(tools): smali/baksmali have no release assets on `google/smali` - fall back to the official Bitbucket downloads so a fresh machine gets all four essential tools.
 - feat(tools): download missing Java tools (apktool, smali, baksmali, uber-apk-signer; optional bundletool) from official GitHub releases - auto-installed at GUI/CLI start, or via `python tools/scripts/fetch_tools.py`; downloads are ZIP-validated and atomic, and a missing tool now fails with an actionable message instead of a raw `java` error. GDA stays optional/proprietary.
 - docs: correct the "bundled tools" claims (README, DEPLOYMENT, tools README) - JARs are git-ignored and fetched, not shipped.
 - feat(download): real APK download flow - search Google Play and F-Droid directly, show result cards with app info, resolve names/packages/store URLs, download APKPure APK/XAPK and F-Droid packages, validate archives, and keep the flow off the UI thread via signals.

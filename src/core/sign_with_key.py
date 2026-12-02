@@ -2,7 +2,8 @@
 Ký APK với AOSP platform/media/shared keys.
 
 Ưu tiên apksigner (Android SDK build-tools) — hỗ trợ v1+v2+v3+v4.
-Fallback jarsigner (v1 only) nếu không có apksigner.
+Fallback uber-apk-signer (v1+v2+v3) nếu không có apksigner.
+Fallback cuối: jarsigner (v1 only) nếu không có cả hai.
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
@@ -92,6 +94,18 @@ class APKSigner:
             )
 
         # Fallback jarsigner
+        uber = self._find_uber_signer()
+        if uber:
+            try:
+                return self._sign_with_uber(
+                    uber, apk_path, p12, key_type, log
+                )
+            except Exception as e:
+                log(
+                    f"[!] [Signer] uber-apk-signer fail: {e} — "
+                    "fallback jarsigner"
+                )
+
         jks = self._p12_to_jks(p12, key_type, log)
         return self._jarsigner(apk_path, jks, key_type, log)
 
@@ -126,6 +140,46 @@ class APKSigner:
         log("[✔] [Signer] Signed with apksigner (v1+v2+v3)")
         return signed
 
+    # ---------------- UBER-APK-SIGNER (custom key) ----------------
+    def _find_uber_signer(self) -> str | None:
+        for candidate in (
+            os.path.join(self.tools_dir, "bin", "uber-apk-signer.jar"),
+            os.path.join(self.tools_dir, "uber-apk-signer.jar"),
+        ):
+            if os.path.exists(candidate):
+                return candidate
+        return None
+
+    def _sign_with_uber(
+        self, uber: str, apk_path: str, p12: str, alias: str, log,
+    ) -> str:
+        out_dir = tempfile.mkdtemp(prefix="sign_")
+        cmd = [
+            "java", "-jar", uber,
+            "--apks", apk_path,
+            "--ks", p12,
+            "--ksAlias", alias,
+            "--ksPass", "android",
+            "--ksKeyPass", "android",
+            "--allowResign",
+            "-o", out_dir,
+        ]
+        log("[*] [Signer] uber-apk-signer (custom key)...")
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"uber-apk-signer failed: {proc.stderr or proc.stdout}"
+            )
+        candidates = sorted(
+            Path(out_dir).glob("*.apk"),
+            key=lambda path: path.stat().st_mtime,
+        )
+        if not candidates:
+            raise RuntimeError("uber-apk-signer produced no APK")
+        signed = str(candidates[-1])
+        log("[✔] [Signer] Signed with uber-apk-signer (v1+v2+v3)")
+        return signed
+
     # ---------------- JARSIGNER FALLBACK ----------------
     def _jarsigner(self, apk: str, keystore: str, alias: str, log) -> str:
         signed = apk.replace(".apk", "_signed.apk")
@@ -147,14 +201,26 @@ class APKSigner:
     def _pk8_to_p12(
         self, pk8: str, pem: str, alias: str, log
     ) -> str:
-        """Convert pk8+pem → PKCS12 (apksigner accepts directly)."""
+        """Convert pk8+pem → PKCS12 (apksigner accepts directly).
+
+        AOSP ``.pk8`` files are DER-encoded PKCS#8, so convert to PEM first.
+        """
         tmp = tempfile.mkdtemp(prefix="sign_")
+        key_pem = os.path.join(tmp, "key.pem")
         p12 = os.path.join(tmp, "key.p12")
+
+        convert = [
+            "openssl", "pkey",
+            "-in", pk8,
+            "-inform", "DER",
+            "-out", key_pem,
+        ]
+        self._run(convert, log, "openssl pkey (DER->PEM)")
 
         cmd = [
             "openssl", "pkcs12", "-export",
             "-in", pem,
-            "-inkey", pk8,
+            "-inkey", key_pem,
             "-out", p12,
             "-name", alias,
             "-passout", "pass:android",

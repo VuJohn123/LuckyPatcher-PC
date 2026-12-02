@@ -45,6 +45,7 @@ class ToolSpec:
     asset_patterns: tuple[str, ...]
     optional: bool = False
     min_size: int = _MIN_JAR_SIZE
+    fallback_urls: tuple[str, ...] = ()
 
 
 TOOL_SPECS: tuple[ToolSpec, ...] = (
@@ -55,10 +56,18 @@ TOOL_SPECS: tuple[ToolSpec, ...] = (
     ToolSpec(
         "smali", "smali.jar", "google/smali",
         ("smali-*.jar",),
+        fallback_urls=(
+            "https://bitbucket.org/JesusFreke/smali/downloads/"
+            "smali-2.5.2.jar",
+        ),
     ),
     ToolSpec(
         "baksmali", "baksmali.jar", "google/smali",
         ("baksmali-*.jar",),
+        fallback_urls=(
+            "https://bitbucket.org/JesusFreke/smali/downloads/"
+            "baksmali-2.5.2.jar",
+        ),
     ),
     ToolSpec(
         "uber-apk-signer", "uber-apk-signer.jar",
@@ -139,6 +148,8 @@ def latest_asset(
             url = asset.get("browser_download_url")
             if url:
                 return str(url), name
+    if spec.fallback_urls:
+        return spec.fallback_urls[0], spec.filename
     raise ToolDownloadError(
         f"{spec.key}: no asset matching {spec.asset_patterns} in "
         f"{spec.repo}"

@@ -254,3 +254,97 @@ class TestRunHelper:
             with pytest.raises(RuntimeError, match="openssl failed"):
                 signer._run(["openssl", "pkcs12"], lambda *a: None,
                             "openssl")
+
+
+# ============================================================
+# _pk8_to_p12 — DER pk8 must be converted to PEM first
+# ============================================================
+class TestPk8ToP12:
+    def test_converts_der_then_exports_pkcs12(self, tmp_path):
+        signer = APKSigner(str(tmp_path), log_callback=lambda *a: None)
+        calls = []
+
+        def fake_run(cmd, log, label):
+            calls.append((label, cmd))
+
+        with patch.object(signer, "_run", side_effect=fake_run):
+            p12 = signer._pk8_to_p12(
+                "/keys/platform.pk8", "/keys/platform.x509.pem",
+                "platform", lambda *a: None,
+            )
+
+        assert p12.endswith("key.p12")
+        assert len(calls) == 2
+        first_label, first_cmd = calls[0]
+        assert first_label == "openssl pkey (DER->PEM)"
+        assert "-inform" in first_cmd and "DER" in first_cmd
+        assert "/keys/platform.pk8" in first_cmd
+        second_label, second_cmd = calls[1]
+        assert second_label == "openssl pkcs12"
+        assert "-inkey" in second_cmd
+        # PKCS12 export must use the converted PEM, not the raw DER pk8
+        assert "/keys/platform.pk8" not in second_cmd
+
+
+# ============================================================
+# uber-apk-signer fallback (no apksigner / no JDK keytool)
+# ============================================================
+class TestUberSigner:
+    def test_find_prefers_bin_dir(self, tmp_path):
+        (tmp_path / "bin").mkdir()
+        uber = tmp_path / "bin" / "uber-apk-signer.jar"
+        uber.write_bytes(b"PK\x03\x04")
+        signer = APKSigner(str(tmp_path), log_callback=lambda *a: None)
+        assert signer._find_uber_signer() == str(uber)
+
+    def test_sign_with_uber_returns_newest_apk(self, tmp_path):
+        signer = APKSigner(str(tmp_path), log_callback=lambda *a: None)
+        out_dir = tmp_path / "out"
+        out_dir.mkdir()
+        (out_dir / "app-aligned-signed.apk").write_bytes(b"PK\x03\x04")
+
+        with patch("core.sign_with_key.tempfile.mkdtemp",
+                   return_value=str(out_dir)), \
+             patch("core.sign_with_key.subprocess.run") as mock_run:
+            mock_run.return_value = MagicMock(
+                returncode=0, stdout="", stderr=""
+            )
+            result = signer._sign_with_uber(
+                "/bin/uber.jar", "/tmp/app.apk", "/tmp/k.p12",
+                "platform", lambda *a: None,
+            )
+
+        assert result.endswith("app-aligned-signed.apk")
+
+    def test_sign_with_uber_nonzero_rc_raises(self, tmp_path):
+        signer = APKSigner(str(tmp_path), log_callback=lambda *a: None)
+        with patch("core.sign_with_key.tempfile.mkdtemp",
+                   return_value=str(tmp_path)), \
+             patch("core.sign_with_key.subprocess.run") as mock_run:
+            mock_run.return_value = MagicMock(
+                returncode=1, stdout="", stderr="uber boom"
+            )
+            with pytest.raises(RuntimeError, match="uber-apk-signer failed"):
+                signer._sign_with_uber(
+                    "/bin/uber.jar", "/tmp/app.apk", "/tmp/k.p12",
+                    "platform", lambda *a: None,
+                )
+
+    def test_no_apksigner_uses_uber_before_jarsigner(
+        self, tmp_path, no_apksigner
+    ):
+        tools = _make_tools_dir(tmp_path, keys=("shared",))
+        (tools / "bin").mkdir()
+        (tools / "bin" / "uber-apk-signer.jar").write_bytes(b"PK\x03\x04")
+        apk = _make_apk(tmp_path)
+        signer = APKSigner(str(tools), log_callback=lambda *a: None)
+
+        with patch.object(signer, "_pk8_to_p12", return_value="/tmp/k.p12"), \
+             patch.object(signer, "_sign_with_uber",
+                          return_value="/tmp/uber_signed.apk") as mock_uber, \
+             patch.object(signer, "_jarsigner") as mock_js:
+            result = signer.sign_apk(str(apk), key_type="shared")
+
+        assert result == "/tmp/uber_signed.apk"
+        mock_uber.assert_called_once()
+        mock_js.assert_not_called()

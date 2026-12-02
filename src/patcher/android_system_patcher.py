@@ -11,12 +11,21 @@ import zipfile
 logger = logging.getLogger(__name__)
 
 
+def _resolve_tool(tools_dir: str, name: str) -> str:
+    candidate = os.path.join(tools_dir, "bin", name)
+    if os.path.exists(candidate):
+        return candidate
+    return os.path.join(tools_dir, name)
+
+
 class AndroidSystemPatcher:
     def __init__(self, adb: str = "adb", log_callback=print):
         self.adb = adb
         self.log = log_callback
         self.tools_dir = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            os.path.dirname(
+                os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            ),
             "tools",
         )
 
@@ -104,8 +113,8 @@ class AndroidSystemPatcher:
                 return False
 
             # Nếu không có baksmali/smali thì bỏ qua patch thực sự
-            baksmali = os.path.join(self.tools_dir, "baksmali.jar")
-            smali = os.path.join(self.tools_dir, "smali.jar")
+            baksmali = _resolve_tool(self.tools_dir, "baksmali.jar")
+            smali = _resolve_tool(self.tools_dir, "smali.jar")
             if not (os.path.exists(baksmali) and os.path.exists(smali)):
                 self.log("[i] baksmali/smali not found — creating empty module only")
                 module = self.create_magisk_module(
