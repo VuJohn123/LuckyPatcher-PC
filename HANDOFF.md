@@ -1,9 +1,11 @@
-# HANDOFF.md — LP-PC Suite
+# HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.0.0 · **Last commit:** `c273589` (origin/main)  
-**Python:** 3.11 · **Platform:** Windows (win32)  
-**Test suite:** 1998 passed, 8 skipped (~332s)  
-**Lint:** `ruff check src/` clean · **Types:** `mypy` clean across `core/patcher/scanner/ui/adb/mcp/plugins`
+**Version:** 5.0.0 · **Last commit:** `97f326a` (origin/main)  
+**Previous key commits:** `c5de52d` (added Java tool downloader + corrected docs), `6b94d0d` (i18n expansion), `5b38c91` (changelog correction)  
+**Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
+**Test suite:** 2329 passed, 8 skipped in ~335s (one frida access-violation traceback is pre-existing noise; the test passes)  
+**Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean across 315 source files  
+**i18n:** 16 locales × 743 keys, `i18n_sync.py check` OK
 
 ---
 
@@ -17,6 +19,8 @@ LP-PC Suite is the desktop port of **Lucky Patcher v12.10.4** (mobile). It analy
 - `https://github.com/Freezdy413485/LP-DeCodes/tree/main/LP_12.10.4_1/assets`
 - `https://github.com/Freezdy413485/LP-DeCodes/tree/main/Proxy%20server%20for%20inapp%20purchases_1.0.6_1/smali/com` (IAP proxy server)
 
+**Critical design principle:** tools are **not bundled**. A fresh machine must be able to fetch them and fail with actionable errors otherwise. JARs are git-ignored and downloaded on first use.
+
 ---
 
 ## 2. Project Layout
@@ -27,316 +31,292 @@ LuckyPatcher-PC/
 ├── assets/i18n/                   # 16 language files (743 keys each) + languages.json
 │   ├── en.json  vi.json  zh.json  tr.json
 │   ├── ru.json  pt.json  id.json  es.json
+│   ├── fr.json  de.json  it.json  ja.json
+│   ├── ko.json  ar.json  hi.json
 ├── tools/
-│   ├── bin/                       # Java tools (git-ignored; fetch_tools.py)
-│   ├── scripts/fetch_tools.py     # Download missing JARs from GitHub
+│   ├── bin/                       # Java tools (git-ignored; fetched by fetch_tools.py)
+│   │   ├── apktool.jar            # Decompile / recompile APK
+│   │   ├── baksmali.jar           # Dex -> Smali (fallback; Bitbucket download)
+│   │   ├── smali.jar              # Smali -> Dex (fallback; Bitbucket download)
+│   │   ├── uber-apk-signer.jar    # Sign APK (v1+v2+v3)
+│   │   └── bundletool.jar         # AAB -> APK (optional)
 │   ├── keys/                      # Real AOSP signing keys (from LP-DeCodes)
-│   ├── testkey.pk8  testkey.x509.pem
-│   ├── platform.pk8 platform.x509.pem
-│   ├── media.pk8   media.x509.pem
-│   └── shared.pk8  shared.x509.pem
+│   │   ├── testkey.pk8  testkey.x509.pem
+│   │   ├── platform.pk8 platform.x509.pem
+│   │   ├── media.pk8   media.x509.pem
+│   │   └── shared.pk8  shared.x509.pem
+│   ├── scripts/
+│   │   ├── fetch_tools.py         # Download missing JARs from GitHub (--all adds bundletool)
+│   │   ├── extract_bundletool.py
+│   │   └── setup.ps1              # PowerShell setup; calls fetch_tools.py
+│   └── README.md                  # tools/ setup docs (downloader info)
 ├── src/
-│   ├── main.py                    # CLI entry point (decompile → patch → rebuild → sign)
-│   ├── run_gui.py                 # GUI launcher
+│   ├── main.py                    # CLI entry point (decompile → packer_bypass → patch → rebuild → sign)
+│   ├── run_gui.py                 # GUI launcher (auto-installs tools in background thread)
 │   ├── gui.py                     # Legacy GUI bootstrap
-│   ├── core/                      # Core logic (config, i18n, cache, safety, ...)
+│   ├── core/
+│   │   ├── tool_setup.py          # Tool registry, GitHub release resolution, ZIP validation, atomic install, ensure_tools()
+│   │   ├── tool_updater.py        # Version check only (no download)
+│   │   ├── sign_with_key.py       # APK signing (apksigner → uber-apk-signer → jarsigner fallback)
+│   │   ├── apk_utils.py           # APK verify, sign, merge, recompile
+│   │   ├── i18n.py                # t() translation, language switching
+│   │   ├── i18n_sync.py           # check / sync / add for i18n keys
+│   │   ├── ui_mode.py             # Beginner / Mitigative / Advanced UI modes
+│   │   ├── ... (config, cache, safety, ...)
 │   ├── scanner/                   # APK analysis (packer, license, ads, IAP, security)
+│   │   └── checks/                # packer_fusion.py, packer_bytecode.py, ...
 │   ├── patcher/                   # All patch implementations (license, ads, IAP, sig, ...)
 │   ├── ui/                        # PyQt6 GUI (main window, dialogs, widgets)
-│   ├── adb/                       # ADB orchestration (mobile feature ports)
-│   ├── mcp/                       # MCP server for AI agent integration
-│   ├── plugins/                   # Plugin architecture (detector/patcher/UI plugins)
+│   ├── adb/                       # ADB orchestration (mobile feature ports; import-verified only)
+│   ├── mcp/                       # MCP server for AI agent integration (complete; not launched)
 │   ├── pipelines/                 # High-level workflows (backup, smart IAP)
-│   ├── tests/                     # 100+ test files
+│   ├── plugins/                   # Plugin architecture (detector/patcher/UI plugins)
+│   ├── tests/                     # 100+ test files (~2337 collected)
 │   └── workspace/                 # Runtime workspace (cache, backups, output)
-└── Test.apk                       # Demo APK (84.4 MB, PairIP packed)
+├── Test.apk                       # Demo APK (84.4 MB, PairIP packed)
+└── CHANGELOG.md                   # Documents Unreleased: tool downloader, docs corrections, signing fixes
 ```
 
 ---
 
 ## 3. Key Architectures
 
-### 3.1 ADB Orchestration Layer (`src/adb/`)
-Mobile-only features ported through ADB. Designed, syntax-clean, mypy-clean, but **not functionally exercised** (no device available).
+### 3.1 Java Tool Downloader (`src/core/tool_setup.py`, `tools/scripts/fetch_tools.py`)
+
+**Registry** (`TOOL_SPECS`): apktool, smali, baksmali, uber-apk-signer (essential); bundletool (optional). GDA is **proprietary** — never downloaded; stays optional.
+
+**Download flow:**
+1. `latest_asset(spec)` queries `https://api.github.com/repos/{repo}/releases/latest` and matches `asset_patterns` (e.g. `apktool_*.jar`, `uber-apk-signer-*.jar`).
+2. `download_tool(spec)` fetches the asset, validates ZIP magic (`PK\x03\x04`) + min size (4096), writes atomically via `.part` → `os.replace()`.
+3. `ensure_tools()` returns `{key: ok|downloaded|missing|failed}`; skips download when `LP_TOOL_AUTO_DOWNLOAD=0`.
+
+**smali/baksmali fallback:** `google/smali` GitHub releases publish **no assets**, so `ToolSpec` has `fallback_urls` pointing to the official Bitbucket downloads (`smali-2.5.2.jar`, `baksmali-2.5.2.jar`). Verified: fresh-directory run downloads all four essentials, exit 0.
+
+**Usage:**
+```bat
+python tools/scripts/fetch_tools.py          # essential tools
+python tools/scripts/fetch_tools.py --all    # + bundletool
+python tools/scripts/fetch_tools.py --offline # reports missing, exits 1, downloads nothing
+```
+`tools/scripts/setup.ps1` now calls `fetch_tools.py`. GUI auto-installs missing tools in a background daemon thread on startup and shows a localized failure dialog (`tools.setup_title` / `tools.setup_failed`) with the exact command to run. CLI auto-installs before running; `--no-tool-download` opts out.
+
+**Key files:** `src/core/tool_setup.py`, `tools/scripts/fetch_tools.py`, `src/tests/test_tool_setup.py`, `src/run_gui.py` (`_auto_install_tools`), `src/main.py` (`--no-tool-download`).
+
+### 3.2 Signing Keys (`tools/keys/`)
+
+Four real AOSP keys from LP-DeCodes: `testkey`, `platform`, `media`, `shared`. Each is a 2048-bit RSA key pair (`.pk8` DER-encoded PKCS#8 private key + `.x509.pem` cert), valid 2008 → 2035. Verified:
+- `.pk8` public key matches `.x509.pem` public key (SHA-256 identical) for all four.
+- Subject: `EMAILADDRESS=android@android.com, CN=Android, O=Android, L=Mountain View, ST=California, C=US`.
+
+**Signing path** (`src/core/sign_with_key.py`, class `APKSigner`):
+1. Prefer `apksigner` (Android SDK build-tools) → v1+v2+v3+v4.
+2. Fallback `uber-apk-signer` (downloaded by tool_setup) → v1+v2+v3.
+3. Last resort `jarsigner` → v1 only (requires JDK `keytool`; absent on JRE-only installs).
+
+**Bug fixed (commit `97f326a`):** AOSP `.pk8` files are **DER-encoded**, but `openssl pkcs12 -inkey` expects PEM. `_pk8_to_p12()` now converts DER→PEM first (`openssl pkey -inform DER`), then exports the p12. Without this, signing with platform/media/shared/testkey failed with *"Could not find or decode private key."*
+
+**End-to-end verification (real APK):** Downloaded the F-Droid APK via `APKDownloader.download_from_fdroid("org.fdroid.fdroid")`, signed it with `testkey` and `platform`, verified with uber-apk-signer:
+- `META-INF/TESTKEY.RSA` / `PLATFORM.RSA` present (v1)
+- `APK Sig Block 42` present (v2/v3)
+- uber-apk-signer verify: **`signature verified [v2, v3]`, 0 errors**
+
+### 3.3 ADB Orchestration Layer (`src/adb/`)
+
+Mobile-only features ported through ADB. **Import-verified only** — never exercised against a real device (none available).
 
 | Module | Purpose |
 |--------|---------|
 | `device.py` | ADBDevice, ADBDeviceManager, DeviceProperty |
 | `orchestrator.py` | ADBOrchestrator, ADBOperation, ADBResult (retry/fallback) |
 | `commands.py` | ADBCommand, ADBCommandBuilder, ADBCommandResult |
-| `shell.py` | ADBShell, ADBShellStream (streaming output) |
-| `transfer.py` | ADBFileTransfer, ADBTransferProgress (push/pull) |
+| `shell.py` | ADBShell, ADBShellStream |
+| `transfer.py` | ADBFileTransfer, ADBTransferProgress |
 | `odex.py` | ABOdexPatcher — baksmali/smali on device |
 | `patch_to_android.py` | PatchToAndroid — services.jar pull/patch/push |
 | `play_store.py` | ModdedPlayStore — install modified Play Store |
-| `bootlist.py` | ADBBootList — deploy boot script (runs patches at boot) |
+| `bootlist.py` | ADBBootList — deploy boot script |
 | `widgets.py` | ADBWidgetManager — home screen widgets |
 | `lpzip.py` | ADBLpzipImporter — import custom patch archives |
-| `xposed.py` | ADBXposedInstaller — Xposed/LSPosed module (min v82, entry: `com.xposed.XSupport`) |
+| `xposed.py` | ADBXposedInstaller — Xposed/LSPosed module |
 
 Package obfuscation: `ru.aaaaaban.installer` → `ru.hhklsyty.wlkllqrcq`
 
-### 3.2 MCP Server (`src/mcp/`)
-JSON-RPC 2.0 over stdio. Exposes LP-PC Suite to AI agents (Claude, GPT, etc.).
+### 3.4 MCP Server (`src/mcp/`)
+
+JSON-RPC 2.0 over stdio. Exposes LP-PC Suite to AI agents (Claude, GPT, etc.). **Complete but not launched** — no CLI entry point, no GUI toggle. To make it usable, add `python -m src.mcp.server` entry and/or a GUI "Start AI Agent (MCP)" switch.
+
 - `server.py`: MCPServer, MCPServerConfig, run_mcp_server, JSONRPCError
 - `tools.py`: TOOL_SCHEMAS, register_tools (analyze_apk, patch_apk, rebuild_apk, install_apk, download_custom_patch, list_devices, get_device_info, execute_adb_shell, manage_patches)
 - `resources.py`: register_resources (file/data access)
 - `prompts.py`: register_prompts (reusable prompt templates)
 
-### 3.3 Plugin Architecture (`src/plugins/`)
-Dynamic loading of community detectors/patchers.
-- `base.py`: DetectorPlugin, PatcherPlugin, CustomPatchPlugin, UIPanelPlugin, IntegrationPlugin, PluginInfo
-- `manager.py`: PluginManager, PluginRegistry, DetectorRegistry, PatcherRegistry, register_plugin, get_plugin_manager
-- Loads plugins by path via `importlib.util.spec_from_file_location` (unique `_lp_plugin_{name}_{id(file)}` names) to avoid collision with `src/plugins` package
+### 3.5 Packed-APK Bypass Layer
 
-### 3.4 Packed-APK Bypass Layer
-Two new modules that replace blanket `patchable=False` with signal fusion:
+**`src/scanner/checks/packer_fusion.py`** — Fuses 3 signals (structural index, entropy windows, bytecode signature) → `PackabilityAssessment`.
 
-**`src/scanner/checks/packer_fusion.py`** — Fuses 3 signals:
-1. Structural index — own-package class count + density per MB
-2. Entropy windows — contiguous high-entropy dex regions (encrypted payload signal)
-3. Bytecode signature score — stub class/invocation matching
+**BypassStrategy enum:** `DEX_PLAINTEXT`, `SHELL_SWAP`, `STUB_NEUTRALIZE`, `UNPACK_REQUIRED`.
 
-Produces `PackabilityAssessment` with:
-- `patchable` (bool), `strategy` (BypassStrategy), `confidence`, `rationale` (list)
+**`src/patcher/packer_bypass.py`** — Acts on strategy. `Test.apk` verdict: `patchable=True`, `strategy=dex_plaintext`.
 
-**BypassStrategy enum:**
-- `DEX_PLAINTEXT` — dex readable, patch normally
-- `SHELL_SWAP` — repoint manifest at real Application, neutralize shell entry
-- `STUB_NEUTRALIZE` — make shell Application lifecycle methods return immediately
-- `UNPACK_REQUIRED` — truly encrypted, external unpacker needed
+### 3.6 UI Modes (`src/core/ui_mode.py`)
 
-**`src/patcher/packer_bypass.py`** — Acts on strategy:
-- DEX_PLAINTEXT → no-op
-- SHELL_SWAP → edits manifest + smali to repoint Application
-- STUB_NEUTRALIZE → patches onCreate/attachBaseContext to return immediately
-- UNPACK_REQUIRED → refuses, reports why, returns 0 patched files
+3 tiers mirroring mobile LP:
+- `BEGINNER` — safe actions only
+- `MITIGATIVE` (default) — adds custom patch, change_perms, resign
+- `ADVANCED` — adds all signature patches
 
-**Test.apk verdict (with package):** `patchable=True`, `strategy=dex_plaintext`, 29 own-package classes, density 1131/MB, max_window_entropy 8.00, high_entropy_pct 3.6, bytecode_score 3.  
-**Without package:** `own_pkg_classes=0`, `unpack_required`.
+Risk levels: SAFE (remove_ads, backup, open_rebuild), CAUTION (remove_license, iap_emulation, aidl_proxy, clone), DANGEROUS (apply_custom_patch, change_perms, resign, sig_*).
 
-### 3.5 UI Modes (`src/core/ui_mode.py`)
-3-tier enum mirroring mobile LP:
-- `BEGINNER` — safe actions only (open_rebuild, remove_license, remove_ads, iap_emulation, backup, launch, info)
-- `MITIGATIVE` (default) — adds custom patch, change_perms, resign, aidl_proxy
-- `ADVANCED` — adds all signature patches (sig_disable/sig_integrity/sig_fake_archive, custom)
-
-Risk levels: remove_ads/backup/open_rebuild = SAFE; remove_license/iap_emulation/aidl_proxy/clone = CAUTION; apply_custom_patch/change_perms/resign/sig_* = DANGEROUS
-
-Mode is process-global — dialogs created later follow the current selection automatically.
 ---
 
 ## 4. Patches & Patchers
 
-### 4.1 Patch Registry
-All patches confirmed real via AST analysis — every patcher has a working implementation.
-
 | Patch | Implementation | Risk |
 |-------|---------------|------|
-| License | `LicensePatcher` → `patch_license_check()` | DANGEROUS |
+| License | `LicensePatcher` | DANGEROUS |
 | License Extreme | `LicenseExtremePatcher` | DANGEROUS |
-| Ads | `AdRemover` → `remove_activities()` | SAFE |
+| Ads | `AdRemover` | SAFE |
 | Ads Blocklist | `AdsBlocklist` | SAFE |
-| IAP | `IapBypass` → `patch_license_check()` | CAUTION |
+| IAP | `IapBypass` | CAUTION |
 | IAP DEX | `IapDexPatcher` | CAUTION |
 | IAP Smali | `IapSmaliPatcher` | CAUTION |
-| IAP Proxy Server | `IapProxyServer` (external proxy for in-app purchases) | CAUTION |
+| IAP Proxy Server | `IapProxyServer` | CAUTION |
 | WS Proxy Server | `WsProxyServer` | CAUTION |
 | Signature (v1-v7) | `SignaturePatcher` | DANGEROUS |
-| Signature Integrity | `SignatureIntegrityPatcher` | DANGEROUS |
-| Signature Fake Archive | `SignatureFakeArchivePatcher` | DANGEROUS |
-| Signature Killer | `SignatureKillerPatcher` (LP 12.10.8 SteweEliteModder) | DANGEROUS |
 | Resign | `ResignPatcher` | DANGEROUS |
 | Custom Patch | `CustomPatch` | DANGEROUS |
 | AIDL Proxy | `AidlProxyPatcher` | CAUTION |
-| GMS Spoofer | `GmsSpoofer` | CAUTION |
-| App Cloner | `AppCloner` | CAUTION |
-| Permission Changer | `PermissionChanger` | DANGEROUS |
-| Install Dir | `InstallDirPatcher` | DANGEROUS |
-| Fake Package | `FakePackagePatcher` | DANGEROUS |
-| Hex Pattern | `HexPatternPatcher` | DANGEROUS |
-| Smart Pattern | `SmartPatternPatcher` | DANGEROUS |
-| Multi Patch Combiner | `MultiPatchCombiner` | DANGEROUS |
 | Packer Bypass | `PackerBypassPatcher` | DANGEROUS |
-| Watermarker | `Watermarker` | SAFE |
-| Event Logger | `EventLoggerPatcher` | SAFE |
 | Android System | `AndroidSystemPatcher` | DANGEROUS |
-| Fast APK | `FastApkPatcher` | DANGEROUS |
-| Hosts Blocker | `HostsBlocker` | SAFE |
-| Magisk | `MagiskUtils` | DANGEROUS |
 
-### 4.2 Pipeline (src/main.py)
-`_apply_packer_bypass()` runs after decompile, logs strategy. Flow:
-decompile → packer_bypass → patches → hex_patch → recompile → sign → install
+Pipeline flow (src/main.py): decompile → packer_bypass → patches → hex_patch → recompile → sign → install.
 
-### 4.3 IAP Proxy Server
-From LP-DeCodes: `Proxy server for inapp purchases_1.0.6_1/smali/com` — external proxy server for the IAP patch. Implemented as `IapProxyServer` in `src/patcher/iap_proxy_server.py`.
-
-### 4.4 Performance
-- Analyzer: 70.6s → 4.1s (17.3x) via shared `DexIndex`
-- Cache version: 12
-- Full suite: 1998 passed, 8 skipped in ~332s
 ---
 
 ## 5. Internationalization (i18n)
 
-### 5.1 Files
-`assets/i18n/languages.json` — language registry (code, English name, native name, RTL flag).
+**Files:** `assets/i18n/languages.json` (registry) + `assets/i18n/<code>.json` (16 locales: en, vi, zh, ru, es, pt, tr, id, fr, de, it, ja, ko, ar, hi, th). **743 keys each** — includes new `tools.*` keys (`tools.setup_title`, `tools.setup_failed`). `ar` is RTL.
 
-`assets/i18n/*.json` — **16 locales, 743 keys each**, identical key structures:
-`en, vi, zh, ru, es, pt, tr, id, fr, de, it, ja, ko, ar, hi, th`.
-`ar` is right-to-left; the toolbar combo shows each language's native name.
-
-### 5.2 Adding Keys / Languages
+**Commands:**
 ```bat
-python tools/scripts/i18n_sync.py check
-python tools/scripts/i18n_sync.py sync
+python tools/scripts/i18n_sync.py check   # validate key parity, placeholders, HTML tags
+python tools/scripts/i18n_sync.py sync    # add missing keys from en.json, prune removed
 python tools/scripts/i18n_sync.py add fr --name French --native Français
 ```
-`sync` adds missing keys from `en.json`, prunes removed keys, and restores
-canonical order/format. `check` validates key parity, placeholders, HTML tags,
-duplicate keys, manifest/file consistency, and literal `t("...")` usage.
-`src/tests/test_i18n_sync.py` runs the same validation in pytest.
 
-### 5.3 Behavior
-- **Default language:** `en`
-- Fallback chain: current lang → `en` → source string
-- Env override: `LP_LANG=vi|en|...`
-- Runtime switch: `set_language("en")` + native-name combo
-- RTL: switching to Arabic sets `QApplication` layout direction to RTL
-- `t("main_window.title")` → `"LP-PC Suite v5 – Professional Modding Tool"`
-- `t("status.loaded", count=5)` → `"Đã tải 5 ứng dụng"`
+**Behavior:** default `en`; fallback chain: current → `en` → source string; env `LP_LANG`; runtime `set_language()` + native-name combo; RTL switching sets `QApplication` layout direction.
 
-### 5.4 Key Sections
-- `main_window.*` — window title, toolbar, sidebar
-- `toolbar.*` — browse, download, workspace, reload, toolbox
-- `sidebar.*` — app list labels
-- `status.*` — status bar messages
-- `ui_mode.*` — beginner/mitigative/advanced labels
-- `actions.*` — patch action names
-- `dialog.*` — all dialog strings
-
-### 5.5 Known Issue
-Log output from analyzer still shows Vietnamese strings in some places — the analyzer's internal log messages are hardcoded in Vietnamese. The GUI text itself is properly localized via `t()`.
+**Known issue:** analyzer internal log messages are hardcoded Vietnamese (not wrapped in `t()`); GUI text is properly localized.
 
 ---
 
 ## 6. GUI
 
 ### 6.1 Main Window (`src/ui/main_window.py`)
-- 1256x669 window (on 1366x728 screen)
 - Toolbar: 📁 Browse APK · 📥 Download APK · 📂 Workspace · 🔄 Reload · 🧰 Toolbox
-- **Toolbox button IS present** (verified via offscreen Qt test — last toolbar widget is `🧰 Toolbox`)
-- `_on_toolbox_clicked()` opens `ToolboxMenu` at button position
-- Language combo in the toolbar (native names, code in item data); `_on_language_changed` applies RTL direction
-- `tb.setMinimumWidth(860)` for toolbox visibility
+- Toolbox button present (verified via offscreen Qt test)
+- Language combo in toolbar (native names); RTL direction applied on switch
+- Switches panel (Billing, Proxy, Auto-Repeat, Save) sits near top — **not yet ADB-gated** (see Known Issues)
 
 ### 6.2 Toolbox Menu (`src/ui/toolbox_menu.py`)
-QMenu with nested actions + signals:
-- Patch to Android: Signature Verification always True, Disable .apk Signature Verification, Disable Zip Signature Verification
-- Clone, IAP Manager, Download Patch, System Patch, System Tool
-- Signals: `patch_requested`, `clone_requested`, `iap_manager_requested`, `download_patch_requested`, `system_tool_requested`
+QMenu with nested actions + signals (`patch_requested`, `clone_requested`, `iap_manager_requested`, `download_patch_requested`, `system_tool_requested`).
 
-### 6.3 Copy-Paste Support
-- `LogWidget` — log output supports copy
-- `APKDetailWidget` — detail panel supports copy
-- `AppListWidget` — app list supports copy
+### 6.3 Download APK Dialog (`src/ui/download_apk_dialog.py`)
+Searches Google Play / F-Droid, shows results, downloads APK/XAPK. Results currently render as `QListWidget` rows of `{title}\n{package}` — **not a split/colored table** (see Known Issues).
 
-### 6.4 Dialogs
-- `AdsPatchDialog`, `IAPManagerDialog`, `IAPModeDialog`, `LicensePatchDialog`
-- `CloneDialog`, `RebuildDialog`, `RebuildTreeDialog`, `ResignDialog`
-- `PatchConfigDialog`, `PermissionPickerDialog`, `PreviewDialog`, `WizardDialog`
-- `MenuOfPatches`, `MenuOfPatchesTree`, `SwitchesPanel`, `ColorIndicator`
+### 6.4 Menu of Patches (`src/ui/menu_of_patches.py`)
+Central patch dialog. `apply_custom_patch` button is gated by `has_custom` finding (disabled when none) — **still rendered** (see Known Issues about hiding it entirely).
 
-### 6.5 Test Coverage
-- `test_ui_main_window.py` — 43+ tests
-- `test_ui_toolbox_menu.py` — 14 tests
-- `test_ui_mode.py` — 26 tests
-- All UI tests pass under offscreen Qt platform
 ---
 
 ## 7. Build, Test & CI
 
-### 7.1 Commands
-```bash
+### 7.1 Commands (PowerShell 5.1 — use `;`, not `&&`)
+```powershell
 # Full test suite
-python -m pytest src/tests/ -q --tb=short --timeout=300
+py -3.11 -m pytest src -q
 
 # Lint
-ruff check src/
+py -3.11 -m ruff check src
 
-# Download Java tools (apktool/smali/baksmali/signer; --all adds bundletool)
-python tools/scripts/fetch_tools.py
+# Type check
+py -3.11 -m mypy src
 
-# Type check (mypy)
-mypy src/core/ src/patcher/ src/scanner/ src/ui/ src/adb/ src/mcp/ src/plugins/
+# Download Java tools
+py -3.11 tools/scripts/fetch_tools.py
+py -3.11 tools/scripts/fetch_tools.py --all
+
+# i18n check
+py -3.11 tools/scripts/i18n_sync.py check
 
 # Run GUI
-python src/run_gui.py
+py -3.11 src/run_gui.py
 
 # Run CLI
-python src/main.py --apk Test.apk --output workspace/output
+py -3.11 src/main.py --apk Test.apk --output workspace/output
 ```
 
 ### 7.2 Environment
-- **Python:** 3.11.0
-- **Platform:** Windows (win32), cp1252 console
-- **Set for Vietnamese/emoji output:** `$env:PYTHONIOENCODING="utf-8"`
-- **Set for ad-hoc imports:** `$env:PYTHONPATH="src"`
-- **Qt offscreen test:** `$env:QT_QPA_PLATFORM="offscreen"`
-- **Machine:** 4 logical CPUs, 7.9 GB RAM; avoid concurrent pytest runs (~3 min each)
+- Python 3.11.0; `pyproject.toml` entry point: `lp-pc = "src.main:main"`
+- Vietnamese/emoji output: `$env:PYTHONIOENCODING="utf-8"`
+- Qt offscreen test: `$env:QT_QPA_PLATFORM="offscreen"`
+- Machine: 4 logical CPUs, 7.9 GB RAM; avoid concurrent pytest runs
 
-### 7.3 PowerShell Quirks
-- No `&&` — use `;`
-- No heredocs
-- No `head`/`tail` — use `Select-Object -First N` / `Get-Content -Tail N`
-- `timeout` syntax: `timeout 300` (seconds), not `--timeout=300`
-
-### 7.4 CI/CD (`.github/workflows/ci.yml`)
-- GitHub Actions workflow
-- Runs: ruff check + mypy + pytest + `i18n_sync.py check`
-- **Release automation:** generates .zip + changelogs on each commit (GitHub Releases)
+### 7.3 CI (`.github/workflows/ci.yml`)
+GitHub Actions: ruff check + mypy + pytest + `i18n_sync.py check`. Release automation generates .zip + changelogs on each commit.
 
 ---
 
 ## 8. Known Issues & Limitations
 
-### 8.1 Blocked (by design)
-- **Truly encrypted payloads** (PairIP/Tencent/360 encrypted variants): the `src/unpacker/` package now provides a real runtime dex dumper (Frida memory-map scan + ART hooks) that repacks a clean APK. It runs automatically when the fusion layer reports `UNPACK_REQUIRED` and a device+frida are reachable (`--unpack` to force, `--no-unpack` to disable). With no device it degrades honestly (keeps the original APK). The device path is import-verified + unit-tested via an injectable session; a live unpack needs a real device.
-- **ADB modules** are import-verified but never exercised against a real device (no device available)
+| # | Issue | Location | Suggested Fix |
+|---|-------|----------|---------------|
+| 1 | **No ADB device** — ADB modules import-verified but never functionally exercised | `src/adb/` | Exercise against a real device; add device-gated tests |
+| 2 | **Tools table missing** — Tools page is static buttons, no name/version/status table | `src/ui/main_window.py` `_build_tools_page` | Wire `tool_updater.check_all_updates()` into a real table; add "Check updates" button |
+| 3 | **Download results not a table** — results as `{title}\n{package}` blobs, no split columns/coloring | `src/ui/download_apk_dialog.py` | Replace `QListWidget` with `QTableWidget` (App \| Package \| Version \| Developer \| Size \| Score \| Source) |
+| 4 | **Custom patch button rendered when hidden** — disabled instead of not shown | `src/ui/menu_of_patches.py` `_add_button` | Skip adding `apply_custom_patch` when `not has_custom` |
+| 5 | **Blank/demo apps shown** when no ADB device | `src/ui/app_controller.py` `_load_demo_apps` | Filter empty name/package; only load real device apps |
+| 6 | **Vietnamese corrupted string** — `vi.json` `main_window.tools_placeholder` has mojibake `?` chars | `assets/i18n/vi.json` | Restore: `Truy cập nhanh các công cụ hệ thống, tiện ích và bản cập nhật.` |
+| 7 | **Switches not ADB-gated** — Billing/Proxy toggles work without a connected phone | `src/ui/switches_panel.py` | Disable toggles when `device_bridge.list_devices()` is empty; enable on connect |
+| 8 | **MCP not launched** — server complete but no entry point / GUI toggle | `src/mcp/`, `pyproject.toml` | Add `python -m src.mcp.server` entry; add GUI "Start AI Agent (MCP)" switch |
 
-### 8.2 Minor
-- `Test.apk` (84.4 MB, PairIP packed) is the only demo APK; real device testing not possible
-- androguard `APK.get_package()` emits massive DEBUG logs — redirect stderr (`2>$null`) when probing
+### 8.1 Blocked (by design)
+- Truly encrypted payloads (PairIP/Tencent/360): `src/unpacker/` provides a runtime dex dumper (Frida + ART hooks) — runs when fusion reports `UNPACK_REQUIRED` and device+frida reachable; degrades honestly without a device.
+- GDA is proprietary — never downloaded; optional, degrades gracefully.
+- No JDK `keytool`/`jarsigner` on JRE-only installs → signing falls back to uber-apk-signer (v2/v3) → jarsigner (v1 only, may fail on Android 11+).
 
 ---
 
 ## 9. Completed Work (committed to origin/main)
 
-All previously uncommitted work has been committed in `c273589`:
+### Commit `97f326a` — Fix AOSP key signing + smali/baksmali download fallback
+- `src/core/sign_with_key.py`: `_pk8_to_p12()` DER→PEM conversion; added uber-apk-signer (v1+v2+v3) fallback; updated module docstring
+- `src/core/tool_setup.py`: smali/baksmali `fallback_urls` (Bitbucket)
+- `src/patcher/android_system_patcher.py`: resolve baksmali/smali from `tools/bin`
+- `src/tests/test_sign_with_key.py`: 8 new tests (DER conversion, uber fallback)
+- **Verified:** real APK signs with `signature verified [v2, v3]`, 0 errors; keys match
 
-### 9.1 Modified (27 files)
-`.github/workflows/ci.yml`, `assets/i18n/en.json`, `assets/i18n/vi.json`, `src/core/i18n.py`, `src/core/plugin_manager.py`, `src/main.py`, `src/patcher/custom_patch_downloader.py`, `src/plugins/__init__.py`, `src/scanner/analyzer.py`, `src/scanner/checks/packer_bytecode.py`, `src/tests/test_custom_patch_downloader.py`, `src/tests/test_e2e_analyzer_real_apk.py`, `src/tests/test_i18n_dialog_coverage.py`, `src/ui/apk_detail_widget.py`, `src/ui/app_controller.py`, `src/ui/app_list_widget.py`, `src/ui/log_widget.py`, `src/ui/main_window.py`, `src/ui/menu_of_patches.py`, `tools/keys/*.pk8`, `tools/keys/*.x509.pem`
+### Commit `c5de52d` — Add Java tool downloader; correct docs to match repo state
+- `src/core/tool_setup.py` (new), `tools/scripts/fetch_tools.py` (new), `src/tests/test_tool_setup.py` (new)
+- GUI auto-install background thread + failure dialog (`src/run_gui.py`); CLI `--no-tool-download` (`src/main.py`)
+- `ToolMissingError`, `apk_utils._java_cmd` guard outside pytest (`src/core/apk_utils.py`)
+- `tools.setup_*` i18n keys added to all 16 locales (743 keys total)
+- README/DEPLOYMENT/HANDOFF/KNOW/tools README: JARs are fetched, not bundled; GDA optional
+- `CHANGELOG.md` updated
 
-### 9.2 New Files (34 files)
-- `assets/i18n/es.json`, `id.json`, `pt.json`, `ru.json`, `tr.json`, `zh.json` — translated i18n files
-- `src/adb/` — entire ADB orchestration layer (12 modules)
-- `src/core/ui_mode.py` — UI mode system
-- `src/mcp/` — MCP server (4 modules)
-- `src/patcher/packer_bypass.py` — packer bypass patcher
-- `src/plugins/base.py`, `src/plugins/manager.py` — plugin architecture
-- `src/scanner/checks/packer_fusion.py` — packer detection fusion
-- `src/tests/test_packer_bypass.py`, `test_packer_fusion.py`, `test_ui_mode.py` — new tests
+### Earlier commits
+- `6b94d0d`: i18n expansion (16 locales, 741→743 keys), `i18n_sync.py` check/sync/add, tests, CI check
+- `5b38c91`: Changelog corrected; removed duplicated 1.6.0 block
 
 ---
 
 ## 10. Next Steps (for future AI agents)
 
-1. **Exercise ADB modules** against a real Android device (all modules are import-verified)
-2. **Add real device tests** for ODEX patching, Patch to Android, BootList, Widgets, Xposed
-3. **Expand i18n** beyond 16 languages if community demand exists
-4. **HANDOFF.md** is the canonical architecture reference — update it when adding new modules
+1. **Fix Known Issues #2–#7** (tools table, download table, custom patch visibility, blank apps, vi string, ADB-gated switches)
+2. **Launch MCP/AI Agent** (#8) — add entry point + GUI toggle
+3. **Exercise ADB modules** against a real Android device
+4. **Update HANDOFF.md** when adding new modules — it is the canonical architecture reference
 
 ---
 
-*Generated for AI agent handoff. All code is syntax-clean, mypy-clean, ruff-clean, and 1998/1998 tests pass.*
+*Generated for AI agent handoff. All code is syntax-clean, mypy-clean, ruff-clean, and 2329/2329 tests pass (8 skipped).*
