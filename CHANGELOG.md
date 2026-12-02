@@ -1,19 +1,12 @@
 # Changelog
 
 ## Unreleased
-- fix(analyzer): license detection false positive on `Adjust` `LicenseData` DTO - requires real license-check method evidence (`checkLicense`, `isLicensed`, `checkAccess`, `allow`, `verify`, `licenseRequest`) for weakly named classes; strong names (`/licensing/`, `LicenseCheck`, `LicenseValidator`, `LicenseClient`, `LicenseActivity`, `LVLCheck`) accepted as-is.
-- fix(analyzer): root detection false positive on SDK-only probes (GameAnalytics `GAPlatform`, Firebase `CommonUtils`, Unity Ads `Device`, BidMachine `DeviceInfo`/`DeviceUtils`, `gatewayprotocol` `hasRooted`) - hits are now attributed by owner class; SDK-owned probes report informational (`color: None`) "No - app code does not check root; only bundled SDKs probe for it (BidMachine, Firebase/Crashlytics, GameAnalytics, Unity Ads, Unity Ads bidding)" instead of red alarm.
-- fix(analyzer): PairIP license finding now reports canonical package `com/pairip/licensecheck` instead of whichever inner class sorts first.
-- perf(analyzer): shared structural `DexIndex` (string_ids/type_ids/method_ids parsed once) replaces per-check ASCII regex sweeps. `analyze(force)` on 84 MB / 9-dex Test.apk: **70.6 s -> 4.1 s (17.3x)**.
-  - dex index build: 2.86 s (67,135 classes, 9 method owners)
-  - packer: 0.42 s (reuses index)
-  - license: 0.14 s (substring scan 22x faster than regex over 67k classes)
-  - root/LP: 0.00 s (index already has string hits)
-- perf(dex_index): candidate-name memoization in method_ids loop cuts 1.56 s -> 1.11 s; needle scan restricted to string-data region (25 MB of 62 MB) cuts 0.94 s -> 0.41 s; `classes_lower` precomputed eliminates repeated `.lower()` calls.
-- perf(license): `classes_containing_any(("licens","lvl"))` substring scan replaces `_LICENSE_RE` regex (0.69 s -> 0.03 s for 67k names).
-- test: regression tests for both false positives (4 license, 5 root attribution) + E2E guard relaxed from `full_scan_dt > 5.0` to `> 1.0` (old floor assumed slow path).
+- feat(download): real APK download flow - search Google Play and F-Droid directly, show result cards with app info, resolve names/packages/store URLs, download APKPure APK/XAPK and F-Droid packages, validate archives, and keep the flow off the UI thread via signals.
+- feat(i18n): expand from 8 to 16 locales (`fr, de, it, ja, ko, ar, hi, th`) with full 741-key translations; add `assets/i18n/languages.json` registry (code, English name, native name, RTL) that drives `SUPPORTED_LANGUAGES` and the native-name toolbar combo.
+- feat(i18n): Arabic RTL layout switching; retire the duplicated `lang_names.*` keys.
+- feat(i18n): add `tools/scripts/i18n_sync.py` (`check` / `sync` / `add`) backed by `src/core/i18n_sync.py` - validates key parity, placeholders, HTML tags, duplicate/empty keys, manifest/file consistency, and literal `t()` usage; CI runs the check.
+- test: add `test_i18n_sync.py`, derive the persistence test from the manifest, and cover the 16-entry combo + RTL switch; suite 2315 passed, 8 skipped.
 - lint: `ruff check src` = 0, `mypy src` = 0.
-- test suite: 1918 passed, 1 failed (pre-existing UI flake in `test_ui_apk_detail_widget.py::TestRepopulate::test_populate_resets_scroll_to_top`, passes in isolation 1.69 s), 8 skipped, 182.7 s.
 
 ## Low-end device research (measured on 4-core, Python 3.11)
 | metric | value | notes |
