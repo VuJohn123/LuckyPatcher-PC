@@ -418,7 +418,7 @@
       "opt_offline": "Buat modul mengira sedang offline",
       "opt_links": "Hapus URL iklan dari smali",
       "opt_full_offline": "Sepenuhnya offline (gabungan)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "Iklan berhadiah → hadiah instan (nol durasi, Beta)",
       "btn_apply": "Terapkan",
       "btn_cancel": "Batal"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "Proxy AIDL",
     "clone": "Klon Aplikasi",
     "compatible_patches": "Cari dan terapkan patch kustom yang kompatibel untuk aplikasi ini",
-    "sig_killer": "Pembunuh verifikasi tanda tangan"
+    "sig_killer": "Pembunuh verifikasi tanda tangan",
+    "ads_reward": "Berikan hadiah seketika tanpa menonton iklan (nol durasi). Beta — tidak melewati verifikasi sisi server (SSV)."
   },
   "app_controller": {
     "detected_bundle": "Bundle terdeteksi: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 Buat APK Termodifikasi",
     "iap_emulation": "💳 Emulasi IAP",
     "app_info": "ℹ Info Aplikasi",
-    "compatible_patches": "🌐 Patch Kustom untuk Aplikasi Ini"
+    "compatible_patches": "🌐 Patch Kustom untuk Aplikasi Ini",
+    "ads_reward": "Iklan berhadiah → hadiah instan (Beta)"
   },
   "menu_of_patches_tree": {
     "title": "Menu Patch (Pohon) - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "Mode offline",
     "ads_links": "Hapus URL iklan",
     "ads_full_offline": "Offline penuh",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "Iklan berhadiah → hadiah instan (Beta)",
     "iap_header": "💳 Emulasi InApp & LVL",
     "iap_dex": "Perakitan Ulang Dex",
     "iap_proxy": "Server Proxy",
@@ -816,7 +818,8 @@
       "remove": "Hapus Activity",
       "offline": "Mode offline",
       "links": "Hapus URL",
-      "full_offline": "Offline penuh"
+      "full_offline": "Offline penuh",
+      "reward": "Iklan berhadiah → hadiah instan (Beta)"
     },
     "iap": {
       "dex": "Perakitan Ulang Dex",

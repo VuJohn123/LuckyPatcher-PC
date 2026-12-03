@@ -418,7 +418,7 @@
       "opt_offline": "Làm module nghĩ rằng offline",
       "opt_links": "Xóa URL quảng cáo trong smali",
       "opt_full_offline": "Full offline (kết hợp)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "Quảng cáo có thưởng → nhận thưởng tức thời (độ dài 0, Beta)",
       "btn_apply": "Áp dụng",
       "btn_cancel": "Hủy"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "AIDL proxy",
     "clone": "Nhân bản ứng dụng",
     "compatible_patches": "Tìm và áp dụng các bản vá tùy chỉnh tương thích cho ứng dụng này",
-    "sig_killer": "Trình diệt xác minh chữ ký"
+    "sig_killer": "Trình diệt xác minh chữ ký",
+    "ads_reward": "Cho quảng cáo có thưởng trả thưởng ngay mà không cần xem (độ dài 0). Beta — không vượt qua được xác minh phía máy chủ (SSV)."
   },
   "app_controller": {
     "detected_bundle": "Phát hiện bundle: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 Tạo APK đã chỉnh sửa",
     "iap_emulation": "💳 Giả lập IAP",
     "app_info": "ℹ Thông tin ứng dụng",
-    "compatible_patches": "🌐 Bản vá tùy chỉnh cho ứng dụng này"
+    "compatible_patches": "🌐 Bản vá tùy chỉnh cho ứng dụng này",
+    "ads_reward": "Quảng cáo có thưởng → nhận thưởng tức thời (Beta)"
   },
   "menu_of_patches_tree": {
     "title": "Menu of Patches (Cây) - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "Chế độ offline",
     "ads_links": "Xóa URL quảng cáo",
     "ads_full_offline": "Ngoại tuyến hoàn toàn",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "Quảng cáo có thưởng → nhận thưởng tức thời (Beta)",
     "iap_header": "💳 Giả lập InApp & LVL",
     "iap_dex": "Ghép lại Dex",
     "iap_proxy": "Máy chủ proxy",
@@ -816,7 +818,8 @@
       "remove": "Xóa Activity",
       "offline": "Chế độ ngoại tuyến",
       "links": "Xóa URL",
-      "full_offline": "Ngoại tuyến hoàn toàn"
+      "full_offline": "Ngoại tuyến hoàn toàn",
+      "reward": "Quảng cáo có thưởng → nhận thưởng tức thời (Beta)"
     },
     "iap": {
       "dex": "Ghép lại Dex",

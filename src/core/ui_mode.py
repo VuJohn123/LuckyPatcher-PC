@@ -141,6 +141,11 @@ ACTION_META: dict[str, ActionMeta] = {
         "ads:remove", "actions.ads_remove",
         risk=RiskLevel.SAFE,
     ),
+    "ads:reward": ActionMeta(
+        "ads:reward", "actions.ads_reward",
+        risk=RiskLevel.CAUTION,
+        beginner=False,
+    ),
     "iap:dex": ActionMeta(
         "iap:dex", "actions.iap_dex",
         risk=RiskLevel.CAUTION,

@@ -418,7 +418,7 @@
       "opt_offline": "मॉड्यूल को ऑफ़लाइन सोचें",
       "opt_links": "smali से विज्ञापन URL हटाएँ",
       "opt_full_offline": "पूर्ण ऑफ़लाइन (संयुक्त)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "पुरस्कृत विज्ञापन → तत्काल पुरस्कार (शून्य लंबाई, बीटा)",
       "btn_apply": "आवेदन करना",
       "btn_cancel": "रद्द करना"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "AIDL प्रॉक्सी",
     "clone": "क्लोन ऐप",
     "compatible_patches": "इस ऐप के लिए संगत कस्टम पैच ढूंढें और लागू करें",
-    "sig_killer": "हस्ताक्षर सत्यापन हत्यारा"
+    "sig_killer": "हस्ताक्षर सत्यापन हत्यारा",
+    "ads_reward": "विज्ञापन देखे बिना तुरंत पुरस्कार दें (शून्य लंबाई)। बीटा — सर्वर-साइड सत्यापन (SSV) को नहीं हर सकता।"
   },
   "app_controller": {
     "detected_bundle": "पता लगाया गया बंडल: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 संशोधित APK बनाएं",
     "iap_emulation": "💳 IAP अनुकरण",
     "app_info": "ℹ ऐप की जानकारी",
-    "compatible_patches": "🌐इस ऐप के लिए कस्टम पैच"
+    "compatible_patches": "🌐इस ऐप के लिए कस्टम पैच",
+    "ads_reward": "पुरस्कृत विज्ञापन → तत्काल पुरस्कार (बीटा)"
   },
   "menu_of_patches_tree": {
     "title": "पैच का मेनू (पेड़) - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "ऑफ़लाइन मोड",
     "ads_links": "विज्ञापन URL हटाएँ",
     "ads_full_offline": "पूर्ण ऑफ़लाइन",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "पुरस्कृत विज्ञापन → तत्काल पुरस्कार (बीटा)",
     "iap_header": "💳 InApp और LVL का अनुकरण करें",
     "iap_dex": "पुन: संयोजन Dex",
     "iap_proxy": "प्रॉक्सी सर्वर",
@@ -816,7 +818,8 @@
       "remove": "गतिविधि हटाएँ",
       "offline": "ऑफ़लाइन मोड",
       "links": "यूआरएल हटाएं",
-      "full_offline": "पूर्ण ऑफ़लाइन"
+      "full_offline": "पूर्ण ऑफ़लाइन",
+      "reward": "पुरस्कृत विज्ञापन → तत्काल पुरस्कार (बीटा)"
     },
     "iap": {
       "dex": "पुन: संयोजन Dex",

@@ -418,7 +418,7 @@
       "opt_offline": "모듈을 오프라인으로 생각하게 만들기",
       "opt_links": "smali에서 광고 URL 삭제",
       "opt_full_offline": "전체 오프라인(결합)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "보상형 광고 → 즉시 보상 (0길이, 베타)",
       "btn_apply": "적용하다",
       "btn_cancel": "취소"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "AIDL 프록시",
     "clone": "앱 복제",
     "compatible_patches": "이 앱과 호환되는 맞춤 패치를 찾아 적용하세요.",
-    "sig_killer": "서명 검증 킬러"
+    "sig_killer": "서명 검증 킬러",
+    "ads_reward": "광고를 시청하지 않고 즉시 보상 지급(0길이). 베타 — 서버 측 검증(SSV)은 우회할 수 없습니다."
   },
   "app_controller": {
     "detected_bundle": "감지된 번들: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 수정된 APK 만들기",
     "iap_emulation": "💳 IAP 에뮬레이션",
     "app_info": "ℹ 앱 정보",
-    "compatible_patches": "🌐 이 앱의 맞춤 패치"
+    "compatible_patches": "🌐 이 앱의 맞춤 패치",
+    "ads_reward": "보상형 광고 → 즉시 보상 (베타)"
   },
   "menu_of_patches_tree": {
     "title": "패치 메뉴(트리) - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "오프라인 모드",
     "ads_links": "광고 URL 삭제",
     "ads_full_offline": "전체 오프라인",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "보상형 광고 → 즉시 보상 (베타)",
     "iap_header": "💳 InApp 및 LVL 에뮬레이션",
     "iap_dex": "Dex 재조립",
     "iap_proxy": "프록시 서버",
@@ -816,7 +818,8 @@
       "remove": "활동 제거",
       "offline": "오프라인 모드",
       "links": "URL 삭제",
-      "full_offline": "전체 오프라인"
+      "full_offline": "전체 오프라인",
+      "reward": "보상형 광고 → 즉시 보상 (베타)"
     },
     "iap": {
       "dex": "Dex 재조립",

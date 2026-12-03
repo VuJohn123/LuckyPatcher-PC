@@ -47,6 +47,7 @@ class RebuildTreeDialog(QDialog):
             ("rebuild_tree.ads.offline", "ads", "offline"),
             ("rebuild_tree.ads.links", "ads", "links"),
             ("rebuild_tree.ads.full_offline", "ads", "full_offline"),
+            ("rebuild_tree.ads.reward", "ads", "reward"),
         ]),
         ("rebuild_tree.group.iap", [
             ("rebuild_tree.iap.dex", "iap", "dex"),

@@ -120,6 +120,11 @@ class MenuOfPatchesDialog(QDialog):
         )
 
         self._add_button(
+            layout, t("menu_of_patches.ads_reward"),
+            "ads:reward", enabled=has_ads,
+        )
+
+        self._add_button(
             layout, t("menu_of_patches.iap_emulation"),
             "iap_emulation", enabled=has_iap,
         )

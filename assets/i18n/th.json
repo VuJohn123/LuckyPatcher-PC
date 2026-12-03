@@ -418,7 +418,7 @@
       "opt_offline": "ทำให้โมดูลคิดแบบออฟไลน์",
       "opt_links": "ลบ URL โฆษณาออกจาก smali",
       "opt_full_offline": "ออฟไลน์เต็มรูปแบบ (รวมกัน)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "โฆษณารับรางวัล → รับรางวัลทันที (ความยาวศูนย์, เบต้า)",
       "btn_apply": "นำมาใช้",
       "btn_cancel": "ยกเลิก"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "พร็อกซี AIDL",
     "clone": "แอปโคลน",
     "compatible_patches": "ค้นหาและใช้แพตช์แบบกำหนดเองที่เข้ากันได้สำหรับแอปนี้",
-    "sig_killer": "นักฆ่าการยืนยันลายเซ็น"
+    "sig_killer": "นักฆ่าการยืนยันลายเซ็น",
+    "ads_reward": "ให้รางวัลทันทีโดยไม่ต้องดูโฆษณา (ความยาวศูนย์) เบต้า — ไม่สามารถผ่านการยืนยันฝั่งเซิร์ฟเวอร์ (SSV) ได้"
   },
   "app_controller": {
     "detected_bundle": "บันเดิลที่ตรวจพบ: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 สร้าง APK ที่ดัดแปลงแล้ว",
     "iap_emulation": "💳 การจำลอง IAP",
     "app_info": "ℹ ข้อมูลแอป",
-    "compatible_patches": "🌐 แพตช์แบบกำหนดเองสำหรับแอปนี้"
+    "compatible_patches": "🌐 แพตช์แบบกำหนดเองสำหรับแอปนี้",
+    "ads_reward": "โฆษณารับรางวัล → รับรางวัลทันที (เบต้า)"
   },
   "menu_of_patches_tree": {
     "title": "เมนูของแพทช์ (ต้นไม้) - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "โหมดออฟไลน์",
     "ads_links": "ลบ URL โฆษณา",
     "ads_full_offline": "เต็มครับ",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "โฆษณารับรางวัล → รับรางวัลทันที (เบต้า)",
     "iap_header": "💳 จำลอง InApp & LVL",
     "iap_dex": "ประกอบกลับ Dex",
     "iap_proxy": "พร็อกซีเซิร์ฟเวอร์",
@@ -816,7 +818,8 @@
       "remove": "ลบกิจกรรม",
       "offline": "โหมดออฟไลน์",
       "links": "ลบ URL",
-      "full_offline": "เต็มครับ"
+      "full_offline": "เต็มครับ",
+      "reward": "โฆษณารับรางวัล → รับรางวัลทันที (เบต้า)"
     },
     "iap": {
       "dex": "ประกอบกลับ Dex",

@@ -418,7 +418,7 @@
       "opt_offline": "让模块认为处于离线状态",
       "opt_links": "从 smali 中移除广告 URL",
       "opt_full_offline": "完全离线（组合）",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "激励广告 → 立即发放奖励（零时长，测试版）",
       "btn_apply": "应用",
       "btn_cancel": "取消"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "AIDL 代理",
     "clone": "克隆应用",
     "compatible_patches": "查找并应用与此应用兼容的自定义补丁",
-    "sig_killer": "签名验证杀手"
+    "sig_killer": "签名验证杀手",
+    "ads_reward": "让激励广告无需观看即立发放奖励（零时长）。测试版 — 无法绕过服务器端验证（SSV）。"
   },
   "app_controller": {
     "detected_bundle": "检测到包: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 创建已修改的 APK",
     "iap_emulation": "💳 IAP 模拟",
     "app_info": "ℹ 应用信息",
-    "compatible_patches": "🌐 此应用的自定义补丁"
+    "compatible_patches": "🌐 此应用的自定义补丁",
+    "ads_reward": "激励广告 → 立即发放奖励（测试版）"
   },
   "menu_of_patches_tree": {
     "title": "补丁菜单（树形） - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "离线模式",
     "ads_links": "移除广告 URL",
     "ads_full_offline": "完全离线",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "激励广告 → 立即发放奖励（测试版）",
     "iap_header": "💳 模拟 InApp 和 LVL",
     "iap_dex": "重组 Dex",
     "iap_proxy": "代理服务器",
@@ -816,7 +818,8 @@
       "remove": "移除 Activity",
       "offline": "离线模式",
       "links": "移除 URL",
-      "full_offline": "完全离线"
+      "full_offline": "完全离线",
+      "reward": "激励广告 → 立即发放奖励（测试版）"
     },
     "iap": {
       "dex": "重组 Dex",

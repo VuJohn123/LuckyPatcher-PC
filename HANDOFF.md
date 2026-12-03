@@ -5,7 +5,7 @@
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
 **Test suite:** 2376 passed, 8 skipped (one pre-existing font-less UI test deselected; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean across 315 source files  
-**i18n:** 16 locales × 790 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 793 keys, `i18n_sync.py check` OK
 
 **Latest work (committed `8b5987f`):** two home-made / **Beta** features.
 1. **`[Beta]` branding** — every LP-PC build is home-made (not the real Lucky Patcher), so
@@ -23,6 +23,10 @@
    (boolean-only, ad-package-scoped). Wired through `mode_registry` / `lazy_loader` / `output_namer`
    (`Reward-Grant`) / `ads_patch_dialog` / `menu_of_patches_tree`; 2 new i18n keys (790 total).
    **Documented limit:** cannot beat server-side verification (AdMob SSV / RevenueCat / ironSource S2S).
+   **GUI reachability:** the default `MenuOfPatchesDialog` now has a "Rewarded ad → instant reward"
+   button (emits `ads:reward`, gated on an ads finding) and `RebuildTreeDialog` lists an `ads:reward`
+   leaf (preselectable); `ads:reward` is registered in `core/ui_mode.py` (CAUTION). The new keys are
+   translated in all 16 locales (793 total) — the earlier English-only sync caused a language mismatch.
 
 ---
 

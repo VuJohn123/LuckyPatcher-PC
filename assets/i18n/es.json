@@ -418,7 +418,7 @@
       "opt_offline": "Hacer que el módulo crea que está sin conexión",
       "opt_links": "Eliminar URL de anuncios de smali",
       "opt_full_offline": "Totalmente sin conexión (combinado)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "Anuncio con recompensa → recompensa instantánea (duración cero, beta)",
       "btn_apply": "Aplicar",
       "btn_cancel": "Cancelar"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "Proxy AIDL",
     "clone": "Clonar aplicación",
     "compatible_patches": "Buscar y aplicar parches personalizados compatibles para esta aplicación",
-    "sig_killer": "Eliminador de verificación de firma"
+    "sig_killer": "Eliminador de verificación de firma",
+    "ads_reward": "Entrega la recompensa al instante sin ver el anuncio (duración cero). Beta — no supera la verificación del servidor (SSV)."
   },
   "app_controller": {
     "detected_bundle": "Paquete detectado: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 Crear APK modificado",
     "iap_emulation": "💳 Emulación IAP",
     "app_info": "ℹ Información de la app",
-    "compatible_patches": "🌐 Parches Personalizados para esta Aplicación"
+    "compatible_patches": "🌐 Parches Personalizados para esta Aplicación",
+    "ads_reward": "Anuncio con recompensa → recompensa instantánea (beta)"
   },
   "menu_of_patches_tree": {
     "title": "Menú de parches (árbol) - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "Modo sin conexión",
     "ads_links": "Eliminar URLs de anuncio",
     "ads_full_offline": "Totalmente sin conexión",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "Anuncio con recompensa → recompensa instantánea (beta)",
     "iap_header": "💳 Emular InApp y LVL",
     "iap_dex": "Reensamblado Dex",
     "iap_proxy": "Servidor proxy",
@@ -816,7 +818,8 @@
       "remove": "Eliminar Activity",
       "offline": "Modo sin conexión",
       "links": "Eliminar URLs",
-      "full_offline": "Totalmente sin conexión"
+      "full_offline": "Totalmente sin conexión",
+      "reward": "Anuncio con recompensa → recompensa instantánea (beta)"
     },
     "iap": {
       "dex": "Reensamblado Dex",

@@ -418,7 +418,7 @@
       "opt_offline": "Fai in modo che il modulo pensi offline",
       "opt_links": "Rimuovi gli URL degli annunci da smali",
       "opt_full_offline": "Completamente offline (combinato)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "Annuncio con premio → ricompensa immediata (lunghezza zero, beta)",
       "btn_apply": "Fare domanda a",
       "btn_cancel": "Cancellare"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "AIDLProxy",
     "clone": "Applicazione clone",
     "compatible_patches": "Trova e applica patch personalizzate compatibili per questa app",
-    "sig_killer": "Killer della verifica della firma"
+    "sig_killer": "Killer della verifica della firma",
+    "ads_reward": "Concede la ricompensa all'istante senza guardare l'annuncio (lunghezza zero). Beta — non supera la verifica lato server (SSV)."
   },
   "app_controller": {
     "detected_bundle": "Pacchetto rilevato: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 Crea APK modificato",
     "iap_emulation": "💳 Emulazione IAP",
     "app_info": "ℹ Informazioni sull'app",
-    "compatible_patches": "🌐 Patch personalizzate per questa app"
+    "compatible_patches": "🌐 Patch personalizzate per questa app",
+    "ads_reward": "Annuncio con premio → ricompensa immediata (beta)"
   },
   "menu_of_patches_tree": {
     "title": "Menu delle patch (albero) - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "Modalità offline",
     "ads_links": "Rimuovi gli URL degli annunci",
     "ads_full_offline": "Completamente offline",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "Annuncio con premio → ricompensa immediata (beta)",
     "iap_header": "💳 Emula InApp e LVL",
     "iap_dex": "Riassemblaggio Dex",
     "iap_proxy": "Server proxy",
@@ -816,7 +818,8 @@
       "remove": "Rimuovi attività",
       "offline": "Modalità offline",
       "links": "Rimuovi URL",
-      "full_offline": "Completamente offline"
+      "full_offline": "Completamente offline",
+      "reward": "Annuncio con premio → ricompensa immediata (beta)"
     },
     "iap": {
       "dex": "Riassemblaggio Dex",

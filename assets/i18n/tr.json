@@ -418,7 +418,7 @@
       "opt_offline": "Modülün çevrimdışı olduğunu sanmasını sağla",
       "opt_links": "Smali'den reklam URL'lerini kaldır",
       "opt_full_offline": "Tamamen çevrimdışı (birleşik)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "Ödüllü reklam → anında ödül (sıfır uzunluk, Beta)",
       "btn_apply": "Uygula",
       "btn_cancel": "İptal"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "AIDL Proxy",
     "clone": "Uygulamayı Klonla",
     "compatible_patches": "Bu uygulama için uyumlu özel yamaları bul ve uygula",
-    "sig_killer": "İmza doğrulama katili"
+    "sig_killer": "İmza doğrulama katili",
+    "ads_reward": "Reklamı izlemeden ödülü anında ver (sıfır uzunluk). Beta — sunucu tarafı doğrulamasını (SSV) geçemez."
   },
   "app_controller": {
     "detected_bundle": "Paket algılandı: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 Değiştirilmiş APK Oluştur",
     "iap_emulation": "💳 IAP Emülasyonu",
     "app_info": "ℹ Uygulama Bilgisi",
-    "compatible_patches": "🌐 Bu Uygulama için Özel Yamalar"
+    "compatible_patches": "🌐 Bu Uygulama için Özel Yamalar",
+    "ads_reward": "Ödüllü reklam → anında ödül (Beta)"
   },
   "menu_of_patches_tree": {
     "title": "Yama Menüsü (Ağaç) - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "Çevrimdışı mod",
     "ads_links": "Reklam URL'lerini kaldır",
     "ads_full_offline": "Tam çevrimdışı",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "Ödüllü reklam → anında ödül (Beta)",
     "iap_header": "💳 InApp ve LVL Emülasyonu",
     "iap_dex": "Dex Yeniden Birleştirme",
     "iap_proxy": "Proxy Sunucu",
@@ -816,7 +818,8 @@
       "remove": "Activity'yi kaldır",
       "offline": "Çevrimdışı mod",
       "links": "URL'leri kaldır",
-      "full_offline": "Tam çevrimdışı"
+      "full_offline": "Tam çevrimdışı",
+      "reward": "Ödüllü reklam → anında ödül (Beta)"
     },
     "iap": {
       "dex": "Dex Yeniden Birleştirme",

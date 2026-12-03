@@ -418,7 +418,7 @@
       "opt_offline": "Lassen Sie das Modul offline denken",
       "opt_links": "Anzeigen-URLs aus smali entfernen",
       "opt_full_offline": "Vollständig offline (kombiniert)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "Belohnungsanzeige → sofortige Belohnung (Nulllänge, Beta)",
       "btn_apply": "Anwenden",
       "btn_cancel": "Stornieren"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "AIDL-Proxy",
     "clone": "App klonen",
     "compatible_patches": "Suchen Sie nach kompatiblen benutzerdefinierten Patches für diese App und wenden Sie sie an",
-    "sig_killer": "Signaturverifizierungskiller"
+    "sig_killer": "Signaturverifizierungskiller",
+    "ads_reward": "Belohnung sofort ohne Ansehen der Anzeige gewähren (Nulllänge). Beta — umgeht keine serverseitige Verifizierung (SSV)."
   },
   "app_controller": {
     "detected_bundle": "Erkanntes Bundle: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 Modifiziertes APK erstellen",
     "iap_emulation": "💳 IAP-Emulation",
     "app_info": "ℹ App-Info",
-    "compatible_patches": "🌐 Benutzerdefinierte Patches für diese App"
+    "compatible_patches": "🌐 Benutzerdefinierte Patches für diese App",
+    "ads_reward": "Belohnungsanzeige → sofortige Belohnung (Beta)"
   },
   "menu_of_patches_tree": {
     "title": "Menü der Patches (Baum) – {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "Offline-Modus",
     "ads_links": "Anzeigen-URLs entfernen",
     "ads_full_offline": "Vollständig offline",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "Belohnungsanzeige → sofortige Belohnung (Beta)",
     "iap_header": "💳 Emulieren Sie InApp und LVL",
     "iap_dex": "Zusammenbau Dex",
     "iap_proxy": "Proxyserver",
@@ -816,7 +818,8 @@
       "remove": "Aktivität entfernen",
       "offline": "Offline-Modus",
       "links": "URLs entfernen",
-      "full_offline": "Vollständig offline"
+      "full_offline": "Vollständig offline",
+      "reward": "Belohnungsanzeige → sofortige Belohnung (Beta)"
     },
     "iap": {
       "dex": "Zusammenbau Dex",

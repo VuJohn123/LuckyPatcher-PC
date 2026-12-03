@@ -418,7 +418,7 @@
       "opt_offline": "اجعل الوحدة تفكر في وضع عدم الاتصال",
       "opt_links": "قم بإزالة عناوين URL للإعلانات من smali",
       "opt_full_offline": "كامل دون اتصال بالإنترنت (مدمج)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "إعلان مكافأة → مكافأة فورية (طول صفري، بيتا)",
       "btn_apply": "يتقدم",
       "btn_cancel": "يلغي"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "وكيل AIDL",
     "clone": "تطبيق استنساخ",
     "compatible_patches": "ابحث عن التصحيحات المخصصة المتوافقة لهذا التطبيق وقم بتطبيقها",
-    "sig_killer": "قاتل التحقق من التوقيع"
+    "sig_killer": "قاتل التحقق من التوقيع",
+    "ads_reward": "امنح المكافأة فورًا دون مشاهدة الإعلان (طول صفري). بيتا — لا يتجاوز التحقق من جهة الخادم (SSV)."
   },
   "app_controller": {
     "detected_bundle": "الحزمة المكتشفة: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 إنشاء APK المعدلة",
     "iap_emulation": "💳 مضاهاة IAP",
     "app_info": "ℹ معلومات التطبيق",
-    "compatible_patches": "🌐 تصحيحات مخصصة لهذا التطبيق"
+    "compatible_patches": "🌐 تصحيحات مخصصة لهذا التطبيق",
+    "ads_reward": "إعلان مكافأة → مكافأة فورية (بيتا)"
   },
   "menu_of_patches_tree": {
     "title": "قائمة التصحيحات (الشجرة) - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "وضع غير متصل بالشبكة",
     "ads_links": "إزالة عناوين URL للإعلانات",
     "ads_full_offline": "كامل حاليا",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "إعلان مكافأة → مكافأة فورية (بيتا)",
     "iap_header": "💳 محاكاة InApp وLVL",
     "iap_dex": "إعادة التجميع Dex",
     "iap_proxy": "الخادم الوكيل",
@@ -816,7 +818,8 @@
       "remove": "إزالة النشاط",
       "offline": "وضع غير متصل بالشبكة",
       "links": "إزالة عناوين URL",
-      "full_offline": "كامل حاليا"
+      "full_offline": "كامل حاليا",
+      "reward": "إعلان مكافأة → مكافأة فورية (بيتا)"
     },
     "iap": {
       "dex": "إعادة التجميع Dex",

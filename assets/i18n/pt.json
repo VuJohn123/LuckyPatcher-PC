@@ -418,7 +418,7 @@
       "opt_offline": "Fazer o módulo pensar que está offline",
       "opt_links": "Remover URLs de anúncios do smali",
       "opt_full_offline": "Totalmente offline (combinado)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "Anúncio com recompensa → recompensa instantânea (duração zero, beta)",
       "btn_apply": "Aplicar",
       "btn_cancel": "Cancelar"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "Proxy AIDL",
     "clone": "Clonar app",
     "compatible_patches": "Encontrar e aplicar patches personalizados compatíveis para este aplicativo",
-    "sig_killer": "Matador de verificação de assinatura"
+    "sig_killer": "Matador de verificação de assinatura",
+    "ads_reward": "Concede a recompensa instantaneamente sem assistir ao anúncio (duração zero). Beta — não contorna a verificação do servidor (SSV)."
   },
   "app_controller": {
     "detected_bundle": "Pacote detectado: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 Criar APK modificado",
     "iap_emulation": "💳 Emulação IAP",
     "app_info": "ℹ Informações do app",
-    "compatible_patches": "🌐 Patches Personalizados para este Aplicativo"
+    "compatible_patches": "🌐 Patches Personalizados para este Aplicativo",
+    "ads_reward": "Anúncio com recompensa → recompensa instantânea (beta)"
   },
   "menu_of_patches_tree": {
     "title": "Menu de patches (árvore) - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "Modo offline",
     "ads_links": "Remover URLs de anúncio",
     "ads_full_offline": "Offline total",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "Anúncio com recompensa → recompensa instantânea (beta)",
     "iap_header": "💳 Emular InApp e LVL",
     "iap_dex": "Remontagem Dex",
     "iap_proxy": "Servidor proxy",
@@ -816,7 +818,8 @@
       "remove": "Remover Activity",
       "offline": "Modo offline",
       "links": "Remover URLs",
-      "full_offline": "Offline total"
+      "full_offline": "Offline total",
+      "reward": "Anúncio com recompensa → recompensa instantânea (beta)"
     },
     "iap": {
       "dex": "Remontagem Dex",

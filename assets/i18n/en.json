@@ -556,7 +556,8 @@
     "aidl_proxy": "AIDL Proxy",
     "clone": "Clone App",
     "compatible_patches": "Find and apply compatible custom patches for this app",
-    "sig_killer": "Signature Verification Killer"
+    "sig_killer": "Signature Verification Killer",
+    "ads_reward": "Make rewarded ads grant instantly without watching (zero-length). Beta — cannot beat server-side verification (SSV)."
   },
   "app_controller": {
     "detected_bundle": "Detected bundle: {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 Create Modified APK",
     "iap_emulation": "💳 IAP Emulation",
     "app_info": "ℹ App Info",
-    "compatible_patches": "🌐 Custom Patches for this App"
+    "compatible_patches": "🌐 Custom Patches for this App",
+    "ads_reward": "Rewarded ad → instant reward (Beta)"
   },
   "menu_of_patches_tree": {
     "title": "Menu of Patches (Tree) - {name}",
@@ -816,7 +818,8 @@
       "remove": "Remove Activity",
       "offline": "Offline mode",
       "links": "Remove URLs",
-      "full_offline": "Full offline"
+      "full_offline": "Full offline",
+      "reward": "Rewarded ad → instant reward (Beta)"
     },
     "iap": {
       "dex": "Reassembly Dex",

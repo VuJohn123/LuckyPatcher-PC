@@ -418,7 +418,7 @@
       "opt_offline": "Faire réfléchir le module hors ligne",
       "opt_links": "Supprimer les URL d'annonces de smali",
       "opt_full_offline": "Hors ligne complet (combiné)",
-      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
+      "opt_reward": "Publicité récompensée → récompense instantanée (durée zéro, bêta)",
       "btn_apply": "Appliquer",
       "btn_cancel": "Annuler"
     },
@@ -556,7 +556,8 @@
     "aidl_proxy": "AIDL Proxy",
     "clone": "Cloner l'application",
     "compatible_patches": "Recherchez et appliquez des correctifs personnalisés compatibles pour cette application",
-    "sig_killer": "Tueur de vérification de signature"
+    "sig_killer": "Tueur de vérification de signature",
+    "ads_reward": "Accordez la récompense instantanément sans regarder la publicité (durée zéro). Bêta — ne contourne pas la vérification côté serveur (SSV)."
   },
   "app_controller": {
     "detected_bundle": "Offre groupée détectée : {name}",
@@ -662,7 +663,8 @@
     "create_apk": "🔨 Créer un APK modifié",
     "iap_emulation": "💳 Émulation IAP",
     "app_info": "ℹ Informations sur l'application",
-    "compatible_patches": "🌐 Correctifs personnalisés pour cette application"
+    "compatible_patches": "🌐 Correctifs personnalisés pour cette application",
+    "ads_reward": "Publicité récompensée → récompense instantanée (bêta)"
   },
   "menu_of_patches_tree": {
     "title": "Menu des correctifs (arborescence) - {name}",
@@ -680,7 +682,7 @@
     "ads_offline": "Mode hors ligne",
     "ads_links": "Supprimer les URL d'annonces",
     "ads_full_offline": "Complètement hors ligne",
-    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "ads_reward": "Publicité récompensée → récompense instantanée (bêta)",
     "iap_header": "💳 Émuler InApp et LVL",
     "iap_dex": "Remontage Dex",
     "iap_proxy": "Serveur proxy",
@@ -816,7 +818,8 @@
       "remove": "Supprimer l'activité",
       "offline": "Mode hors ligne",
       "links": "Supprimer les URL",
-      "full_offline": "Complètement hors ligne"
+      "full_offline": "Complètement hors ligne",
+      "reward": "Publicité récompensée → récompense instantanée (bêta)"
     },
     "iap": {
       "dex": "Remontage Dex",
