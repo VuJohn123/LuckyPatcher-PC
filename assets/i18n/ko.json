@@ -418,6 +418,7 @@
       "opt_offline": "모듈을 오프라인으로 생각하게 만들기",
       "opt_links": "smali에서 광고 URL 삭제",
       "opt_full_offline": "전체 오프라인(결합)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "적용하다",
       "btn_cancel": "취소"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "오프라인 모드",
     "ads_links": "광고 URL 삭제",
     "ads_full_offline": "전체 오프라인",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 InApp 및 LVL 에뮬레이션",
     "iap_dex": "Dex 재조립",
     "iap_proxy": "프록시 서버",

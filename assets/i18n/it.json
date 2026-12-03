@@ -418,6 +418,7 @@
       "opt_offline": "Fai in modo che il modulo pensi offline",
       "opt_links": "Rimuovi gli URL degli annunci da smali",
       "opt_full_offline": "Completamente offline (combinato)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "Fare domanda a",
       "btn_cancel": "Cancellare"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "Modalità offline",
     "ads_links": "Rimuovi gli URL degli annunci",
     "ads_full_offline": "Completamente offline",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 Emula InApp e LVL",
     "iap_dex": "Riassemblaggio Dex",
     "iap_proxy": "Server proxy",

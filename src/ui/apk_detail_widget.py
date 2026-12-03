@@ -25,6 +25,7 @@ from PyQt6.QtWidgets import (
 )
 
 from core.i18n import t
+from core.version import HOMEBREW_BADGE, HOMEBREW_BADGE_COLOR
 
 # ============================================================
 # COLOR SCHEME
@@ -267,8 +268,12 @@ class APKDetailWidget(QWidget):
         findings = localize_findings(analyzer_result.get("findings", []))
         summary = analyzer_result.get("summary", {})
         colors = analyzer_result.get("colors", ["white"])
+        is_homebrew = any(
+            f.get("type") == "watermark"
+            for f in analyzer_result.get("findings", [])
+        )
 
-        self._add_header(summary)
+        self._add_header(summary, is_homebrew)
         self._add_primary_actions()
         self._add_color_bar(colors)
         self._add_packer_warning(findings)
@@ -282,7 +287,7 @@ class APKDetailWidget(QWidget):
     # ============================================================
     # HEADER
     # ============================================================
-    def _add_header(self, summary: dict) -> None:
+    def _add_header(self, summary: dict, is_homebrew: bool = False) -> None:
         header = QWidget()
         h = QHBoxLayout(header)
         h.setContentsMargins(0, 0, 0, 0)
@@ -309,6 +314,20 @@ class APKDetailWidget(QWidget):
         name.setToolTip(app_name)
         name.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         info.addWidget(name)
+
+        # Home-made (beta) badge — this build is not from the original LP.
+        if is_homebrew:
+            badge = QLabel(HOMEBREW_BADGE)
+            badge.setFont(QFont("Segoe UI", 8, QFont.Weight.Bold))
+            badge.setStyleSheet(
+                f"color: {HOMEBREW_BADGE_COLOR}; background-color: #21262d;"
+                "border: 1px solid #30363d; border-radius: 4px;"
+                "padding: 1px 6px;"
+            )
+            badge.setTextInteractionFlags(
+                Qt.TextInteractionFlag.TextSelectableByMouse
+            )
+            info.addWidget(badge)
 
         package = summary.get("package", "N/A")
         pkg = QLabel()

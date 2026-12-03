@@ -418,6 +418,7 @@
       "opt_offline": "اجعل الوحدة تفكر في وضع عدم الاتصال",
       "opt_links": "قم بإزالة عناوين URL للإعلانات من smali",
       "opt_full_offline": "كامل دون اتصال بالإنترنت (مدمج)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "يتقدم",
       "btn_cancel": "يلغي"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "وضع غير متصل بالشبكة",
     "ads_links": "إزالة عناوين URL للإعلانات",
     "ads_full_offline": "كامل حاليا",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 محاكاة InApp وLVL",
     "iap_dex": "إعادة التجميع Dex",
     "iap_proxy": "الخادم الوكيل",

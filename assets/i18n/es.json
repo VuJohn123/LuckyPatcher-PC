@@ -418,6 +418,7 @@
       "opt_offline": "Hacer que el módulo crea que está sin conexión",
       "opt_links": "Eliminar URL de anuncios de smali",
       "opt_full_offline": "Totalmente sin conexión (combinado)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "Aplicar",
       "btn_cancel": "Cancelar"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "Modo sin conexión",
     "ads_links": "Eliminar URLs de anuncio",
     "ads_full_offline": "Totalmente sin conexión",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 Emular InApp y LVL",
     "iap_dex": "Reensamblado Dex",
     "iap_proxy": "Servidor proxy",

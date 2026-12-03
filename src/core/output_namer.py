@@ -18,6 +18,8 @@ import hashlib
 import os
 import re
 
+from core.version import HOMEBREW_TAG
+
 # Mode name → human label. Unknown mode → fallback (chỉ capitalize).
 MODE_TO_LABEL: dict[str, str] = {
     # License
@@ -33,6 +35,7 @@ MODE_TO_LABEL: dict[str, str] = {
     "ads_full_offline": "Ads-Full-Offline",
     "ads_other": "Ads-Other",
     "ads_init_bypass": "Ads-Init-Bypass",
+    "ads_reward": "Reward-Grant",
     # IAP
     "iap_dex": "IAP-Dex",
     "iap_proxy": "IAP-Proxy",
@@ -88,6 +91,7 @@ def build_output_filename(
     mapped_modes: list[str],
     fallback_stem: str = "output",
     extension: str = ".apk",
+    origin: str | None = "homebrew",
 ) -> str:
     """
     Build output filename từ package + modes.
@@ -97,6 +101,8 @@ def build_output_filename(
         mapped_modes: list internal mode names (vd ["iap_dex", "license"])
         fallback_stem: dùng khi package rỗng (thường là tên file APK gốc)
         extension: thường ".apk"
+        origin: "homebrew" → append ``[Beta]`` tag (patch không thuộc bản
+            Lucky Patcher gốc). None → không gắn tag.
 
     Returns:
         Filename (không có path), đã sanitize + truncate nếu cần.
@@ -114,6 +120,10 @@ def build_output_filename(
 
     if not labels:
         labels = ["Patched"]
+
+    # Home-made build marker (beta, not from the original Lucky Patcher).
+    if origin == "homebrew":
+        labels.append(HOMEBREW_TAG)
 
     filename = f"{pkg}.{'.'.join(labels)}{extension}"
 

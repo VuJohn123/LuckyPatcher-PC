@@ -418,6 +418,7 @@
       "opt_offline": "Buat modul mengira sedang offline",
       "opt_links": "Hapus URL iklan dari smali",
       "opt_full_offline": "Sepenuhnya offline (gabungan)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "Terapkan",
       "btn_cancel": "Batal"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "Mode offline",
     "ads_links": "Hapus URL iklan",
     "ads_full_offline": "Offline penuh",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 Emulasi InApp & LVL",
     "iap_dex": "Perakitan Ulang Dex",
     "iap_proxy": "Server Proxy",

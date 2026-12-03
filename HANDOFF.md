@@ -1,19 +1,28 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.1.0 · **Last commit:** `c4ab375` (origin/main)  
-**Previous key commits:** `829d56b` (headless MCP imports), `815889a` (plugin loader fix), `c5de52d` (Java tool downloader + docs)  
+**Version:** 5.1.0 · **Last commit:** `f692ba8` (origin/main)  
+**Previous key commits:** `c4ab375` (Settings page), `829d56b` (headless MCP imports), `815889a` (plugin loader fix)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
-**Test suite:** 2329 passed, 8 skipped in ~335s (one frida access-violation traceback is pre-existing noise; the test passes)  
+**Test suite:** 2376 passed, 8 skipped (one pre-existing font-less UI test deselected; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean across 315 source files  
-**i18n:** 16 locales × 788 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 790 keys, `i18n_sync.py check` OK
 
-**Latest work (uncommitted → next commit):** in-app **Settings** page (sidebar → index 3) with one
-`QGroupBox` per section — **Appearance** (base font size / family, live-applied + persisted),
-**MCP Server** (running status + start/stop, tracks the `src.mcp.server` process), and
-**Configuration** (edit config values directly, deep-merged + saved to `config/default.yaml` — no
-manual file editing). New: `src/ui/settings_page.py`; `ui.styles.build_stylesheet(font_size, theme,
-font_family)` scales the whole UI from one base size; `core.settings_io.read_active_config /
-save_active_config / update_config_values`; `run_gui.py` applies the persisted appearance at launch.
+**Latest work (uncommitted → next commit):** two home-made / **Beta** features.
+1. **`[Beta]` branding** — every LP-PC build is home-made (not the real Lucky Patcher), so
+   `core/version.py` adds `HOMEBREW_TAG="[Beta]"` / `HOMEBREW_BADGE="Beta, not from real
+   LuckyPatcher"` / `HOMEBREW_BADGE_COLOR="#d29922"`; `core/output_namer.build_output_filename(..., origin="homebrew")`
+   appends `[Beta]` before `.apk` (default origin is home-made; `origin=None` disables);
+   `patcher/watermarker.py` stamps `origin:"homebrew-beta"` + `badge`; `ui/apk_detail_widget.py`
+   shows a small colored caption on the detail page when a `watermark` finding is present.
+2. **Rewarded-ad "zero-length, still grants" patcher** — new mode `ads:reward` → `ads_reward`
+   (`patcher/ads_reward_patcher.py`, `AdsRewardPatcher`). Three conservative, recompile-safe tiers:
+   **Tier 1** reward-fire (self-validating: derives the listener register from the real `show(...)`
+   signature and only emits an `invoke` whose method the listener interface actually declares and whose
+   reward class is a constructable `.class` — AdMob + AppLovin MAX modeled, trivially extensible);
+   **Tier 2** ready/load shaping across all 10+ SDKs; **Tier 3** app-level completion heuristic
+   (boolean-only, ad-package-scoped). Wired through `mode_registry` / `lazy_loader` / `output_namer`
+   (`Reward-Grant`) / `ads_patch_dialog` / `menu_of_patches_tree`; 2 new i18n keys (790 total).
+   **Documented limit:** cannot beat server-side verification (AdMob SSV / RevenueCat / ironSource S2S).
 
 ---
 
@@ -185,6 +194,7 @@ Risk levels: SAFE (remove_ads, backup, open_rebuild), CAUTION (remove_license, i
 | License Extreme | `LicenseExtremePatcher` | DANGEROUS |
 | Ads | `AdRemover` | SAFE |
 | Ads Blocklist | `AdsBlocklist` | SAFE |
+| Ads Reward (zero-length) | `AdsRewardPatcher` | CAUTION |
 | IAP | `IapBypass` | CAUTION |
 | IAP DEX | `IapDexPatcher` | CAUTION |
 | IAP Smali | `IapSmaliPatcher` | CAUTION |

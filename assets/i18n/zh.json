@@ -418,6 +418,7 @@
       "opt_offline": "让模块认为处于离线状态",
       "opt_links": "从 smali 中移除广告 URL",
       "opt_full_offline": "完全离线（组合）",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "应用",
       "btn_cancel": "取消"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "离线模式",
     "ads_links": "移除广告 URL",
     "ads_full_offline": "完全离线",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 模拟 InApp 和 LVL",
     "iap_dex": "重组 Dex",
     "iap_proxy": "代理服务器",

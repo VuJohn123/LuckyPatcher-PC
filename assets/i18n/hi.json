@@ -418,6 +418,7 @@
       "opt_offline": "मॉड्यूल को ऑफ़लाइन सोचें",
       "opt_links": "smali से विज्ञापन URL हटाएँ",
       "opt_full_offline": "पूर्ण ऑफ़लाइन (संयुक्त)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "आवेदन करना",
       "btn_cancel": "रद्द करना"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "ऑफ़लाइन मोड",
     "ads_links": "विज्ञापन URL हटाएँ",
     "ads_full_offline": "पूर्ण ऑफ़लाइन",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 InApp और LVL का अनुकरण करें",
     "iap_dex": "पुन: संयोजन Dex",
     "iap_proxy": "प्रॉक्सी सर्वर",

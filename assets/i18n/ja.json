@@ -418,6 +418,7 @@
       "opt_offline": "モジュールをオフラインで認識させる",
       "opt_links": "smali から広告 URL を削除します",
       "opt_full_offline": "完全なオフライン (組み合わせ)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "適用する",
       "btn_cancel": "キャンセル"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "オフラインモード",
     "ads_links": "広告の URL を削除する",
     "ads_full_offline": "完全オフライン",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 InApp と LVL をエミュレート",
     "iap_dex": "再組み立て Dex",
     "iap_proxy": "プロキシサーバー",

@@ -418,6 +418,7 @@
       "opt_offline": "Modülün çevrimdışı olduğunu sanmasını sağla",
       "opt_links": "Smali'den reklam URL'lerini kaldır",
       "opt_full_offline": "Tamamen çevrimdışı (birleşik)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "Uygula",
       "btn_cancel": "İptal"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "Çevrimdışı mod",
     "ads_links": "Reklam URL'lerini kaldır",
     "ads_full_offline": "Tam çevrimdışı",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 InApp ve LVL Emülasyonu",
     "iap_dex": "Dex Yeniden Birleştirme",
     "iap_proxy": "Proxy Sunucu",

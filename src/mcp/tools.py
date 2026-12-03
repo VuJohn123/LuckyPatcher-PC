@@ -36,6 +36,7 @@ TOOL_SCHEMAS = {
                     "enum": [
                         "license:auto", "license:reverse_auto", "license:extreme",
                         "ads:remove_links", "ads:offline", "ads:full_offline",
+                        "ads:reward",
                         "iap:dex", "iap:proxy",
                         "signature:disable_verify", "signature:remove_integrity",
                         "custom_patch",

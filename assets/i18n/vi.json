@@ -418,6 +418,7 @@
       "opt_offline": "Làm module nghĩ rằng offline",
       "opt_links": "Xóa URL quảng cáo trong smali",
       "opt_full_offline": "Full offline (kết hợp)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "Áp dụng",
       "btn_cancel": "Hủy"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "Chế độ offline",
     "ads_links": "Xóa URL quảng cáo",
     "ads_full_offline": "Ngoại tuyến hoàn toàn",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 Giả lập InApp & LVL",
     "iap_dex": "Ghép lại Dex",
     "iap_proxy": "Máy chủ proxy",

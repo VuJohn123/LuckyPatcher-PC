@@ -10,3 +10,11 @@ VERSION = "5.1.0"
 
 # Dùng cho User-Agent + hiển thị ngắn gọn.
 VERSION_TAG = f"v{VERSION}"
+
+# --- Home-made (beta) patch branding -------------------------------------- #
+# Marks patches produced by this tool that do NOT originate from the original
+# Lucky Patcher. Appended to output filenames and shown as a small colored
+# badge in the UI / watermark metadata.
+HOMEBREW_TAG = "[Beta]"
+HOMEBREW_BADGE = "Beta, not from real LuckyPatcher"
+HOMEBREW_BADGE_COLOR = "#d29922"

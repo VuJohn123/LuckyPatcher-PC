@@ -418,6 +418,7 @@
       "opt_offline": "Faire réfléchir le module hors ligne",
       "opt_links": "Supprimer les URL d'annonces de smali",
       "opt_full_offline": "Hors ligne complet (combiné)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "Appliquer",
       "btn_cancel": "Annuler"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "Mode hors ligne",
     "ads_links": "Supprimer les URL d'annonces",
     "ads_full_offline": "Complètement hors ligne",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 Émuler InApp et LVL",
     "iap_dex": "Remontage Dex",
     "iap_proxy": "Serveur proxy",

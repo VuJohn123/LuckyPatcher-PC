@@ -1,4 +1,4 @@
-"""UI test cho AdsPatchDialog — 4 chế độ ads."""
+"""UI test cho AdsPatchDialog — 5 chế độ ads."""
 from __future__ import annotations
 
 import pytest
@@ -33,12 +33,12 @@ class TestConstruction:
     def test_window_title(self, dialog):
         assert "Test App" in dialog.windowTitle()
 
-    def test_has_4_options(self):
-        assert len(AdsPatchDialog.OPTIONS) == 4
+    def test_has_5_options(self):
+        assert len(AdsPatchDialog.OPTIONS) == 5
 
     def test_all_rendered(self, dialog):
         rbs = dialog.findChildren(QRadioButton)
-        assert len(rbs) == 4
+        assert len(rbs) == 5
 
     def test_default_remove(self, dialog):
         assert dialog._selected == "remove"
@@ -57,6 +57,10 @@ class TestSelection:
     def test_select_full_offline(self, dialog):
         dialog._select("full_offline")
         assert dialog._selected == "full_offline"
+
+    def test_select_reward(self, dialog):
+        dialog._select("reward")
+        assert dialog._selected == "reward"
 
     def test_all_modes(self, dialog):
         for key, _ in AdsPatchDialog.OPTIONS:

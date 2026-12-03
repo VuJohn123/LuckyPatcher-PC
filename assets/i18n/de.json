@@ -418,6 +418,7 @@
       "opt_offline": "Lassen Sie das Modul offline denken",
       "opt_links": "Anzeigen-URLs aus smali entfernen",
       "opt_full_offline": "Vollständig offline (kombiniert)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "Anwenden",
       "btn_cancel": "Stornieren"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "Offline-Modus",
     "ads_links": "Anzeigen-URLs entfernen",
     "ads_full_offline": "Vollständig offline",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 Emulieren Sie InApp und LVL",
     "iap_dex": "Zusammenbau Dex",
     "iap_proxy": "Proxyserver",

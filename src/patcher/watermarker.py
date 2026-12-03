@@ -9,6 +9,8 @@ import subprocess
 import time
 import zipfile
 
+from core.version import HOMEBREW_BADGE
+
 logger = logging.getLogger(__name__)
 
 
@@ -33,6 +35,8 @@ class Watermarker:
 
         marker = {
             "tool": "LP-PC Suite",
+            "origin": "homebrew-beta",
+            "badge": HOMEBREW_BADGE,
             "timestamp": time.time(),
             "original_hash": original_hash,
             "patches": patches_applied,

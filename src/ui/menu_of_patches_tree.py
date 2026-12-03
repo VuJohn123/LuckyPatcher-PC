@@ -187,6 +187,9 @@ class MenuOfPatchesTreeDialog(QDialog):
         self._add_leaf(
             ads, t("menu_of_patches_tree.ads_full_offline"), "ads:full_offline"
         )
+        self._add_leaf(
+            ads, t("menu_of_patches_tree.ads_reward"), "ads:reward"
+        )
 
         # IAP submenu
         iap = QTreeWidgetItem(

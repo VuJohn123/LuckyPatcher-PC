@@ -418,6 +418,7 @@
       "opt_offline": "Заставить модуль считать себя офлайн",
       "opt_links": "Удалить URL рекламы из smali",
       "opt_full_offline": "Полностью офлайн (комбинированный)",
+      "opt_reward": "Rewarded ad → instant reward (zero-length, Beta)",
       "btn_apply": "Применить",
       "btn_cancel": "Отмена"
     },
@@ -679,6 +680,7 @@
     "ads_offline": "Оффлайн-режим",
     "ads_links": "Удалить рекламные URL",
     "ads_full_offline": "Полный оффлайн",
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
     "iap_header": "💳 Эмуляция InApp и LVL",
     "iap_dex": "Пересборка Dex",
     "iap_proxy": "Прокси-сервер",

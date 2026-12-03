@@ -23,6 +23,7 @@ class AdsPatchDialog(QDialog):
         ("offline", "dialog.ads_patch.opt_offline"),
         ("links", "dialog.ads_patch.opt_links"),
         ("full_offline", "dialog.ads_patch.opt_full_offline"),
+        ("reward", "dialog.ads_patch.opt_reward"),
     ]
 
     def __init__(self, app_name: str = "", parent=None):
