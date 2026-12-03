@@ -1,13 +1,13 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.1.0 · **Last commit:** `f692ba8` (origin/main)  
-**Previous key commits:** `c4ab375` (Settings page), `829d56b` (headless MCP imports), `815889a` (plugin loader fix)  
+**Version:** 5.1.0 · **Last commit:** `8b5987f` (origin/main)  
+**Previous key commits:** `f692ba8` (version bump 5.1.0), `c4ab375` (Settings page), `829d56b` (headless MCP imports)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
 **Test suite:** 2376 passed, 8 skipped (one pre-existing font-less UI test deselected; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean across 315 source files  
 **i18n:** 16 locales × 790 keys, `i18n_sync.py check` OK
 
-**Latest work (uncommitted → next commit):** two home-made / **Beta** features.
+**Latest work (committed `8b5987f`):** two home-made / **Beta** features.
 1. **`[Beta]` branding** — every LP-PC build is home-made (not the real Lucky Patcher), so
    `core/version.py` adds `HOMEBREW_TAG="[Beta]"` / `HOMEBREW_BADGE="Beta, not from real
    LuckyPatcher"` / `HOMEBREW_BADGE_COLOR="#d29922"`; `core/output_namer.build_output_filename(..., origin="homebrew")`
