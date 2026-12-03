@@ -1,4 +1,13 @@
 """Modern dark theme cho LP-PC Suite (v2 — bigger fonts)."""
+from __future__ import annotations
+
+import re
+
+# Reference font size that MATERIAL_DARK_STYLE was authored against. The
+# ``build_stylesheet`` helper scales every ``font-size: Npx`` declaration by
+# ``font_size / DEFAULT_FONT_SIZE`` so a single "Font size" setting can drive
+# the whole UI without having to touch each rule.
+DEFAULT_FONT_SIZE = 14
 
 MATERIAL_DARK_STYLE = """
 QMainWindow { background-color: #0d1117; color: #c9d1d9; }
@@ -345,3 +354,43 @@ QTreeWidget::indicator:indeterminate {
     border-color: #388bfd;
 }
 """
+
+
+_FONT_SIZE_RE = re.compile(r"font-size:\s*(\d+)px")
+
+
+def build_stylesheet(
+    font_size: int | None = None,
+    theme: str = "dark",
+    font_family: str | None = None,
+) -> str:
+    """Return the application stylesheet scaled to ``font_size``.
+
+    Only the dark theme exists today; ``theme`` is accepted so callers can pass
+    the configured value without branching, and so future themes can be added
+    here without changing call sites.
+
+    ``font_size`` is the *base* UI font size in pixels. Every explicit
+    ``font-size: Npx`` rule in the base stylesheet is multiplied by
+    ``font_size / DEFAULT_FONT_SIZE`` (clamped to >= 1px). Passing ``None`` or
+    the default returns the stylesheet unchanged (barring a family override).
+
+    ``font_family`` overrides the primary UI font (the ``"Segoe UI"`` family in
+    the base sheet). Monospace rules (editor/log widgets) are left untouched.
+    """
+    base = MATERIAL_DARK_STYLE
+
+    if font_family:
+        base = base.replace('"Segoe UI"', f'"{font_family}"')
+
+    if not font_size or font_size == DEFAULT_FONT_SIZE:
+        return base
+
+    ratio = float(font_size) / float(DEFAULT_FONT_SIZE)
+
+    def _scale(match: re.Match[str]) -> str:
+        px = int(match.group(1))
+        scaled = max(1, round(px * ratio))
+        return f"font-size: {scaled}px"
+
+    return _FONT_SIZE_RE.sub(_scale, base)

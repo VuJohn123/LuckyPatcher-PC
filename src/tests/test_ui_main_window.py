@@ -30,7 +30,7 @@ class TestConstruction:
         assert "LP-PC Suite" in window.windowTitle()
 
     def test_has_stacked_widget_with_3_pages(self, window):
-        assert window.stacked.count() == 3
+        assert window.stacked.count() == 4
 
     def test_has_splitter(self, window):
         assert hasattr(window, "main_splitter")
@@ -46,6 +46,7 @@ class TestConstruction:
         assert window.btn_apps is not None
         assert window.btn_detail is not None
         assert window.btn_tools is not None
+        assert window.btn_settings is not None
 
 
 # ============================================================
@@ -101,6 +102,10 @@ class TestPageSwitching:
     def test_click_tools_switches(self, window, qtbot):
         window.btn_tools.click()
         assert window.stacked.currentIndex() == 2
+
+    def test_click_settings_switches(self, window, qtbot):
+        window.btn_settings.click()
+        assert window.stacked.currentIndex() == 3
 
     def test_click_apps_back(self, window):
         window.btn_detail.click()
@@ -193,6 +198,70 @@ class TestToolsPage:
     def test_mcp_start_handler_exists(self, window):
         # Issue #8: GUI exposes a "Start AI Agent (MCP)" action.
         assert callable(getattr(window, "_on_start_mcp", None))
+
+
+# ============================================================
+# Settings page
+# ============================================================
+class TestSettingsPage:
+    @pytest.fixture(autouse=True)
+    def _isolate_config(self, monkeypatch, tmp_path):
+        # Never let a Settings-page apply/save touch the real user config.
+        import core.settings_io as sio
+
+        monkeypatch.setattr(
+            sio, "config_path", lambda: tmp_path / "default.yaml"
+        )
+
+    def test_settings_page_present(self, window):
+        assert hasattr(window, "settings_page")
+        assert window.stacked.widget(3) is window.settings_page
+
+    def test_has_three_sections(self, window):
+        from PyQt6.QtWidgets import QGroupBox
+
+        boxes = window.settings_page.findChildren(QGroupBox)
+        # Appearance / MCP Server / Configuration — one group box each.
+        assert len(boxes) == 3, len(boxes)
+
+    def test_appearance_apply_emits_signal(self, window, qtbot):
+        seen = []
+        window.settings_page.appearance_changed.connect(
+            lambda size, family: seen.append((size, family))
+        )
+        window.settings_page.font_size_spin.setValue(18)
+        window.settings_page.btn_apply_appearance.click()
+        assert seen and seen[-1][0] == 18
+
+    def test_config_tree_lists_sections(self, window):
+        tree = window.settings_page.config_tree
+        assert tree.topLevelItemCount() >= 1
+        # Top-level items are config sections (e.g. "ui").
+        sections = {tree.topLevelItem(i).text(0)
+                    for i in range(tree.topLevelItemCount())}
+        assert "ui" in sections
+
+    def test_mcp_toggle_reflects_state(self, window):
+        page = window.settings_page
+        page.set_mcp_running(True)
+        assert page.mcp_running is True
+        page.set_mcp_running(False)
+        assert page.mcp_running is False
+
+    def test_config_change_persists(self, window, monkeypatch, tmp_path):
+        # Redirect persistence to a temp config and confirm a font edit round-trips.
+        import core.settings_io as sio
+
+        cfg = tmp_path / "default.yaml"
+        monkeypatch.setattr(sio, "config_path", lambda: cfg)
+        calls = []
+        monkeypatch.setattr(
+            sio, "update_config_values",
+            lambda updates: (calls.append(updates) or (True, str(cfg), [])),
+        )
+        window.settings_page.config_changed.emit({"ui": {"font_size": 17}})
+        # The first persistence call is the editor's own edit.
+        assert calls and calls[0] == {"ui": {"font_size": 17}}
 
 
 # ============================================================

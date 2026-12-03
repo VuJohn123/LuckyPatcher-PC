@@ -67,6 +67,7 @@ class MainWindow(QMainWindow):
         self.setAcceptDrops(True)
 
         self.controller = AppController(self)
+        self._mcp_proc = None
         self._build_ui()
         self._apply_language_direction(self.controller.get_language())
         self._wire_controller()
@@ -109,6 +110,7 @@ class MainWindow(QMainWindow):
         self.stacked.addWidget(self._build_apps_page())
         self.stacked.addWidget(self._build_detail_page())
         self.stacked.addWidget(self._build_tools_page())
+        self.stacked.addWidget(self._build_settings_page())
 
         # === SPLITTER giữa content và log (RESIZABLE) ===
         splitter = QSplitter(Qt.Orientation.Vertical)
@@ -158,9 +160,14 @@ class MainWindow(QMainWindow):
         self.btn_tools.setCheckable(True)
         self.btn_tools.setAutoExclusive(True)
 
+        self.btn_settings = QPushButton(t("sidebar.settings"))
+        self.btn_settings.setCheckable(True)
+        self.btn_settings.setAutoExclusive(True)
+
         layout.addWidget(self.btn_apps)
         layout.addWidget(self.btn_detail)
         layout.addWidget(self.btn_tools)
+        layout.addWidget(self.btn_settings)
         layout.addStretch()
 
         version = QLabel(t("sidebar.version"))
@@ -177,6 +184,9 @@ class MainWindow(QMainWindow):
         self.btn_tools.clicked.connect(
             lambda: self._set_page(2)
         )
+        self.btn_settings.clicked.connect(
+            lambda: self._set_page(3)
+        )
         return sidebar
 
     def _set_page(self, index: int) -> None:
@@ -187,7 +197,12 @@ class MainWindow(QMainWindow):
         """
         self.stacked.setCurrentIndex(index)
         for idx, btn in enumerate(
-            (self.btn_apps, self.btn_detail, self.btn_tools)
+            (
+                self.btn_apps,
+                self.btn_detail,
+                self.btn_tools,
+                self.btn_settings,
+            )
         ):
             btn.setChecked(idx == index)
 
@@ -531,6 +546,130 @@ class MainWindow(QMainWindow):
         return page
 
     # ------------------------------------------------------------
+    def _build_settings_page(self) -> QWidget:
+        """Settings page (Appearance / MCP Server / Configuration).
+
+        Organized as one group box per section inside ``SettingsPage``; this
+        method only wires the page's signals to MainWindow behaviour so the
+        widget itself stays free of global side effects.
+        """
+        from core.settings_io import read_active_config
+
+        from .settings_page import SettingsPage
+
+        self.settings_page = SettingsPage(read_active_config())
+        self.settings_page.appearance_changed.connect(self._on_appearance_changed)
+        self.settings_page.config_changed.connect(self._on_settings_config_changed)
+        self.settings_page.mcp_action.connect(self._on_settings_mcp_action)
+
+        # Reflect the persisted appearance in the widgets straight away.
+        ui_cfg = read_active_config().get("ui", {})
+        self.settings_page.set_appearance(
+            int(ui_cfg.get("font_size", 14)),
+            ui_cfg.get("font_family"),
+        )
+        self.settings_page.set_mcp_running(self._mcp_is_running())
+        return self.settings_page
+
+    def _on_appearance_changed(self, font_size: int, font_family: str) -> None:
+        """Apply + persist the base font size / family for the whole UI."""
+        from core.settings_io import update_config_values
+
+        app = QApplication.instance()
+        if isinstance(app, QApplication):
+            from ui.styles import build_stylesheet
+
+            theme = self._current_theme()
+            app.setStyleSheet(
+                build_stylesheet(font_size, theme, font_family)
+            )
+            app.setFont(QFont(font_family, font_size))
+
+        ok, msg, warnings = update_config_values(
+            {"ui": {"font_size": font_size, "font_family": font_family}}
+        )
+        if ok:
+            self._on_log(t("settings.appearance_applied"))
+            self.status_bar.showMessage(t("settings.appearance_applied"))
+        else:
+            QMessageBox.warning(
+                self,
+                t("settings.title"),
+                t("settings.config_save_failed", reason=msg),
+            )
+
+    def _on_settings_config_changed(self, updates: dict) -> None:
+        """Persist config edits from the in-app editor (no file editing)."""
+        from core.settings_io import read_active_config, update_config_values
+
+        # A reload request: rebuild the tree from the on-disk config.
+        if updates.get("__reload__"):
+            self.settings_page.reload_config(read_active_config())
+            return
+
+        ok, msg, warnings = update_config_values(updates)
+        if ok:
+            if warnings:
+                self._on_log(
+                    t("settings.config_saved_warnings", count=len(warnings))
+                )
+            self._on_log(t("settings.config_saved"))
+            self.status_bar.showMessage(t("settings.config_saved"))
+            # Reflect any appearance change immediately.
+            ui_cfg = read_active_config().get("ui", {})
+            self.settings_page.set_appearance(
+                int(ui_cfg.get("font_size", 14)),
+                ui_cfg.get("font_family"),
+            )
+            self._on_appearance_changed(
+                int(ui_cfg.get("font_size", 14)),
+                ui_cfg.get("font_family") or "Segoe UI",
+            )
+        else:
+            QMessageBox.warning(
+                self,
+                t("settings.title"),
+                t("settings.config_save_failed", reason=msg),
+            )
+
+    def _on_settings_mcp_action(self, action: str) -> None:
+        """Start / stop / refresh the MCP server from the Settings page."""
+        if action == "start":
+            self._on_start_mcp()
+        elif action == "stop":
+            self._on_stop_mcp()
+        # refresh: re-poll the real process state into the page.
+        self.settings_page.set_mcp_running(self._mcp_is_running())
+
+    def _mcp_is_running(self) -> bool:
+        proc = getattr(self, "_mcp_proc", None)
+        return proc is not None and proc.poll() is None
+
+    def _on_stop_mcp(self) -> None:
+        proc = getattr(self, "_mcp_proc", None)
+        if proc is None or proc.poll() is not None:
+            self._mcp_proc = None
+            self._on_log(t("mcp.server_stopped"))
+            if hasattr(self, "settings_page"):
+                self.settings_page.set_mcp_running(False)
+            return
+        with contextlib.suppress(Exception):
+            proc.terminate()
+        self._mcp_proc = None
+        self._on_log(t("mcp.server_stopped"))
+        self.status_bar.showMessage(t("mcp.server_stopped"))
+        if hasattr(self, "settings_page"):
+            self.settings_page.set_mcp_running(False)
+
+    def _current_theme(self) -> str:
+        try:
+            from core.settings_io import read_active_config
+
+            return read_active_config().get("ui", {}).get("theme", "dark")
+        except Exception:  # noqa: BLE001
+            return "dark"
+
+    # ------------------------------------------------------------
     def _populate_tools_table(self) -> None:
         """Fill the tools table with installed/latest status per tool.
 
@@ -784,6 +923,7 @@ class MainWindow(QMainWindow):
         self.btn_apps.setText(t("sidebar.apps"))
         self.btn_detail.setText(t("sidebar.detail"))
         self.btn_tools.setText(t("sidebar.tools"))
+        self.btn_settings.setText(t("sidebar.settings"))
         self.search_edit.setPlaceholderText(t("toolbar.search_placeholder"))
         self.filter_combo.clear()
         self.filter_combo.addItems([
@@ -803,6 +943,8 @@ class MainWindow(QMainWindow):
         self.mode_combo.setToolTip(t("ui_mode.tooltip"))
         self._populate_mode_combo()
         self.toolbox.retranslate()
+        if hasattr(self, "settings_page"):
+            self.settings_page.retranslate()
         for widget, key, icon in self._tools_items:
             text = t(key)
             widget.setText(f"{icon}  {text}" if icon else text)
@@ -1085,14 +1227,23 @@ class MainWindow(QMainWindow):
         import sys
         from pathlib import Path
 
+        if self._mcp_is_running():
+            self._on_log(t("mcp.server_started"))
+            if hasattr(self, "settings_page"):
+                self.settings_page.set_mcp_running(True)
+            return
+
         project_root = Path(__file__).resolve().parent.parent
         cmd = [sys.executable, "-m", "src.mcp.server"]
         try:
             creation = 0
             if sys.platform == "win32":
                 creation = getattr(subprocess, "CREATE_NEW_CONSOLE", 0)
-            subprocess.Popen(cmd, cwd=str(project_root), creationflags=creation)
+            self._mcp_proc = subprocess.Popen(
+                cmd, cwd=str(project_root), creationflags=creation
+            )
         except Exception as e:
+            self._mcp_proc = None
             self._on_log(t("main_window.mcp_failed", reason=str(e)))
             QMessageBox.warning(
                 self,
@@ -1102,6 +1253,8 @@ class MainWindow(QMainWindow):
             return
         self._on_log(t("main_window.mcp_started"))
         self.status_bar.showMessage(t("main_window.mcp_started"))
+        if hasattr(self, "settings_page"):
+            self.settings_page.set_mcp_running(True)
 
     def _on_download_patch_url(self) -> None:
         from PyQt6.QtWidgets import QInputDialog

@@ -248,7 +248,24 @@ def main() -> int:
 
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
-    app.setStyleSheet(MATERIAL_DARK_STYLE)
+
+    # Apply the persisted appearance (base font size / family / theme) so the
+    # Font setting in the in-app Settings page is honoured at launch too.
+    try:
+        from core.settings_io import read_active_config
+        from ui.styles import build_stylesheet
+
+        _ui = read_active_config().get("ui", {})
+        _font_size = int(_ui.get("font_size", 14))
+        _font_family = _ui.get("font_family") or "Segoe UI"
+        _theme = _ui.get("theme", "dark")
+        app.setStyleSheet(build_stylesheet(_font_size, _theme, _font_family))
+        from PyQt6.QtGui import QFont
+
+        app.setFont(QFont(_font_family, _font_size))
+    except Exception as e:  # noqa: BLE001
+        logger.warning("Apply persisted appearance failed: %s", e)
+        app.setStyleSheet(MATERIAL_DARK_STYLE)
 
     from ui.exception_hook import install_gui_exception_hook
     install_gui_exception_hook()

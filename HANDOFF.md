@@ -1,11 +1,19 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.0.0 · **Last commit:** `97f326a` (origin/main)  
-**Previous key commits:** `c5de52d` (added Java tool downloader + corrected docs), `6b94d0d` (i18n expansion), `5b38c91` (changelog correction)  
+**Version:** 5.0.0 · **Last commit:** `b9a53d5` (origin/main)  
+**Previous key commits:** `829d56b` (headless MCP imports), `815889a` (plugin loader fix), `c5de52d` (Java tool downloader + docs)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
 **Test suite:** 2329 passed, 8 skipped in ~335s (one frida access-violation traceback is pre-existing noise; the test passes)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean across 315 source files  
-**i18n:** 16 locales × 768 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 788 keys, `i18n_sync.py check` OK
+
+**Latest work (uncommitted → next commit):** in-app **Settings** page (sidebar → index 3) with one
+`QGroupBox` per section — **Appearance** (base font size / family, live-applied + persisted),
+**MCP Server** (running status + start/stop, tracks the `src.mcp.server` process), and
+**Configuration** (edit config values directly, deep-merged + saved to `config/default.yaml` — no
+manual file editing). New: `src/ui/settings_page.py`; `ui.styles.build_stylesheet(font_size, theme,
+font_family)` scales the whole UI from one base size; `core.settings_io.read_active_config /
+save_active_config / update_config_values`; `run_gui.py` applies the persisted appearance at launch.
 
 ---
 

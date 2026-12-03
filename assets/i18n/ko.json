@@ -63,6 +63,7 @@
     "apps": "📱 설치된 앱",
     "detail": "🔍 APK 세부정보",
     "tools": "⚙️ 도구",
+    "settings": "🛠  Settings",
     "version": "v5.0.0"
   },
   "toolbar": {
@@ -252,7 +253,26 @@
     "backup_before_patch": "패치 전 백업",
     "verify_signatures": "서명 확인",
     "log_level": "로그 수준",
-    "max_log_lines": "최대 로그 라인"
+    "max_log_lines": "최대 로그 라인",
+    "appearance": "Appearance",
+    "font_size": "Font size",
+    "font_family": "Font family",
+    "apply": "Apply",
+    "appearance_applied": "Appearance updated",
+    "mcp_server": "MCP Server",
+    "mcp_status": "Status",
+    "mcp_running": "● Running",
+    "mcp_stopped": "○ Stopped",
+    "mcp_start": "Start",
+    "mcp_stop": "Stop",
+    "mcp_refresh": "Refresh",
+    "config_editor": "Configuration",
+    "config_desc": "Edit values directly — changes are saved to config/default.yaml, no manual file editing.",
+    "config_save": "Save changes",
+    "config_reload": "Reload",
+    "config_saved": "Configuration saved",
+    "config_save_failed": "Configuration save failed: {reason}",
+    "config_saved_warnings": "Configuration saved with {count} warning(s)"
   },
   "toolbox": {
     "title": "도구 상자",

@@ -108,3 +108,53 @@ def test_import_non_mapping(tmp_path, monkeypatch):
     ok, msg, _ = settings_io.import_settings(str(bad))
     assert ok is False
     assert "mapping" in msg
+
+
+# --------------------------------------------------------------------------- #
+# In-app config editing (read_active_config / save / update)
+# --------------------------------------------------------------------------- #
+def test_read_active_config_has_defaults(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        settings_io, "config_path", lambda: tmp_path / "missing.yaml"
+    )
+    cfg = settings_io.read_active_config()
+    # Falls back to built-in defaults when the file is absent.
+    assert cfg["ui"]["font_size"] == settings_io._DEFAULTS["ui"]["font_size"]
+    assert "pipeline" in cfg
+
+
+def test_update_config_values_persists(tmp_path, monkeypatch):
+    dst = tmp_path / "config" / "default.yaml"
+    monkeypatch.setattr(settings_io, "config_path", lambda: dst)
+
+    ok, msg, warns = settings_io.update_config_values(
+        {"ui": {"font_size": 17}}
+    )
+    assert ok is True
+    assert dst.exists()
+    # Re-read reflects the change and keeps other ui keys.
+    cfg = settings_io.read_active_config()
+    assert cfg["ui"]["font_size"] == 17
+    assert "theme" in cfg["ui"]
+
+
+def test_update_config_values_backs_up(tmp_path, monkeypatch):
+    dst = tmp_path / "config" / "default.yaml"
+    dst.parent.mkdir(parents=True)
+    dst.write_text("ui:\n  font_size: 13\n", encoding="utf-8")
+    monkeypatch.setattr(settings_io, "config_path", lambda: dst)
+
+    ok, _, _ = settings_io.update_config_values({"ui": {"font_size": 20}})
+    assert ok is True
+    bak = dst.with_suffix(".yaml.bak")
+    assert bak.exists()
+    assert "font_size: 13" in bak.read_text(encoding="utf-8")
+
+
+def test_deep_merge_copy_does_not_mutate():
+    base = {"ui": {"font_size": 13, "theme": "dark"}}
+    merged = settings_io._deep_merge_copy(base, {"ui": {"font_size": 16}})
+    assert merged["ui"]["font_size"] == 16
+    assert merged["ui"]["theme"] == "dark"
+    # Original untouched.
+    assert base["ui"]["font_size"] == 13

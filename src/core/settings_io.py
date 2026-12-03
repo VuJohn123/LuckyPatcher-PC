@@ -151,3 +151,78 @@ def import_settings(input_path: str) -> tuple[bool, str, list[str]]:
         return False, f"write failed: {e}", warnings
 
     return True, str(dst), warnings
+
+
+# --------------------------------------------------------------------------- #
+# In-app config editing (no manual file editing)
+# --------------------------------------------------------------------------- #
+def read_active_config() -> dict[str, Any]:
+    """Return the active user config as a dict.
+
+    Reads ``config/default.yaml`` and deep-merges it onto ``_DEFAULTS`` so the
+    result always contains every known section/key. Falls back to a copy of the
+    built-in defaults if the file is missing or unreadable.
+    """
+    src = config_path()
+    user: dict[str, Any] = {}
+    try:
+        user = _read_raw(str(src))
+    except (OSError, ValueError, RuntimeError) as e:
+        logger.debug("read_active_config fallback to defaults: %s", e)
+    merged = _deep_merge_copy(_DEFAULTS, user)
+    return merged
+
+
+def save_active_config(data: dict[str, Any]) -> tuple[bool, str]:
+    """Persist a full config dict to ``config/default.yaml``.
+
+    Backs up the previous file to ``default.yaml.bak`` first. Returns
+    ``(ok, message)``. This is what the in-app settings editor calls instead of
+    asking the user to edit the YAML by hand.
+    """
+    dst = config_path()
+    try:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if dst.exists():
+            shutil.copy2(dst, dst.with_suffix(".yaml.bak"))
+        _write_raw(data, str(dst))
+    except (OSError, RuntimeError, ValueError) as e:
+        logger.warning("save_active_config failed: %s", e)
+        return False, str(e)
+    return True, str(dst)
+
+
+def update_config_values(
+    updates: dict[str, Any]
+) -> tuple[bool, str, list[str]]:
+    """Deep-merge ``updates`` into the active config and save it.
+
+    ``updates`` is a (possibly nested) mapping of section -> key -> value, e.g.
+    ``{"ui": {"font_size": 16}}``. Only the provided leaves change; everything
+    else is preserved. Returns ``(ok, message, warnings)`` where warnings come
+    from :func:`validate_config` on the merged result.
+    """
+    current = read_active_config()
+    merged = _deep_merge_copy(current, updates)
+    warnings = validate_config(merged)
+    ok, msg = save_active_config(merged)
+    return ok, msg, warnings
+
+
+def _deep_merge_copy(
+    base: dict[str, Any], override: dict[str, Any]
+) -> dict[str, Any]:
+    """Return a new dict: ``base`` deep-merged with ``override`` (no mutation)."""
+    result: dict[str, Any] = {}
+    for key, value in base.items():
+        if isinstance(value, dict):
+            result[key] = _deep_merge_copy(
+                value, override.get(key, {}) or {}
+            )
+        else:
+            result[key] = override.get(key, value)
+    # Include override keys that are not present in base (additive config).
+    for key, value in override.items():
+        if key not in result:
+            result[key] = value
+    return result
