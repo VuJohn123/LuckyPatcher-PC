@@ -1,8 +1,12 @@
 {
-  "version": "5.0.0",
-  "release_date": "2026-11-13",
+  "version": "5.1.0",
+  "release_date": "2026-12-03",
   "min_python": "3.11",
   "changelog": [
+    "GUI: new Settings page (Appearance / MCP Server / Configuration)",
+    "GUI: adjustable base font size and font family, applied live",
+    "GUI: MCP server status with start/stop controls",
+    "GUI: edit configuration values in-app (saved to config/default.yaml)",
     "GUI: fix white scroll-area background on the APK detail page",
     "GUI: filter dropdown now works in Vietnamese",
     "GUI: sidebar highlight follows page changes",

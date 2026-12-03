@@ -1,6 +1,6 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.0.0 · **Last commit:** `b9a53d5` (origin/main)  
+**Version:** 5.1.0 · **Last commit:** `c4ab375` (origin/main)  
 **Previous key commits:** `829d56b` (headless MCP imports), `815889a` (plugin loader fix), `c5de52d` (Java tool downloader + docs)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
 **Test suite:** 2329 passed, 8 skipped in ~335s (one frida access-violation traceback is pre-existing noise; the test passes)  
