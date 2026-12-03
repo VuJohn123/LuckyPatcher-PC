@@ -22,10 +22,26 @@ Integration with AI agents (Claude, GPT, etc.) via MCP clients.
 """
 from __future__ import annotations
 
-from .prompts import register_prompts
-from .resources import register_resources
-from .server import MCPServer, MCPServerConfig, run_mcp_server
-from .tools import TOOL_SCHEMAS, register_tools
+import os as _os
+import sys as _sys
+
+# --- Headless import bootstrap -------------------------------------------
+# The MCP tools import project modules by their top-level names
+# (``from main import run_pipeline``, ``from scanner.analyzer import ...``,
+# ``from core.device_bridge import ...``, ``from adb.device import ...``).
+# Those resolve only when ``src/`` is on ``sys.path``. When the server is
+# launched headlessly via ``python -m src.mcp`` (or the ``lp-pc-mcp`` console
+# script) only the *project root* is on the path, so every tool call would
+# fail with ``ModuleNotFoundError``. Prepend ``src/`` so the tools work no
+# matter how the server is started.
+_SRC_DIR = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+if _SRC_DIR not in _sys.path:
+    _sys.path.insert(0, _SRC_DIR)
+
+from .prompts import register_prompts  # noqa: E402
+from .resources import register_resources  # noqa: E402
+from .server import MCPServer, MCPServerConfig, run_mcp_server  # noqa: E402
+from .tools import TOOL_SCHEMAS, register_tools  # noqa: E402
 
 __all__ = [
     "MCPServer",

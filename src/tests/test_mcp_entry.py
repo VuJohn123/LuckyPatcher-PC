@@ -7,8 +7,14 @@ without actually running the blocking stdio loop.
 from __future__ import annotations
 
 import importlib
+import json
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_server_main_callable():
@@ -51,3 +57,63 @@ async def test_initialize_handshake():
     })
     assert response["result"]["protocolVersion"]
     assert response["result"]["serverInfo"]["name"] == "LP-PC Suite"
+
+
+def _run_stdio(requests: list[dict]) -> list[dict]:
+    """Spawn ``python -m src.mcp`` and return the JSON-RPC responses.
+
+    The server reads stdin on a background thread; closing stdin after
+    writing makes it drain the queue and exit, so ``communicate`` returns
+    once every response has been flushed.
+    """
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "src.mcp"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        encoding="utf-8",
+        cwd=str(_PROJECT_ROOT),
+    )
+    assert proc.stdin is not None
+    proc.stdin.write("\n".join(json.dumps(r) for r in requests) + "\n")
+    proc.stdin.close()
+    out, _err = proc.communicate(timeout=120)
+    return [json.loads(line) for line in out.splitlines() if line.strip()]
+
+
+def test_tool_call_end_to_end_headless():
+    """A real tool call over a headless ``python -m src.mcp`` must work.
+
+    Regression: the tools import project modules by top-level name
+    (``from adb.device import ...``). Launched as ``-m src.mcp`` only the
+    project root is on ``sys.path``, so without the bootstrap in
+    ``src/mcp/__init__.py`` the call fails with ``ModuleNotFoundError``.
+    ``list_devices`` is device-free and degrades gracefully, so it isolates
+    the import path from any ADB dependency.
+    """
+    responses = _run_stdio([
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {"clientInfo": {"name": "test", "version": "0"}},
+        },
+        {"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}},
+        {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "tools/call",
+            "params": {"name": "list_devices", "arguments": {}},
+        },
+    ])
+
+    by_id = {r.get("id"): r for r in responses}
+    assert 1 in by_id, responses
+    assert 2 in by_id, responses
+
+    result = by_id[2].get("result", {})
+    # The tool executed (no import failure); adb presence is irrelevant.
+    assert "No module named" not in json.dumps(result), result
+    assert result.get("success") is True, result
+    assert isinstance(result.get("devices"), list)

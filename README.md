@@ -44,6 +44,11 @@ Direct CLI:
 python src/main.py <apk> [options]
 ```
 
+The CLI is fully **headless** (no PyQt6/Qt import) and is the same code path the
+MCP server uses. Launch the AI-agent server headlessly with `python -m src.mcp`
+(or the `lp-pc-mcp` console script); tool calls such as `analyze_apk`,
+`patch_apk`, and `list_devices` work without the GUI.
+
 | Option | Description |
 | --- | --- |
 | `--mode <modes>` | Comma-separated modes (default `all`). e.g. `license:auto,iap:dex` |

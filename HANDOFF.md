@@ -289,6 +289,10 @@ GitHub Actions: ruff check + mypy + pytest + `i18n_sync.py check`. Release autom
 
 ## 9. Completed Work (committed to origin/main)
 
+### Unreleased — Headless MCP tool-call fix (commands + AI agent)
+- **Headless import bootstrap** (`src/mcp/__init__.py`): the MCP tools import project modules by top-level name (`from main import run_pipeline`, `from scanner.analyzer import …`, `from core.device_bridge import …`, `from adb.device import …`). Those resolve only when `src/` is on `sys.path`. Launched headlessly via `python -m src.mcp` / `lp-pc-mcp`, only the project root is on the path, so **every tool call failed** with `ModuleNotFoundError` (the earlier end-to-end check only exercised `initialize`, never a real tool). The package now prepends `src/` to `sys.path`, so tools work regardless of launch method. CLI (`src/main.py`) was already PyQt6-free/headless.
+- **Proof** (`src/tests/test_mcp_entry.py`): new `test_tool_call_end_to_end_headless` spawns `python -m src.mcp`, runs `initialize` → `notifications/initialized` → `tools/call list_devices`, and asserts the tool returns `success` with no `No module named` error (device-free; isolates the import path from ADB).
+
 ### Unreleased — Known Issues #2–#8 resolved (UI tables, ADB gating, MCP launch)
 - **#2 Tools table** (`src/ui/main_window.py`): `_build_tools_page` now renders a `QTableWidget` (Tool / Installed / Latest / Status) + "🔄 Check Updates" button. `_on_check_tools_updates` runs `tool_updater.check_all_updates()` on a worker thread and marshals results back via the new `_tools_updates_ready` signal (`_tools_update_done`).
 - **#3 Download table** (`src/ui/download_apk_dialog.py`): replaced `QListWidget` with a 7-column `QTableWidget` (App / Package / Version / Developer / Size / Score / Source); `_fill_row_info` populates the selected row when app info arrives.
@@ -324,7 +328,7 @@ GitHub Actions: ruff check + mypy + pytest + `i18n_sync.py check`. Release autom
 ## 10. Next Steps (for future AI agents)
 
 1. ~~**Fix Known Issues #2–#7**~~ **DONE** (tools table, download table, custom patch visibility, blank apps, vi string, ADB-gated switches).
-2. ~~**Launch MCP/AI Agent** (#8)~~ **DONE** — `python -m src.mcp` (+ `lp-pc-mcp`), GUI "Start AI Agent (MCP)" action, Windows-safe stdio loop.
+2. ~~**Launch MCP/AI Agent** (#8)~~ **DONE** — `python -m src.mcp` (+ `lp-pc-mcp`), GUI "Start AI Agent (MCP)" action, Windows-safe stdio loop. **Headless tool calls verified** — `src/mcp/__init__.py` puts `src/` on `sys.path` so `tools/call` works under `python -m src.mcp` (see `test_tool_call_end_to_end_headless`).
 3. **Exercise ADB modules** against a real Android device (Issue #1 — still open).
 4. **Update HANDOFF.md** when adding new modules — it is the canonical architecture reference.
 
