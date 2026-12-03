@@ -4,9 +4,18 @@ from __future__ import annotations
 import importlib.util
 import logging
 import os
+import sys
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
+
+# Framework files that live in ``plugins/`` but are NOT plugins themselves.
+# They must never be loaded as plugins: ``base.py`` defines the base classes
+# (and uses ``@dataclass``) and ``manager.py`` uses package-relative imports,
+# so loading them standalone raises at import time.
+_NON_PLUGIN_FILES = frozenset(
+    {"base.py", "manager.py", "registry.py", "__init__.py"}
+)
 
 
 class PluginManager:
@@ -29,7 +38,7 @@ class PluginManager:
             return
 
         for file in self.plugin_dir.glob("*.py"):
-            if file.name.startswith("_"):
+            if file.name.startswith("_") or file.name in _NON_PLUGIN_FILES:
                 continue
             module_name = file.stem
             try:
@@ -46,7 +55,14 @@ class PluginManager:
                     )
                     continue
                 module = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(module)
+                # Register before exec so decorators that introspect
+                # ``sys.modules[cls.__module__]`` (e.g. ``@dataclass``) work.
+                sys.modules[unique_name] = module
+                try:
+                    spec.loader.exec_module(module)
+                except Exception:
+                    sys.modules.pop(unique_name, None)
+                    raise
                 if hasattr(module, "register"):
                     info = module.register()
                     if isinstance(info, dict):
