@@ -366,10 +366,22 @@ class MCPServer:
                 self._write_stdout(response)
 
     def _write_stdout(self, response: dict) -> None:
-        """Write a single JSON-RPC response line to stdout and flush."""
+        """Write a single JSON-RPC response line to stdout and flush.
+
+        Always emit UTF-8 bytes regardless of the platform's default console
+        encoding. On Windows ``sys.stdout`` is cp1252 by default, so writing
+        non-ASCII findings with ``ensure_ascii=False`` would corrupt the
+        stream (or raise) for any UTF-8 MCP client. Writing to the underlying
+        binary buffer guarantees a valid UTF-8 wire format.
+        """
         data = json.dumps(response, ensure_ascii=False) + "\n"
-        sys.stdout.write(data)
-        sys.stdout.flush()
+        buffer = getattr(sys.stdout, "buffer", None)
+        if buffer is not None:
+            buffer.write(data.encode("utf-8"))
+            buffer.flush()
+        else:  # e.g. a StringIO replacement in tests
+            sys.stdout.write(data)
+            sys.stdout.flush()
 
 
 async def run_mcp_server(config: MCPServerConfig | None = None):
@@ -389,7 +401,20 @@ async def run_mcp_server(config: MCPServerConfig | None = None):
 # Synchronous wrapper for CLI entry point
 def main():
     """Synchronous entry point for MCP server."""
+    import contextlib
     import logging
+
+    # Force UTF-8 on stdout/stderr so JSON-RPC payloads and logs never break a
+    # UTF-8 client on Windows (default console is cp1252). The binary-buffer
+    # write in ``_write_stdout`` already guarantees UTF-8 for responses; this
+    # also covers log output on stderr.
+    for _name in ("stdout", "stderr"):
+        _stream = getattr(sys, _name, None)
+        _reconfigure = getattr(_stream, "reconfigure", None)
+        if _reconfigure is not None:
+            with contextlib.suppress(Exception):
+                _reconfigure(encoding="utf-8", errors="replace")
+
     logging.basicConfig(level=logging.INFO, format='%(name)s: %(message)s')
 
     config = MCPServerConfig()

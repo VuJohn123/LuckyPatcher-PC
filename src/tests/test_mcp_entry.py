@@ -117,3 +117,61 @@ def test_tool_call_end_to_end_headless():
     assert "No module named" not in json.dumps(result), result
     assert result.get("success") is True, result
     assert isinstance(result.get("devices"), list)
+
+
+def test_write_stdout_emits_utf8(monkeypatch):
+    """``_write_stdout`` must write UTF-8 bytes, not the console code page.
+
+    On Windows ``sys.stdout`` defaults to cp1252, so a non-ASCII finding
+    written with ``ensure_ascii=False`` would corrupt the JSON-RPC stream for
+    a UTF-8 client. The server writes to the binary buffer as UTF-8 instead.
+    """
+    import io
+
+    from src.mcp.server import MCPServer
+
+    buf = io.BytesIO()
+
+    class _FakeStdout:
+        buffer = buf
+
+    monkeypatch.setattr(sys, "stdout", _FakeStdout())
+    server = MCPServer()
+    server._write_stdout({
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {"msg": "ti\u1ebfng Vi\u1ec7t \u2014 \U0001f4da"},
+    })
+
+    raw = buf.getvalue()
+    text = raw.decode("utf-8")  # strict: fails loudly on non-UTF-8 bytes
+    assert "\u2014" in text and "\U0001f4da" in text
+    assert text.endswith("\n")
+    json.loads(text)  # still valid JSON
+
+
+def test_non_ascii_resource_roundtrip_utf8():
+    """A non-ASCII resource must survive the headless stdio round-trip.
+
+    Spawns ``python -m src.mcp`` and reads ``file://know`` (Vietnamese +
+    em-dashes), decoding stdout as strict UTF-8.
+    """
+    responses = _run_stdio([
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {"clientInfo": {"name": "test", "version": "0"}},
+        },
+        {"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}},
+        {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "resources/read",
+            "params": {"uri": "file://know"},
+        },
+    ])
+
+    by_id = {r.get("id"): r for r in responses}
+    body = by_id[2]["result"]["contents"][0]["text"]
+    assert any(ord(ch) > 127 for ch in body), "expected non-ASCII content"
