@@ -62,6 +62,18 @@ class RebuildTreeDialog(QDialog):
             ("rebuild_tree.other.sig_integrity", "sig_integrity", None),
             ("rebuild_tree.other.sig_killer", "sig_killer", None),
         ]),
+        ("rebuild_tree.group.tweaks", [
+            ("rebuild_tree.tweaks.ssl_pinning", "net", "ssl_pinning"),
+            ("rebuild_tree.tweaks.cleartext", "net", "cleartext"),
+            ("rebuild_tree.tweaks.flag_secure", "ui", "flag_secure"),
+            ("rebuild_tree.tweaks.force_update", "ui", "force_update"),
+            ("rebuild_tree.tweaks.rating_prompt", "ui", "rating_prompt"),
+            ("rebuild_tree.tweaks.debuggable", "debug", "debuggable"),
+            ("rebuild_tree.tweaks.backup_enable", "backup", "enable"),
+            ("rebuild_tree.tweaks.anti_analysis", "anti", "analysis"),
+            ("rebuild_tree.tweaks.privacy_trackers", "privacy", "trackers"),
+            ("rebuild_tree.tweaks.native_ssl", "native", "ssl_unpin"),
+        ]),
     ]
 
     def __init__(

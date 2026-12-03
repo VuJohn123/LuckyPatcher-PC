@@ -33,6 +33,21 @@ PATCHER_MAP: dict[str, str] = {
     "fake_pkg": "patcher.fake_package_patcher",
     "install_dir": "patcher.install_dir_patcher",
     "hosts_block": "patcher.hosts_blocker",
+    # Network / TLS
+    "net_ssl_pinning": "patcher.ssl_pinning_patcher",
+    "net_cleartext": "patcher.manifest_flag_patcher",
+    # UI / capture / prompts
+    "ui_flag_secure": "patcher.flag_secure_patcher",
+    "ui_force_update": "patcher.force_update_patcher",
+    "ui_rating_prompt": "patcher.rating_prompt_patcher",
+    # Debug / data access
+    "debug_debuggable": "patcher.manifest_flag_patcher",
+    "backup_enable": "patcher.manifest_flag_patcher",
+    # Anti-analysis / privacy
+    "anti_analysis": "patcher.anti_analysis_patcher",
+    "privacy_trackers": "patcher.tracker_blocker_patcher",
+    # Native (research stub)
+    "native_ssl_unpin": "patcher.native_ssl_patcher",
 }
 
 CLASS_NAME_MAP: dict[str, str] = {
@@ -62,6 +77,21 @@ CLASS_NAME_MAP: dict[str, str] = {
     "fake_pkg": "FakePackagePatcher",
     "install_dir": "InstallDirPatcher",
     "hosts_block": "HostsBlocker",
+    # Network / TLS
+    "net_ssl_pinning": "SSLPinningPatcher",
+    "net_cleartext": "CleartextPatcher",
+    # UI / capture / prompts
+    "ui_flag_secure": "FlagSecurePatcher",
+    "ui_force_update": "ForceUpdatePatcher",
+    "ui_rating_prompt": "RatingPromptPatcher",
+    # Debug / data access
+    "debug_debuggable": "DebugDebuggablePatcher",
+    "backup_enable": "BackupEnablePatcher",
+    # Anti-analysis / privacy
+    "anti_analysis": "AntiAnalysisPatcher",
+    "privacy_trackers": "TrackerBlockerPatcher",
+    # Native (research stub)
+    "native_ssl_unpin": "NativeSSLUnpinPatcher",
 }
 
 _cache: dict[str, type | None] = {}

@@ -195,6 +195,63 @@ ACTION_META: dict[str, ActionMeta] = {
         risk=RiskLevel.CAUTION,
         beginner=False,
     ),
+    # --- Network / TLS ---
+    "net:ssl_pinning": ActionMeta(
+        "net:ssl_pinning", "actions.net_ssl_pinning",
+        risk=RiskLevel.CAUTION,
+        beginner=False,
+    ),
+    "net:cleartext": ActionMeta(
+        "net:cleartext", "actions.net_cleartext",
+        risk=RiskLevel.CAUTION,
+        beginner=False,
+    ),
+    # --- UI / capture / prompts ---
+    "ui:flag_secure": ActionMeta(
+        "ui:flag_secure", "actions.ui_flag_secure",
+        risk=RiskLevel.SAFE,
+        beginner=False,
+    ),
+    "ui:force_update": ActionMeta(
+        "ui:force_update", "actions.ui_force_update",
+        risk=RiskLevel.CAUTION,
+        beginner=False,
+    ),
+    "ui:rating_prompt": ActionMeta(
+        "ui:rating_prompt", "actions.ui_rating_prompt",
+        risk=RiskLevel.SAFE,
+        beginner=False,
+    ),
+    # --- Debug / data access ---
+    "debug:debuggable": ActionMeta(
+        "debug:debuggable", "actions.debug_debuggable",
+        risk=RiskLevel.DANGEROUS,
+        beginner=False,
+        reversible=True,
+    ),
+    "backup:enable": ActionMeta(
+        "backup:enable", "actions.backup_enable",
+        risk=RiskLevel.CAUTION,
+        beginner=False,
+    ),
+    # --- Anti-analysis / privacy ---
+    "anti:analysis": ActionMeta(
+        "anti:analysis", "actions.anti_analysis",
+        risk=RiskLevel.DANGEROUS,
+        beginner=False,
+        mitigative=False,
+    ),
+    "privacy:trackers": ActionMeta(
+        "privacy:trackers", "actions.privacy_trackers",
+        risk=RiskLevel.CAUTION,
+        beginner=False,
+    ),
+    "native:ssl_unpin": ActionMeta(
+        "native:ssl_unpin", "actions.native_ssl_unpin",
+        risk=RiskLevel.DANGEROUS,
+        beginner=False,
+        mitigative=False,
+    ),
 }
 
 

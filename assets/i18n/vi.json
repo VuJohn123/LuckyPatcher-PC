@@ -557,7 +557,17 @@
     "clone": "Nhân bản ứng dụng",
     "compatible_patches": "Tìm và áp dụng các bản vá tùy chỉnh tương thích cho ứng dụng này",
     "sig_killer": "Trình diệt xác minh chữ ký",
-    "ads_reward": "Cho quảng cáo có thưởng trả thưởng ngay mà không cần xem (độ dài 0). Beta — không vượt qua được xác minh phía máy chủ (SSV)."
+    "ads_reward": "Cho quảng cáo có thưởng trả thưởng ngay mà không cần xem (độ dài 0). Beta — không vượt qua được xác minh phía máy chủ (SSV).",
+    "net_ssl_pinning": "Bỏ qua ghim SSL tầng Java (OkHttp CertificatePinner, X509TrustManager, lỗi SSL WebView) để quan sát lưu lượng qua proxy. Beta — không đánh bại ghim native hay phía máy chủ.",
+    "net_cleartext": "Cho phép lưu lượng rõ (HTTP) bằng cách đặt usesCleartextTraffic và gỡ mọi ghi đè networkSecurityConfig.",
+    "ui_flag_secure": "Gỡ FLAG_SECURE để chụp ảnh và quay màn hình hoạt động trên màn hình bảo mật.",
+    "ui_force_update": "Vô hiệu hoá cổng 'yêu cầu cập nhật' để bản cũ vẫn chạy được. Theo mẫu; tên hàm lạ có thể không khớp.",
+    "ui_rating_prompt": "Chặn các lời nhắc 'đánh giá'/xếp hạng trong ứng dụng.",
+    "debug_debuggable": "Đặt android:debuggable=true để gắn debugger và dùng run-as. Một số ứng dụng/attestation từ chối chạy khi debuggable.",
+    "backup_enable": "Đặt android:allowBackup=true để trích xuất dữ liệu ứng dụng qua adb backup.",
+    "anti_analysis": "Buộc các hàm phát hiện root/giả lập/Frida-debug tầng Java trả về false. Beta — không đánh bại phát hiện native hay Play Integrity / SafetyNet.",
+    "privacy_trackers": "Vô hiệu hoá telemetry của Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Có thể làm hỏng bảng điều khiển phân tích.",
+    "native_ssl_unpin": "Chỉ nghiên cứu — chưa triển khai bỏ ghim SSL native (.so); chế độ này là no-op an toàn. Dùng net:ssl_pinning cho tầng Java."
   },
   "app_controller": {
     "detected_bundle": "Phát hiện bundle: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑 Bản quyền",
       "ads": "🚫 Quảng cáo",
       "iap": "💳 IAP",
-      "other": "⚙️ Khác"
+      "other": "⚙️ Khác",
+      "tweaks": "🔧 Tinh chỉnh & Mạng"
     },
     "license": {
       "auto": "Chế độ tự động",
@@ -833,6 +844,18 @@
       "sig_disable": "Tắt chữ ký",
       "sig_integrity": "Toàn vẹn chữ ký",
       "sig_killer": "Diệt chữ ký"
+    },
+    "tweaks": {
+      "ssl_pinning": "Bỏ ghim SSL (Beta)",
+      "cleartext": "Cho phép lưu lượng rõ / HTTP",
+      "flag_secure": "Cho phép chụp màn hình (gỡ FLAG_SECURE)",
+      "force_update": "Tắt cổng buộc cập nhật",
+      "rating_prompt": "Tắt nhắc đánh giá / xếp hạng",
+      "debuggable": "Bật debuggable (phân tích)",
+      "backup_enable": "Bật sao lưu ứng dụng (truy cập dữ liệu)",
+      "anti_analysis": "Bỏ qua phát hiện root / giả lập / Frida (Beta)",
+      "privacy_trackers": "Chặn trình theo dõi / phân tích",
+      "native_ssl": "Bỏ ghim SSL native (nghiên cứu)"
     }
   },
   "log_widget": {

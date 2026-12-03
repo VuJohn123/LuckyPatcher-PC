@@ -557,7 +557,17 @@
     "clone": "تطبيق استنساخ",
     "compatible_patches": "ابحث عن التصحيحات المخصصة المتوافقة لهذا التطبيق وقم بتطبيقها",
     "sig_killer": "قاتل التحقق من التوقيع",
-    "ads_reward": "امنح المكافأة فورًا دون مشاهدة الإعلان (طول صفري). بيتا — لا يتجاوز التحقق من جهة الخادم (SSV)."
+    "ads_reward": "امنح المكافأة فورًا دون مشاهدة الإعلان (طول صفري). بيتا — لا يتجاوز التحقق من جهة الخادم (SSV).",
+    "net_ssl_pinning": "تجاوز تثبيت SSL في طبقة Java (OkHttp CertificatePinner وX509TrustManager وأخطاء SSL في WebView) لجعل حركة المرور قابلة للمراقبة عبر وكيل. بيتا — لا يتجاوز التثبيت الأصلي أو على الخادم.",
+    "net_cleartext": "السماح بحركة المرور غير المشفرة (HTTP) عبر ضبط usesCleartextTraffic وإزالة أي تجاوز لـ networkSecurityConfig.",
+    "ui_flag_secure": "إزالة FLAG_SECURE للسماح بلقطات الشاشة والتسجيل على الشاشات المحمية.",
+    "ui_force_update": "تحييد فحوصات «التحديث مطلوب» كي يعمل الإصدار القديم. قائم على الأنماط؛ قد لا تتطابق أسماء الدوال غير المعتادة.",
+    "ui_rating_prompt": "منع مطالبات «التقييم»/المراجعة داخل التطبيق.",
+    "debug_debuggable": "ضبط android:debuggable=true لإرفاق مصحح الأخطاء واستخدام run-as. بعض التطبيقات/التحقق يرفض التشغيل عند قابلية التصحيح.",
+    "backup_enable": "ضبط android:allowBackup=true لاستخراج بيانات التطبيق عبر adb backup.",
+    "anti_analysis": "إجبار كاشفات root/المحاكي/Frida في طبقة Java على إرجاع false. بيتا — لا يتجاوز الكشف الأصلي أو التحقق Play Integrity / SafetyNet.",
+    "privacy_trackers": "تعطيل قياس Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. قد يعطل لوحات التحليل.",
+    "native_ssl_unpin": "بحث فقط — إلغاء تثبيت SSL الأصلي (.so) غير منفذ؛ هذا الوضع no-op آمن. استخدم net:ssl_pinning لطبقة Java."
   },
   "app_controller": {
     "detected_bundle": "الحزمة المكتشفة: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑 الترخيص",
       "ads": "🚫 الإعلانات",
       "iap": "💳IAP",
-      "other": "⚙️ أخرى"
+      "other": "⚙️ أخرى",
+      "tweaks": "🔧 الضبط والشبكة"
     },
     "license": {
       "auto": "الوضع التلقائي",
@@ -833,6 +844,18 @@
       "sig_disable": "سيج تعطيل",
       "sig_integrity": "سيج النزاهة",
       "sig_killer": "سيج كيلر"
+    },
+    "tweaks": {
+      "ssl_pinning": "تجاوز تثبيت SSL (بيتا)",
+      "cleartext": "السماح بحركة المرور غير المشفرة / HTTP",
+      "flag_secure": "السماح بلقطات الشاشة (إزالة FLAG_SECURE)",
+      "force_update": "تعطيل بوابة التحديث الإجباري",
+      "rating_prompt": "تعطيل مطالبات التقييم/المراجعة",
+      "debuggable": "تفعيل التصحيح (تحليل)",
+      "backup_enable": "تفعيل النسخ الاحتياطي للتطبيق (وصول للبيانات)",
+      "anti_analysis": "تجاوز كشف root/المحاكي/Frida (بيتا)",
+      "privacy_trackers": "حظر متتبعات التحليل/الأعطال",
+      "native_ssl": "إلغاء تثبيت SSL الأصلي (بحث)"
     }
   },
   "log_widget": {

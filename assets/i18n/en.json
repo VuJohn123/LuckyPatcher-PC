@@ -557,7 +557,17 @@
     "clone": "Clone App",
     "compatible_patches": "Find and apply compatible custom patches for this app",
     "sig_killer": "Signature Verification Killer",
-    "ads_reward": "Make rewarded ads grant instantly without watching (zero-length). Beta — cannot beat server-side verification (SSV)."
+    "ads_reward": "Make rewarded ads grant instantly without watching (zero-length). Beta — cannot beat server-side verification (SSV).",
+    "net_ssl_pinning": "Bypass Java-layer SSL pinning (OkHttp CertificatePinner, X509TrustManager, WebView SSL errors) so traffic is observable via a proxy. Beta — does not defeat native or server-side pinning.",
+    "net_cleartext": "Allow cleartext (HTTP) traffic by setting usesCleartextTraffic and removing any networkSecurityConfig override.",
+    "ui_flag_secure": "Remove FLAG_SECURE so screenshots and screen recording work on secure screens.",
+    "ui_force_update": "Neutralize 'update required' version gates so an outdated build keeps working. Pattern-based; unusual method names may not match.",
+    "ui_rating_prompt": "Suppress in-app 'rate us' / review prompts.",
+    "debug_debuggable": "Set android:debuggable=true so you can attach a debugger and use run-as. Some apps / attestation refuse to run when debuggable.",
+    "backup_enable": "Set android:allowBackup=true so app data can be extracted via adb backup.",
+    "anti_analysis": "Force Java-layer root / emulator / Frida-debug detectors to return false. Beta — does not defeat native detection or Play Integrity / SafetyNet attestation.",
+    "privacy_trackers": "Stub out Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel telemetry. May break analytics dashboards.",
+    "native_ssl_unpin": "Research only — native .so SSL unpin is not implemented; this mode is a safe no-op. Use net:ssl_pinning for the Java layer."
   },
   "app_controller": {
     "detected_bundle": "Detected bundle: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑 License",
       "ads": "🚫 Ads",
       "iap": "💳 IAP",
-      "other": "⚙️ Other"
+      "other": "⚙️ Other",
+      "tweaks": "🔧 Tweaks & Network"
     },
     "license": {
       "auto": "Auto mode",
@@ -833,6 +844,18 @@
       "sig_disable": "Sig Disable",
       "sig_integrity": "Sig Integrity",
       "sig_killer": "Sig Killer"
+    },
+    "tweaks": {
+      "ssl_pinning": "SSL pinning bypass (Beta)",
+      "cleartext": "Allow cleartext / HTTP traffic",
+      "flag_secure": "Allow screenshots (remove FLAG_SECURE)",
+      "force_update": "Disable force-update gate",
+      "rating_prompt": "Disable rating / review prompts",
+      "debuggable": "Enable debuggable (analysis)",
+      "backup_enable": "Enable app backup (data access)",
+      "anti_analysis": "Bypass root / emulator / Frida detection (Beta)",
+      "privacy_trackers": "Block analytics / crash trackers",
+      "native_ssl": "Native SSL unpin (research)"
     }
   },
   "log_widget": {

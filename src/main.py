@@ -916,7 +916,9 @@ def _run_pipeline_body(
         needs_resources = any(
             m in mapped_modes for m in
             ("change_perms", "resign", "ads", "ads_full_offline",
-             "ads_offline", "ads_other")
+             "ads_offline", "ads_other",
+             # Manifest editors must run with decoded resources.
+             "debug_debuggable", "backup_enable", "net_cleartext")
         )
         use_no_res = not needs_resources
 

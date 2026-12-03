@@ -557,7 +557,17 @@
     "clone": "앱 복제",
     "compatible_patches": "이 앱과 호환되는 맞춤 패치를 찾아 적용하세요.",
     "sig_killer": "서명 검증 킬러",
-    "ads_reward": "광고를 시청하지 않고 즉시 보상 지급(0길이). 베타 — 서버 측 검증(SSV)은 우회할 수 없습니다."
+    "ads_reward": "광고를 시청하지 않고 즉시 보상 지급(0길이). 베타 — 서버 측 검증(SSV)은 우회할 수 없습니다.",
+    "net_ssl_pinning": "Java 계층 SSL 고정(OkHttp CertificatePinner, X509TrustManager, WebView SSL 오류)을 우회하여 프록시로 트래픽을 관찰할 수 있게 합니다. 베타 — 네이티브 또는 서버 측 고정은 우회하지 못합니다.",
+    "net_cleartext": "usesCleartextTraffic를 설정하고 networkSecurityConfig 재정의를 제거하여 평문(HTTP) 트래픽을 허용합니다.",
+    "ui_flag_secure": "FLAG_SECURE를 제거하여 보호된 화면에서 스크린샷과 화면 녹화를 허용합니다.",
+    "ui_force_update": "'업데이트 필요' 버전 검사를 무력화하여 이전 빌드가 계속 실행되도록 합니다. 패턴 기반이라 특이한 메서드 이름은 일치하지 않을 수 있습니다.",
+    "ui_rating_prompt": "인앱 '평가'/리뷰 요청을 차단합니다.",
+    "debug_debuggable": "android:debuggable=true로 설정하여 디버거를 연결하고 run-as를 사용할 수 있게 합니다. 일부 앱/인증은 디버깅 가능할 때 실행을 거부합니다.",
+    "backup_enable": "android:allowBackup=true로 설정하여 adb backup으로 앱 데이터를 추출할 수 있게 합니다.",
+    "anti_analysis": "Java 계층 root/에뮬레이터/Frida-디버그 탐지를 false를 반환하도록 강제합니다. 베타 — 네이티브 탐지나 Play Integrity / SafetyNet 인증은 우회하지 못합니다.",
+    "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel 텔레메트리를 무력화합니다. 분석 대시보드가 깨질 수 있습니다.",
+    "native_ssl_unpin": "연구 전용 — 네이티브 .so SSL 고정 해제는 구현되지 않았으며 이 모드는 안전한 no-op입니다. Java 계층에는 net:ssl_pinning을 사용하세요."
   },
   "app_controller": {
     "detected_bundle": "감지된 번들: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑 라이선스",
       "ads": "🚫 광고",
       "iap": "💳 IAP",
-      "other": "⚙️ 기타"
+      "other": "⚙️ 기타",
+      "tweaks": "🔧 조정 및 네트워크"
     },
     "license": {
       "auto": "자동 모드",
@@ -833,6 +844,18 @@
       "sig_disable": "신호 비활성화",
       "sig_integrity": "서명 무결성",
       "sig_killer": "시그 킬러"
+    },
+    "tweaks": {
+      "ssl_pinning": "SSL 고정 우회(베타)",
+      "cleartext": "평문 / HTTP 트래픽 허용",
+      "flag_secure": "스크린샷 허용(FLAG_SECURE 제거)",
+      "force_update": "강제 업데이트 차단 비활성화",
+      "rating_prompt": "평가/리뷰 요청 비활성화",
+      "debuggable": "디버깅 가능 활성화(분석)",
+      "backup_enable": "앱 백업 활성화(데이터 접근)",
+      "anti_analysis": "root/에뮬레이터/Frida 탐지 우회(베타)",
+      "privacy_trackers": "분석/충돌 추적기 차단",
+      "native_ssl": "네이티브 SSL 고정 해제(연구)"
     }
   },
   "log_widget": {

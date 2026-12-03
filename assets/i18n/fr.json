@@ -557,7 +557,17 @@
     "clone": "Cloner l'application",
     "compatible_patches": "Recherchez et appliquez des correctifs personnalisés compatibles pour cette application",
     "sig_killer": "Tueur de vérification de signature",
-    "ads_reward": "Accordez la récompense instantanément sans regarder la publicité (durée zéro). Bêta — ne contourne pas la vérification côté serveur (SSV)."
+    "ads_reward": "Accordez la récompense instantanément sans regarder la publicité (durée zéro). Bêta — ne contourne pas la vérification côté serveur (SSV).",
+    "net_ssl_pinning": "Contourne l'épinglage SSL de la couche Java (OkHttp CertificatePinner, X509TrustManager, erreurs SSL WebView) pour observer le trafic via un proxy. Bêta — ne contourne pas l'épinglage natif ou côté serveur.",
+    "net_cleartext": "Autorise le trafic en clair (HTTP) en définissant usesCleartextTraffic et en supprimant tout remplacement networkSecurityConfig.",
+    "ui_flag_secure": "Supprime FLAG_SECURE pour autoriser captures et enregistrement d'écran sur les écrans sécurisés.",
+    "ui_force_update": "Neutralise les vérifications « mise à jour requise » pour qu'une ancienne version continue de fonctionner. Basé sur des motifs ; des noms de méthode inhabituels peuvent ne pas correspondre.",
+    "ui_rating_prompt": "Supprime les invites « noter »/avis dans l'application.",
+    "debug_debuggable": "Définit android:debuggable=true pour joindre un débogueur et utiliser run-as. Certaines applis/attestations refusent de s'exécuter si débogable.",
+    "backup_enable": "Définit android:allowBackup=true pour extraire les données via adb backup.",
+    "anti_analysis": "Force les détecteurs Java root/émulateur/Frida à renvoyer false. Bêta — ne contourne pas la détection native ni l'attestation Play Integrity / SafetyNet.",
+    "privacy_trackers": "Neutralise la télémétrie Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Peut casser les tableaux d'analyse.",
+    "native_ssl_unpin": "Recherche uniquement — le dé-épinglage SSL natif (.so) n'est pas implémenté ; ce mode est un no-op sûr. Utilisez net:ssl_pinning pour la couche Java."
   },
   "app_controller": {
     "detected_bundle": "Offre groupée détectée : {name}",
@@ -804,7 +814,8 @@
       "license": "🔑 Licence",
       "ads": "🚫 Annonces",
       "iap": "💳IAP",
-      "other": "⚙️ Autre"
+      "other": "⚙️ Autre",
+      "tweaks": "🔧 Réglages et réseau"
     },
     "license": {
       "auto": "Mode automatique",
@@ -833,6 +844,18 @@
       "sig_disable": "Signature désactivée",
       "sig_integrity": "Intégrité des signatures",
       "sig_killer": "Sig Tueur"
+    },
+    "tweaks": {
+      "ssl_pinning": "Contourner l'épinglage SSL (Bêta)",
+      "cleartext": "Autoriser le trafic en clair / HTTP",
+      "flag_secure": "Autoriser les captures (supprimer FLAG_SECURE)",
+      "force_update": "Désactiver le blocage de mise à jour",
+      "rating_prompt": "Désactiver les invites d'évaluation/avis",
+      "debuggable": "Activer le débogage (analyse)",
+      "backup_enable": "Activer la sauvegarde de l'appli (accès aux données)",
+      "anti_analysis": "Contourner la détection root/émulateur/Frida (Bêta)",
+      "privacy_trackers": "Bloquer les traqueurs analytiques/de plantage",
+      "native_ssl": "Dé-épinglage SSL natif (recherche)"
     }
   },
   "log_widget": {

@@ -557,7 +557,17 @@
     "clone": "Klon Aplikasi",
     "compatible_patches": "Cari dan terapkan patch kustom yang kompatibel untuk aplikasi ini",
     "sig_killer": "Pembunuh verifikasi tanda tangan",
-    "ads_reward": "Berikan hadiah seketika tanpa menonton iklan (nol durasi). Beta — tidak melewati verifikasi sisi server (SSV)."
+    "ads_reward": "Berikan hadiah seketika tanpa menonton iklan (nol durasi). Beta — tidak melewati verifikasi sisi server (SSV).",
+    "net_ssl_pinning": "Lewati pinning SSL lapisan Java (OkHttp CertificatePinner, X509TrustManager, kesalahan SSL WebView) agar trafik dapat diamati melalui proxy. Beta — tidak mengalahkan pinning native atau sisi server.",
+    "net_cleartext": "Izinkan trafik tanpa enkripsi (HTTP) dengan menyetel usesCleartextTraffic dan menghapus override networkSecurityConfig.",
+    "ui_flag_secure": "Hapus FLAG_SECURE agar tangkapan layar dan perekaman berfungsi di layar aman.",
+    "ui_force_update": "Netralisasi pemeriksaan 'pembaruan diperlukan' agar build lama tetap berjalan. Berbasis pola; nama metode tidak biasa mungkin tidak cocok.",
+    "ui_rating_prompt": "Cegah prompt 'nilai'/ulasan dalam aplikasi.",
+    "debug_debuggable": "Setel android:debuggable=true agar dapat melampirkan debugger dan memakai run-as. Beberapa aplikasi/attestation menolak berjalan saat dapat d-debug.",
+    "backup_enable": "Setel android:allowBackup=true agar data aplikasi dapat diekstrak via adb backup.",
+    "anti_analysis": "Paksa detektor root/emulator/Frida-debug lapisan Java mengembalikan false. Beta — tidak mengalahkan deteksi native atau attestation Play Integrity / SafetyNet.",
+    "privacy_trackers": "Nonaktifkan telemetri Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Dapat merusak dasbor analitik.",
+    "native_ssl_unpin": "Hanya riset — unpin SSL native (.so) belum diimplementasikan; mode ini no-op yang aman. Gunakan net:ssl_pinning untuk lapisan Java."
   },
   "app_controller": {
     "detected_bundle": "Bundle terdeteksi: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑 Lisensi",
       "ads": "🚫 Iklan",
       "iap": "💳 IAP",
-      "other": "⚙️ Lainnya"
+      "other": "⚙️ Lainnya",
+      "tweaks": "🔧 Penyetelan & Jaringan"
     },
     "license": {
       "auto": "Mode otomatis",
@@ -833,6 +844,18 @@
       "sig_disable": "Nonaktifkan Tanda Tangan",
       "sig_integrity": "Integritas Tanda Tangan",
       "sig_killer": "Pembunuh tanda tangan"
+    },
+    "tweaks": {
+      "ssl_pinning": "Lewati pinning SSL (Beta)",
+      "cleartext": "Izinkan trafik tanpa enkripsi / HTTP",
+      "flag_secure": "Izinkan tangkapan layar (hapus FLAG_SECURE)",
+      "force_update": "Nonaktifkan gerbang paksa pembaruan",
+      "rating_prompt": "Nonaktifkan prompt penilaian/ulasan",
+      "debuggable": "Aktifkan debuggable (analisis)",
+      "backup_enable": "Aktifkan cadangan aplikasi (akses data)",
+      "anti_analysis": "Lewati deteksi root/emulator/Frida (Beta)",
+      "privacy_trackers": "Blokir pelacak analitik/kerusakan",
+      "native_ssl": "Unpin SSL native (riset)"
     }
   },
   "log_widget": {

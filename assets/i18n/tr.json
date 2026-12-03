@@ -557,7 +557,17 @@
     "clone": "Uygulamayı Klonla",
     "compatible_patches": "Bu uygulama için uyumlu özel yamaları bul ve uygula",
     "sig_killer": "İmza doğrulama katili",
-    "ads_reward": "Reklamı izlemeden ödülü anında ver (sıfır uzunluk). Beta — sunucu tarafı doğrulamasını (SSV) geçemez."
+    "ads_reward": "Reklamı izlemeden ödülü anında ver (sıfır uzunluk). Beta — sunucu tarafı doğrulamasını (SSV) geçemez.",
+    "net_ssl_pinning": "Trafiği bir proxy üzerinden gözlemlemek için Java katmanı SSL sabitlemeyi atla (OkHttp CertificatePinner, X509TrustManager, WebView SSL hataları). Beta — yerel veya sunucu tarafı sabitlemeyi aşmaz.",
+    "net_cleartext": "usesCleartextTraffic ayarlayıp networkSecurityConfig geçersiz kılmalarını kaldırarak şifresiz (HTTP) trafiğe izin ver.",
+    "ui_flag_secure": "Güvenli ekranlarda ekran görüntüsü ve kayda izin vermek için FLAG_SECURE'u kaldır.",
+    "ui_force_update": "Eski bir sürümün çalışmaya devam etmesi için 'güncelleme gerekli' kontrollerini etkisizleştir. Desene dayalı; olağandışı yöntem adları eşleşmeyebilir.",
+    "ui_rating_prompt": "Uygulama içi 'değerlendir'/inceleme istemlerini bastır.",
+    "debug_debuggable": "Hata ayıklayıcı eklemek ve run-as kullanmak için android:debuggable=true yap. Bazı uygulamalar/attestation hata ayıklanabilir olduğunda çalışmayı reddeder.",
+    "backup_enable": "adb backup ile uygulama verilerini çıkarmak için android:allowBackup=true yap.",
+    "anti_analysis": "Java katmanı root/emülatör/Frida-hata ayıklama dedektörlerini false döndürmeye zorla. Beta — yerel algılamayı veya Play Integrity / SafetyNet attestation'ı aşmaz.",
+    "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel telemetrisini etkisizleştir. Analitik panolarını bozabilir.",
+    "native_ssl_unpin": "Yalnızca araştırma — yerel .so SSL sabitleme kaldırma uygulanmadı; bu mod güvenli bir no-op'tur. Java katmanı için net:ssl_pinning kullan."
   },
   "app_controller": {
     "detected_bundle": "Paket algılandı: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑 Lisans",
       "ads": "🚫 Reklamlar",
       "iap": "💳 IAP",
-      "other": "⚙️ Diğer"
+      "other": "⚙️ Diğer",
+      "tweaks": "🔧 Ayarlar ve Ağ"
     },
     "license": {
       "auto": "Oto mod",
@@ -833,6 +844,18 @@
       "sig_disable": "İmzayı Devre Dışı Bırak",
       "sig_integrity": "İmza Bütünlüğü",
       "sig_killer": "İmza katili"
+    },
+    "tweaks": {
+      "ssl_pinning": "SSL sabitlemeyi atla (Beta)",
+      "cleartext": "Şifresiz / HTTP trafiğe izin ver",
+      "flag_secure": "Ekran görüntülerine izin ver (FLAG_SECURE'u kaldır)",
+      "force_update": "Zorunlu güncelleme kapısını devre dışı bırak",
+      "rating_prompt": "Değerlendirme/inceleme istemlerini devre dışı bırak",
+      "debuggable": "Hata ayıklanabilir yap (analiz)",
+      "backup_enable": "Uygulama yedeğini etkinleştir (veri erişimi)",
+      "anti_analysis": "Root/emülatör/Frida algılamayı atla (Beta)",
+      "privacy_trackers": "Analitik/çökme izleyicilerini engelle",
+      "native_ssl": "Yerel SSL sabitleme kaldırma (araştırma)"
     }
   },
   "log_widget": {

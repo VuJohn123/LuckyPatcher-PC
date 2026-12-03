@@ -557,7 +557,17 @@
     "clone": "แอปโคลน",
     "compatible_patches": "ค้นหาและใช้แพตช์แบบกำหนดเองที่เข้ากันได้สำหรับแอปนี้",
     "sig_killer": "นักฆ่าการยืนยันลายเซ็น",
-    "ads_reward": "ให้รางวัลทันทีโดยไม่ต้องดูโฆษณา (ความยาวศูนย์) เบต้า — ไม่สามารถผ่านการยืนยันฝั่งเซิร์ฟเวอร์ (SSV) ได้"
+    "ads_reward": "ให้รางวัลทันทีโดยไม่ต้องดูโฆษณา (ความยาวศูนย์) เบต้า — ไม่สามารถผ่านการยืนยันฝั่งเซิร์ฟเวอร์ (SSV) ได้",
+    "net_ssl_pinning": "ข้ามการปักหมุด SSL ชั้น Java (OkHttp CertificatePinner, X509TrustManager, ข้อผิดพลาด SSL ของ WebView) เพื่อให้สังเกตการณ์ traffic ผ่าน proxy ได้ เบต้า — ไม่เอาชนะการปักหมุดแบบ native หรือฝั่งเซิร์ฟเวอร์",
+    "net_cleartext": "อนุญาต traffic แบบไม่เข้ารหัส (HTTP) โดยตั้ง usesCleartextTraffic และนำการเขียนทับ networkSecurityConfig ออก",
+    "ui_flag_secure": "นำ FLAG_SECURE ออกเพื่อให้ถ่ายภาพหน้าจอและบันทึกหน้าจอได้บนหน้าจอที่ป้องกันไว้",
+    "ui_force_update": "ปิดใช้งานการตรวจสอบ 'ต้องมีการอัปเดต' เพื่อให้ build เก่ายังทำงานได้ อิงจากรูปแบบ ชื่อ method ที่ไม่ธรรมดาอาจไม่ตรง",
+    "ui_rating_prompt": "ปิดการแจ้งเตือน 'ให้คะแนน'/รีวิว ในแอป",
+    "debug_debuggable": "ตั้ง android:debuggable=true เพื่อแนบ debugger และใช้ run-as บางแอป/การรับรองจะปฏิเสธการทำงานเมื่อดีบักได้",
+    "backup_enable": "ตั้ง android:allowBackup=true เพื่อดึงข้อมูลแอปผ่าน adb backup",
+    "anti_analysis": "บังคับให้ตัวตรวจจับ root/จำลอง/Frida-ดีบัก ชั้น Java คืนค่า false เบต้า — ไม่เอาชนะการตรวจจับแบบ native หรือการรับรอง Play Integrity / SafetyNet",
+    "privacy_trackers": "ปิดใช้งาน telemetry ของ Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel อาจทำให้แดชบอร์ดวิเคราะห์เสีย",
+    "native_ssl_unpin": "เฉพาะการวิจัย — การเอาการปักหมุด SSL แบบ native (.so) ยังไม่ดำเนินการ โหมดนี้เป็น no-op ที่ปลอดภัย ใช้ net:ssl_pinning สำหรับชั้น Java"
   },
   "app_controller": {
     "detected_bundle": "บันเดิลที่ตรวจพบ: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑 ใบอนุญาต",
       "ads": "🚫 โฆษณา",
       "iap": "💳IAP",
-      "other": "⚙️อื่นๆ"
+      "other": "⚙️อื่นๆ",
+      "tweaks": "🔧 การปรับแต่งและเครือข่าย"
     },
     "license": {
       "auto": "โหมดอัตโนมัติ",
@@ -833,6 +844,18 @@
       "sig_disable": "ปิดการใช้งานซิก",
       "sig_integrity": "ความซื่อสัตย์ของซิก",
       "sig_killer": "ซิก คิลเลอร์"
+    },
+    "tweaks": {
+      "ssl_pinning": "ข้ามการปักหมุด SSL (เบต้า)",
+      "cleartext": "อนุญาต traffic แบบไม่เข้ารหัส / HTTP",
+      "flag_secure": "อนุญาตให้ถ่ายภาพหน้าจอ (นำ FLAG_SECURE ออก)",
+      "force_update": "ปิดการบังคับอัปเดต",
+      "rating_prompt": "ปิดการแจ้งเตือนให้คะแนน/รีวิว",
+      "debuggable": "เปิดใช้งานการดีบัก (วิเคราะห์)",
+      "backup_enable": "เปิดใช้งานการสำรองแอป (เข้าถึงข้อมูล)",
+      "anti_analysis": "ข้ามการตรวจจับ root/จำลอง/Frida (เบต้า)",
+      "privacy_trackers": "บล็อกตัวติดตามการวิเคราะห์/ความผิดพลาด",
+      "native_ssl": "การเอาการปักหมุด SSL แบบ native (วิจัย)"
     }
   },
   "log_widget": {

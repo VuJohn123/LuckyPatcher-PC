@@ -3,11 +3,29 @@
 **Version:** 5.1.0 · **Last commit:** `8b5987f` (origin/main)  
 **Previous key commits:** `f692ba8` (version bump 5.1.0), `c4ab375` (Settings page), `829d56b` (headless MCP imports)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
-**Test suite:** 2376 passed, 8 skipped (one pre-existing font-less UI test deselected; a frida access-violation traceback is pre-existing noise)  
+**Test suite:** 2434 passed, 8 skipped (one pre-existing font-less UI test deselected; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean across 315 source files  
-**i18n:** 16 locales × 793 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 814 keys, `i18n_sync.py check` OK
 
-**Latest work (committed `8b5987f`):** two home-made / **Beta** features.
+**Latest work (uncommitted):** 11 new **Tweaks & Network** patch modes, all reachable from
+`RebuildTreeDialog` (new "🔧 Tweaks & Network" group) and the CLI `--mode` / `multi:` strings.
+Shared infra: `patcher/smali_transforms.py` (idempotent, conservative method neutralizer —
+skips abstract/native/annotated, never re-patches) and `patcher/manifest_flag_patcher.py`
+(set/remove `<application>` attributes). Modes:
+- `net:ssl_pinning` (`SSLPinningPatcher`) — OkHttp `CertificatePinner.check`, `X509TrustManager.checkServerTrusted/checkClientTrusted`, WebView `onReceivedSslError` → `handler.proceed()`. **Java layer only** — does not defeat native/BoringSSL or server-side pinning.
+- `net:cleartext` (`CleartextPatcher`) — `usesCleartextTraffic=true` + drop `networkSecurityConfig`.
+- `ui:flag_secure` (`FlagSecurePatcher`) — rewrite the `0x2000` arg feeding `Window.setFlags/addFlags` to `0x0`.
+- `ui:force_update` (`ForceUpdatePatcher`), `ui:rating_prompt` (`RatingPromptPatcher`) — pattern-based boolean/void gates.
+- `debug:debuggable` (`DebugDebuggablePatcher`), `backup:enable` (`BackupEnablePatcher`) — manifest flags (need resources).
+- `anti:analysis` (`AntiAnalysisPatcher`) — root/emulator/Frida detectors → false (integrity-independent superset).
+- `privacy:trackers` (`TrackerBlockerPatcher`) — stub Firebase/Crashlytics/AppsFlyer/Adjust/Mixpanel telemetry.
+- `native:ssl_unpin` (`NativeSSLUnpinPatcher`) — **research stub**, safe no-op (native .so patching not implemented).
+
+Wired through `mode_registry` (MODE_MAP + `manifest_group` parallel group) / `lazy_loader` /
+`ui_mode` (risk) / `rebuild_tree_dialog`; manifest editors added to `needs_resources` in `main.py`.
+21 new i18n keys × 16 locales (814 total). 58 new tests; full suite 2434 passed, 8 skipped.
+
+**Previous work (committed `8b5987f`):** two home-made / **Beta** features.
 1. **`[Beta]` branding** — every LP-PC build is home-made (not the real Lucky Patcher), so
    `core/version.py` adds `HOMEBREW_TAG="[Beta]"` / `HOMEBREW_BADGE="Beta, not from real
    LuckyPatcher"` / `HOMEBREW_BADGE_COLOR="#d29922"`; `core/output_namer.build_output_filename(..., origin="homebrew")`

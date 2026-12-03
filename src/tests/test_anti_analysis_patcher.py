@@ -1,0 +1,68 @@
+"""Test AntiAnalysisPatcher — root/emulator/Frida detectors return false."""
+import os
+import tempfile
+
+from patcher.anti_analysis_patcher import AntiAnalysisPatcher
+
+
+def _patch(tmp: str, rel: str, content: str, **kw):
+    p = os.path.join(tmp, "smali", *rel.split("/"))
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(content)
+    n = AntiAnalysisPatcher(tmp, log_callback=lambda *_: None, **kw).patch()
+    with open(p, encoding="utf-8") as f:
+        return n, f.read()
+
+
+def _bool_method(name: str) -> str:
+    return (
+        f".method public {name}()Z\n"
+        "    .locals 1\n"
+        "    invoke-static {}, Lx;->check()Z\n"
+        "    move-result v0\n"
+        "    return v0\n"
+        ".end method\n"
+    )
+
+
+def test_root_returns_false():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(tmp, "com/example/Root.smali", _bool_method("isRooted"))
+        assert n >= 1
+        assert "const/4 v0, 0x0" in content
+        assert "invoke-static" not in content
+
+
+def test_emulator_returns_false():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(tmp, "com/example/Emu.smali", _bool_method("isEmulator"))
+        assert n >= 1
+        assert "return v0" in content
+
+
+def test_frida_returns_false():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, _ = _patch(tmp, "com/example/F.smali", _bool_method("detectFrida"))
+        assert n >= 1
+
+
+def test_subtoggle_disables_root():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, _ = _patch(
+            tmp, "com/example/Root.smali", _bool_method("isRooted"),
+            root=False,
+        )
+        assert n == 0
+
+
+def test_idempotent():
+    with tempfile.TemporaryDirectory() as tmp:
+        rel = "com/example/Root.smali"
+        _w = os.path.join(tmp, "smali", *rel.split("/"))
+        os.makedirs(os.path.dirname(_w), exist_ok=True)
+        with open(_w, "w", encoding="utf-8") as f:
+            f.write(_bool_method("isRooted"))
+        p = AntiAnalysisPatcher(tmp, log_callback=lambda *_: None)
+        assert p.patch() >= 1
+        assert p.patch() == 0

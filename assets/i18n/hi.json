@@ -557,7 +557,17 @@
     "clone": "क्लोन ऐप",
     "compatible_patches": "इस ऐप के लिए संगत कस्टम पैच ढूंढें और लागू करें",
     "sig_killer": "हस्ताक्षर सत्यापन हत्यारा",
-    "ads_reward": "विज्ञापन देखे बिना तुरंत पुरस्कार दें (शून्य लंबाई)। बीटा — सर्वर-साइड सत्यापन (SSV) को नहीं हर सकता।"
+    "ads_reward": "विज्ञापन देखे बिना तुरंत पुरस्कार दें (शून्य लंबाई)। बीटा — सर्वर-साइड सत्यापन (SSV) को नहीं हर सकता।",
+    "net_ssl_pinning": "Java परत SSL पिनिंग (OkHttp CertificatePinner, X509TrustManager, WebView SSL त्रुटियाँ) को बायपास करें ताकि प्रॉक्सी के माध्यम से ट्रैफ़िक देखा जा सके। बीटा — नेटिव या सर्वर-साइड पिनिंग को नहीं हराता।",
+    "net_cleartext": "usesCleartextTraffic सेट करें और networkSecurityConfig ओवरराइड हटाकर स्पष्ट (HTTP) ट्रैफ़िक की अनुमति दें।",
+    "ui_flag_secure": "FLAG_SECURE हटाएँ ताकि सुरक्षित स्क्रीनों पर स्क्रीनशॉट और रिकॉर्डिंग काम करें।",
+    "ui_force_update": "'अपडेट आवश्यक' संस्करण जाँच को निष्क्रिय करें ताकि पुराना बिल्ड चलता रहे। पैटर्न-आधारित; असामान्य विधि नाम मेल नहीं खा सकते।",
+    "ui_rating_prompt": "इन-ऐप 'रेट करें'/समीक्षा संकेतों को रोकें।",
+    "debug_debuggable": "android:debuggable=true सेट करें ताकि डिबगर जोड़ा जा सके और run-as उपयोग हो। कुछ ऐप/प्रमाणीकरण डिबग करने योग्य होने पर चलने से इनकार करते हैं।",
+    "backup_enable": "android:allowBackup=true सेट करें ताकि adb backup से ऐप डेटा निकाला जा सके।",
+    "anti_analysis": "Java परत root/एमुलेटर/Frida-डिबग डिटेक्टर को false लौटाने के लिए बाध्य करें। बीटা — नेटिव पहचान या Play Integrity / SafetyNet प्रमाणीकरण को नहीं हराता।",
+    "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel टेलीमेट्री को निष्क्रिय करें। विश्लेषण डैशबोर्ड टूट सकते हैं।",
+    "native_ssl_unpin": "केवल शोध — नेटिव .so SSL अनपिन लागू नहीं है; यह मोड सुरक्षित no-op है। Java परत के लिए net:ssl_pinning का उपयोग करें।"
   },
   "app_controller": {
     "detected_bundle": "पता लगाया गया बंडल: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑लाइसेंस",
       "ads": "🚫विज्ञापन",
       "iap": "💳IAP",
-      "other": "⚙️ अन्य"
+      "other": "⚙️ अन्य",
+      "tweaks": "🔧 समायोजन और नेटवर्क"
     },
     "license": {
       "auto": "ऑटो मोड",
@@ -833,6 +844,18 @@
       "sig_disable": "सिग अक्षम करें",
       "sig_integrity": "सिग वफ़ादारी",
       "sig_killer": "सिग किलर"
+    },
+    "tweaks": {
+      "ssl_pinning": "SSL पिनिंग बायपास (बीटा)",
+      "cleartext": "स्पष्ट / HTTP ट्रैफ़िक की अनुमति दें",
+      "flag_secure": "स्क्रीनशॉट की अनुमति दें (FLAG_SECURE हटाएँ)",
+      "force_update": "बाध्यकारी अपडेट गेट निष्क्रिय करें",
+      "rating_prompt": "रेटिंग/समीक्षा संकेत निष्क्रिय करें",
+      "debuggable": "डिबग करने योग्य सक्षम करें (विश्लेषण)",
+      "backup_enable": "ऐप बैकअप सक्षम करें (डेटा एक्सेस)",
+      "anti_analysis": "root/एमुलेटर/Frida पहचान बायपास करें (बीटा)",
+      "privacy_trackers": "विश्लेषण/क्रैश ट्रैकर्स को ब्लॉक करें",
+      "native_ssl": "नेटिव SSL अनपिन (शोध)"
     }
   },
   "log_widget": {

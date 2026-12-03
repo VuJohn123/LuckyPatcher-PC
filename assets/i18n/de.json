@@ -557,7 +557,17 @@
     "clone": "App klonen",
     "compatible_patches": "Suchen Sie nach kompatiblen benutzerdefinierten Patches für diese App und wenden Sie sie an",
     "sig_killer": "Signaturverifizierungskiller",
-    "ads_reward": "Belohnung sofort ohne Ansehen der Anzeige gewähren (Nulllänge). Beta — umgeht keine serverseitige Verifizierung (SSV)."
+    "ads_reward": "Belohnung sofort ohne Ansehen der Anzeige gewähren (Nulllänge). Beta — umgeht keine serverseitige Verifizierung (SSV).",
+    "net_ssl_pinning": "Umgehe das SSL-Pinning der Java-Ebene (OkHttp CertificatePinner, X509TrustManager, WebView-SSL-Fehler), um den Datenverkehr über einen Proxy sichtbar zu machen. Beta — besiegt kein natives oder serverseitiges Pinning.",
+    "net_cleartext": "Erlaubt Klartext-(HTTP-)Datenverkehr, indem usesCleartextTraffic gesetzt und jede networkSecurityConfig-Überschreibung entfernt wird.",
+    "ui_flag_secure": "Entfernt FLAG_SECURE, damit Screenshots und Bildschirmaufnahme auf geschützten Bildschirmen funktionieren.",
+    "ui_force_update": "Neutralisiert „Update erforderlich“-Prüfungen, damit ein alter Build weiterläuft. Musterbasiert; ungewöhnliche Methodennamen passen evtl. nicht.",
+    "ui_rating_prompt": "Unterdrückt In-App-Aufforderungen zum „Bewerten“/Rezensionen.",
+    "debug_debuggable": "Setzt android:debuggable=true, um einen Debugger anzuhängen und run-as zu nutzen. Manche Apps/Attestierungen verweigern den Start im Debug-Modus.",
+    "backup_enable": "Setzt android:allowBackup=true, um App-Daten per adb backup zu extrahieren.",
+    "anti_analysis": "Zwingt Java-Root-/Emulator-/Frida-Detektoren, false zurückzugeben. Beta — besiegt keine native Erkennung oder Play-Integrity-/SafetyNet-Attestierung.",
+    "privacy_trackers": "Deaktiviert Telemetrie von Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Kann Analyse-Dashboards brechen.",
+    "native_ssl_unpin": "Nur Forschung — natives .so-SSL-Unpinning ist nicht implementiert; dieser Modus ist ein sicherer No-Op. Für die Java-Ebene net:ssl_pinning nutzen."
   },
   "app_controller": {
     "detected_bundle": "Erkanntes Bundle: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑 Lizenz",
       "ads": "🚫 Werbung",
       "iap": "💳 IAP",
-      "other": "⚙️ Sonstiges"
+      "other": "⚙️ Sonstiges",
+      "tweaks": "🔧 Anpassungen & Netzwerk"
     },
     "license": {
       "auto": "Auto-Modus",
@@ -833,6 +844,18 @@
       "sig_disable": "Signatur deaktivieren",
       "sig_integrity": "Sig Integrität",
       "sig_killer": "Sig Killer"
+    },
+    "tweaks": {
+      "ssl_pinning": "SSL-Pinning umgehen (Beta)",
+      "cleartext": "Klartext-/HTTP-Datenverkehr erlauben",
+      "flag_secure": "Screenshots erlauben (FLAG_SECURE entfernen)",
+      "force_update": "Zwangs-Update-Sperre deaktivieren",
+      "rating_prompt": "Bewertungs-/Rezensionsaufforderungen deaktivieren",
+      "debuggable": "Debuggable aktivieren (Analyse)",
+      "backup_enable": "App-Backup aktivieren (Datenzugriff)",
+      "anti_analysis": "Root-/Emulator-/Frida-Erkennung umgehen (Beta)",
+      "privacy_trackers": "Analyse-/Absturz-Tracker blockieren",
+      "native_ssl": "Natives SSL-Unpinning (Forschung)"
     }
   },
   "log_widget": {

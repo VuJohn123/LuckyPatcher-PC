@@ -557,7 +557,17 @@
     "clone": "Clonar aplicación",
     "compatible_patches": "Buscar y aplicar parches personalizados compatibles para esta aplicación",
     "sig_killer": "Eliminador de verificación de firma",
-    "ads_reward": "Entrega la recompensa al instante sin ver el anuncio (duración cero). Beta — no supera la verificación del servidor (SSV)."
+    "ads_reward": "Entrega la recompensa al instante sin ver el anuncio (duración cero). Beta — no supera la verificación del servidor (SSV).",
+    "net_ssl_pinning": "Evita el fijado SSL de la capa Java (OkHttp CertificatePinner, X509TrustManager, errores SSL de WebView) para observar el tráfico mediante un proxy. Beta — no vence el fijado nativo ni del servidor.",
+    "net_cleartext": "Permite tráfico sin cifrar (HTTP) estableciendo usesCleartextTraffic y eliminando cualquier override de networkSecurityConfig.",
+    "ui_flag_secure": "Elimina FLAG_SECURE para que funcionen las capturas y la grabación en pantallas seguras.",
+    "ui_force_update": "Neutraliza las comprobaciones de «actualización requerida» para que una versión antigua siga funcionando. Basado en patrones; nombres de método inusuales pueden no coincidir.",
+    "ui_rating_prompt": "Suprime los avisos de «valorar»/reseñas dentro de la app.",
+    "debug_debuggable": "Establece android:debuggable=true para adjuntar un depurador y usar run-as. Algunas apps/atestación rechazan ejecutarse si es depurable.",
+    "backup_enable": "Establece android:allowBackup=true para extraer datos con adb backup.",
+    "anti_analysis": "Fuerza los detectores Java de root/emulador/Frida a devolver false. Beta — no vence la detección nativa ni la atestación Play Integrity / SafetyNet.",
+    "privacy_trackers": "Anula la telemetría de Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Puede romper paneles de analítica.",
+    "native_ssl_unpin": "Solo investigación — el desfijado SSL nativo (.so) no está implementado; este modo es un no-op seguro. Usa net:ssl_pinning para la capa Java."
   },
   "app_controller": {
     "detected_bundle": "Paquete detectado: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑 Licencia",
       "ads": "🚫 Anuncios",
       "iap": "💳 IAP",
-      "other": "⚙️ Otros"
+      "other": "⚙️ Otros",
+      "tweaks": "🔧 Ajustes y red"
     },
     "license": {
       "auto": "Modo automático",
@@ -833,6 +844,18 @@
       "sig_disable": "Desactivar firma",
       "sig_integrity": "Integridad de firma",
       "sig_killer": "Elim. firma"
+    },
+    "tweaks": {
+      "ssl_pinning": "Evitar fijado SSL (Beta)",
+      "cleartext": "Permitir tráfico sin cifrar / HTTP",
+      "flag_secure": "Permitir capturas (quitar FLAG_SECURE)",
+      "force_update": "Desactivar bloqueo de actualización",
+      "rating_prompt": "Desactivar avisos de valoración/reseñas",
+      "debuggable": "Activar depuración (análisis)",
+      "backup_enable": "Activar copia de la app (acceso a datos)",
+      "anti_analysis": "Evitar detección root/emulador/Frida (Beta)",
+      "privacy_trackers": "Bloquear rastreadores analíticos/de fallos",
+      "native_ssl": "Desfijado SSL nativo (investigación)"
     }
   },
   "log_widget": {

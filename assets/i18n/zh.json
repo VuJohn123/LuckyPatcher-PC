@@ -557,7 +557,17 @@
     "clone": "克隆应用",
     "compatible_patches": "查找并应用与此应用兼容的自定义补丁",
     "sig_killer": "签名验证杀手",
-    "ads_reward": "让激励广告无需观看即立发放奖励（零时长）。测试版 — 无法绕过服务器端验证（SSV）。"
+    "ads_reward": "让激励广告无需观看即立发放奖励（零时长）。测试版 — 无法绕过服务器端验证（SSV）。",
+    "net_ssl_pinning": "绕过 Java 层 SSL 固定（OkHttp CertificatePinner、X509TrustManager、WebView SSL 错误），以便通过代理观察流量。Beta — 无法击败原生或服务器端固定。",
+    "net_cleartext": "通过设置 usesCleartextTraffic 并移除任何 networkSecurityConfig 覆盖来允许明文（HTTP）流量。",
+    "ui_flag_secure": "移除 FLAG_SECURE，使安全屏幕可截图和录屏。",
+    "ui_force_update": "中和“需要更新”的版本拦截，使旧版本仍可运行。基于模式；异常方法名可能不匹配。",
+    "ui_rating_prompt": "屏蔽应用内“评分”/评价提示。",
+    "debug_debuggable": "设置 android:debuggable=true 以附加调试器并使用 run-as。某些应用/认证在可调试时会拒绝运行。",
+    "backup_enable": "设置 android:allowBackup=true 以便通过 adb backup 提取应用数据。",
+    "anti_analysis": "强制 Java 层 root/模拟器/Frida 调试检测器返回 false。Beta — 无法击败原生检测或 Play Integrity / SafetyNet 认证。",
+    "privacy_trackers": "屏蔽 Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel 遥测。可能破坏分析仪表板。",
+    "native_ssl_unpin": "仅研究 — 尚未实现原生 .so SSL 解除固定；此模式为空操作（安全）。Java 层请使用 net:ssl_pinning。"
   },
   "app_controller": {
     "detected_bundle": "检测到包: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑 许可证",
       "ads": "🚫 广告",
       "iap": "💳 IAP",
-      "other": "⚙️ 其他"
+      "other": "⚙️ 其他",
+      "tweaks": "🔧 调整与网络"
     },
     "license": {
       "auto": "自动模式",
@@ -833,6 +844,18 @@
       "sig_disable": "禁用签名",
       "sig_integrity": "签名完整性",
       "sig_killer": "签名杀手"
+    },
+    "tweaks": {
+      "ssl_pinning": "绕过 SSL 固定（Beta）",
+      "cleartext": "允许明文 / HTTP 流量",
+      "flag_secure": "允许截图（移除 FLAG_SECURE）",
+      "force_update": "禁用强制更新拦截",
+      "rating_prompt": "禁用评分/评价提示",
+      "debuggable": "启用可调试（分析）",
+      "backup_enable": "启用应用备份（数据访问）",
+      "anti_analysis": "绕过 root/模拟器/Frida 检测（Beta）",
+      "privacy_trackers": "屏蔽分析/崩溃跟踪器",
+      "native_ssl": "原生 SSL 解除固定（研究）"
     }
   },
   "log_widget": {

@@ -557,7 +557,17 @@
     "clone": "アプリのクローンを作成する",
     "compatible_patches": "このアプリと互換性のあるカスタム パッチを見つけて適用します",
     "sig_killer": "署名検証キラー",
-    "ads_reward": "広告を視聴せずに報酬を即時付与（ゼロ長）。ベータ — サーバー側検証（SSV）は回避できません。"
+    "ads_reward": "広告を視聴せずに報酬を即時付与（ゼロ長）。ベータ — サーバー側検証（SSV）は回避できません。",
+    "net_ssl_pinning": "Java 層の SSL ピンニング（OkHttp CertificatePinner、X509TrustManager、WebView の SSL エラー）を回避し、プロキシでトラフィックを観測できるようにします。ベータ — ネイティブやサーバー側のピンニングは突破しません。",
+    "net_cleartext": "usesCleartextTraffic を設定し networkSecurityConfig の上書きを削除して、平文（HTTP）トラフィックを許可します。",
+    "ui_flag_secure": "FLAG_SECURE を削除し、保護された画面でスクリーンショットと録画を可能にします。",
+    "ui_force_update": "「アップデートが必要」なバージョンチェックを無効化し、古いビルドでも動作し続けます。パターンベースのため、珍しいメソッド名は一致しない場合があります。",
+    "ui_rating_prompt": "アプリ内の「評価」/レビュー要求を抑制します。",
+    "debug_debuggable": "android:debuggable=true を設定し、デバッガを接続して run-as を使えるようにします。一部のアプリ/署名検証はデバッグ可能な状態だと起動を拒否します。",
+    "backup_enable": "android:allowBackup=true を設定し、adb backup でアプリデータを抽出できるようにします。",
+    "anti_analysis": "Java 層の root/エミュレータ/Frida デバッグ検出を false を返すよう強制します。ベータ — ネイティブ検出や Play Integrity / SafetyNet の証明は突破しません。",
+    "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel のテレメトリを無効化します。分析ダッシュボードが壊れる場合があります。",
+    "native_ssl_unpin": "研究のみ — ネイティブ .so の SSL ピンニング解除は未実装で、このモードは安全な no-op です。Java 層には net:ssl_pinning を使用してください。"
   },
   "app_controller": {
     "detected_bundle": "検出されたバンドル: {name}",
@@ -804,7 +814,8 @@
       "license": "🔑ライセンス",
       "ads": "🚫 広告",
       "iap": "💳IAP",
-      "other": "⚙️その他"
+      "other": "⚙️その他",
+      "tweaks": "🔧 調整とネットワーク"
     },
     "license": {
       "auto": "オートモード",
@@ -833,6 +844,18 @@
       "sig_disable": "署名の無効化",
       "sig_integrity": "署名の整合性",
       "sig_killer": "シグキラー"
+    },
+    "tweaks": {
+      "ssl_pinning": "SSL ピンニング回避（ベータ）",
+      "cleartext": "平文 / HTTP トラフィックを許可",
+      "flag_secure": "スクリーンショットを許可（FLAG_SECURE を削除）",
+      "force_update": "強制アップデートを無効化",
+      "rating_prompt": "評価/レビュー要求を無効化",
+      "debuggable": "デバッグ可能にする（解析）",
+      "backup_enable": "アプリのバックアップを有効化（データアクセス）",
+      "anti_analysis": "root/エミュレータ/Frida 検出を回避（ベータ）",
+      "privacy_trackers": "分析/クラッシュのトラッカーをブロック",
+      "native_ssl": "ネイティブ SSL ピンニング解除（研究）"
     }
   },
   "log_widget": {

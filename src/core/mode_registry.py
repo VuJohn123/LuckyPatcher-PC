@@ -38,6 +38,21 @@ MODE_MAP: dict[str, str] = {
     "resign:original_signature": "resign_original",
     # Shortcut modes
     "perms:change": "change_perms",
+    # Network / TLS
+    "net:ssl_pinning": "net_ssl_pinning",
+    "net:cleartext": "net_cleartext",
+    # UI / capture / prompts
+    "ui:flag_secure": "ui_flag_secure",
+    "ui:force_update": "ui_force_update",
+    "ui:rating_prompt": "ui_rating_prompt",
+    # Debug / data access
+    "debug:debuggable": "debug_debuggable",
+    "backup:enable": "backup_enable",
+    # Anti-analysis / privacy
+    "anti:analysis": "anti_analysis",
+    "privacy:trackers": "privacy_trackers",
+    # Native (research stub)
+    "native:ssl_unpin": "native_ssl_unpin",
     "backup": "backup",
     "save_purchase": "save_purchase",
     "auto_repeat": "auto_repeat",
@@ -64,6 +79,9 @@ PARALLEL_GROUPS: dict[str, list[str]] = {
                   "ads_full_offline", "ads_init_bypass", "ads_reward"],
     "sig_group": ["sig_disable", "sig_integrity", "sig_fake_archive",
                   "sig_killer"],
+    # Manifest editors all write AndroidManifest.xml — serialize them so
+    # concurrent writes through FileContentCache don't clobber each other.
+    "manifest_group": ["debug_debuggable", "backup_enable", "net_cleartext"],
 }
 
 
