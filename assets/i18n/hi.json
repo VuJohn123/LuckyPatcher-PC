@@ -333,7 +333,9 @@
     "label_package": "Package:",
     "label_version": "संस्करण:",
     "label_size": "आकार:",
-    "label_sha256": "SHA256:"
+    "label_sha256": "SHA256:",
+    "limitations_title": "अनपैच करने योग्य जांच (सर्वर/नेटिव)",
+    "limitations_note": "ये जांच प्रामाणिक रहती हैं — पैच फिर भी चलता है।"
   },
   "switches": {
     "billing": "💰बिलिंग",

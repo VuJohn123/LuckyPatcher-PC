@@ -333,7 +333,9 @@
     "label_package": "Paquete:",
     "label_version": "Versión:",
     "label_size": "Tamaño:",
-    "label_sha256": "SHA256:"
+    "label_sha256": "SHA256:",
+    "limitations_title": "Comprobaciones no corregibles (servidor/nativo)",
+    "limitations_note": "Estas comprobaciones siguen siendo autoritativas — el parche se ejecuta de todos modos."
   },
   "switches": {
     "billing": "💰 Facturación",

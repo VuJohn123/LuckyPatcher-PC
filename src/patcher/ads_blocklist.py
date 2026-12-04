@@ -19,6 +19,19 @@ from patcher.base import BasePatcher
 
 logger = logging.getLogger(__name__)
 
+# A line is a usable hosts entry only if it is a real hostname (has a valid
+# TLD). Shared by hosts_blocker (hosts generation) and validate_blocklist
+# (the blocklist_check tool) so both agree on what counts as a host.
+_DOMAIN_RE = re.compile(
+    r"^(?=.{1,253}$)"
+    r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+"
+    r"[a-z]{2,63}$"
+)
+
+# A "host-like" entry is a bare token (no slash, no scheme) that was meant to
+# be a domain. Used by validate_blocklist to flag malformed host entries.
+_HOSTLIKE_RE = re.compile(r"^[a-z0-9.\-]+$")
+
 # ---- Default fallback (nếu không có assets/) ----
 DEFAULT_BLOCKLIST = (
     "doubleclick.net",
@@ -129,6 +142,78 @@ def parse_ads_blocklist(filepath: str) -> tuple[list[str], list[str]]:
         logger.warning("Failed to read AdsBlockList: %s", e)
 
     return http, strings
+
+
+# ============================================================
+# VALIDATION (blocklist_check tool)
+# ============================================================
+def _section_hosts(entries: list[str]) -> list[str]:
+    """Entries that survive the hosts hostname filter (deduped, ordered)."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for raw in entries:
+        d = raw.strip().lower().lstrip(".")
+        if d and d not in seen and _DOMAIN_RE.match(d):
+            seen.add(d)
+            out.append(d)
+    return out
+
+
+def validate_blocklist(filepath: str) -> dict:
+    """
+    Validate an LP-format AdsBlockList file.
+
+    Returns a report dict with counts, ``errors`` (hard failures) and
+    ``warnings`` (soft issues). ``ok`` is True when there are no errors.
+    Pure and side-effect free — used by tools/scripts/blocklist_check.py.
+    """
+    http, strings = parse_ads_blocklist(filepath)
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    if not http:
+        errors.append("[HTTP] section is empty or missing")
+    if not strings:
+        warnings.append("[ALL_STRINGS] section is empty or missing")
+
+    # Duplicates (case-insensitive) within each section.
+    for name, entries in (("HTTP", http), ("ALL_STRINGS", strings)):
+        seen: set[str] = set()
+        dups: set[str] = set()
+        for e in entries:
+            key = e.lower()
+            if key in seen:
+                dups.add(e)
+            seen.add(key)
+        for d in sorted(dups):
+            errors.append(f"duplicate in [{name}]: {d!r}")
+
+    # Whitespace inside an entry breaks literal matching.
+    for name, entries in (("HTTP", http), ("ALL_STRINGS", strings)):
+        for e in entries:
+            if any(c.isspace() for c in e):
+                errors.append(f"whitespace in [{name}] entry: {e!r}")
+
+    # Host-like [ALL_STRINGS] entries must be valid hostnames.
+    for e in strings:
+        if _HOSTLIKE_RE.match(e.lower()) and not _DOMAIN_RE.match(
+            e.strip().lower().lstrip(".")
+        ):
+            warnings.append(
+                f"[ALL_STRINGS] entry is host-like but not a valid "
+                f"hostname (will be skipped by hosts): {e!r}"
+            )
+
+    hosts = _section_hosts([*http, *strings])
+    return {
+        "path": filepath,
+        "http": len(http),
+        "strings": len(strings),
+        "hosts": len(hosts),
+        "errors": errors,
+        "warnings": warnings,
+        "ok": not errors,
+    }
 
 
 # ============================================================

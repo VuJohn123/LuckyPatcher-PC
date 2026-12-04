@@ -277,6 +277,7 @@ class APKDetailWidget(QWidget):
         self._add_primary_actions()
         self._add_color_bar(colors)
         self._add_packer_warning(findings)
+        self._add_limitations_warning(findings)
         self._add_features(findings)
         self._add_quick_actions(findings)
         self.content_layout.addStretch()
@@ -453,10 +454,55 @@ class APKDetailWidget(QWidget):
                 return
 
     # ============================================================
+    # LIMITATIONS WARNING — server/native checks (non-blocking)
+    # ============================================================
+    def _add_limitations_warning(self, findings: list[dict]) -> None:
+        limits = [
+            f for f in findings
+            if str(f.get("type", "")).startswith("limit_")
+        ]
+        if not limits:
+            return
+        box = QFrame()
+        box.setStyleSheet(
+            "background-color:#2b1409;"
+            "border:1px solid #db6d28;"
+            "border-radius:6px;"
+        )
+        bl = QVBoxLayout(box)
+        bl.setContentsMargins(12, 10, 12, 10)
+
+        title = QLabel(
+            f"<b style='color:#db6d28;'>"
+            f"⚠️ {t('detail.limitations_title')}</b>"
+        )
+        bl.addWidget(title)
+
+        for f in limits:
+            item = QLabel(f"• {f.get('title', '')}: {f.get('description', '')}")
+            item.setStyleSheet("color: #c9d1d9; font-size: 11px;")
+            item.setWordWrap(True)
+            item.setTextInteractionFlags(
+                Qt.TextInteractionFlag.TextSelectableByMouse
+            )
+            bl.addWidget(item)
+
+        note = QLabel(t("detail.limitations_note"))
+        note.setStyleSheet("color: #8b949e; font-size: 10px;")
+        note.setWordWrap(True)
+        bl.addWidget(note)
+
+        self.content_layout.addWidget(box)
+
+    # ============================================================
     # FEATURES — with colored rows
     # ============================================================
     def _add_features(self, findings: list[dict]) -> None:
-        rows = [f for f in findings if f.get("type") != "packer"]
+        rows = [
+            f for f in findings
+            if f.get("type") != "packer"
+            and not str(f.get("type", "")).startswith("limit_")
+        ]
         if not rows:
             return
 

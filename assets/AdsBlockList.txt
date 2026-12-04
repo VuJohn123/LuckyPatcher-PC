@@ -1,81 +1,204 @@
-# Lucky Patcher AdsBlockList — Source: Freezdy413485/LP-DeCodes (LP 12.10.4)
+# Lucky Patcher AdsBlockList — MAX (research-backed, 2026)
+# Sources: Google AdMob/Ad Manager mediation lists, TopOn / TradPlus / Pangle
+#          mediation docs, EasyList, uBlock Origin, AdGuard DNS, LP-DeCodes.
 # Format:
-#   [HTTP]       — URL patterns to block (substring match)
-#   [ALL_STRINGS] — Exact string literals to remove from smali
+#   [HTTP]        — URL substring patterns to block (substring match, dots are
+#                   literal). Used to rewrite ad URLs to 127.0.0.1 in smali.
+#   [ALL_STRINGS] — Exact string literals to remove from smali (clean domains /
+#                   full endpoints). hosts.lp is derived from the valid
+#                   hostnames in this section (see hosts_blocker.py).
 #
 # LP-PC Suite auto-loads this file if present at assets/AdsBlockList.txt
 # User overrides go in assets/AdsBlockList_user_edit.txt (merged).
 
 [HTTP]
+# ---- Generic ad path / host fragments ----
 /ads
 .ads.
 -ads.
 .ad.
 /ad.
 advert
-.gstatic.com
-.admob.com
-.analytics.localytics.com
-.greystripe.com
-inmobi.com
-admax.nexage.com
-my.mobfox.com
-.plus1.wapstart.ru
-.madnet.ru
-.inmobi.com
-.mp.mydas.mobi
-millennialmedia.com
-.g.doubleclick.net
-.appsdt.com
-run.admost.com
-mobile.admost.com
-amazon-adsystem.com
-.appnext.com
-.flurry.com
+adserver
+adservice
+adsystem
+advertising
+bannerads
+interstitial
+rewarded
+# ---- Google / DoubleClick / Ad Manager ----
+doubleclick.net
+googleadservices.com
 googlesyndication.com
+admob.com
+gstatic.com/ads
 google.com/dfp
-inmobicdn.net
-moatads
-.mopub.com
-unityads.unity3d.com
-adc3-launch
-adcolony.com
-mobile-static.adsafeprotected
+googleads.g.doubleclick.net
+pagead2.googlesyndication.com
+# ---- Meta / Facebook Audience Network ----
+graph.facebook.
+facebook.com/ads
+fbcdn.net/ads
+audience_network
+# ---- Amazon Publisher Services ----
+amazon-adsystem.com
+aax.amazon-adsystem.com
+# ---- AppLovin / MAX ----
 applovin.com
 applvn.com
-appnext.hs
-live.chartboost.com
-www.dummy.com
-.api.vungle.com
-pubnative.net
+max.applovin.com
+# ---- Unity Ads ----
+unityads.unity3d.com
+unity3d.com/ads
+config.unityads.unity3d.com
+# ---- ironSource / LevelPlay (same SDK) ----
+ironsrc.com
 supersonicads.com
-info.static.startappservice.com
-init.startappservice.com
-req.startappservice.com
-imp.startappservice.com
-sb.scorecardresearch.com
-crashlytics.com
-udm.scorecardresearch.com
-adz.wattpad.com
-ad.api.kaffnet.com
-dsp.batmobil.net
-61.145.124.238
-alta.eqmob.com
-graph.facebook.
-t.appsflyer.com
-net.rayjump.com
-.yandex.net
+levelplay
+# ---- Vungle / Liftoff ----
+api.vungle.com
+vungle.com
+liftoff.io
+vungle.net
+# ---- Pangle / ByteDance (CSJ) ----
+pangle
+pangolin-sdk
+bytedance.com
+byteoversea.com
+csjplatform.com
+is.snssdk.com
+# ---- Mintegral ----
+mintegral.com
+mintegral.net
+# ---- Chartboost ----
+live.chartboost.com
+chartboost.com
+# ---- AdColony ----
+adcolony.com
+# ---- MoPub (deprecated) / DT Exchange / Fyber ----
+mopub.com
+ads.mopub.com
+fyber.com
+dtexchange.com
+digitalturbine.com
+# ---- InMobi ----
+inmobi.com
+inmobicdn.net
+# ---- StartApp / Start.io ----
+startapp.com
+startappservice.com
+start.io
+# ---- Appodeal ----
 appodeal.com
-amazonaws.com
-.baidu.com
-.tapas.net
-.duapps.com
-smaato.
-ad-mail.ru
-yandexadexchange.
-yandex.com
+# ---- Tapjoy ----
 tapjoyads.com
 tapjoy.com
+# ---- Smaato / Equativ (Smart) / BidMachine / PubMatic / OpenX / Magnite ----
+smaato.
+smaato.net
+smartadserver.com
+equativ.com
+bidmachine.io
+pubmatic.com
+openx.com
+openx.net
+magnite.com
+rubiconproject.com
+# ---- Criteo / Sharethrough / OneTag / Nexxen (UnrulyX) / Nativo ----
+criteo.com
+criteo.net
+sharethrough.com
+onetag
+nexxen
+unrulymedia.com
+nativo.com
+# ---- Moloco / myTarget (VK) / Yandex / Huawei Ads ----
+moloco
+mtburn.com
+mytarget
+vk.com/ads
+yandex.net/ads
+yandex.com/ads
+huawei.com/ads
+h5api.ad.huawei.com
+# ---- BigoAds / TopOn / TradPlus / AdMost / Kwai / Sigmob / Beizi ----
+bigo.sg
+bigo.tv
+toponad.com
+topon.mobi
+tradplusad.com
+admost.com
+kwai
+kuaishou
+sigmob.com
+beizi.biz
+# ---- Ogury / Kidoz / Appnext / Vpon / Zucks / maio / i-mobile / LY / LINE ----
+ogury.com
+kidoz.net
+appnext.com
+vpon.com
+zucks.co.jp
+maio.jp
+i-mobile.co.jp
+lyads.co.jp
+line.me/ads
+ad-generation.jp
+# ---- Opera / MobFox / AdFalcon / MobileFuse / TaurusX (Webeye) / Verve / ReklamUp ----
+opera.com/ads
+mobfox.com
+adfalcon.com
+mobilefuse.com
+webeyemobile.com
+verve.com
+reklamup.com
+# ---- Flurry / Yahoo (Verizon Media) / Leadbolt / LG U+AD / SK planet ----
+flurry.com
+data.flurry.com
+yahoo.com/ads
+adsmoloco
+leadbolt.com
+lguplus.com
+ad.adjw
+# ---- Trackers / attribution / analytics ----
+appsflyer.com
+adjust.com
+branch.io
+kochava.com
+singular.net
+mparticle.com
+segment.com
+segment.io
+amplitude.com
+mixpanel.com
+flurry
+localytics.com
+analytics.localytics.com
+count.ly
+crashlytics.com
+firebase
+firebaseio.com
+google-analytics.com
+googletagmanager.com
+demdex.net
+tealiumiq.com
+newrelic.com
+sentry.io
+bugsnag.com
+scorecardresearch.com
+moatads
+# ---- Anti-fraud / verification ----
+adsafeprotected
+doubleverify
+iasds
+whiteops
+# ---- CNAME / first-party ad endpoints (2026 blind spot) ----
+/goals
+/gampad
+/pagead
+/adsdelivery
+ad-analytics
+metrics.ads
+track.ads
 
 [ALL_STRINGS]
 com.google.android.gms.ads.identifier.service.START
@@ -94,3 +217,78 @@ adcolony.com
 mopub.com
 inmobi.com
 startapp.com
+amazon-adsystem.com
+applvn.com
+unityads.unity3d.com
+supersonicads.com
+liftoff.io
+pangle.io
+pangolin-sdk-toutiao.com
+mintegral.com
+fyber.com
+dtexchange.com
+digitalturbine.com
+appodeal.com
+tapjoy.com
+smaato.net
+smartadserver.com
+equativ.com
+bidmachine.io
+pubmatic.com
+openx.net
+magnite.com
+rubiconproject.com
+criteo.com
+sharethrough.com
+nexxen.com
+unrulymedia.com
+nativo.com
+moloco.com
+mytarget.ru
+yandex.net
+huawei.com
+bigo.sg
+toponad.com
+tradplusad.com
+admost.com
+sigmob.com
+ogury.com
+kidoz.net
+appnext.com
+vpon.com
+zucks.co.jp
+maio.jp
+i-mobile.co.jp
+lyads.co.jp
+ad-generation.jp
+mobfox.com
+adfalcon.com
+mobilefuse.com
+webeyemobile.com
+verve.com
+reklamup.com
+flurry.com
+leadbolt.com
+appsflyer.com
+adjust.com
+branch.io
+kochava.com
+singular.net
+mparticle.com
+segment.io
+amplitude.com
+mixpanel.com
+localytics.com
+count.ly
+crashlytics.com
+google-analytics.com
+googletagmanager.com
+demdex.net
+tealiumiq.com
+newrelic.com
+sentry.io
+bugsnag.com
+scorecardresearch.com
+moatads.com
+adsafeprotected.com
+doubleverify.com

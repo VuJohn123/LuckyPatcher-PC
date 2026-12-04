@@ -2,22 +2,11 @@
 from __future__ import annotations
 
 import logging
-import re
 
-from patcher.ads_blocklist import parse_ads_blocklist
+from patcher.ads_blocklist import _DOMAIN_RE, parse_ads_blocklist
 from patcher.base import BasePatcher
 
 logger = logging.getLogger(__name__)
-
-# A line is a usable hosts entry only if it is a real hostname (has a valid
-# TLD). This skips LP section headers ("[HTTP]"), URL substring patterns
-# ("/ads", ".ad.", "advert") and bare IPs — none of which belong in a hosts
-# file. The previous version emitted bogus lines like "0.0.0.0 [HTTP]".
-_DOMAIN_RE = re.compile(
-    r"^(?=.{1,253}$)"
-    r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+"
-    r"[a-z]{2,63}$"
-)
 
 
 class HostsBlocker(BasePatcher):

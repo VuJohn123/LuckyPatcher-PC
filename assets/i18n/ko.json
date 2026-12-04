@@ -333,7 +333,9 @@
     "label_package": "Package:",
     "label_version": "버전:",
     "label_size": "크기:",
-    "label_sha256": "SHA256:"
+    "label_sha256": "SHA256:",
+    "limitations_title": "패치할 수 없는 검사 (서버/네이티브)",
+    "limitations_note": "이 검사는 여전히 유효합니다 — 패치는 계속 실행됩니다."
   },
   "switches": {
     "billing": "💰 청구",

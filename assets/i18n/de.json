@@ -333,7 +333,9 @@
     "label_package": "Package:",
     "label_version": "Version:",
     "label_size": "Größe:",
-    "label_sha256": "SHA256:"
+    "label_sha256": "SHA256:",
+    "limitations_title": "Nicht patchbare Prüfungen (Server/nativ)",
+    "limitations_note": "Diese Prüfungen bleiben maßgeblich — das Patchen läuft trotzdem."
   },
   "switches": {
     "billing": "💰 Abrechnung",

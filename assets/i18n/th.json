@@ -333,7 +333,9 @@
     "label_package": "Package:",
     "label_version": "เวอร์ชัน:",
     "label_size": "ขนาด:",
-    "label_sha256": "SHA256:"
+    "label_sha256": "SHA256:",
+    "limitations_title": "การตรวจสอบที่แพตช์ไม่ได้ (เซิร์ฟเวอร์/เนทีฟ)",
+    "limitations_note": "การตรวจสอบเหล่านี้ยังคงมีอำนาจ — การแพตช์ยังคงทำงาน"
   },
   "switches": {
     "billing": "💰 การเรียกเก็บเงิน",

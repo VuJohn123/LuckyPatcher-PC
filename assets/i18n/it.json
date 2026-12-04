@@ -333,7 +333,9 @@
     "label_package": "Package:",
     "label_version": "Versione:",
     "label_size": "Misurare:",
-    "label_sha256": "SHA256:"
+    "label_sha256": "SHA256:",
+    "limitations_title": "Controlli non correggibili (server/native)",
+    "limitations_note": "Questi controlli rimangono autorevoli — la patch viene comunque eseguita."
   },
   "switches": {
     "billing": "💰 Fatturazione",

@@ -163,4 +163,16 @@ class PairIPPatcher(BasePatcher):
         total = 0
         total += self._patch_manifest()
         total += self._patch_smali()
+
+        # Experimental native tier — opt in via LP_PAIRIP_NATIVE=1. No-op and
+        # silent otherwise, so normal builds are unaffected.
+        try:
+            from patcher.pairip_native_patcher import PairIPNativePatcher
+
+            total += PairIPNativePatcher(
+                self.decompiled_path, log_callback=self.log
+            ).patch()
+        except Exception as e:  # never break the static result
+            logger.debug("Native PairIP tier skipped: %s", e)
+
         return total

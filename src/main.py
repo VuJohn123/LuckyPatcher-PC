@@ -745,6 +745,7 @@ def _run_pipeline_body(
     app_name = ""
     package_name = ""
     packer_bypass: dict | None = None
+    limitations: list[str] = []
     with _StageTimer(apk_path, mode, "analyze", _log):
         try:
             from scanner.analyzer import AppDeepAnalyzer
@@ -760,6 +761,12 @@ def _run_pipeline_body(
             if package_name:
                 _log(f"[*] Package: {package_name}")
             _log(f"[*] Analysis: {analyzer.get_colors()}")
+
+            # Server/native checks that client patching cannot satisfy —
+            # Report+Warn, surfaced up front but never blocking.
+            limitations = list(getattr(analyzer, "limitations", []) or [])
+            for lim in limitations:
+                _log(f"[!] [limit] {lim}")
 
             packer = getattr(analyzer, "packer_info", None)
             if isinstance(packer, dict) and not packer.get("patchable", True):
@@ -989,6 +996,7 @@ def _run_pipeline_body(
                 mapped_modes, decompiled_dir, ad_activities,
                 apk_path, _log, signals,
                 strategy=strategy,
+                limitations=limitations,
             )
 
         _emit_step(signals, "Writing changes...", 65, _log)
@@ -1057,6 +1065,7 @@ def _run_pipeline_body(
                     patches_applied, patch_reports = execute_modes(
                         mapped_modes, decompiled_dir, ad_activities,
                         apk_path, _log, signals, strategy=strategy,
+                        limitations=limitations,
                     )
                     file_cache.flush(_log)
                     recompile_apk(

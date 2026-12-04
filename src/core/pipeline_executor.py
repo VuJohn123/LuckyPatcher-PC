@@ -65,10 +65,15 @@ def get_strategy() -> str:
 # PROCESS ONE MODE
 # ============================================================
 def process_mode(mode_name, decompiled_dir, ad_activities,
-                 apk_path, log_callback):
+                 apk_path, log_callback, limitations=None):
     global file_cache
     result = {'patched': False, 'label': '', 'report': None,
-              'duration': 0.0}
+              'duration': 0.0, 'limitations': list(limitations or [])}
+    # Report+Warn: surface unpatchable (server/native) limits up front, but
+    # never gate the pipeline — every selected patch still runs.
+    for lim in result['limitations']:
+        with contextlib.suppress(Exception):
+            log_callback(prefix_with_trace(f"[i] [limit] {lim}"))
     t0 = time.monotonic()
     try:
         patcher_cls = get_patcher_class(mode_name)
@@ -176,15 +181,27 @@ def process_mode(mode_name, decompiled_dir, ad_activities,
 # ============================================================
 def execute_modes(mapped_modes, decompiled_dir, ad_activities,
                   apk_path, log_callback, signals=None,
-                  strategy: str | None = None):
+                  strategy: str | None = None, limitations=None):
     """
     Run all modes. strategy optional — nếu None dùng _strategy global.
 
     v3: parallel worker threads propagate trace_id qua
     `submit_with_context` → log từ patcher có prefix [tid:xxx].
+
+    limitations: server/native checks that client patching cannot satisfy.
+    Surfaced once as a non-blocking Report+Warn — never gates the pipeline.
     """
     if strategy is not None:
         set_strategy(strategy)
+
+    limitations = list(limitations or [])
+    if limitations:
+        log_callback(prefix_with_trace(
+            f"[i] [limit] {len(limitations)} unpatchable check(s) "
+            f"will remain authoritative (continuing):"
+        ))
+        for lim in limitations:
+            log_callback(prefix_with_trace(f"[i] [limit] - {lim}"))
 
     patches_applied = []
     patch_reports = {}
@@ -207,7 +224,7 @@ def execute_modes(mapped_modes, decompiled_dir, ad_activities,
                 submit_with_context(
                     executor,
                     process_mode, m, decompiled_dir, ad_activities,
-                    apk_path, log_callback,
+                    apk_path, log_callback, limitations,
                 ): m
                 for m in parallel_modes
             }
@@ -238,7 +255,8 @@ def execute_modes(mapped_modes, decompiled_dir, ad_activities,
     for m in sequential_modes:
         try:
             result = process_mode(
-                m, decompiled_dir, ad_activities, apk_path, log_callback
+                m, decompiled_dir, ad_activities, apk_path, log_callback,
+                limitations,
             )
             if result['patched']:
                 patches_applied.append(result['label'])

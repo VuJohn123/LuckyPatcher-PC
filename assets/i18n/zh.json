@@ -333,7 +333,9 @@
     "label_package": "包名:",
     "label_version": "版本:",
     "label_size": "大小:",
-    "label_sha256": "SHA256:"
+    "label_sha256": "SHA256:",
+    "limitations_title": "无法修补的检查（服务器/原生）",
+    "limitations_note": "这些检查仍具有权威性——修补仍会运行。"
   },
   "switches": {
     "billing": "💰 结算",

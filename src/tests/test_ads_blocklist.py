@@ -2,7 +2,10 @@
 import os
 import tempfile
 
-from patcher.ads_blocklist import AdsBlocklistPatcher
+from patcher.ads_blocklist import (
+    AdsBlocklistPatcher,
+    validate_blocklist,
+)
 
 
 def _write(path: str, content: str) -> None:
@@ -74,3 +77,78 @@ def test_make_ads_offline():
         patcher = AdsBlocklistPatcher(tmp)
         count = patcher.make_ads_offline()
         assert count == 1
+
+
+# ============================================================
+# validate_blocklist (blocklist_check tool)
+# ============================================================
+def test_validate_clean_blocklist():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "AdsBlockList.txt")
+        _write(path, (
+            "[HTTP]\n"
+            "doubleclick.net\n"
+            "/ads\n"
+            "[ALL_STRINGS]\n"
+            "admob.com\n"
+            "https://ads.example.com/track\n"
+        ))
+        report = validate_blocklist(path)
+        assert report["ok"] is True
+        assert report["errors"] == []
+        assert report["http"] == 2
+        assert report["strings"] == 2
+        # doubleclick.net + admob.com survive the hosts filter; /ads and the
+        # full URL (has a scheme/path) do not.
+        assert report["hosts"] == 2
+
+
+def test_validate_duplicate_is_error():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "AdsBlockList.txt")
+        _write(path, (
+            "[HTTP]\n"
+            "doubleclick.net\n"
+            "DoubleClick.NET\n"
+            "[ALL_STRINGS]\n"
+            "admob.com\n"
+        ))
+        report = validate_blocklist(path)
+        assert report["ok"] is False
+        assert any("duplicate" in e for e in report["errors"])
+
+
+def test_validate_whitespace_is_error():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "AdsBlockList.txt")
+        _write(path, (
+            "[HTTP]\n"
+            "lg u+ad\n"
+            "[ALL_STRINGS]\n"
+            "admob.com\n"
+        ))
+        report = validate_blocklist(path)
+        assert report["ok"] is False
+        assert any("whitespace" in e for e in report["errors"])
+
+
+def test_validate_missing_section():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "AdsBlockList.txt")
+        _write(path, "[HTTP]\ndoubleclick.net\n")
+        report = validate_blocklist(path)
+        assert report["ok"] is True  # missing ALL_STRINGS is a warning only
+        assert any("ALL_STRINGS" in w for w in report["warnings"])
+
+
+def test_validate_shipped_blocklist_is_clean():
+    """The real assets/AdsBlockList.txt must always pass."""
+    root = os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__)
+    )))
+    path = os.path.join(root, "assets", "AdsBlockList.txt")
+    if not os.path.exists(path):
+        return  # asset not present in this checkout
+    report = validate_blocklist(path)
+    assert report["ok"] is True, report["errors"]
+    assert report["hosts"] > 0

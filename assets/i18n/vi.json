@@ -333,7 +333,9 @@
     "label_package": "Gói:",
     "label_version": "Phiên bản:",
     "label_size": "Kích thước:",
-    "label_sha256": "SHA256:"
+    "label_sha256": "SHA256:",
+    "limitations_title": "Kiểm tra không thể vá (máy chủ/native)",
+    "limitations_note": "Các kiểm tra này vẫn có thẩm quyền — quá trình vá vẫn chạy."
   },
   "switches": {
     "billing": "💰 Thanh toán",

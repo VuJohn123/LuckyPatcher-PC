@@ -151,6 +151,7 @@ class BasePatcher(ABC):
 
         patched = 0
         scanned = 0
+        matched = 0
         start = time.monotonic()
 
         for filepath in candidates:
@@ -169,6 +170,12 @@ class BasePatcher(ABC):
                 kw in content for kw in prefilter_keywords
             ):
                 continue
+
+            # A file that reaches here contained every prefilter keyword (or
+            # no prefilter was set). ``matched`` is the version-aware signal:
+            # matched == 0 with scanned > 0 means the app changed / obfuscated
+            # the target, not that patching silently no-op'd on readable code.
+            matched += 1
 
             try:
                 new_content = transform(content, filepath)
@@ -194,8 +201,8 @@ class BasePatcher(ABC):
 
         elapsed = time.monotonic() - start
         self._log_traced(
-            f"[✔] [{label}] Patched {patched}/{scanned} files "
-            f"({elapsed:.1f}s)"
+            f"[✔] [{label}] Patched {patched}/{matched} matched in "
+            f"{scanned} files ({elapsed:.1f}s)"
         )
         return patched
 

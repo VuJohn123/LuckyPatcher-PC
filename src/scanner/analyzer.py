@@ -35,6 +35,7 @@ from patcher.watermarker import Watermarker
 from scanner.checks.ads_check import check_ads
 from scanner.checks.iap_check import check_iap
 from scanner.checks.integrity_check import check_integrity
+from scanner.checks.integrity_limit_check import check_integrity_limit
 from scanner.checks.license_check import (
     _LICENSE_METHOD_NAMES,
     check_license,
@@ -127,7 +128,7 @@ def _load_dangerous_permissions() -> tuple[str, ...]:
 #   v11 — license evidence requirement (adjust LicenseData, pairip label)
 #   v12 — packer precision fusion (patchable theo dex readability)
 # Dòng ~50
-_ANALYZER_CACHE_VERSION = 16   # was 15 (integrity tail-read fix for >64MB APKs)
+_ANALYZER_CACHE_VERSION = 17   # was 16 (server/native integrity-limit detection)
 
 
 class AppDeepAnalyzer:
@@ -141,6 +142,7 @@ class AppDeepAnalyzer:
         )
         self.findings: list[dict] = []
         self.available_patches: list[str] = []
+        self.limitations: list[str] = []
         self._cache = APKCache()
         self.packer_info: dict | None = None
         self._dex_cache: list[tuple[str, bytes]] | None = None
@@ -161,6 +163,13 @@ class AppDeepAnalyzer:
                 self.available_patches = [
                     f["action"] for f in self.findings
                     if f.get("action")
+                ]
+                # Limitations are derived from limit_* findings so they
+                # survive the cache round-trip without a dedicated field.
+                self.limitations = [
+                    f.get("description", "")
+                    for f in self.findings
+                    if str(f.get("type", "")).startswith("limit_")
                 ]
                 # FIX v9: restore packer_info từ findings (cache không
                 # lưu attribute riêng). Nếu không có finding 'packer'
@@ -279,6 +288,16 @@ class AppDeepAnalyzer:
         logger.info(
             "[analyzer] LP check: %.3fs", time.monotonic() - t_lp,
         )
+
+        # Server-side / native integrity limits — non-blocking cautions.
+        try:
+            self.limitations = check_integrity_limit(
+                self.apk, self.apk_path, self._get_all_dex_bytes,
+                self.findings, self.available_patches,
+                index=self._dex_index,
+            )
+        except Exception as e:
+            logger.debug("Integrity-limit check failed: %s", e)
 
         logger.info(
             "[analyzer] Total analyze: %.2fs", time.monotonic() - t0,

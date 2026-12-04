@@ -1,13 +1,28 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.1.0 · **Last commit:** `b300d4e` (origin/main)  
-**Previous key commits:** `f4c9a37` (tree sections), `c4e635c` (tree sub-groups + TweaksDialog), `489ffdc` (11 Tweaks & Network modes)  
+**Version:** 5.1.0 · **Last commit:** `7aebfe0` (origin/main)  
+**Previous key commits:** `b300d4e` (pass 1: custom modes maxed), `f4c9a37` (tree sections), `c4e635c` (tree sub-groups + TweaksDialog), `489ffdc` (11 Tweaks & Network modes)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
-**Test suite:** 2509 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
-**Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean  
-**i18n:** 16 locales × 826 keys, `i18n_sync.py check` OK
+**Test suite:** 2530 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
+**Lint:** `ruff check src/` clean · **Types:** `mypy src/` — 8 pre-existing errors in `ui/settings_page.py` + `ui/rebuild_tree_dialog.py` (untouched here; newer mypy is stricter), none in changed files  
+**i18n:** 16 locales × 827 keys, `i18n_sync.py check` OK
 
-**Latest work (uncommitted):** enchanted the ORIGINAL Lucky Patcher patchers to their limit (research-backed, honest scope).
+**Latest work (uncommitted):** non-blocking server/native limit reporting + maxed ads blocklist + future-model playbook.
+1. **Limit detection (Report+Warn, never blocks)** — new `scanner/checks/integrity_limit_check.py` flags what client
+   patching cannot satisfy: Play Integrity, server-managed LVL (`ServerManagedPolicy`), a server receipt/entitlement
+   verifier (SSV heuristic), and the native PairIP VM (`libpairipcore.so`). Emits `orange`/`action None` findings **and**
+   a `limitations` list that flows `analyzer.limitations` → `main.py` → `execute_modes(limitations=…)` → `process_mode`
+   result + `[i] [limit]` logs, and renders in a non-blocking detail-page box (`_add_limitations_warning`). Cache ver 16→17.
+2. **MAX `assets/AdsBlockList.txt`** — 160 `[HTTP]` + 91 `[ALL_STRINGS]` (122 hosts) from 2026 mediation/tracker sources;
+   new `ads_blocklist.validate_blocklist()` + `tools/scripts/blocklist_check.py` (CI-safe); `hosts_blocker` reuses shared `_DOMAIN_RE`.
+3. **`UPDATES.md`** — maintenance playbook (acknowledgement workflow, research cadence + 2026 sources, per-area recipes,
+   honest-limits ledger, ship gate).
+4. **Coverage logs** — `BasePatcher.patch_files` logs `Patched N/M matched in K files`; `matched==0` is the version-aware
+   "app changed/obfuscated" signal. **Experimental native PairIP** — `patcher/pairip_native_patcher.py`, gated by
+   `LP_PAIRIP_NATIVE=1`, `.so.orig` backup, idempotent, `.dynsym` check-export patcher (no server-attestation claim).
+   2 new i18n keys × 16 locales (827 keys, sync OK); +21 tests; suite 2530 passed, 8 skipped; ruff clean.
+
+**Previous work (committed `7aebfe0`):** enchanted the ORIGINAL Lucky Patcher patchers to their limit (research-backed, honest scope).
 1. **PairIP (new `pairip:bypass` mode, `PairIPPatcher`)** — static tier for Google's Automatic Integrity
    Protection. Manifest pass strips `com.pairip.licensecheck.LicenseActivity`, the `…LicenseContentProvider`
    provider (by name or `<pkg>.…` authority) and the `com.android.vending.CHECK_LICENSE` permission; smali
@@ -29,7 +44,7 @@
    given the `.annotation` skip; `iap_dex` adds `queryPurchasesAsync`/`getBillingConfigAsync`.
    3 new i18n keys × 16 locales (826 keys, sync OK); +23 tests; suite 2509 passed, 8 skipped; ruff + mypy clean.
 
-**Previous work (committed `b300d4e`):** pushed the custom patchers to their technical limit (research-backed, honest scope).
+**Earlier work (committed `b300d4e`):** pushed the custom patchers to their technical limit (research-backed, honest scope).
 1. **`smali_transforms`** gained typed early-returns — `true` / `chain` (return the input cert chain) /
    `empty_array` (zero-length `X509Certificate[]`) — and a per-overload return-type filter
    (`neutralize_typed` / `method_pattern(ret=...)`).
