@@ -567,7 +567,8 @@
     "backup_enable": "ตั้ง android:allowBackup=true เพื่อดึงข้อมูลแอปผ่าน adb backup",
     "anti_analysis": "บังคับให้ตัวตรวจจับ root/จำลอง/Frida-ดีบัก ชั้น Java คืนค่า false เบต้า — ไม่เอาชนะการตรวจจับแบบ native หรือการรับรอง Play Integrity / SafetyNet",
     "privacy_trackers": "ปิดใช้งาน telemetry ของ Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel อาจทำให้แดชบอร์ดวิเคราะห์เสีย",
-    "native_ssl_unpin": "แพตช์ตัวตรวจสอบลูกโซ่ใบรับรองแบบ native ของ BoringSSL ใน lib/<abi>/*.so (แอป Flutter / NDK) เพื่อหลบเลี่ยงการปักหมุด SSL แบบ native รองรับ ARM64 + x86-64; มีการสำรองไฟล์ .so ต้นฉบับ ไม่สามารถเอาชนะการปักหมุด native ที่ปรับแต่งอย่างมากหรือแบบฝั่งเซิร์ฟเวอร์ได้"
+    "native_ssl_unpin": "แพตช์ตัวตรวจสอบลูกโซ่ใบรับรองแบบ native ของ BoringSSL ใน lib/<abi>/*.so (แอป Flutter / NDK) เพื่อหลบเลี่ยงการปักหมุด SSL แบบ native รองรับ ARM64 + x86-64; มีการสำรองไฟล์ .so ต้นฉบับ ไม่สามารถเอาชนะการปักหมุด native ที่ปรับแต่งอย่างมากหรือแบบฝั่งเซิร์ฟเวอร์ได้",
+    "pairip_bypass": "ข้าม Google Play PairIP (Automatic Integrity Protection): เฉพาะระดับ Java + manifest แบบคงที่ ไม่กระทบ VM ใน libpairipcore.so หรือ การรับรองฝั่งเซิร์ฟเวอร์"
   },
   "app_controller": {
     "detected_bundle": "บันเดิลที่ตรวจพบ: {name}",
@@ -827,7 +828,8 @@
       "reverse": "ย้อนกลับ",
       "extreme": "สุดขีด",
       "amazon": "ตลาดอเมซอน",
-      "samsung": "แอพซัมซุง"
+      "samsung": "แอพซัมซุง",
+      "pairip": "ข้าม PairIP"
     },
     "ads": {
       "remove": "ลบกิจกรรม",
@@ -847,7 +849,8 @@
       "custom": "แพทช์ที่กำหนดเอง",
       "sig_disable": "ปิดการใช้งานซิก",
       "sig_integrity": "ความซื่อสัตย์ของซิก",
-      "sig_killer": "ซิก คิลเลอร์"
+      "sig_killer": "ซิก คิลเลอร์",
+      "sig_fake_archive": "ปลอมลายเซ็นไฟล์จัดเก็บ"
     },
     "tweaks": {
       "ssl_pinning": "ข้ามการปักหมุด SSL",

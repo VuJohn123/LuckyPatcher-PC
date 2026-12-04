@@ -39,6 +39,7 @@ TARGET_METHODS = [
     "queryProductDetails", "queryProductDetailsAsync",
     "acknowledgePurchase", "acknowledgePurchaseAsync",
     "launchPriceConfirmationFlow",
+    "queryPurchasesAsync", "getBillingConfigAsync",
     # === Google Play Billing v6-v7 ===
     "setObfuscatedAccountId", "setObfuscatedProfileId",
     "enablePendingPurchases", "startConnection",

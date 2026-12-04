@@ -567,7 +567,8 @@
     "backup_enable": "Définit android:allowBackup=true pour extraire les données via adb backup.",
     "anti_analysis": "Force les détecteurs Java root/émulateur/Frida à renvoyer false. Bêta — ne contourne pas la détection native ni l'attestation Play Integrity / SafetyNet.",
     "privacy_trackers": "Neutralise la télémétrie Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Peut casser les tableaux d'analyse.",
-    "native_ssl_unpin": "Corrige le vérificateur natif de chaîne de certificats BoringSSL dans lib/<abi>/*.so (apps Flutter / NDK) pour contourner l'épinglage SSL natif. ARM64 + x86-64 ; le .so d'origine est sauvegardé. Ne contourne pas l'épinglage natif fortement personnalisé ni celui côté serveur."
+    "native_ssl_unpin": "Corrige le vérificateur natif de chaîne de certificats BoringSSL dans lib/<abi>/*.so (apps Flutter / NDK) pour contourner l'épinglage SSL natif. ARM64 + x86-64 ; le .so d'origine est sauvegardé. Ne contourne pas l'épinglage natif fortement personnalisé ni celui côté serveur.",
+    "pairip_bypass": "Contourner Google Play PairIP (protection d'intégrité automatique) : couche statique Java + manifest uniquement. La VM native libpairipcore.so et l'attestation côté serveur ne sont pas affectées."
   },
   "app_controller": {
     "detected_bundle": "Offre groupée détectée : {name}",
@@ -827,7 +828,8 @@
       "reverse": "Inverse",
       "extreme": "Extrême",
       "amazon": "Marché Amazone",
-      "samsung": "Applications Samsung"
+      "samsung": "Applications Samsung",
+      "pairip": "Contourner PairIP"
     },
     "ads": {
       "remove": "Supprimer l'activité",
@@ -847,7 +849,8 @@
       "custom": "Correctif personnalisé",
       "sig_disable": "Signature désactivée",
       "sig_integrity": "Intégrité des signatures",
-      "sig_killer": "Sig Tueur"
+      "sig_killer": "Sig Tueur",
+      "sig_fake_archive": "Fausse signature d'archive"
     },
     "tweaks": {
       "ssl_pinning": "Contourner l'épinglage SSL",

@@ -141,6 +141,13 @@ ACTION_META: dict[str, ActionMeta] = {
         "license:auto", "actions.license_auto",
         risk=RiskLevel.CAUTION,
     ),
+    "pairip:bypass": ActionMeta(
+        "pairip:bypass", "actions.pairip_bypass",
+        risk=RiskLevel.DANGEROUS,
+        beginner=False,
+        mitigative=False,
+        reversible=False,
+    ),
     "ads:remove": ActionMeta(
         "ads:remove", "actions.ads_remove",
         risk=RiskLevel.SAFE,

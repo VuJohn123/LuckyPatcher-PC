@@ -5,13 +5,20 @@ MODE_MAP: dict[str, str] = {
     # License
     "license:auto_dex": "license",
     "license:auto": "license",
+    "license:dex": "license",
     "license:reverse_auto": "license_reverse",
+    "license:reverse": "license_reverse",
     "license:extreme": "license_extreme",
     "license:manual": "license",
     "license:amazon": "license_amazon",
     "license:samsung": "license_samsung",
+    # PairIP (Google Automatic Integrity Protection) — static tier
+    "pairip:bypass": "pairip",
+    "license:pairip": "pairip",
     # Ads
     "ads:remove_links": "ads",
+    "ads:remove": "ads",
+    "ads:links": "ads_break",
     "ads:break_receiver": "ads_break",
     "ads:offline": "ads_offline",
     "ads:other": "ads_other",
@@ -81,7 +88,8 @@ PARALLEL_GROUPS: dict[str, list[str]] = {
                   "sig_killer"],
     # Manifest editors all write AndroidManifest.xml — serialize them so
     # concurrent writes through FileContentCache don't clobber each other.
-    "manifest_group": ["debug_debuggable", "backup_enable", "net_cleartext"],
+    "manifest_group": ["debug_debuggable", "backup_enable", "net_cleartext",
+                       "pairip"],
 }
 
 

@@ -567,7 +567,8 @@
     "backup_enable": "android:allowBackup=true を設定し、adb backup でアプリデータを抽出できるようにします。",
     "anti_analysis": "Java 層の root/エミュレータ/Frida デバッグ検出を false を返すよう強制します。ベータ — ネイティブ検出や Play Integrity / SafetyNet の証明は突破しません。",
     "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel のテレメトリを無効化します。分析ダッシュボードが壊れる場合があります。",
-    "native_ssl_unpin": "lib/<abi>/*.so（Flutter / NDK アプリ）内の BoringSSL ネイティブ証明書チェーン検証をパッチし、ネイティブ SSL ピンニングを回避します。ARM64 + x86-64；元の .so はバックアップされます。高度にカスタマイズされたネイティブ固定やサーバー側の固定には対応しません。"
+    "native_ssl_unpin": "lib/<abi>/*.so（Flutter / NDK アプリ）内の BoringSSL ネイティブ証明書チェーン検証をパッチし、ネイティブ SSL ピンニングを回避します。ARM64 + x86-64；元の .so はバックアップされます。高度にカスタマイズされたネイティブ固定やサーバー側の固定には対応しません。",
+    "pairip_bypass": "Google Play PairIP（自動整合性保護）をバイパス：静的Java + manifest層のみ。ネイティブの libpairipcore.so VM やサーバー側証明には影響しません。"
   },
   "app_controller": {
     "detected_bundle": "検出されたバンドル: {name}",
@@ -827,7 +828,8 @@
       "reverse": "逆行する",
       "extreme": "過激",
       "amazon": "アマゾンマーケット",
-      "samsung": "サムスンのアプリ"
+      "samsung": "サムスンのアプリ",
+      "pairip": "PairIP バイパス"
     },
     "ads": {
       "remove": "アクティビティの削除",
@@ -847,7 +849,8 @@
       "custom": "カスタムパッチ",
       "sig_disable": "署名の無効化",
       "sig_integrity": "署名の整合性",
-      "sig_killer": "シグキラー"
+      "sig_killer": "シグキラー",
+      "sig_fake_archive": "偽造アーカイブ署名"
     },
     "tweaks": {
       "ssl_pinning": "SSL ピンニング回避（ベータ）",

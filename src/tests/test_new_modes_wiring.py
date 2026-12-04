@@ -20,6 +20,16 @@ NEW_MODES = {
     "native:ssl_unpin": "native_ssl_unpin",
 }
 
+# Original-feature modes added in the "enchant originals" pass.
+ORIGINAL_MODES = {
+    "pairip:bypass": "pairip",
+    "license:pairip": "pairip",
+    "license:dex": "license",
+    "license:reverse": "license_reverse",
+    "ads:remove": "ads",
+    "ads:links": "ads_break",
+}
+
 
 class TestModeRegistry:
     def test_all_modes_registered(self):
@@ -28,11 +38,13 @@ class TestModeRegistry:
 
     def test_manifest_group_serializes_editors(self):
         assert set(PARALLEL_GROUPS["manifest_group"]) == {
-            "debug_debuggable", "backup_enable", "net_cleartext",
+            "debug_debuggable", "backup_enable", "net_cleartext", "pairip",
         }
 
     def test_manifest_editors_grouped(self):
-        for m in ("debug_debuggable", "backup_enable", "net_cleartext"):
+        for m in (
+            "debug_debuggable", "backup_enable", "net_cleartext", "pairip",
+        ):
             assert get_mode_group(m) == "manifest_group"
 
 
@@ -61,6 +73,22 @@ class TestUIMode:
         assert action_risk("open_tweaks") is RiskLevel.SAFE
         from core.ui_mode import UIMode, action_visible
         assert action_visible("open_tweaks", UIMode.BEGINNER)
+
+
+class TestOriginalModes:
+    def test_modes_registered(self):
+        for key, mapped in ORIGINAL_MODES.items():
+            assert MODE_MAP[key] == mapped
+
+    def test_modes_resolve_to_class(self):
+        for mapped in set(ORIGINAL_MODES.values()):
+            assert mapped in PATCHER_MAP
+            assert mapped in CLASS_NAME_MAP
+            assert get_patcher_class(mapped) is not None
+
+    def test_pairip_action_meta_dangerous(self):
+        assert "pairip:bypass" in ACTION_META
+        assert action_risk("pairip:bypass") is RiskLevel.DANGEROUS
 
 
 class TestPipelineClassification:

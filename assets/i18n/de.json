@@ -567,7 +567,8 @@
     "backup_enable": "Setzt android:allowBackup=true, um App-Daten per adb backup zu extrahieren.",
     "anti_analysis": "Zwingt Java-Root-/Emulator-/Frida-Detektoren, false zurückzugeben. Beta — besiegt keine native Erkennung oder Play-Integrity-/SafetyNet-Attestierung.",
     "privacy_trackers": "Deaktiviert Telemetrie von Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Kann Analyse-Dashboards brechen.",
-    "native_ssl_unpin": "Patcht den nativen BoringSSL-Zertifikatsketten-Prüfer in lib/<abi>/*.so (Flutter-/NDK-Apps) und umgeht so natives SSL-Pinning. ARM64 + x86-64; die ursprüngliche .so wird gesichert. Sehr individuelles natives Pinning oder Server-Pinning wird nicht umgangen."
+    "native_ssl_unpin": "Patcht den nativen BoringSSL-Zertifikatsketten-Prüfer in lib/<abi>/*.so (Flutter-/NDK-Apps) und umgeht so natives SSL-Pinning. ARM64 + x86-64; die ursprüngliche .so wird gesichert. Sehr individuelles natives Pinning oder Server-Pinning wird nicht umgangen.",
+    "pairip_bypass": "Google Play PairIP (automatischer Integritätsschutz) umgehen: nur statische Java- + Manifest-Ebene. Die native libpairipcore.so-VM und die serverseitige Attestierung bleiben unberührt."
   },
   "app_controller": {
     "detected_bundle": "Erkanntes Bundle: {name}",
@@ -827,7 +828,8 @@
       "reverse": "Umkehren",
       "extreme": "Extrem",
       "amazon": "Amazon-Markt",
-      "samsung": "Samsung-Apps"
+      "samsung": "Samsung-Apps",
+      "pairip": "PairIP umgehen"
     },
     "ads": {
       "remove": "Aktivität entfernen",
@@ -847,7 +849,8 @@
       "custom": "Benutzerdefinierter Patch",
       "sig_disable": "Signatur deaktivieren",
       "sig_integrity": "Sig Integrität",
-      "sig_killer": "Sig Killer"
+      "sig_killer": "Sig Killer",
+      "sig_fake_archive": "Gefälschte Archivsignatur"
     },
     "tweaks": {
       "ssl_pinning": "SSL-Pinning umgehen",

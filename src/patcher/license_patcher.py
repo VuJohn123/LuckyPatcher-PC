@@ -14,6 +14,7 @@ import re
 
 from core.smali_utils import REGEX_BOOLEAN_METHOD
 from patcher.base import BasePatcher
+from patcher.smali_transforms import neutralize_typed
 
 logger = logging.getLogger(__name__)
 
@@ -87,10 +88,27 @@ _PATH_PATTERNS = (
     r"Pro[A-Z0-9]",
 )
 
+# Class-hinted validator targets — the LVL/authorization path that the keyword
+# engine can miss on obfuscated apps. Scoped to the known licensing packages so
+# generic names ("verify", "check") never cross-patch unrelated code.
+#   (class-hint, method, return-type filter, early-return kind)
+_LICENSE_CLASS_TARGETS: tuple[
+    tuple[str | None, str, str | None, str], ...
+] = (
+    # Google LVL — com.google.android.vending.licensing.*
+    ("com/google/android/vending/licensing", "allowAccess", "Z", "true"),
+    ("com/google/android/vending/licensing", "verify", "Z", "true"),
+    ("com/google/android/vending/licensing", "checkAccess", "V", "void"),
+    ("com/google/android/vending/licensing", "processServerResponse", "V",
+     "void"),
+    # Amazon DRM — com.amazon.venezia.*
+    ("com/amazon/venezia", "verify", "Z", "true"),
+)
+
 
 class LicensePatcher(BasePatcher):
     def patch(self) -> int:
-        return self.patch_license_check()
+        return self.patch_license_check() + self.patch_known_classes()
 
     def patch_license_check(self) -> int:
         """Auto mode — patch known license boolean methods."""
@@ -139,6 +157,36 @@ class LicensePatcher(BasePatcher):
             path_hints=_PATH_HINTS,
             path_patterns=_PATH_PATTERNS,
             label="LicensePatcher",
+        )
+
+    # ============================================================
+    # KNOWN-CLASS VALIDATOR PASS (obfuscation-resistant)
+    # ============================================================
+    def patch_known_classes(self) -> int:
+        """Patch the LVL / Amazon authorization path by class + signature.
+
+        Complements the keyword engine: targets the exact validator methods
+        (``allowAccess`` / ``verify`` / ``checkAccess`` ...) inside the known
+        licensing packages, so it survives method-name obfuscation and never
+        touches unrelated ``verify``/``check`` methods elsewhere.
+        """
+        self.log("[*] [LicensePatcher] Known-class validator pass")
+
+        def _transform(content: str, filepath: str) -> str | None:
+            norm = filepath.replace("\\", "/")
+            new_content, changed = neutralize_typed(
+                content, _LICENSE_CLASS_TARGETS, norm
+            )
+            return new_content if changed else None
+
+        return self.patch_files(
+            _transform,
+            prefilter_keywords=(
+                "com/google/android/vending/licensing",
+                "com/amazon/venezia",
+            ),
+            path_hints=("licensing", "vending", "venezia", "amazon"),
+            label="LicensePatcher-Class",
         )
 
     # ============================================================

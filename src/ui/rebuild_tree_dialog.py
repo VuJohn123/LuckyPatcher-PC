@@ -65,6 +65,7 @@ ORIGINAL_TREE_GROUPS: list[
         ("rebuild_tree.license.extreme", "license", "extreme"),
         ("rebuild_tree.license.amazon", "license", "amazon"),
         ("rebuild_tree.license.samsung", "license", "samsung"),
+        ("rebuild_tree.license.pairip", "pairip", "bypass"),
     ]),
     ("rebuild_tree.group.ads", [
         ("rebuild_tree.ads.remove", "ads", "remove"),
@@ -84,6 +85,7 @@ ORIGINAL_TREE_GROUPS: list[
         ("rebuild_tree.other.sig_disable", "sig_disable", None),
         ("rebuild_tree.other.sig_integrity", "sig_integrity", None),
         ("rebuild_tree.other.sig_killer", "sig_killer", None),
+        ("rebuild_tree.other.sig_fake_archive", "sig_fake_archive", None),
     ]),
 ]
 

@@ -29,7 +29,7 @@ from patcher.base import BasePatcher
 logger = logging.getLogger(__name__)
 
 # (class-hint substring, method name, return-kind)
-# return-kind: "void" | "object" | "bool"
+# return-kind: "void" | "object" | "bool" | "true"
 _TARGETS: tuple[tuple[str, str, str], ...] = (
     # AdMob / Google Mobile Ads
     ("com/google/android/gms/ads", "initialize", "void"),
@@ -84,6 +84,26 @@ _TARGETS: tuple[tuple[str, str, str], ...] = (
     ("com/startapp", "init", "void"),
     ("com/startapp", "loadAd", "void"),
     ("com/startapp", "showInterstitial", "void"),
+    # --- Readiness probes: force "an ad is ready" so the app doesn't stall ---
+    # ironSource / LevelPlay (same SDK package)
+    ("com/ironsource", "isAdReady", "true"),
+    ("com/ironsource", "showAd", "void"),
+    # AppLovin MAX
+    ("com/applovin", "isReady", "true"),
+    ("com/applovin", "showInterstitial", "void"),
+    ("com/applovin", "showRewardedAd", "void"),
+    # Unity Ads
+    ("com/unity3d", "isLoaded", "true"),
+    # Vungle
+    ("com/vungle", "isAdReady", "true"),
+    # Pangle / ByteDance
+    ("com/bytedance", "isAdReady", "true"),
+    # Mintegral
+    ("com/mintegral", "isReady", "true"),
+    # Chartboost
+    ("com/chartboost", "isReady", "true"),
+    # MoPub
+    ("com/mopub", "hasAd", "true"),
 )
 
 # public/private/protected/static/final/... modifiers before the method name.
@@ -112,6 +132,8 @@ def _early_return(kind: str) -> str:
         return "    .locals 1\n    const/4 v0, 0x0\n    return-object v0\n"
     if kind == "bool":
         return "    .locals 1\n    const/4 v0, 0x0\n    return v0\n"
+    if kind == "true":
+        return "    .locals 1\n    const/4 v0, 0x1\n    return v0\n"
     return "    .locals 0\n    return-void\n"
 
 

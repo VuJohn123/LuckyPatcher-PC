@@ -6,6 +6,27 @@ import re
 
 from patcher.base import BasePatcher
 
+# Default ad-SDK manifest components removed when no analyzer-supplied list is
+# available (standalone `patch()` / tests). The pipeline path passes the real
+# per-APK list via remove_activities(); this is the conservative fallback.
+DEFAULT_AD_ACTIVITIES = (
+    "com.google.android.gms.ads.AdActivity",            # AdMob
+    "com.facebook.ads.AudienceNetworkActivity",         # Meta AN
+    "com.applovin.adview.AppLovinInterstitialActivity",  # AppLovin
+    "com.applovin.adview.AppLovinRewardedAdActivity",
+    "com.unity3d.ads.view.UnityAdsFullscreenActivity",  # Unity Ads
+    "com.ironsource.mediationsdk.controller.InterstitialActivity",  # ironSource
+    "com.ironsource.mediationsdk.controller.MediaControllerActivity",
+    "com.vungle.ads.VungleActivity",                    # Vungle
+    "com.bytedance.sdk.openadsdk.activity.TTActivity",  # Pangle
+    "com.chartboost.sdk.ChartboostActivity",            # Chartboost
+    "com.adcolony.sdk.AdColonyInterstitialActivity",    # AdColony
+    "com.mopub.mobileads.MoPubActivity",                # MoPub
+    "com.inmobi.ads.InMobiActivity",                    # InMobi
+)
+
+DEFAULT_AD_RECEIVERS: tuple[str, ...] = ()
+
 
 class AdRemover(BasePatcher):
     def __init__(self, decompiled_path, log_callback=print, file_cache=None):
@@ -36,4 +57,10 @@ class AdRemover(BasePatcher):
         return self._remove_components(ad_receivers, "receiver")
 
     def patch(self) -> int:
-        return 0
+        """Standalone default pass — strip known ad-SDK components."""
+        removed = 0
+        if self.remove_activities(DEFAULT_AD_ACTIVITIES):
+            removed += 1
+        if self.remove_receivers(DEFAULT_AD_RECEIVERS):
+            removed += 1
+        return removed

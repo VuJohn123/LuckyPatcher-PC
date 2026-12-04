@@ -567,7 +567,8 @@
     "backup_enable": "Setel android:allowBackup=true agar data aplikasi dapat diekstrak via adb backup.",
     "anti_analysis": "Paksa detektor root/emulator/Frida-debug lapisan Java mengembalikan false. Beta — tidak mengalahkan deteksi native atau attestation Play Integrity / SafetyNet.",
     "privacy_trackers": "Nonaktifkan telemetri Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Dapat merusak dasbor analitik.",
-    "native_ssl_unpin": "Menambal verifier rantai sertifikat native BoringSSL di lib/<abi>/*.so (aplikasi Flutter / NDK) agar pinning SSL native dilewati. ARM64 + x86-64; .so asli dicadangkan. Tidak mengalahkan pinning native yang sangat khusus atau pinning sisi server."
+    "native_ssl_unpin": "Menambal verifier rantai sertifikat native BoringSSL di lib/<abi>/*.so (aplikasi Flutter / NDK) agar pinning SSL native dilewati. ARM64 + x86-64; .so asli dicadangkan. Tidak mengalahkan pinning native yang sangat khusus atau pinning sisi server.",
+    "pairip_bypass": "Lewati Google Play PairIP (Perlindungan Integritas Otomatis): hanya lapisan statis Java + manifest. VM native libpairipcore.so dan attestasi sisi server tidak terpengaruh."
   },
   "app_controller": {
     "detected_bundle": "Bundle terdeteksi: {name}",
@@ -827,7 +828,8 @@
       "reverse": "Terbalik",
       "extreme": "Ekstrem",
       "amazon": "Toko Amazon",
-      "samsung": "Aplikasi Samsung"
+      "samsung": "Aplikasi Samsung",
+      "pairip": "Lewati PairIP"
     },
     "ads": {
       "remove": "Hapus Activity",
@@ -847,7 +849,8 @@
       "custom": "Patch Kustom",
       "sig_disable": "Nonaktifkan Tanda Tangan",
       "sig_integrity": "Integritas Tanda Tangan",
-      "sig_killer": "Pembunuh tanda tangan"
+      "sig_killer": "Pembunuh tanda tangan",
+      "sig_fake_archive": "Palsu Arsip Tanda Tangan"
     },
     "tweaks": {
       "ssl_pinning": "Lewati pinning SSL",

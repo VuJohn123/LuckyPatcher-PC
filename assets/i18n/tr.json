@@ -567,7 +567,8 @@
     "backup_enable": "adb backup ile uygulama verilerini çıkarmak için android:allowBackup=true yap.",
     "anti_analysis": "Java katmanı root/emülatör/Frida-hata ayıklama dedektörlerini false döndürmeye zorla. Beta — yerel algılamayı veya Play Integrity / SafetyNet attestation'ı aşmaz.",
     "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel telemetrisini etkisizleştir. Analitik panolarını bozabilir.",
-    "native_ssl_unpin": "lib/<abi>/*.so (Flutter / NDK uygulamaları) içindeki BoringSSL yerel sertifika zinciri doğrulayıcısını yamalayarak yerel SSL sabitlemeyi atlar. ARM64 + x86-64; özgün .so yedeklenir. Aşırı özelleştirilmiş yerel sabitlemeyi veya sunucu tarafı sabitlemeyi atlatmaz."
+    "native_ssl_unpin": "lib/<abi>/*.so (Flutter / NDK uygulamaları) içindeki BoringSSL yerel sertifika zinciri doğrulayıcısını yamalayarak yerel SSL sabitlemeyi atlar. ARM64 + x86-64; özgün .so yedeklenir. Aşırı özelleştirilmiş yerel sabitlemeyi veya sunucu tarafı sabitlemeyi atlatmaz.",
+    "pairip_bypass": "Google Play PairIP'yi (Otomatik Bütünlük Koruması) atla: yalnızca statik Java + manifest katmanı. Yerel libpairipcore.so VM ve sunucu tarafı doğrulama etkilenmez."
   },
   "app_controller": {
     "detected_bundle": "Paket algılandı: {name}",
@@ -827,7 +828,8 @@
       "reverse": "Ters",
       "extreme": "Ekstrem",
       "amazon": "Amazon Mağazası",
-      "samsung": "Samsung Uygulamaları"
+      "samsung": "Samsung Uygulamaları",
+      "pairip": "PairIP Atlatma"
     },
     "ads": {
       "remove": "Activity'yi kaldır",
@@ -847,7 +849,8 @@
       "custom": "Özel Yama",
       "sig_disable": "İmzayı Devre Dışı Bırak",
       "sig_integrity": "İmza Bütünlüğü",
-      "sig_killer": "İmza katili"
+      "sig_killer": "İmza katili",
+      "sig_fake_archive": "Sahte Arşiv İmzası"
     },
     "tweaks": {
       "ssl_pinning": "SSL sabitlemeyi atla",

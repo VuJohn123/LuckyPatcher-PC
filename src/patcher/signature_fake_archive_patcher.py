@@ -19,6 +19,10 @@ class SignatureFakeArchivePatcher(BasePatcher):
                 if not any(k in name.lower()
                            for k in ("zip", "archive", "entry", "apk")):
                     continue
+                # Skip methods carrying annotations (usually overrides) —
+                # consistent with the sibling signature patchers.
+                if ".annotation" in full:
+                    continue
                 header = full.split("\n")[0]
                 content = content.replace(full,
                     f"{header}\n    .locals 1\n"

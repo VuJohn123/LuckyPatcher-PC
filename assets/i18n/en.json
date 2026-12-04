@@ -567,7 +567,8 @@
     "backup_enable": "Set android:allowBackup=true so app data can be extracted via adb backup.",
     "anti_analysis": "Force Java-layer root / emulator / Frida-debug detectors to return false. Beta — does not defeat native detection or Play Integrity / SafetyNet attestation.",
     "privacy_trackers": "Stub out Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel telemetry. May break analytics dashboards.",
-    "native_ssl_unpin": "Patch BoringSSL's native certificate-chain verifier in lib/<abi>/*.so (Flutter / NDK apps) so native SSL pinning is bypassed. ARM64 + x86-64; the original .so is backed up. Does not defeat heavily customised native pinning or server-side pinning."
+    "native_ssl_unpin": "Patch BoringSSL's native certificate-chain verifier in lib/<abi>/*.so (Flutter / NDK apps) so native SSL pinning is bypassed. ARM64 + x86-64; the original .so is backed up. Does not defeat heavily customised native pinning or server-side pinning.",
+    "pairip_bypass": "Bypass Google Play PairIP (Automatic Integrity Protection): static Java + manifest tier only. Native libpairipcore.so VM and server-side attestation are not affected."
   },
   "app_controller": {
     "detected_bundle": "Detected bundle: {name}",
@@ -827,7 +828,8 @@
       "reverse": "Reverse",
       "extreme": "Extreme",
       "amazon": "Amazon Market",
-      "samsung": "Samsung Apps"
+      "samsung": "Samsung Apps",
+      "pairip": "PairIP Bypass"
     },
     "ads": {
       "remove": "Remove Activity",
@@ -847,7 +849,8 @@
       "custom": "Custom Patch",
       "sig_disable": "Sig Disable",
       "sig_integrity": "Sig Integrity",
-      "sig_killer": "Sig Killer"
+      "sig_killer": "Sig Killer",
+      "sig_fake_archive": "Sig Fake Archive"
     },
     "tweaks": {
       "ssl_pinning": "SSL pinning bypass",

@@ -567,7 +567,8 @@
     "backup_enable": "Establece android:allowBackup=true para extraer datos con adb backup.",
     "anti_analysis": "Fuerza los detectores Java de root/emulador/Frida a devolver false. Beta — no vence la detección nativa ni la atestación Play Integrity / SafetyNet.",
     "privacy_trackers": "Anula la telemetría de Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Puede romper paneles de analítica.",
-    "native_ssl_unpin": "Parchea el verificador nativo de cadena de certificados de BoringSSL en lib/<abi>/*.so (apps Flutter / NDK) para eludir el fijado SSL nativo. ARM64 + x86-64; se respalda el .so original. No elude el fijado nativo muy personalizado ni el del servidor."
+    "native_ssl_unpin": "Parchea el verificador nativo de cadena de certificados de BoringSSL en lib/<abi>/*.so (apps Flutter / NDK) para eludir el fijado SSL nativo. ARM64 + x86-64; se respalda el .so original. No elude el fijado nativo muy personalizado ni el del servidor.",
+    "pairip_bypass": "Evitar Google Play PairIP (protección de integridad automática): solo la capa estática Java + manifest. La VM nativa libpairipcore.so y la atestación del servidor no se ven afectadas."
   },
   "app_controller": {
     "detected_bundle": "Paquete detectado: {name}",
@@ -827,7 +828,8 @@
       "reverse": "Inverso",
       "extreme": "Extremo",
       "amazon": "Tienda Amazon",
-      "samsung": "Aplicaciones Samsung"
+      "samsung": "Aplicaciones Samsung",
+      "pairip": "Saltar PairIP"
     },
     "ads": {
       "remove": "Eliminar Activity",
@@ -847,7 +849,8 @@
       "custom": "Parche personalizado",
       "sig_disable": "Desactivar firma",
       "sig_integrity": "Integridad de firma",
-      "sig_killer": "Elim. firma"
+      "sig_killer": "Elim. firma",
+      "sig_fake_archive": "Firma de archivo falsa"
     },
     "tweaks": {
       "ssl_pinning": "Evitar fijado SSL",

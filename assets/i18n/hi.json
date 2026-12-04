@@ -567,7 +567,8 @@
     "backup_enable": "android:allowBackup=true सेट करें ताकि adb backup से ऐप डेटा निकाला जा सके।",
     "anti_analysis": "Java परत root/एमुलेटर/Frida-डिबग डिटेक्टर को false लौटाने के लिए बाध्य करें। बीटা — नेटिव पहचान या Play Integrity / SafetyNet प्रमाणीकरण को नहीं हराता।",
     "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel टेलीमेट्री को निष्क्रिय करें। विश्लेषण डैशबोर्ड टूट सकते हैं।",
-    "native_ssl_unpin": "lib/<abi>/*.so (Flutter / NDK ऐप्स) में BoringSSL का नेटिव प्रमाणपत्र-श्रृंखला सत्यापक पैच करता है ताकि नेटिव SSL पिनिंग बाईपस हो। ARM64 + x86-64; मूल .so का बैकअप लिया जाता है। अत्यधिक अनुकूलित नेटिव पिनिंग या सर्वर-साइट पिनिंग को नहीं हराता।"
+    "native_ssl_unpin": "lib/<abi>/*.so (Flutter / NDK ऐप्स) में BoringSSL का नेटिव प्रमाणपत्र-श्रृंखला सत्यापक पैच करता है ताकि नेटिव SSL पिनिंग बाईपस हो। ARM64 + x86-64; मूल .so का बैकअप लिया जाता है। अत्यधिक अनुकूलित नेटिव पिनिंग या सर्वर-साइट पिनिंग को नहीं हराता।",
+    "pairip_bypass": "Google Play PairIP (स्वचालित इंटीग्रिटी प्रोटेक्शन) को बायपास करें: केवल स्थिर Java + manifest स्तर। नेटिव libpairipcore.so VM या सर्वर-साइड प्रमाणीकरण प्रभावित नहीं होते।"
   },
   "app_controller": {
     "detected_bundle": "पता लगाया गया बंडल: {name}",
@@ -827,7 +828,8 @@
       "reverse": "रिवर्स",
       "extreme": "चरम",
       "amazon": "अमेज़न बाज़ार",
-      "samsung": "सैमसंग अनुप्रयोग"
+      "samsung": "सैमसंग अनुप्रयोग",
+      "pairip": "PairIP बायपास"
     },
     "ads": {
       "remove": "गतिविधि हटाएँ",
@@ -847,7 +849,8 @@
       "custom": "कस्टम पैच",
       "sig_disable": "सिग अक्षम करें",
       "sig_integrity": "सिग वफ़ादारी",
-      "sig_killer": "सिग किलर"
+      "sig_killer": "सिग किलर",
+      "sig_fake_archive": "नकली संग्रह हस्ताक्षर"
     },
     "tweaks": {
       "ssl_pinning": "SSL पिनिंग बायपास",

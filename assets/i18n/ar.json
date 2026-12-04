@@ -567,7 +567,8 @@
     "backup_enable": "ضبط android:allowBackup=true لاستخراج بيانات التطبيق عبر adb backup.",
     "anti_analysis": "إجبار كاشفات root/المحاكي/Frida في طبقة Java على إرجاع false. بيتا — لا يتجاوز الكشف الأصلي أو التحقق Play Integrity / SafetyNet.",
     "privacy_trackers": "تعطيل قياس Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. قد يعطل لوحات التحليل.",
-    "native_ssl_unpin": "يعدّل متحقق سلسلة الشهادات الأصلي في BoringSSL داخل lib/<abi>/*.so (تطبيقات Flutter / NDK) لتجاوز تثبيت SSL الأصلي. ARM64 + x86-64؛ يتم الاحتفاظ بنسخة احتياطية من .so الأصلية. لا يتجاوز التثبيت الأصلي المخصص بشدة أو التثبيت من جانب الخادم."
+    "native_ssl_unpin": "يعدّل متحقق سلسلة الشهادات الأصلي في BoringSSL داخل lib/<abi>/*.so (تطبيقات Flutter / NDK) لتجاوز تثبيت SSL الأصلي. ARM64 + x86-64؛ يتم الاحتفاظ بنسخة احتياطية من .so الأصلية. لا يتجاوز التثبيت الأصلي المخصص بشدة أو التثبيت من جانب الخادم.",
+    "pairip_bypass": "تجاوز Google Play PairIP (الحماية التلقائية للسلامة): طبقة Java + manifest الثابتة فقط. لا تتأثر VM الأصلية libpairipcore.so ولا التحقق من جهة الخادم."
   },
   "app_controller": {
     "detected_bundle": "الحزمة المكتشفة: {name}",
@@ -827,7 +828,8 @@
       "reverse": "يعكس",
       "extreme": "أقصى",
       "amazon": "سوق أمازون",
-      "samsung": "تطبيقات سامسونج"
+      "samsung": "تطبيقات سامسونج",
+      "pairip": "تجاوز PairIP"
     },
     "ads": {
       "remove": "إزالة النشاط",
@@ -847,7 +849,8 @@
       "custom": "التصحيح المخصص",
       "sig_disable": "سيج تعطيل",
       "sig_integrity": "سيج النزاهة",
-      "sig_killer": "سيج كيلر"
+      "sig_killer": "سيج كيلر",
+      "sig_fake_archive": "توقيع أرشيف مزيف"
     },
     "tweaks": {
       "ssl_pinning": "تجاوز تثبيت SSL",

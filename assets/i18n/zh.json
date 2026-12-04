@@ -567,7 +567,8 @@
     "backup_enable": "设置 android:allowBackup=true 以便通过 adb backup 提取应用数据。",
     "anti_analysis": "强制 Java 层 root/模拟器/Frida 调试检测器返回 false。Beta — 无法击败原生检测或 Play Integrity / SafetyNet 认证。",
     "privacy_trackers": "屏蔽 Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel 遥测。可能破坏分析仪表板。",
-    "native_ssl_unpin": "修补 lib/<abi>/*.so（Flutter / NDK 应用）中 BoringSSL 的原生证书链验证器，从而绕过原生 SSL 固定。支持 ARM64 + x86-64；原始 .so 会被备份。无法绕过高度定制的原生固定或服务端固定。"
+    "native_ssl_unpin": "修补 lib/<abi>/*.so（Flutter / NDK 应用）中 BoringSSL 的原生证书链验证器，从而绕过原生 SSL 固定。支持 ARM64 + x86-64；原始 .so 会被备份。无法绕过高度定制的原生固定或服务端固定。",
+    "pairip_bypass": "绕过 Google Play PairIP（自动完整性保护）：仅限静态 Java + manifest 层。不影响原生 libpairipcore.so 虚拟机或服务器端认证。"
   },
   "app_controller": {
     "detected_bundle": "检测到包: {name}",
@@ -827,7 +828,8 @@
       "reverse": "反向",
       "extreme": "极限",
       "amazon": "Amazon 市场",
-      "samsung": "Samsung 应用"
+      "samsung": "Samsung 应用",
+      "pairip": "PairIP 绕过"
     },
     "ads": {
       "remove": "移除 Activity",
@@ -847,7 +849,8 @@
       "custom": "自定义补丁",
       "sig_disable": "禁用签名",
       "sig_integrity": "签名完整性",
-      "sig_killer": "签名杀手"
+      "sig_killer": "签名杀手",
+      "sig_fake_archive": "伪造签名归档"
     },
     "tweaks": {
       "ssl_pinning": "绕过 SSL 固定（Beta）",

@@ -35,6 +35,11 @@ DEFAULT_BLOCKLIST = (
     "mopub.com",
     "inmobi.com",
     "startapp.com",
+    "pangle",
+    "bytedance.com",
+    "mintegral.com",
+    "huawei.com/ads",
+    "yandex.net/ads",
 )
 
 OFFLINE_METHODS = (
@@ -42,6 +47,10 @@ OFFLINE_METHODS = (
     "isConnected",
     "hasInternetConnection",
     "checkNetwork",
+    "isNetworkAvailable",
+    "isInternetAvailable",
+    "hasNetwork",
+    "isWifiConnected",
 )
 
 _METHOD_MODS = (

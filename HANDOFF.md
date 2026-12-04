@@ -1,13 +1,35 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.1.0 · **Last commit:** `f4c9a37` (origin/main)  
-**Previous key commits:** `c4e635c` (tree sub-groups + TweaksDialog), `489ffdc` (11 Tweaks & Network modes), `950a534` (ads:reward GUI + reward i18n)  
+**Version:** 5.1.0 · **Last commit:** `b300d4e` (origin/main)  
+**Previous key commits:** `f4c9a37` (tree sections), `c4e635c` (tree sub-groups + TweaksDialog), `489ffdc` (11 Tweaks & Network modes)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
-**Test suite:** 2486 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
+**Test suite:** 2509 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean  
-**i18n:** 16 locales × 823 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 826 keys, `i18n_sync.py check` OK
 
-**Latest work (uncommitted):** pushed the custom patchers to their technical limit (research-backed, honest scope).
+**Latest work (uncommitted):** enchanted the ORIGINAL Lucky Patcher patchers to their limit (research-backed, honest scope).
+1. **PairIP (new `pairip:bypass` mode, `PairIPPatcher`)** — static tier for Google's Automatic Integrity
+   Protection. Manifest pass strips `com.pairip.licensecheck.LicenseActivity`, the `…LicenseContentProvider`
+   provider (by name or `<pkg>.…` authority) and the `com.android.vending.CHECK_LICENSE` permission; smali
+   pass forces `LicenseContentProvider.onCreate()Z -> true` and `LicenseClient.checkLicense(...)V -> void`
+   (shared `smali_transforms`; abstract/native/annotated skipped; idempotent). Serialized in `manifest_group`.
+   **Honest limit:** native `libpairipcore.so` VM + `com.pairip.SignatureCheck` and server-side attestation
+   are out of scope.
+2. **License/LVL** — `LicensePatcher` adds a class-hinted validator pass (`com.google.android.vending.licensing`
+   `allowAccess`/`verify -> true`, `checkAccess`/`processServerResponse -> void`; `com.amazon.venezia.verify -> true`)
+   that survives name obfuscation and never cross-patches unrelated `verify`/`check`.
+3. **Ads** — `ads:init_bypass` adds readiness probes (`isAdReady`/`isReady`/`isLoaded`/`hasAd -> true` across
+   ironSource/LevelPlay, AppLovin MAX, Unity, Vungle, Pangle, Mintegral, Chartboost, MoPub) + show no-ops;
+   `ad_remover.patch()` now strips a default AdActivity set (paired-tag aware) instead of returning 0;
+   `ads_blocklist` widens `OFFLINE_METHODS` + default domains.
+4. **hosts_blocker bug fix** — parses the LP `[HTTP]`/`[ALL_STRINGS]` sections and emits only valid hostnames
+   (no more `0.0.0.0 [HTTP]` / `/ads` lines).
+5. **Registry/tree reconciliation** — `license:dex`/`license:reverse`/`ads:remove`/`ads:links` tree leaves now
+   resolve in `MODE_MAP` (were silent no-ops); `signature:fake_archive` surfaced as an Original-tree leaf and
+   given the `.annotation` skip; `iap_dex` adds `queryPurchasesAsync`/`getBillingConfigAsync`.
+   3 new i18n keys × 16 locales (826 keys, sync OK); +23 tests; suite 2509 passed, 8 skipped; ruff + mypy clean.
+
+**Previous work (committed `b300d4e`):** pushed the custom patchers to their technical limit (research-backed, honest scope).
 1. **`smali_transforms`** gained typed early-returns — `true` / `chain` (return the input cert chain) /
    `empty_array` (zero-length `X509Certificate[]`) — and a per-overload return-type filter
    (`neutralize_typed` / `method_pattern(ret=...)`).

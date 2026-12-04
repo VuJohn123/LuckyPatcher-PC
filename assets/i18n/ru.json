@@ -567,7 +567,8 @@
     "backup_enable": "Установить android:allowBackup=true для извлечения данных через adb backup.",
     "anti_analysis": "Принудить Java-детекторы root/эмулятора/Frida возвращать false. Бета — не обходит нативное обнаружение или аттестацию Play Integrity / SafetyNet.",
     "privacy_trackers": "Заглушить телеметрию Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Может нарушить аналитические панели.",
-    "native_ssl_unpin": "Патчит нативный верификатор цепочки сертификатов BoringSSL в lib/<abi>/*.so (приложения Flutter / NDK), обходя нативный SSL-пининг. ARM64 + x86-64; исходный .so сохраняется в резервную копию. Не обходит сильно кастомный нативный пининг и серверный пининг."
+    "native_ssl_unpin": "Патчит нативный верификатор цепочки сертификатов BoringSSL в lib/<abi>/*.so (приложения Flutter / NDK), обходя нативный SSL-пининг. ARM64 + x86-64; исходный .so сохраняется в резервную копию. Не обходит сильно кастомный нативный пининг и серверный пининг.",
+    "pairip_bypass": "Обход Google Play PairIP (автоматическая защита целостности): только статический уровень Java + manifest. Нативная VM libpairipcore.so и серверная аттестация не затрагиваются."
   },
   "app_controller": {
     "detected_bundle": "Обнаружен пакет: {name}",
@@ -827,7 +828,8 @@
       "reverse": "Обратный",
       "extreme": "Экстремальный",
       "amazon": "Магазин Amazon",
-      "samsung": "Приложения Samsung"
+      "samsung": "Приложения Samsung",
+      "pairip": "Обход PairIP"
     },
     "ads": {
       "remove": "Удалить Activity",
@@ -847,7 +849,8 @@
       "custom": "Пользовательский патч",
       "sig_disable": "Отключение подписи",
       "sig_integrity": "Целостность подписи",
-      "sig_killer": "Убийца подписи"
+      "sig_killer": "Убийца подписи",
+      "sig_fake_archive": "Поддельная подпись архива"
     },
     "tweaks": {
       "ssl_pinning": "Обход SSL-пиннинга",
