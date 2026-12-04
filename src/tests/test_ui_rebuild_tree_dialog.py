@@ -45,6 +45,41 @@ class TestTreeStructure:
         assert dialog._collect_selection() == []
 
 
+class TestSections:
+    """Tree is organized into Original / Custom top-level sections."""
+
+    def test_two_sections(self):
+        from ui.rebuild_tree_dialog import TREE_SECTIONS
+        keys = [s for s, _ in TREE_SECTIONS]
+        assert keys == [
+            "rebuild_tree.section.original",
+            "rebuild_tree.section.custom",
+        ]
+
+    def test_reward_under_custom_not_original(self):
+        from ui.rebuild_tree_dialog import TREE_SECTIONS
+        sections = dict(TREE_SECTIONS)
+        original_leaves = {
+            f"{name}:{mode}" if mode else name
+            for _, leaves in sections["rebuild_tree.section.original"]
+            for _, name, mode in leaves
+        }
+        custom_leaves = {
+            f"{name}:{mode}" if mode else name
+            for _, leaves in sections["rebuild_tree.section.custom"]
+            for _, name, mode in leaves
+        }
+        assert "ads:reward" not in original_leaves
+        assert "ads:reward" in custom_leaves
+
+    def test_all_modes_present_in_item_map(self, dialog):
+        # Every leaf across both sections is reachable.
+        assert "ads:reward" in dialog.item_map
+        assert "net:ssl_pinning" in dialog.item_map
+        assert "anti:analysis" in dialog.item_map
+        assert "license:auto" in dialog.item_map
+
+
 # ============================================================
 # Preselect
 # ============================================================

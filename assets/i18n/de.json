@@ -834,7 +834,7 @@
       "offline": "Offline-Modus",
       "links": "URLs entfernen",
       "full_offline": "Vollständig offline",
-      "reward": "Belohnungsanzeige → sofortige Belohnung (Beta)"
+      "reward": "Belohnungsanzeige → sofortige Belohnung"
     },
     "iap": {
       "dex": "Zusammenbau Dex",
@@ -850,16 +850,20 @@
       "sig_killer": "Sig Killer"
     },
     "tweaks": {
-      "ssl_pinning": "SSL-Pinning umgehen (Beta)",
+      "ssl_pinning": "SSL-Pinning umgehen",
       "cleartext": "Klartext-/HTTP-Datenverkehr erlauben",
       "flag_secure": "Screenshots erlauben (FLAG_SECURE entfernen)",
       "force_update": "Zwangs-Update-Sperre deaktivieren",
       "rating_prompt": "Bewertungs-/Rezensionsaufforderungen deaktivieren",
       "debuggable": "Debuggable aktivieren (Analyse)",
       "backup_enable": "App-Backup aktivieren (Datenzugriff)",
-      "anti_analysis": "Root-/Emulator-/Frida-Erkennung umgehen (Beta)",
+      "anti_analysis": "Root-/Emulator-/Frida-Erkennung umgehen",
       "privacy_trackers": "Analyse-/Absturz-Tracker blockieren",
       "native_ssl": "Natives SSL-Unpinning (Forschung)"
+    },
+    "section": {
+      "original": "📱 Originales Lucky Patcher (Sonstiges)",
+      "custom": "🛠 Benutzerdefiniert"
     }
   },
   "log_widget": {

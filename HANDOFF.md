@@ -1,28 +1,35 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.1.0 · **Last commit:** `489ffdc` (origin/main)  
-**Previous key commits:** `950a534` (ads:reward GUI + reward i18n), `8b5987f` ([Beta] branding + ads:reward patcher)  
+**Version:** 5.1.0 · **Last commit:** `c4e635c` (origin/main)  
+**Previous key commits:** `489ffdc` (11 Tweaks & Network modes), `950a534` (ads:reward GUI + reward i18n)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
-**Test suite:** 2450 passed, 8 skipped (one pre-existing font-less UI test deselected; a frida access-violation traceback is pre-existing noise)  
+**Test suite:** 2454 passed, 8 skipped (one pre-existing font-less UI test deselected; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean across 315 source files  
-**i18n:** 16 locales × 821 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 823 keys, `i18n_sync.py check` OK
 
 **Latest work (uncommitted):** organized the 11 **Tweaks & Network** modes for browsing.
-1. **Tree sub-groups** — the flat "🔧 Tweaks & Network" group in `RebuildTreeDialog` is split
-   into 4 themed sub-groups (🔒 Network & TLS · 🕵️ Privacy · 📸 Capture & UI · 🐞 Debug & Data),
-   driven by a new module-level `TWEAKS_TREE_STRUCTURE` constant in `ui/rebuild_tree_dialog.py`
-   (the class `TREE_STRUCTURE` now appends it).
-2. **Dedicated `TweaksDialog`** (`ui/tweaks_dialog.py`) — a focused, categorized picker that
+1. **Two top-level sections** in `RebuildTreeDialog` — **📱 Original Lucky Patcher (Others)**
+   (license / ads / iap / other) and **🛠 Custom** (every new feature, headed by the rewarded-ad
+   leaf, then the themed tweak groups). Driven by module-level `TREE_SECTIONS`; a group key of
+   `None` renders leaves directly under a section. The redundant "(Beta)" suffix was removed from
+   the three beta leaf labels (they now live under Custom).
+2. **Tree sub-groups** — the tweaks are split into 4 themed sub-groups (🔒 Network & TLS ·
+   🕵️ Privacy · 📸 Capture & UI · 🐞 Debug & Data), driven by a shared module-level
+   `TWEAKS_TREE_STRUCTURE` constant in `ui/rebuild_tree_dialog.py`.
+3. **Dedicated `TweaksDialog`** (`ui/tweaks_dialog.py`) — a focused, categorized picker that
    reuses `TWEAKS_TREE_STRUCTURE`, launched from a "🔧 More Tweaks & Network" button in both
    `MenuOfPatchesDialog` and `MenuOfPatchesTreeDialog` (new `open_tweaks` action in
    `core/ui_mode.py`, SAFE, visible in all UI modes). Emits a comma-joined mode string routed
    through the existing `AppController._on_rebuild_submit(m, None)` pipeline path.
-3. **Source** already sectioned by theme in `mode_registry` / `ui_mode`.
-   8 new i18n keys (4 group labels + menu button + 3 dialog strings), old
-   `rebuild_tree.group.tweaks` removed, all 16 locales (821 total, sync OK).
-   New `test_ui_tweaks_dialog.py` (16 tests) + menu/controller/wiring tests.
+4. **Source** already sectioned by theme in `mode_registry` / `ui_mode`.
+   2 new i18n keys (`rebuild_tree.section.{original,custom}`), old `group.tweaks` removed,
+   all 16 locales (823 total, sync OK). New `test_ui_tweaks_dialog.py` (16 tests) +
+   section/menu/controller/wiring tests; full suite 2454 passed, 8 skipped.
 
-**Previous work (committed `489ffdc`):** 11 new **Tweaks & Network** patch modes, all reachable from
+**Previous work (committed `c4e635c`):** tree sub-groups + dedicated `TweaksDialog` (see above;
+the two-section split is the uncommitted refinement on top).
+
+**Earlier work (committed `489ffdc`):** 11 new **Tweaks & Network** patch modes, all reachable from
 `RebuildTreeDialog` and the CLI `--mode` / `multi:` strings.
 Shared infra: `patcher/smali_transforms.py` (idempotent, conservative method neutralizer —
 skips abstract/native/annotated, never re-patches) and `patcher/manifest_flag_patcher.py`

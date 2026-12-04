@@ -28,7 +28,8 @@ from core.i18n import t
 from .preview_dialog import PreviewDialog
 
 # The "Tweaks & Network" leaves, grouped by theme. Shared with TweaksDialog so
-# the dedicated dialog and the tree stay in lockstep.
+# the dedicated dialog and the tree stay in lockstep. This is the full set —
+# every tweak (including the experimental ones) lives here.
 TWEAKS_TREE_STRUCTURE: list[
     tuple[str, list[tuple[str, str, str | None]]]
 ] = [
@@ -52,42 +53,61 @@ TWEAKS_TREE_STRUCTURE: list[
     ]),
 ]
 
+# Section 1 — the classic Lucky Patcher patch set ("Others"). The new
+# "rewarded ad" leaf is intentionally excluded here; it lives under Custom.
+ORIGINAL_TREE_GROUPS: list[
+    tuple[str, list[tuple[str, str, str | None]]]
+] = [
+    ("rebuild_tree.group.license", [
+        ("rebuild_tree.license.auto", "license", "auto"),
+        ("rebuild_tree.license.dex", "license", "dex"),
+        ("rebuild_tree.license.reverse", "license", "reverse"),
+        ("rebuild_tree.license.extreme", "license", "extreme"),
+        ("rebuild_tree.license.amazon", "license", "amazon"),
+        ("rebuild_tree.license.samsung", "license", "samsung"),
+    ]),
+    ("rebuild_tree.group.ads", [
+        ("rebuild_tree.ads.remove", "ads", "remove"),
+        ("rebuild_tree.ads.offline", "ads", "offline"),
+        ("rebuild_tree.ads.links", "ads", "links"),
+        ("rebuild_tree.ads.full_offline", "ads", "full_offline"),
+    ]),
+    ("rebuild_tree.group.iap", [
+        ("rebuild_tree.iap.dex", "iap", "dex"),
+        ("rebuild_tree.iap.proxy", "iap", "proxy"),
+        ("rebuild_tree.iap.aidl", "aidl_proxy", None),
+    ]),
+    ("rebuild_tree.group.other", [
+        ("rebuild_tree.other.change_perms", "change_perms", None),
+        ("rebuild_tree.other.resign", "resign", None),
+        ("rebuild_tree.other.custom", "custom", None),
+        ("rebuild_tree.other.sig_disable", "sig_disable", None),
+        ("rebuild_tree.other.sig_integrity", "sig_integrity", None),
+        ("rebuild_tree.other.sig_killer", "sig_killer", None),
+    ]),
+]
+
+# Section 2 — Custom: every new feature we added, surfaced together to
+# acknowledge them. Headed by the rewarded-ad leaf (group_key None → rendered
+# directly under the section), then the themed tweak groups.
+CUSTOM_TREE_GROUPS: list[
+    tuple[str | None, list[tuple[str, str, str | None]]]
+] = [
+    (None, [("rebuild_tree.ads.reward", "ads", "reward")]),
+] + TWEAKS_TREE_STRUCTURE
+
+# Top-level sections: (section_key, groups). A group key of None renders its
+# leaves directly under the section (no group header).
+TREE_SECTIONS: list[
+    tuple[str, list[tuple[str | None, list[tuple[str, str, str | None]]]]]
+] = [
+    ("rebuild_tree.section.original", ORIGINAL_TREE_GROUPS),
+    ("rebuild_tree.section.custom", CUSTOM_TREE_GROUPS),
+]
+
 
 class RebuildTreeDialog(QDialog):
     rebuild_requested = pyqtSignal(str)
-
-    TREE_STRUCTURE: list[
-        tuple[str, list[tuple[str, str, str | None]]]
-    ] = [
-        ("rebuild_tree.group.license", [
-            ("rebuild_tree.license.auto", "license", "auto"),
-            ("rebuild_tree.license.dex", "license", "dex"),
-            ("rebuild_tree.license.reverse", "license", "reverse"),
-            ("rebuild_tree.license.extreme", "license", "extreme"),
-            ("rebuild_tree.license.amazon", "license", "amazon"),
-            ("rebuild_tree.license.samsung", "license", "samsung"),
-        ]),
-        ("rebuild_tree.group.ads", [
-            ("rebuild_tree.ads.remove", "ads", "remove"),
-            ("rebuild_tree.ads.offline", "ads", "offline"),
-            ("rebuild_tree.ads.links", "ads", "links"),
-            ("rebuild_tree.ads.full_offline", "ads", "full_offline"),
-            ("rebuild_tree.ads.reward", "ads", "reward"),
-        ]),
-        ("rebuild_tree.group.iap", [
-            ("rebuild_tree.iap.dex", "iap", "dex"),
-            ("rebuild_tree.iap.proxy", "iap", "proxy"),
-            ("rebuild_tree.iap.aidl", "aidl_proxy", None),
-        ]),
-        ("rebuild_tree.group.other", [
-            ("rebuild_tree.other.change_perms", "change_perms", None),
-            ("rebuild_tree.other.resign", "resign", None),
-            ("rebuild_tree.other.custom", "custom", None),
-            ("rebuild_tree.other.sig_disable", "sig_disable", None),
-            ("rebuild_tree.other.sig_integrity", "sig_integrity", None),
-            ("rebuild_tree.other.sig_killer", "sig_killer", None),
-        ]),
-    ] + TWEAKS_TREE_STRUCTURE
 
     def __init__(
         self,
@@ -231,17 +251,31 @@ class RebuildTreeDialog(QDialog):
             root.flags() & ~Qt.ItemFlag.ItemIsUserCheckable
         )
 
-        for group_key, leaves in self.TREE_STRUCTURE:
-            grp = QTreeWidgetItem(root, [t(group_key)])
-            grp.setExpanded(True)
-            grp.setFlags(
-                grp.flags() | Qt.ItemFlag.ItemIsAutoTristate
-                | Qt.ItemFlag.ItemIsUserCheckable
+        for section_key, groups in TREE_SECTIONS:
+            section = QTreeWidgetItem(root, [t(section_key)])
+            section.setExpanded(True)
+            # Sections are organizational headers, not selectable.
+            section.setFlags(
+                section.flags() & ~Qt.ItemFlag.ItemIsUserCheckable
             )
-            grp.setCheckState(0, Qt.CheckState.Unchecked)
 
-            for leaf_key, name, mode in leaves:
-                self._add_leaf(grp, t(leaf_key), name, mode)
+            for group_key, leaves in groups:
+                if group_key is None:
+                    # Leaves rendered directly under the section.
+                    for leaf_key, name, mode in leaves:
+                        self._add_leaf(section, t(leaf_key), name, mode)
+                    continue
+
+                grp = QTreeWidgetItem(section, [t(group_key)])
+                grp.setExpanded(True)
+                grp.setFlags(
+                    grp.flags() | Qt.ItemFlag.ItemIsAutoTristate
+                    | Qt.ItemFlag.ItemIsUserCheckable
+                )
+                grp.setCheckState(0, Qt.CheckState.Unchecked)
+
+                for leaf_key, name, mode in leaves:
+                    self._add_leaf(grp, t(leaf_key), name, mode)
 
         self.tree.blockSignals(False)
         self._update_summary()

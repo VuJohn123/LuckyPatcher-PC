@@ -834,7 +834,7 @@
       "offline": "Mode offline",
       "links": "Hapus URL",
       "full_offline": "Offline penuh",
-      "reward": "Iklan berhadiah → hadiah instan (Beta)"
+      "reward": "Iklan berhadiah → hadiah instan"
     },
     "iap": {
       "dex": "Perakitan Ulang Dex",
@@ -850,16 +850,20 @@
       "sig_killer": "Pembunuh tanda tangan"
     },
     "tweaks": {
-      "ssl_pinning": "Lewati pinning SSL (Beta)",
+      "ssl_pinning": "Lewati pinning SSL",
       "cleartext": "Izinkan trafik tanpa enkripsi / HTTP",
       "flag_secure": "Izinkan tangkapan layar (hapus FLAG_SECURE)",
       "force_update": "Nonaktifkan gerbang paksa pembaruan",
       "rating_prompt": "Nonaktifkan prompt penilaian/ulasan",
       "debuggable": "Aktifkan debuggable (analisis)",
       "backup_enable": "Aktifkan cadangan aplikasi (akses data)",
-      "anti_analysis": "Lewati deteksi root/emulator/Frida (Beta)",
+      "anti_analysis": "Lewati deteksi root/emulator/Frida",
       "privacy_trackers": "Blokir pelacak analitik/kerusakan",
       "native_ssl": "Unpin SSL native (riset)"
+    },
+    "section": {
+      "original": "📱 Lucky Patcher Asli (Lainnya)",
+      "custom": "🛠 Kustom"
     }
   },
   "log_widget": {

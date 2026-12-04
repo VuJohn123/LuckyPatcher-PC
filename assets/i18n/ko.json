@@ -834,7 +834,7 @@
       "offline": "오프라인 모드",
       "links": "URL 삭제",
       "full_offline": "전체 오프라인",
-      "reward": "보상형 광고 → 즉시 보상 (베타)"
+      "reward": "보상형 광고 → 즉시 보상"
     },
     "iap": {
       "dex": "Dex 재조립",
@@ -850,16 +850,20 @@
       "sig_killer": "시그 킬러"
     },
     "tweaks": {
-      "ssl_pinning": "SSL 고정 우회(베타)",
+      "ssl_pinning": "SSL 고정 우회",
       "cleartext": "평문 / HTTP 트래픽 허용",
       "flag_secure": "스크린샷 허용(FLAG_SECURE 제거)",
       "force_update": "강제 업데이트 차단 비활성화",
       "rating_prompt": "평가/리뷰 요청 비활성화",
       "debuggable": "디버깅 가능 활성화(분석)",
       "backup_enable": "앱 백업 활성화(데이터 접근)",
-      "anti_analysis": "root/에뮬레이터/Frida 탐지 우회(베타)",
+      "anti_analysis": "root/에뮬레이터/Frida 탐지 우회",
       "privacy_trackers": "분석/충돌 추적기 차단",
       "native_ssl": "네이티브 SSL 고정 해제(연구)"
+    },
+    "section": {
+      "original": "📱 원본 Lucky Patcher (기타)",
+      "custom": "🛠 사용자 지정"
     }
   },
   "log_widget": {

@@ -860,6 +860,10 @@
       "anti_analysis": "root/エミュレータ/Frida 検出を回避（ベータ）",
       "privacy_trackers": "分析/クラッシュのトラッカーをブロック",
       "native_ssl": "ネイティブ SSL ピンニング解除（研究）"
+    },
+    "section": {
+      "original": "📱 オリジナルの Lucky Patcher（その他）",
+      "custom": "🛠 カスタム"
     }
   },
   "log_widget": {

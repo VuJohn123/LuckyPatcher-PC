@@ -834,7 +834,7 @@
       "offline": "Chế độ ngoại tuyến",
       "links": "Xóa URL",
       "full_offline": "Ngoại tuyến hoàn toàn",
-      "reward": "Quảng cáo có thưởng → nhận thưởng tức thời (Beta)"
+      "reward": "Quảng cáo có thưởng → nhận thưởng tức thời"
     },
     "iap": {
       "dex": "Ghép lại Dex",
@@ -850,16 +850,20 @@
       "sig_killer": "Diệt chữ ký"
     },
     "tweaks": {
-      "ssl_pinning": "Bỏ ghim SSL (Beta)",
+      "ssl_pinning": "Bỏ ghim SSL",
       "cleartext": "Cho phép lưu lượng rõ / HTTP",
       "flag_secure": "Cho phép chụp màn hình (gỡ FLAG_SECURE)",
       "force_update": "Tắt cổng buộc cập nhật",
       "rating_prompt": "Tắt nhắc đánh giá / xếp hạng",
       "debuggable": "Bật debuggable (phân tích)",
       "backup_enable": "Bật sao lưu ứng dụng (truy cập dữ liệu)",
-      "anti_analysis": "Bỏ qua phát hiện root / giả lập / Frida (Beta)",
+      "anti_analysis": "Bỏ qua phát hiện root / giả lập / Frida",
       "privacy_trackers": "Chặn trình theo dõi / phân tích",
       "native_ssl": "Bỏ ghim SSL native (nghiên cứu)"
+    },
+    "section": {
+      "original": "📱 Lucky Patcher gốc (Khác)",
+      "custom": "🛠 Tùy chỉnh"
     }
   },
   "log_widget": {

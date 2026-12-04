@@ -834,7 +834,7 @@
       "offline": "Çevrimdışı mod",
       "links": "URL'leri kaldır",
       "full_offline": "Tam çevrimdışı",
-      "reward": "Ödüllü reklam → anında ödül (Beta)"
+      "reward": "Ödüllü reklam → anında ödül"
     },
     "iap": {
       "dex": "Dex Yeniden Birleştirme",
@@ -850,16 +850,20 @@
       "sig_killer": "İmza katili"
     },
     "tweaks": {
-      "ssl_pinning": "SSL sabitlemeyi atla (Beta)",
+      "ssl_pinning": "SSL sabitlemeyi atla",
       "cleartext": "Şifresiz / HTTP trafiğe izin ver",
       "flag_secure": "Ekran görüntülerine izin ver (FLAG_SECURE'u kaldır)",
       "force_update": "Zorunlu güncelleme kapısını devre dışı bırak",
       "rating_prompt": "Değerlendirme/inceleme istemlerini devre dışı bırak",
       "debuggable": "Hata ayıklanabilir yap (analiz)",
       "backup_enable": "Uygulama yedeğini etkinleştir (veri erişimi)",
-      "anti_analysis": "Root/emülatör/Frida algılamayı atla (Beta)",
+      "anti_analysis": "Root/emülatör/Frida algılamayı atla",
       "privacy_trackers": "Analitik/çökme izleyicilerini engelle",
       "native_ssl": "Yerel SSL sabitleme kaldırma (araştırma)"
+    },
+    "section": {
+      "original": "📱 Orijinal Lucky Patcher (Diğer)",
+      "custom": "🛠 Özel"
     }
   },
   "log_widget": {

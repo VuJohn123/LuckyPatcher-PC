@@ -834,7 +834,7 @@
       "offline": "وضع غير متصل بالشبكة",
       "links": "إزالة عناوين URL",
       "full_offline": "كامل حاليا",
-      "reward": "إعلان مكافأة → مكافأة فورية (بيتا)"
+      "reward": "إعلان مكافأة → مكافأة فورية"
     },
     "iap": {
       "dex": "إعادة التجميع Dex",
@@ -850,16 +850,20 @@
       "sig_killer": "سيج كيلر"
     },
     "tweaks": {
-      "ssl_pinning": "تجاوز تثبيت SSL (بيتا)",
+      "ssl_pinning": "تجاوز تثبيت SSL",
       "cleartext": "السماح بحركة المرور غير المشفرة / HTTP",
       "flag_secure": "السماح بلقطات الشاشة (إزالة FLAG_SECURE)",
       "force_update": "تعطيل بوابة التحديث الإجباري",
       "rating_prompt": "تعطيل مطالبات التقييم/المراجعة",
       "debuggable": "تفعيل التصحيح (تحليل)",
       "backup_enable": "تفعيل النسخ الاحتياطي للتطبيق (وصول للبيانات)",
-      "anti_analysis": "تجاوز كشف root/المحاكي/Frida (بيتا)",
+      "anti_analysis": "تجاوز كشف root/المحاكي/Frida",
       "privacy_trackers": "حظر متتبعات التحليل/الأعطال",
       "native_ssl": "إلغاء تثبيت SSL الأصلي (بحث)"
+    },
+    "section": {
+      "original": "📱 Lucky Patcher الأصلي (أخرى)",
+      "custom": "🛠 مخصص"
     }
   },
   "log_widget": {

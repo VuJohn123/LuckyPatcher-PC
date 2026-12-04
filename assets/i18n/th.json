@@ -834,7 +834,7 @@
       "offline": "โหมดออฟไลน์",
       "links": "ลบ URL",
       "full_offline": "เต็มครับ",
-      "reward": "โฆษณารับรางวัล → รับรางวัลทันที (เบต้า)"
+      "reward": "โฆษณารับรางวัล → รับรางวัลทันที"
     },
     "iap": {
       "dex": "ประกอบกลับ Dex",
@@ -850,16 +850,20 @@
       "sig_killer": "ซิก คิลเลอร์"
     },
     "tweaks": {
-      "ssl_pinning": "ข้ามการปักหมุด SSL (เบต้า)",
+      "ssl_pinning": "ข้ามการปักหมุด SSL",
       "cleartext": "อนุญาต traffic แบบไม่เข้ารหัส / HTTP",
       "flag_secure": "อนุญาตให้ถ่ายภาพหน้าจอ (นำ FLAG_SECURE ออก)",
       "force_update": "ปิดการบังคับอัปเดต",
       "rating_prompt": "ปิดการแจ้งเตือนให้คะแนน/รีวิว",
       "debuggable": "เปิดใช้งานการดีบัก (วิเคราะห์)",
       "backup_enable": "เปิดใช้งานการสำรองแอป (เข้าถึงข้อมูล)",
-      "anti_analysis": "ข้ามการตรวจจับ root/จำลอง/Frida (เบต้า)",
+      "anti_analysis": "ข้ามการตรวจจับ root/จำลอง/Frida",
       "privacy_trackers": "บล็อกตัวติดตามการวิเคราะห์/ความผิดพลาด",
       "native_ssl": "การเอาการปักหมุด SSL แบบ native (วิจัย)"
+    },
+    "section": {
+      "original": "📱 Lucky Patcher ต้นฉบับ (อื่นๆ)",
+      "custom": "🛠 กำหนดเอง"
     }
   },
   "log_widget": {

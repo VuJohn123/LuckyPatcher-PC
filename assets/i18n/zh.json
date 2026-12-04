@@ -860,6 +860,10 @@
       "anti_analysis": "绕过 root/模拟器/Frida 检测（Beta）",
       "privacy_trackers": "屏蔽分析/崩溃跟踪器",
       "native_ssl": "原生 SSL 解除固定（研究）"
+    },
+    "section": {
+      "original": "📱 原版 Lucky Patcher（其他）",
+      "custom": "🛠 自定义"
     }
   },
   "log_widget": {
