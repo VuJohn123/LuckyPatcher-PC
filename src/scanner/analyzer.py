@@ -128,7 +128,7 @@ def _load_dangerous_permissions() -> tuple[str, ...]:
 #   v11 — license evidence requirement (adjust LicenseData, pairip label)
 #   v12 — packer precision fusion (patchable theo dex readability)
 # Dòng ~50
-_ANALYZER_CACHE_VERSION = 17   # was 16 (server/native integrity-limit detection)
+_ANALYZER_CACHE_VERSION = 18   # was 17 (maxed limit detection: SafetyNet/appupdate/asset + defense-in-depth)
 
 
 class AppDeepAnalyzer:
@@ -482,6 +482,10 @@ class AppDeepAnalyzer:
         except Exception:
             version = ""
         try:
+            version_code = self.apk.get_androidversion_code()
+        except Exception:
+            version_code = ""
+        try:
             size = Path(self.apk_path).stat().st_size
         except Exception:
             size = 0
@@ -489,6 +493,7 @@ class AppDeepAnalyzer:
             "app_name": app_name,
             "package": package,
             "version": version,
+            "version_code": version_code,
             "apk_path": self.apk_path,
             "size": size,
         }

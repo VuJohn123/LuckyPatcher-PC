@@ -1,13 +1,34 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.1.0 · **Last commit:** `7aebfe0` (origin/main)  
-**Previous key commits:** `b300d4e` (pass 1: custom modes maxed), `f4c9a37` (tree sections), `c4e635c` (tree sub-groups + TweaksDialog), `489ffdc` (11 Tweaks & Network modes)  
+**Version:** 5.1.0 · **Last commit:** `80f0850` (origin/main)  
+**Previous key commits:** `7aebfe0` (pass 2: original LP patchers maxed), `b300d4e` (pass 1: custom modes maxed), `f4c9a37` (tree sections), `c4e635c` (tree sub-groups + TweaksDialog)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
-**Test suite:** 2530 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
+**Test suite:** 2556 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` — 8 pre-existing errors in `ui/settings_page.py` + `ui/rebuild_tree_dialog.py` (untouched here; newer mypy is stricter), none in changed files  
-**i18n:** 16 locales × 827 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 828 keys, `i18n_sync.py check` OK
 
-**Latest work (uncommitted):** non-blocking server/native limit reporting + maxed ads blocklist + future-model playbook.
+**Latest work — pass 4 (this commit):** pushed every limit/blocklist/native path to its technical maximum + a one-command ship gate (research-backed, honest scope).
+1. **Limit detection maxed (Report+Warn, never blocks)** — `scanner/checks/integrity_limit_check.py` now flags the full
+   server/native family the client cannot satisfy: Standard Integrity, Play Integrity, SafetyNet/Play Protect, server-managed
+   LVL (`ServerManagedPolicy`), a server receipt/entitlement verifier (SSV heuristic), app-update/in-app-update pinning,
+   asset-delivery, and the native PairIP VM (`libpairipcore.so`). Each finding carries `severity` (`"hard"` = server/native
+   authoritative, `"soft"` = heuristic); ≥2 co-occurring families append one `limit_defense_in_depth` aggregation, and
+   `limitations_to_json(findings)` renders them for CI/telemetry. Detail page shows `[HARD]`/`[SOFT]` badges. Cache ver 17→18.
+2. **MAX `assets/AdsBlockList.txt`** — 202 `[HTTP]` + 120 `[ALL_STRINGS]` + 151 hosts (first-party/CNAME fragments + ~28 SSPs).
+   `ads_blocklist` gains `apex_of()`, `_section_hosts(include_apex=)`, `validate_blocklist(include_apex=)`; `hosts_blocker`
+   collapses to the registrable apex by default (`include_apex=False` flag to widen); new `tools/scripts/blocklist_refresh.py`
+   diffs the shipped list vs upstream EasyList/AdGuard (read-only).
+3. **Version-aware targeting** — `BasePatcher.patch_files` emits an actionable `[i] [label] target not found — app may have
+   renamed/obfuscated…` hint when `matched==0` & `scanned>0`; the watermark records a version fingerprint (`package`,
+   `version_code`, `version_name`, `analyzer_version`) via `Watermarker.add_watermark`; `analyzer.get_summary` adds `version_code`.
+4. **Native PairIP ARM32/x86 + dry-run** — `pairip_native_patcher.py` handles 32-bit ELF too: ARM32 (`EM_ARM`, Thumb vs ARM by
+   the symbol's Thumb bit) and x86 32-bit (`EM_386`) alongside ARM64/x86-64. `LP_PAIRIP_NATIVE=2` = **dry-run** (report, write
+   nothing); `LP_PAIRIP_SYMBOL_RE` overrides the check-name regex. Still experimental/off by default, no server-attestation claim.
+5. **Ship gate** — new `tools/scripts/ci_gate.py` runs ruff + i18n_sync + blocklist_check as hard gates and mypy + pytest as soft
+   (`--strict` promotes, `--fast` skips pytest). No new i18n keys (literal `[HARD]`/`[SOFT]` badges) — 828 keys, sync OK;
+   +26 tests; suite 2556 passed, 8 skipped; ruff clean.
+
+**Previous work — pass 3 (committed `80f0850`):** non-blocking server/native limit reporting + maxed ads blocklist + future-model playbook.
 1. **Limit detection (Report+Warn, never blocks)** — new `scanner/checks/integrity_limit_check.py` flags what client
    patching cannot satisfy: Play Integrity, server-managed LVL (`ServerManagedPolicy`), a server receipt/entitlement
    verifier (SSV heuristic), and the native PairIP VM (`libpairipcore.so`). Emits `orange`/`action None` findings **and**
@@ -22,7 +43,7 @@
    `LP_PAIRIP_NATIVE=1`, `.so.orig` backup, idempotent, `.dynsym` check-export patcher (no server-attestation claim).
    2 new i18n keys × 16 locales (827 keys, sync OK); +21 tests; suite 2530 passed, 8 skipped; ruff clean.
 
-**Previous work (committed `7aebfe0`):** enchanted the ORIGINAL Lucky Patcher patchers to their limit (research-backed, honest scope).
+**Earlier work — pass 2 (committed `7aebfe0`):** enchanted the ORIGINAL Lucky Patcher patchers to their limit (research-backed, honest scope).
 1. **PairIP (new `pairip:bypass` mode, `PairIPPatcher`)** — static tier for Google's Automatic Integrity
    Protection. Manifest pass strips `com.pairip.licensecheck.LicenseActivity`, the `…LicenseContentProvider`
    provider (by name or `<pkg>.…` authority) and the `com.android.vending.CHECK_LICENSE` permission; smali
@@ -44,7 +65,7 @@
    given the `.annotation` skip; `iap_dex` adds `queryPurchasesAsync`/`getBillingConfigAsync`.
    3 new i18n keys × 16 locales (826 keys, sync OK); +23 tests; suite 2509 passed, 8 skipped; ruff + mypy clean.
 
-**Earlier work (committed `b300d4e`):** pushed the custom patchers to their technical limit (research-backed, honest scope).
+**Earlier work — pass 1 (committed `b300d4e`):** pushed the custom patchers to their technical limit (research-backed, honest scope).
 1. **`smali_transforms`** gained typed early-returns — `true` / `chain` (return the input cert chain) /
    `empty_array` (zero-length `X509Certificate[]`) — and a per-overload return-type filter
    (`neutralize_typed` / `method_pattern(ret=...)`).

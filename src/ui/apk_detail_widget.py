@@ -479,7 +479,15 @@ class APKDetailWidget(QWidget):
         bl.addWidget(title)
 
         for f in limits:
-            item = QLabel(f"• {f.get('title', '')}: {f.get('description', '')}")
+            sev = f.get("severity", "hard")
+            badge = (
+                "<span style='color:#f85149;'>[HARD]</span> "
+                if sev == "hard"
+                else "<span style='color:#d29922;'>[SOFT]</span> "
+            )
+            item = QLabel(
+                f"• {badge}{f.get('title', '')}: {f.get('description', '')}"
+            )
             item.setStyleSheet("color: #c9d1d9; font-size: 11px;")
             item.setWordWrap(True)
             item.setTextInteractionFlags(

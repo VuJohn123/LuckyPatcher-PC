@@ -147,25 +147,61 @@ def parse_ads_blocklist(filepath: str) -> tuple[list[str], list[str]]:
 # ============================================================
 # VALIDATION (blocklist_check tool)
 # ============================================================
-def _section_hosts(entries: list[str]) -> list[str]:
-    """Entries that survive the hosts hostname filter (deduped, ordered)."""
+# Second-level labels that are not a registrable apex on their own (so
+# "ads.example.co.uk" must not collapse to "co.uk"). Conservative on purpose.
+_MULTI_TLD_SLD = {
+    "co", "com", "net", "org", "gov", "edu", "ac", "or", "ne", "go", "gob",
+}
+
+
+def apex_of(host: str) -> str | None:
+    """Return the registrable apex for a *simple* ``a.b.c`` host, else ``None``.
+
+    Only collapses exactly-three-label hosts whose middle label is not a known
+    second-level suffix, so ``ads.example.com`` -> ``example.com`` but
+    ``x.example.co.uk`` is left alone (avoids over-blocking a whole ccTLD).
+    """
+    labels = host.split(".")
+    if len(labels) != 3:
+        return None
+    if labels[1] in _MULTI_TLD_SLD:
+        return None
+    return f"{labels[1]}.{labels[2]}"
+
+
+def _section_hosts(
+    entries: list[str], include_apex: bool = False,
+) -> list[str]:
+    """Entries that survive the hosts hostname filter (deduped, ordered).
+
+    When ``include_apex`` is True, the apex of each simple three-label host is
+    emitted alongside it (e.g. ``ads.example.com`` **and** ``example.com``).
+    Off by default to avoid over-blocking.
+    """
     seen: set[str] = set()
     out: list[str] = []
     for raw in entries:
         d = raw.strip().lower().lstrip(".")
-        if d and d not in seen and _DOMAIN_RE.match(d):
-            seen.add(d)
-            out.append(d)
+        if not d or d in seen or not _DOMAIN_RE.match(d):
+            continue
+        seen.add(d)
+        out.append(d)
+        if include_apex:
+            apex = apex_of(d)
+            if apex and apex not in seen and _DOMAIN_RE.match(apex):
+                seen.add(apex)
+                out.append(apex)
     return out
 
 
-def validate_blocklist(filepath: str) -> dict:
+def validate_blocklist(filepath: str, include_apex: bool = False) -> dict:
     """
     Validate an LP-format AdsBlockList file.
 
     Returns a report dict with counts, ``errors`` (hard failures) and
     ``warnings`` (soft issues). ``ok`` is True when there are no errors.
     Pure and side-effect free — used by tools/scripts/blocklist_check.py.
+    When ``include_apex`` is True, ``hosts`` counts the apex-collapsed set.
     """
     http, strings = parse_ads_blocklist(filepath)
     errors: list[str] = []
@@ -204,7 +240,7 @@ def validate_blocklist(filepath: str) -> dict:
                 f"hostname (will be skipped by hosts): {e!r}"
             )
 
-    hosts = _section_hosts([*http, *strings])
+    hosts = _section_hosts([*http, *strings], include_apex=include_apex)
     return {
         "path": filepath,
         "http": len(http),

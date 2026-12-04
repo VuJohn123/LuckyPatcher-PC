@@ -204,6 +204,15 @@ class BasePatcher(ABC):
             f"[✔] [{label}] Patched {patched}/{matched} matched in "
             f"{scanned} files ({elapsed:.1f}s)"
         )
+        # Version-aware targeting signal: the keyword prefilter matched nothing
+        # even though files were scanned — the app likely renamed / obfuscated
+        # the target (or a new version moved it). Point the user at the fix
+        # instead of leaving a silent 0.
+        if matched == 0 and scanned > 0 and prefilter_keywords:
+            self._log_traced(
+                f"[i] [{label}] target not found — app may have renamed / "
+                f"obfuscated it; widen path_hints or check the class hint"
+            )
         return patched
 
     # ============================================================

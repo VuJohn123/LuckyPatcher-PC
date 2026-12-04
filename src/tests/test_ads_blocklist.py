@@ -4,6 +4,8 @@ import tempfile
 
 from patcher.ads_blocklist import (
     AdsBlocklistPatcher,
+    _section_hosts,
+    apex_of,
     validate_blocklist,
 )
 
@@ -152,3 +154,52 @@ def test_validate_shipped_blocklist_is_clean():
     report = validate_blocklist(path)
     assert report["ok"] is True, report["errors"]
     assert report["hosts"] > 0
+
+
+# ============================================================
+# Apex collapsing (off by default)
+# ============================================================
+def test_apex_of_simple_three_label():
+    assert apex_of("ads.example.com") == "example.com"
+
+
+def test_apex_of_multi_tld_is_none():
+    # a.co.uk must NOT collapse to co.uk (middle label is a known SLD).
+    assert apex_of("x.example.co.uk") is None  # 4 labels -> None anyway
+    assert apex_of("a.co.uk") is None
+    # .co is a real TLD, so ads.example.co -> example.co is correct.
+    assert apex_of("ads.example.co") == "example.co"
+
+
+def test_apex_of_two_or_four_labels_is_none():
+    assert apex_of("example.com") is None
+    assert apex_of("a.b.example.com") is None
+
+
+def test_section_hosts_without_apex():
+    hosts = _section_hosts(["ads.example.com", "other.test.net"])
+    assert hosts == ["ads.example.com", "other.test.net"]
+
+
+def test_section_hosts_with_apex():
+    hosts = _section_hosts(
+        ["ads.example.com", "other.test.net"], include_apex=True,
+    )
+    assert "ads.example.com" in hosts
+    assert "example.com" in hosts
+    assert "other.test.net" in hosts
+    assert "test.net" in hosts
+
+
+def test_validate_blocklist_apex_count():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "AdsBlockList.txt")
+        _write(path, (
+            "[HTTP]\n"
+            "ads.example.com\n"
+            "[ALL_STRINGS]\n"
+            "track.other.net\n"
+        ))
+        base = validate_blocklist(path)
+        apexed = validate_blocklist(path, include_apex=True)
+        assert apexed["hosts"] == base["hosts"] + 2

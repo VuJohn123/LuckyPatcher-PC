@@ -67,7 +67,9 @@ Primary sources (all 2026-current):
 When you add domains, **max out** `assets/AdsBlockList.txt` (both `[HTTP]` URL
 fragments and `[ALL_STRINGS]` exact literals) and run
 `python tools/scripts/blocklist_check.py check` — it fails on duplicates,
-whitespace, and malformed host entries.
+whitespace, and malformed host entries. For a quarterly refresh, run
+`python tools/scripts/blocklist_refresh.py` to diff the shipped list against
+upstream EasyList/AdGuard (read-only; prints new domains to consider).
 
 ---
 
@@ -75,12 +77,17 @@ whitespace, and malformed host entries.
 
 ### A. Integrity / server-side limits (detection only — never bypass)
 - File: `src/scanner/checks/integrity_limit_check.py`.
-- Add new needles to `_PLAY_INTEGRITY_NEEDLES` / `_SERVER_CLASS_TOKENS` as new
-  server-side verifiers appear. Keep findings `color "orange"`, `action None`.
+- Add new needles to the `_*_NEEDLES` groups / `_SERVER_CLASS_TOKENS` as new
+  server-side verifiers appear. Keep findings `color "orange"`, `action None`,
+  and set `severity` (`"hard"` = server/native authoritative, `"soft"` =
+  heuristic). When ≥2 families co-occur the check appends a single
+  `limit_defense_in_depth` aggregation.
 - The check returns a `limitations` list that flows
   `analyzer.limitations → main.py → execute_modes(limitations=…) →
-  process_mode` and renders on the detail page (`_add_limitations_warning`).
-  **Never** make a limit raise or block — the pipeline must still run.
+  process_mode` and renders on the detail page (`_add_limitations_warning`,
+  with `[HARD]`/`[SOFT]` badges). **Never** make a limit raise or block — the
+  pipeline must still run.
+- `limitations_to_json(findings)` renders the limit findings for CI/telemetry.
 - Bump `_ANALYZER_CACHE_VERSION` in `src/scanner/analyzer.py` whenever detection
   changes, so stale caches are invalidated.
 
@@ -93,11 +100,21 @@ whitespace, and malformed host entries.
 ### C. Native PairIP (experimental)
 - File: `src/patcher/pairip_native_patcher.py`, gated by `LP_PAIRIP_NATIVE=1`.
 - It enumerates `.dynsym`, patches only exports whose names look like a check,
-  backs up `.so.orig`, idempotent. If PairIP strips symbols, it no-ops honestly.
+  backs up `.so.orig`, idempotent. ABIs: ARM64, x86-64/x86, and ARM32
+  (Thumb/ARM chosen by the symbol's Thumb bit). If PairIP strips symbols, it
+  no-ops honestly.
+- Knobs: `LP_PAIRIP_NATIVE=2` = **dry-run** (report, write nothing);
+  `LP_PAIRIP_SYMBOL_RE` overrides the check-name regex for research.
 - Do **not** enable it by default; do **not** claim it beats server attestation.
 
 ### D. Coverage / version-aware targeting
-- Per-patcher "Patched N/M files" is emitted by `BasePatcher.patch_files`.
+- Per-patcher "Patched N/M matched in K files" is emitted by
+  `BasePatcher.patch_files`. `matched==0` with `scanned>0` triggers a
+  "target not found — app may have renamed/obfuscated" hint (the version-aware
+  signal, distinct from a silent no-op on readable code).
+- The watermark records a version fingerprint (`package`, `version_code`,
+  `version_name`, `analyzer_version`) so a future run can tell "renamed" from
+  "new app version" (`Watermarker.add_watermark`).
 - When a new app version renames/obfuscates classes, prefer **class-hinted**
   passes (see `license_check` / `pairip_patcher` targets) over global string
   matches so unrelated code is never cross-patched.
@@ -122,7 +139,14 @@ If a change would cross one of these lines, it does not ship.
 
 ## 5. Ship checklist (the gate)
 
-Run from the repo root; **all must be green**:
+One command runs the whole gate (hard gates always fatal; `--strict` makes the
+soft mypy/pytest checks fatal too; `--fast` skips the slow pytest):
+
+```powershell
+& "C:\Program Files\Python311\python.exe" tools\scripts\ci_gate.py
+```
+
+Or run the steps individually — **the hard gates must be green**:
 
 ```powershell
 # Tests (the one font-less UI overflow test + a frida traceback are known noise)
@@ -138,6 +162,11 @@ mypy src
 # Blocklist hygiene
 & "C:\Program Files\Python311\python.exe" tools\scripts\blocklist_check.py check
 ```
+
+> `mypy src` currently reports 8 pre-existing errors in `ui/settings_page.py`
+> and `ui/rebuild_tree_dialog.py` (untouched by recent work; a newer mypy is
+> stricter). They are the reason `ci_gate.py` treats mypy/pytest as *soft* by
+> default — fix them when you touch those files, then `--strict` goes green.
 
 Then:
 1. Update `CHANGELOG.md` (newest on top) and `HANDOFF.md` (version, commit,

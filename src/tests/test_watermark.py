@@ -35,3 +35,50 @@ def test_check_watermark_missing(tmp_path):
     with zipfile.ZipFile(apk, "w") as z:
         z.writestr("classes.dex", b"x")
     assert Watermarker.check_watermark(str(apk)) is None
+
+
+def test_watermark_version_fingerprint(tmp_path):
+    import json
+
+    apk = tmp_path / "app.apk"
+    with zipfile.ZipFile(apk, "w") as z:
+        z.writestr("classes.dex", b"x")
+    decompiled = tmp_path / "decompiled"
+    (decompiled / "assets").mkdir(parents=True)
+
+    Watermarker.add_watermark(
+        str(decompiled), ["license"], str(apk),
+        package="com.example.app",
+        version_code="42",
+        version_name="1.2.3",
+        analyzer_version=18,
+    )
+    marker = json.loads(
+        (decompiled / "assets" / "lp_pc_suite_marker.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert marker["package"] == "com.example.app"
+    assert marker["version_code"] == "42"
+    assert marker["version_name"] == "1.2.3"
+    assert marker["analyzer_version"] == 18
+
+
+def test_watermark_omits_absent_fingerprint(tmp_path):
+    import json
+
+    apk = tmp_path / "app.apk"
+    with zipfile.ZipFile(apk, "w") as z:
+        z.writestr("classes.dex", b"x")
+    decompiled = tmp_path / "decompiled"
+    (decompiled / "assets").mkdir(parents=True)
+
+    Watermarker.add_watermark(str(decompiled), ["ads"], str(apk))
+    marker = json.loads(
+        (decompiled / "assets" / "lp_pc_suite_marker.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert "package" not in marker
+    assert "version_code" not in marker
+    assert "analyzer_version" not in marker

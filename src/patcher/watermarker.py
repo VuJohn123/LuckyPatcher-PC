@@ -19,7 +19,10 @@ class Watermarker:
 
     @staticmethod
     def add_watermark(decompiled_path: str, patches_applied: list[str],
-                      apk_path: str) -> None:
+                      apk_path: str, package: str | None = None,
+                      version_code: str | None = None,
+                      version_name: str | None = None,
+                      analyzer_version: int | None = None) -> None:
         marker_path = os.path.join(decompiled_path, Watermarker.MARKER_FILE)
         os.makedirs(os.path.dirname(marker_path), exist_ok=True)
 
@@ -41,6 +44,16 @@ class Watermarker:
             "original_hash": original_hash,
             "patches": patches_applied,
         }
+        # Version fingerprint — which app version this patch was tuned against,
+        # so a future run can tell "renamed/obfuscated" from "new app version".
+        if package:
+            marker["package"] = package
+        if version_code is not None:
+            marker["version_code"] = version_code
+        if version_name:
+            marker["version_name"] = version_name
+        if analyzer_version is not None:
+            marker["analyzer_version"] = analyzer_version
         with open(marker_path, "w", encoding="utf-8") as f:
             json.dump(marker, f, indent=2)
 

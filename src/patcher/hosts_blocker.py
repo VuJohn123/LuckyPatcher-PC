@@ -3,13 +3,17 @@ from __future__ import annotations
 
 import logging
 
-from patcher.ads_blocklist import _DOMAIN_RE, parse_ads_blocklist
+from patcher.ads_blocklist import _section_hosts, parse_ads_blocklist
 from patcher.base import BasePatcher
 
 logger = logging.getLogger(__name__)
 
 
 class HostsBlocker(BasePatcher):
+    # Off by default: also emit the apex of each simple three-label host
+    # (ads.example.com -> example.com). Flip to True to widen blocking.
+    include_apex = False
+
     def patch(self) -> int:
         from pathlib import Path
 
@@ -19,13 +23,9 @@ class HostsBlocker(BasePatcher):
 
         # Parse the LP-format file (respects [HTTP] / [ALL_STRINGS] sections).
         http, strings = parse_ads_blocklist(str(src))
-        entries: list[str] = []
-        seen: set[str] = set()
-        for raw in (*http, *strings):
-            d = raw.strip().lower().lstrip(".")
-            if d and d not in seen and _DOMAIN_RE.match(d):
-                seen.add(d)
-                entries.append(f"0.0.0.0 {d}")
+        hosts = _section_hosts([*http, *strings],
+                               include_apex=self.include_apex)
+        entries = [f"0.0.0.0 {d}" for d in hosts]
 
         try:
             out.write_text(

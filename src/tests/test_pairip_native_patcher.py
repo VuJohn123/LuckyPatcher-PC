@@ -13,8 +13,13 @@ import tempfile
 
 from patcher.native_ssl_patcher import _PATCH_ARM64, _PATCH_X86
 from patcher.pairip_native_patcher import (
+    _EM_386,
+    _EM_ARM,
+    _PATCH_ARM32_ARM,
+    _PATCH_ARM32_THUMB,
     PairIPNativePatcher,
     _patch_lib,
+    is_dry_run,
     is_enabled,
 )
 
@@ -161,3 +166,106 @@ def test_empty_dir_returns_zero(monkeypatch):
     monkeypatch.setenv("LP_PAIRIP_NATIVE", "1")
     with tempfile.TemporaryDirectory() as tmp:
         assert PairIPNativePatcher(tmp, log_callback=lambda *_: None).patch() == 0
+
+
+# ============================================================
+# 32-bit ELF fixtures (ARM32 Thumb/ARM + x86 32-bit)
+# ============================================================
+def _elf_header32(machine: int) -> bytearray:
+    buf = bytearray(_TOTAL)
+    buf[0:16] = b"\x7fELF" + bytes([1, 1, 1, 0]) + b"\x00" * 8  # ELFCLASS32
+    struct.pack_into("<H", buf, 16, 1)            # e_type
+    struct.pack_into("<H", buf, 18, machine)      # e_machine
+    struct.pack_into("<I", buf, 20, 1)            # e_version
+    struct.pack_into("<I", buf, 28, 52)           # e_phoff (32-bit)
+    struct.pack_into("<I", buf, 32, _SH_OFF)      # e_shoff (32-bit)
+    struct.pack_into("<H", buf, 40, 52)           # e_ehsize
+    struct.pack_into("<H", buf, 42, 32)           # e_phentsize
+    struct.pack_into("<H", buf, 44, 1)            # e_phnum
+    struct.pack_into("<H", buf, 46, 40)           # e_shentsize
+    struct.pack_into("<H", buf, 48, 3)            # e_shnum
+    # Program header (32-bit): PT_LOAD identity map.
+    struct.pack_into("<I", buf, 52, 1)            # p_type
+    struct.pack_into("<I", buf, 56, 0)            # p_offset
+    struct.pack_into("<I", buf, 60, 0)            # p_vaddr
+    struct.pack_into("<I", buf, 68, _TOTAL)       # p_filesz
+    struct.pack_into("<I", buf, 72, _TOTAL)       # p_memsz
+    return buf
+
+
+def _with_symbol32(machine: int, sym_value: int,
+                   sym_name: bytes = _SYM_NAME) -> bytearray:
+    buf = _elf_header32(machine)
+    buf[_STRTAB_OFF] = 0
+    buf[_STRTAB_OFF + 1:_STRTAB_OFF + 1 + len(sym_name)] = sym_name
+    str_size = 1 + len(sym_name)
+
+    sym = _DYNSYM_OFF + 16  # skip null symbol (16 bytes in 32-bit)
+    struct.pack_into("<I", buf, sym, 1)           # st_name
+    struct.pack_into("<I", buf, sym + 4, sym_value)  # st_value
+    struct.pack_into("<B", buf, sym + 12, 0x12)   # st_info = GLOBAL|FUNC
+    struct.pack_into("<H", buf, sym + 14, 1)      # st_shndx = defined
+
+    # Section headers (32-bit, 40 bytes each): [1]=.dynsym, [2]=.dynstr.
+    d = _SH_OFF + 40
+    struct.pack_into("<I", buf, d + 4, 11)        # sh_type = SHT_DYNSYM
+    struct.pack_into("<I", buf, d + 0x10, _DYNSYM_OFF)  # sh_offset
+    struct.pack_into("<I", buf, d + 0x14, 32)     # sh_size (2 symbols)
+    struct.pack_into("<I", buf, d + 0x18, 2)      # sh_link -> .dynstr
+    struct.pack_into("<I", buf, d + 0x24, 16)     # sh_entsize
+    s = _SH_OFF + 80
+    struct.pack_into("<I", buf, s + 4, 3)         # sh_type = SHT_STRTAB
+    struct.pack_into("<I", buf, s + 0x10, _STRTAB_OFF)  # sh_offset
+    struct.pack_into("<I", buf, s + 0x14, str_size)     # sh_size
+    return buf
+
+
+def test_arm32_thumb_patches_and_is_idempotent():
+    # Odd st_value → Thumb.
+    data = _with_symbol32(_EM_ARM, _CODE_OFF | 1)
+    assert _patch_lib(data) == 1
+    assert bytes(data[_CODE_OFF:_CODE_OFF + 4]) == _PATCH_ARM32_THUMB
+    assert _patch_lib(data) == 0
+
+
+def test_arm32_arm_patches_and_is_idempotent():
+    # Even st_value → ARM.
+    data = _with_symbol32(_EM_ARM, _CODE_OFF)
+    assert _patch_lib(data) == 1
+    assert bytes(data[_CODE_OFF:_CODE_OFF + 8]) == _PATCH_ARM32_ARM
+    assert _patch_lib(data) == 0
+
+
+def test_x86_32_patches_and_is_idempotent():
+    data = _with_symbol32(_EM_386, _CODE_OFF)
+    assert _patch_lib(data) == 1
+    assert bytes(data[_CODE_OFF:_CODE_OFF + 6]) == _PATCH_X86
+    assert _patch_lib(data) == 0
+
+
+def test_symbol_regex_override(monkeypatch):
+    # Default regex would NOT match this name; the override makes it match.
+    monkeypatch.setenv("LP_PAIRIP_SYMBOL_RE", "foo")
+    data = _with_symbol32(
+        _EM_ARM, _CODE_OFF | 1, b"Java_com_example_foo_bar\x00",
+    )
+    assert _patch_lib(data) == 1
+
+
+def test_dry_run_reports_without_writing(monkeypatch):
+    monkeypatch.setenv("LP_PAIRIP_NATIVE", "2")
+    assert is_enabled() is True
+    assert is_dry_run() is True
+    with tempfile.TemporaryDirectory() as tmp:
+        lib = os.path.join(tmp, "lib", "arm64-v8a")
+        os.makedirs(lib)
+        so = os.path.join(lib, "libpairipcore.so")
+        original = bytes(_with_symbol(_EM_AARCH64))
+        with open(so, "wb") as f:
+            f.write(original)
+        # Returns the count of libs that *would* be patched...
+        assert PairIPNativePatcher(tmp, log_callback=lambda *_: None).patch() == 1
+        # ...but the file is unchanged and no backup was written.
+        with open(so, "rb") as f:
+            assert f.read() == original
+        assert not os.path.exists(so + ".orig")

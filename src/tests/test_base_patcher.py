@@ -136,4 +136,6 @@ def test_patch_files_matched_zero_signals_obfuscation(tmp_path):
     assert patched == 0
     # matched == 0 with scanned == 1 → the version-aware "changed/obfuscated"
     # signal, distinct from a silent no-op on readable code.
-    assert "Patched 0/0 matched in 1 files" in "\n".join(logs)
+    joined = "\n".join(logs)
+    assert "Patched 0/0 matched in 1 files" in joined
+    assert "target not found" in joined

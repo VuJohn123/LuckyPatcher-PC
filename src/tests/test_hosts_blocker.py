@@ -37,3 +37,19 @@ def test_entries_are_deduplicated():
             ln for ln in _read_hosts(tmp) if not ln.startswith("#")
         ]
         assert len(body) == len(set(body))
+
+
+def test_include_apex_widens_hosts():
+    class _ApexHostsBlocker(HostsBlocker):
+        include_apex = True
+
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "smali"))
+        base = HostsBlocker(tmp, log_callback=lambda *_: None).patch()
+    with tempfile.TemporaryDirectory() as tmp2:
+        os.makedirs(os.path.join(tmp2, "smali"))
+        apexed = _ApexHostsBlocker(tmp2, log_callback=lambda *_: None).patch()
+        body = [ln for ln in _read_hosts(tmp2) if not ln.startswith("#")]
+    # The shipped list has simple three-label hosts, so apex mode adds more.
+    assert apexed > base
+    assert any(ln.endswith(" googlesyndication.com") for ln in body)

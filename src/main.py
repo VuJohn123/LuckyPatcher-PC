@@ -744,6 +744,8 @@ def _run_pipeline_body(
     _emit_step(signals, "Analyzing APK...", 10, _log)
     app_name = ""
     package_name = ""
+    app_version = ""
+    app_version_code = ""
     packer_bypass: dict | None = None
     limitations: list[str] = []
     with _StageTimer(apk_path, mode, "analyze", _log):
@@ -755,6 +757,8 @@ def _run_pipeline_body(
 
             app_name = _coerce_str(summary.get("app_name"))
             package_name = _coerce_str(summary.get("package"))
+            app_version = _coerce_str(summary.get("version"))
+            app_version_code = _coerce_str(summary.get("version_code"))
 
             if app_name:
                 _log(f"[*] App: {app_name}")
@@ -1008,8 +1012,14 @@ def _run_pipeline_body(
             _emit_step(signals, "Adding watermark...", 70, _log)
             with _StageTimer(apk_path, mode, "watermark", _log):
                 try:
+                    from scanner.analyzer import _ANALYZER_CACHE_VERSION
+
                     Watermarker.add_watermark(
-                        decompiled_dir, patches_applied, apk_path
+                        decompiled_dir, patches_applied, apk_path,
+                        package=package_name or None,
+                        version_code=app_version_code or None,
+                        version_name=app_version or None,
+                        analyzer_version=_ANALYZER_CACHE_VERSION,
                     )
                 except Exception as e:
                     logger.warning("Watermark failed: %s", e)
