@@ -567,7 +567,7 @@
     "backup_enable": "Establece android:allowBackup=true para extraer datos con adb backup.",
     "anti_analysis": "Fuerza los detectores Java de root/emulador/Frida a devolver false. Beta — no vence la detección nativa ni la atestación Play Integrity / SafetyNet.",
     "privacy_trackers": "Anula la telemetría de Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Puede romper paneles de analítica.",
-    "native_ssl_unpin": "Solo investigación — el desfijado SSL nativo (.so) no está implementado; este modo es un no-op seguro. Usa net:ssl_pinning para la capa Java."
+    "native_ssl_unpin": "Parchea el verificador nativo de cadena de certificados de BoringSSL en lib/<abi>/*.so (apps Flutter / NDK) para eludir el fijado SSL nativo. ARM64 + x86-64; se respalda el .so original. No elude el fijado nativo muy personalizado ni el del servidor."
   },
   "app_controller": {
     "detected_bundle": "Paquete detectado: {name}",

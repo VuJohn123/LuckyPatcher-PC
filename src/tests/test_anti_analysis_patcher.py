@@ -66,3 +66,49 @@ def test_idempotent():
         p = AntiAnalysisPatcher(tmp, log_callback=lambda *_: None)
         assert p.patch() >= 1
         assert p.patch() == 0
+
+
+def test_rootbeer_busybox_method():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "com/scottyab/rootbeer/RootBeeG.smali",
+            _bool_method("isRootedWithBusyBoxCheck"),
+        )
+        assert n >= 1
+        assert "const/4 v0, 0x0" in content
+
+
+def test_rootbeer_magisk_and_rwpaths():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, _ = _patch(
+            tmp, "com/scottyab/rootbeer/RootBeeG.smali",
+            _bool_method("checkForMagiskBinary") + _bool_method("checkForRWPaths"),
+        )
+        assert n >= 1
+
+
+def test_emulator_subtoggle_disables():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, _ = _patch(
+            tmp, "com/example/Emu.smali", _bool_method("isEmulator"),
+            emulator=False,
+        )
+        assert n == 0
+
+
+def test_frida_subtoggle_disables():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, _ = _patch(
+            tmp, "com/example/F.smali", _bool_method("detectFrida"),
+            frida=False,
+        )
+        assert n == 0
+
+
+def test_check_for_dangerous_props():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "com/example/Root.smali", _bool_method("checkForDangerousProps"),
+        )
+        assert n >= 1
+        assert "invoke-static" not in content

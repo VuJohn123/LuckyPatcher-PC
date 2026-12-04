@@ -63,3 +63,48 @@ def test_idempotent():
         p = TrackerBlockerPatcher(tmp, log_callback=lambda *_: None)
         assert p.patch() >= 1
         assert p.patch() == 0
+
+
+def test_sentry_capturemessage_stubbed():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "io/sentry/SentryClient.smali",
+            _void_method("captureMessage"),
+        )
+        assert n >= 1
+        assert "invoke-virtual" not in content
+
+
+def test_amplitude_track_stubbed():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, _ = _patch(
+            tmp, "com/amplitude/AmplitudeClient.smali",
+            _void_method("track"),
+        )
+        assert n >= 1
+
+
+def test_appcenter_trackevent_stubbed():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, _ = _patch(
+            tmp, "com/microsoft/appcenter/analytics/Analytics.smali",
+            _void_method("trackEvent"),
+        )
+        assert n >= 1
+
+
+def test_bugsnag_notify_stubbed():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, _ = _patch(
+            tmp, "com/bugsnag/android/Client.smali",
+            _void_method("notify"),
+        )
+        assert n >= 1
+
+
+def test_non_sdk_track_still_untouched():
+    with tempfile.TemporaryDirectory() as tmp:
+        original = _void_method("track")
+        n, content = _patch(tmp, "com/example/Music.smali", original)
+        assert n == 0
+        assert content == original

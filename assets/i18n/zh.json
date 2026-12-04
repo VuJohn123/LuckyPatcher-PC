@@ -567,7 +567,7 @@
     "backup_enable": "设置 android:allowBackup=true 以便通过 adb backup 提取应用数据。",
     "anti_analysis": "强制 Java 层 root/模拟器/Frida 调试检测器返回 false。Beta — 无法击败原生检测或 Play Integrity / SafetyNet 认证。",
     "privacy_trackers": "屏蔽 Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel 遥测。可能破坏分析仪表板。",
-    "native_ssl_unpin": "仅研究 — 尚未实现原生 .so SSL 解除固定；此模式为空操作（安全）。Java 层请使用 net:ssl_pinning。"
+    "native_ssl_unpin": "修补 lib/<abi>/*.so（Flutter / NDK 应用）中 BoringSSL 的原生证书链验证器，从而绕过原生 SSL 固定。支持 ARM64 + x86-64；原始 .so 会被备份。无法绕过高度定制的原生固定或服务端固定。"
   },
   "app_controller": {
     "detected_bundle": "检测到包: {name}",

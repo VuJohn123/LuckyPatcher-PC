@@ -31,27 +31,46 @@ from patcher.smali_transforms import neutralize
 
 logger = logging.getLogger(__name__)
 
-# Detector method names -> forced ``false``.
-_DETECTORS: tuple[str, ...] = (
-    # Root
+# Detector method names -> forced ``false``, grouped by category so the
+# per-category toggles (root / emulator / frida) keep working.
+_ROOT_DETECTORS: tuple[str, ...] = (
+    # RootBeer full method set + common custom names.
     "isRooted",
+    "isRootedWithBusyBoxCheck",
+    "isRootedWithoutBusyBoxCheck",
     "detectRoot",
     "checkRoot",
     "isRoot",
     "hasRoot",
     "detectRootManagementApps",
-    "checkForBinary",
     "detectPotentiallyDangerousApps",
-    "isTestKeysBuild",
+    "detectRootCloakingApps",
+    "detectTestKeys",
+    "checkForBinary",
+    "checkForBusyBoxBinary",
     "checkForSuBinary",
+    "checkSuExists",
+    "checkForRWPaths",
+    "checkForRWSystem",
+    "checkForDangerousProps",
+    "checkForMagiskBinary",
+    "checkForRootNative",
+    "isTestKeysBuild",
     "isRootedDevice",
-    # Emulator
+)
+_EMULATOR_DETECTORS: tuple[str, ...] = (
     "isEmulator",
     "detectEmulator",
     "checkEmulator",
     "isGoogleEmulator",
     "isEmulated",
-    # Frida / Xposed / debug
+    "isRunningOnEmulator",
+    "simpleCheckEmulator",
+    "checkGenymotion",
+    "checkGoogleSDK",
+    "checkGeneric",
+)
+_FRIDA_DETECTORS: tuple[str, ...] = (
     "detectFrida",
     "isHooked",
     "checkFrida",
@@ -61,6 +80,10 @@ _DETECTORS: tuple[str, ...] = (
     "isDebug",
     "detectDebug",
     "checkDebug",
+)
+
+_DETECTORS: tuple[str, ...] = (
+    _ROOT_DETECTORS + _EMULATOR_DETECTORS + _FRIDA_DETECTORS
 )
 
 _TARGETS: tuple[tuple[str | None, str, str], ...] = tuple(
@@ -105,16 +128,14 @@ class AntiAnalysisPatcher(BasePatcher):
         )
 
     def _active_targets(self) -> tuple[tuple[str | None, str, str], ...]:
-        root_names = set(_DETECTORS[:11])
-        emu_names = set(_DETECTORS[11:15])
-        frida_names = set(_DETECTORS[15:])
         out: list[tuple[str | None, str, str]] = []
-        for name in _DETECTORS:
-            if name in root_names and not self.root:
-                continue
-            if name in emu_names and not self.emulator:
-                continue
-            if name in frida_names and not self.frida:
-                continue
-            out.append((None, name, "bool"))
+        for name in _ROOT_DETECTORS:
+            if self.root:
+                out.append((None, name, "bool"))
+        for name in _EMULATOR_DETECTORS:
+            if self.emulator:
+                out.append((None, name, "bool"))
+        for name in _FRIDA_DETECTORS:
+            if self.frida:
+                out.append((None, name, "bool"))
         return tuple(out)

@@ -567,7 +567,7 @@
     "backup_enable": "android:allowBackup=true सेट करें ताकि adb backup से ऐप डेटा निकाला जा सके।",
     "anti_analysis": "Java परत root/एमुलेटर/Frida-डिबग डिटेक्टर को false लौटाने के लिए बाध्य करें। बीटা — नेटिव पहचान या Play Integrity / SafetyNet प्रमाणीकरण को नहीं हराता।",
     "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel टेलीमेट्री को निष्क्रिय करें। विश्लेषण डैशबोर्ड टूट सकते हैं।",
-    "native_ssl_unpin": "केवल शोध — नेटिव .so SSL अनपिन लागू नहीं है; यह मोड सुरक्षित no-op है। Java परत के लिए net:ssl_pinning का उपयोग करें।"
+    "native_ssl_unpin": "lib/<abi>/*.so (Flutter / NDK ऐप्स) में BoringSSL का नेटिव प्रमाणपत्र-श्रृंखला सत्यापक पैच करता है ताकि नेटिव SSL पिनिंग बाईपस हो। ARM64 + x86-64; मूल .so का बैकअप लिया जाता है। अत्यधिक अनुकूलित नेटिव पिनिंग या सर्वर-साइट पिनिंग को नहीं हराता।"
   },
   "app_controller": {
     "detected_bundle": "पता लगाया गया बंडल: {name}",

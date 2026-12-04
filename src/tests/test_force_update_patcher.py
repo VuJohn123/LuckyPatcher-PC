@@ -56,3 +56,34 @@ def test_unrelated_untouched():
         n, content = _patch(tmp, original)
         assert n == 0
         assert content == original
+
+
+def test_play_in_app_update_check_for_update():
+    with tempfile.TemporaryDirectory() as tmp:
+        p = os.path.join(
+            tmp, "smali", "com", "google", "android", "play", "core",
+            "appupdate", "AppUpdateInfo.smali",
+        )
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(
+                ".class public Lcom/google/android/play/core/appupdate/AppUpdateInfo;\n"
+                ".method public isUpdateAvailable()Z\n"
+                "    .locals 1\n    invoke-static {}, Lx;->v()Z\n    move-result v0\n    return v0\n.end method\n"
+            )
+        n = ForceUpdatePatcher(tmp, log_callback=lambda *_: None).patch()
+        with open(p, encoding="utf-8") as f:
+            content = f.read()
+        assert n >= 1
+        assert "const/4 v0, 0x0" in content
+
+
+def test_is_outdated_false():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(tmp,
+            ".class public Lcom/example/Upd;\n"
+            ".method public isOutdated()Z\n"
+            "    .locals 1\n    invoke-static {}, Lx;->v()Z\n    move-result v0\n    return v0\n.end method\n",
+        )
+        assert n >= 1
+        assert "const/4 v0, 0x0" in content

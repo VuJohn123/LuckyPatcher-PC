@@ -567,7 +567,7 @@
     "backup_enable": "ตั้ง android:allowBackup=true เพื่อดึงข้อมูลแอปผ่าน adb backup",
     "anti_analysis": "บังคับให้ตัวตรวจจับ root/จำลอง/Frida-ดีบัก ชั้น Java คืนค่า false เบต้า — ไม่เอาชนะการตรวจจับแบบ native หรือการรับรอง Play Integrity / SafetyNet",
     "privacy_trackers": "ปิดใช้งาน telemetry ของ Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel อาจทำให้แดชบอร์ดวิเคราะห์เสีย",
-    "native_ssl_unpin": "เฉพาะการวิจัย — การเอาการปักหมุด SSL แบบ native (.so) ยังไม่ดำเนินการ โหมดนี้เป็น no-op ที่ปลอดภัย ใช้ net:ssl_pinning สำหรับชั้น Java"
+    "native_ssl_unpin": "แพตช์ตัวตรวจสอบลูกโซ่ใบรับรองแบบ native ของ BoringSSL ใน lib/<abi>/*.so (แอป Flutter / NDK) เพื่อหลบเลี่ยงการปักหมุด SSL แบบ native รองรับ ARM64 + x86-64; มีการสำรองไฟล์ .so ต้นฉบับ ไม่สามารถเอาชนะการปักหมุด native ที่ปรับแต่งอย่างมากหรือแบบฝั่งเซิร์ฟเวอร์ได้"
   },
   "app_controller": {
     "detected_bundle": "บันเดิลที่ตรวจพบ: {name}",

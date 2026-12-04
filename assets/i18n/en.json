@@ -567,7 +567,7 @@
     "backup_enable": "Set android:allowBackup=true so app data can be extracted via adb backup.",
     "anti_analysis": "Force Java-layer root / emulator / Frida-debug detectors to return false. Beta — does not defeat native detection or Play Integrity / SafetyNet attestation.",
     "privacy_trackers": "Stub out Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel telemetry. May break analytics dashboards.",
-    "native_ssl_unpin": "Research only — native .so SSL unpin is not implemented; this mode is a safe no-op. Use net:ssl_pinning for the Java layer."
+    "native_ssl_unpin": "Patch BoringSSL's native certificate-chain verifier in lib/<abi>/*.so (Flutter / NDK apps) so native SSL pinning is bypassed. ARM64 + x86-64; the original .so is backed up. Does not defeat heavily customised native pinning or server-side pinning."
   },
   "app_controller": {
     "detected_bundle": "Detected bundle: {name}",

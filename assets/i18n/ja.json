@@ -567,7 +567,7 @@
     "backup_enable": "android:allowBackup=true を設定し、adb backup でアプリデータを抽出できるようにします。",
     "anti_analysis": "Java 層の root/エミュレータ/Frida デバッグ検出を false を返すよう強制します。ベータ — ネイティブ検出や Play Integrity / SafetyNet の証明は突破しません。",
     "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel のテレメトリを無効化します。分析ダッシュボードが壊れる場合があります。",
-    "native_ssl_unpin": "研究のみ — ネイティブ .so の SSL ピンニング解除は未実装で、このモードは安全な no-op です。Java 層には net:ssl_pinning を使用してください。"
+    "native_ssl_unpin": "lib/<abi>/*.so（Flutter / NDK アプリ）内の BoringSSL ネイティブ証明書チェーン検証をパッチし、ネイティブ SSL ピンニングを回避します。ARM64 + x86-64；元の .so はバックアップされます。高度にカスタマイズされたネイティブ固定やサーバー側の固定には対応しません。"
   },
   "app_controller": {
     "detected_bundle": "検出されたバンドル: {name}",

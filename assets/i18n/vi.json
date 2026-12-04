@@ -567,7 +567,7 @@
     "backup_enable": "Đặt android:allowBackup=true để trích xuất dữ liệu ứng dụng qua adb backup.",
     "anti_analysis": "Buộc các hàm phát hiện root/giả lập/Frida-debug tầng Java trả về false. Beta — không đánh bại phát hiện native hay Play Integrity / SafetyNet.",
     "privacy_trackers": "Vô hiệu hoá telemetry của Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Có thể làm hỏng bảng điều khiển phân tích.",
-    "native_ssl_unpin": "Chỉ nghiên cứu — chưa triển khai bỏ ghim SSL native (.so); chế độ này là no-op an toàn. Dùng net:ssl_pinning cho tầng Java."
+    "native_ssl_unpin": "Vá lỗi trình xác minh chuỗi chứng chỉ native của BoringSSL trong lib/<abi>/*.so (ứng dụng Flutter / NDK) để bỏ qua ghim SSL native. ARM64 + x86-64; .so gốc được sao lưu. Không vượt qua ghim native tùy biến cao hoặc ghim phía máy chủ."
   },
   "app_controller": {
     "detected_bundle": "Phát hiện bundle: {name}",

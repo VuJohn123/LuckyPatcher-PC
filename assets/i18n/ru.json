@@ -567,7 +567,7 @@
     "backup_enable": "Установить android:allowBackup=true для извлечения данных через adb backup.",
     "anti_analysis": "Принудить Java-детекторы root/эмулятора/Frida возвращать false. Бета — не обходит нативное обнаружение или аттестацию Play Integrity / SafetyNet.",
     "privacy_trackers": "Заглушить телеметрию Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Может нарушить аналитические панели.",
-    "native_ssl_unpin": "Только исследование — нативный .so SSL-пининг не реализован; режим безопасно ничего не делает. Для Java используйте net:ssl_pinning."
+    "native_ssl_unpin": "Патчит нативный верификатор цепочки сертификатов BoringSSL в lib/<abi>/*.so (приложения Flutter / NDK), обходя нативный SSL-пининг. ARM64 + x86-64; исходный .so сохраняется в резервную копию. Не обходит сильно кастомный нативный пининг и серверный пининг."
   },
   "app_controller": {
     "detected_bundle": "Обнаружен пакет: {name}",

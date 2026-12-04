@@ -25,15 +25,58 @@ logger = logging.getLogger(__name__)
 
 # (class-hint, method, return-kind)
 _TARGETS: tuple[tuple[str | None, str, str], ...] = (
+    # Firebase / Crashlytics
     ("com/google/firebase/analytics", "logEvent", "void"),
     ("com/google/firebase/analytics", "logEventInternal", "void"),
+    ("com/google/firebase/crashlytics", "logEvent", "void"),
     ("com/crashlytics/android/core", "logEvent", "void"),
     ("com/crashlytics/android", "logEvent", "void"),
+    # Google Analytics (legacy) / Tag Manager
+    ("com/google/android/gms/analytics", "send", "void"),
+    ("com/google/android/gms/tagmanager", "logEvent", "void"),
+    # AppsFlyer
     ("com/appsflyer", "logEvent", "void"),
     ("com/appsflyer", "trackEvent", "void"),
+    # Adjust
     ("com/adjust/sdk", "trackEvent", "void"),
     ("com/adjust/sdk", "trackEventV2", "void"),
+    # Mixpanel
     ("com/mixpanel/android/mpmetrics", "track", "void"),
+    # Amplitude
+    ("com/amplitude", "track", "void"),
+    ("com/amplitude", "logEvent", "void"),
+    # Segment
+    ("com/segment/analytics", "track", "void"),
+    # Sentry
+    ("io/sentry", "captureMessage", "void"),
+    ("io/sentry", "captureEvent", "void"),
+    # Bugsnag
+    ("com/bugsnag/android", "notify", "void"),
+    ("com/bugsnag/android", "logEvent", "void"),
+    # Instabug
+    ("com/instabug", "logEvent", "void"),
+    # Rollbar
+    ("com/rollbar", "log", "void"),
+    # Embrace
+    ("io/embrace/android", "logEvent", "void"),
+    # App Center (Microsoft)
+    ("com/microsoft/appcenter/analytics", "trackEvent", "void"),
+    # ACRA
+    ("org/acra", "logEvent", "void"),
+    # HockeyApp
+    ("net/hockeyapp/android", "trackEvent", "void"),
+    # Raygun
+    ("com/raygun", "logEvent", "void"),
+    # Tencent Bugly
+    ("com/tencent/bugly", "logEvent", "void"),
+    # Datadog
+    ("com/datadog/android", "logEvent", "void"),
+    # New Relic
+    ("com/newrelic/agent/android", "logEvent", "void"),
+    # TikTok / ByteDance analytics
+    ("com/bytedance/applog", "logEvent", "void"),
+    # Facebook analytics
+    ("com/facebook/appevents", "logEvent", "void"),
 )
 
 _KEYWORDS = (
@@ -44,15 +87,56 @@ _KEYWORDS = (
     "MixpanelAPI",
     "logEvent",
     "trackEvent",
+    "trackEventV2",
+    "track",
+    "notify",
+    "send",
+    "captureMessage",
+    "captureEvent",
+    "AppCenter",
+    "io/sentry",
+    "bugsnag",
+    "instabug",
+    "segment/analytics",
+    "amplitude",
+    "rollbar",
+    "embrace",
+    "org/acra",
+    "hockeyapp",
+    "raygun",
+    "tencent/bugly",
+    "datadog/android",
+    "newrelic/agent",
+    "bytedance/applog",
+    "facebook/appevents",
 )
 
 # Path tokens that scope each hint to its SDK.
 _PATH_HINTS = (
     "firebase/analytics",
+    "firebase/crashlytics",
     "crashlytics",
     "appsflyer",
     "adjust/sdk",
     "mixpanel",
+    "gms/analytics",
+    "gms/tagmanager",
+    "amplitude",
+    "segment/analytics",
+    "io/sentry",
+    "bugsnag",
+    "instabug",
+    "rollbar",
+    "embrace",
+    "appcenter/analytics",
+    "org/acra",
+    "hockeyapp",
+    "raygun",
+    "tencent/bugly",
+    "datadog/android",
+    "newrelic/agent",
+    "bytedance/applog",
+    "facebook/appevents",
 )
 
 

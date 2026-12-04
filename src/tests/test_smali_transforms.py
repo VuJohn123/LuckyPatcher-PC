@@ -6,6 +6,7 @@ from patcher.smali_transforms import (
     early_return,
     method_pattern,
     neutralize,
+    neutralize_typed,
 )
 
 
@@ -92,8 +93,45 @@ class TestNeutralize:
         assert n == 2
         assert "invoke-virtual" not in new
 
+class TestMethodPatternCompiles:
     def test_method_pattern_compiles(self):
         assert method_pattern("foo").search(".method public foo()V\n.end method")
+
+    def test_ret_filter_selects_overload(self):
+        content = (
+            ".method public checkServerTrusted(Ljava/security/cert/X509Certificate;Ljava/lang/String;)V\n"
+            "    .locals 1\n    invoke-virtual {}, Lx;->a()V\n    return-void\n.end method\n"
+            ".method public checkServerTrusted(Ljava/security/cert/X509Certificate;Ljava/lang/String;)Ljava/util/List;\n"
+            "    .locals 1\n    invoke-virtual {}, Lx;->b()Ljava/util/List;\n    move-result-object v0\n    return-object v0\n.end method\n"
+        )
+        # Only the void overload is rewritten when ret="V".
+        new, n = neutralize_typed(
+            content, ((None, "checkServerTrusted", "V", "void"),),
+        )
+        assert n == 1
+        assert "Lx;->a()V" not in new
+        assert "Lx;->b()Ljava/util/List;" in new  # List overload untouched
+
+
+class TestTypedReturns:
+    def test_true(self):
+        content = _method("verify", "Z", "    .locals 1\n    invoke-virtual {}, Lx;->m()Z\n    move-result v0\n    return v0\n")
+        new, n = neutralize_typed(content, ((None, "verify", "Z", "true"),))
+        assert n == 1
+        assert "const/4 v0, 0x1" in new
+
+    def test_chain_instance(self):
+        content = _method("verifyChain", "[Ljava/security/cert/X509Certificate;", "    .locals 1\n    invoke-virtual {}, Lx;->c()V\n    return-object v0\n")
+        new, n = neutralize_typed(content, ((None, "verifyChain", None, "chain"),))
+        assert n == 1
+        assert "return-object p1" in new
+
+    def test_empty_array(self):
+        content = _method("getAcceptedIssuers", "[Ljava/security/cert/X509Certificate;", "    .locals 1\n    invoke-virtual {}, Lx;->l()[Ljava/security/cert/X509Certificate;\n    move-result-object v0\n    return-object v0\n")
+        new, n = neutralize_typed(content, ((None, "getAcceptedIssuers", None, "empty_array"),))
+        assert n == 1
+        assert "new-array" in new
+        assert "invoke-virtual" not in new
 
 
 class TestAnnotationSkipped:

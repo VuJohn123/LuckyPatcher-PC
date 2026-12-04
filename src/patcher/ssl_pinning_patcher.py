@@ -1,19 +1,34 @@
 """
 SSL pinning bypass patcher — neutralize the Java-layer certificate checks.
 
-This is the gateway mode for traffic analysis: once the app stops pinning,
-its API / license / IAP traffic becomes observable through a proxy. Targets
-(all Java/smali, no native work):
+This is the gateway mode for traffic analysis: once the app stops pinning, its
+API / license / IAP traffic becomes observable through a proxy. Targets (all
+Java/smali, no native work — see ``native_ssl_patcher`` for the .so layer):
 
-  - OkHttp3 ``CertificatePinner.check(...)``            -> return-void
-  - custom ``X509TrustManager.checkServerTrusted(...)`` -> return-void
+  - OkHttp3 ``CertificatePinner.check(...)`` / ``check$okhttp``  -> return-void
+  - OkHttp2 ``com.squareup.okhttp.CertificatePinner.check``     -> return-void
+  - custom ``X509TrustManager.checkServerTrusted(...)`` (void)  -> return-void
     (both the ``String`` and ``Principal[]`` overloads; ``checkClientTrusted``
     too, so mutual-TLS clients don't fail closed)
-  - ``WebViewClient.onReceivedSslError(...)``           -> ``handler.proceed()``
+  - ``X509TrustManagerExtensions.checkServerTrusted(...)`` (3-arg, returns the
+    chain) -> return the input chain
+  - Conscrypt ``TrustManagerImpl.verifyChain(...)`` -> return the input chain
+    (this also defeats Network-Security-Config <pin-set> pins)
+  - ``X509TrustManager.getAcceptedIssuers()`` -> empty array (apps that iterate
+    the issuers no longer NPE)
+  - ``HostnameVerifier.verify(...)`` (OkHttp ``OkHostnameVerifier`` + generic
+    javax.net.ssl implementations) -> return true
+  - TrustKit ``checkServerTrusted`` -> return-void
+  - ``WebViewClient.onReceivedSslError(...)`` -> ``handler.proceed()``
+
+A structural fallback additionally neutralizes a renamed (R8-obfuscated) OkHttp
+``check`` / ``check$okhttp`` when the file carries OkHttp pinning signals
+(``SSLPeerUnverifiedException`` / ``sha256/``) but the class hint missed.
 
 Honest scope (surfaced in the tooltip / findings): this does **not** defeat
-native/BoringSSL pinning or server-side certificate pinning. It is the
-static, Java-layer bypass that covers the large majority of apps.
+native/BoringSSL pinning (covered separately) or server-side certificate
+pinning. It is the static, Java-layer bypass that covers the large majority of
+apps.
 
 Conservative & idempotent: abstract/native methods and methods carrying
 ``.annotation`` blocks are skipped; a second run patches 0 files.
@@ -24,16 +39,50 @@ import logging
 import re
 
 from patcher.base import BasePatcher
-from patcher.smali_transforms import block_is_neutral, neutralize
+from patcher.smali_transforms import (
+    block_is_neutral,
+    neutralize_typed,
+)
 
 logger = logging.getLogger(__name__)
 
-# (class-hint, method, return-kind) handled by the generic neutralizer.
-_TARGETS: tuple[tuple[str | None, str, str], ...] = (
-    ("okhttp3/CertificatePinner", "check", "void"),
-    (None, "checkServerTrusted", "void"),
-    (None, "checkClientTrusted", "void"),
+# Return-type descriptors used to disambiguate overloads.
+_VOID = "V"
+_BOOL = "Z"
+_CERT_CHAIN = "[Ljava/security/cert/X509Certificate;"
+_X509_LIST = "Ljava/util/List;"
+
+# (class-hint, method, return-type filter, return-kind) handled by the typed
+# neutralizer. ``None`` return filter = match any overload.
+_TARGETS: tuple[tuple[str | None, str, str | None, str], ...] = (
+    # --- OkHttp CertificatePinner (v3 void, v4 check$okhttp, v2 squareup) ---
+    ("okhttp3/CertificatePinner", "check", _VOID, "void"),
+    ("okhttp3/CertificatePinner", "check$okhttp", _VOID, "void"),
+    ("com/squareup/okhttp/CertificatePinner", "check", None, "void"),
+    # --- X509TrustManager: void checks -> no-op; 3-arg -> return the chain ---
+    (None, "checkServerTrusted", _VOID, "void"),
+    (None, "checkClientTrusted", _VOID, "void"),
+    ("X509TrustManagerExtensions", "checkServerTrusted", _X509_LIST, "chain"),
+    # --- Conscrypt platform trust path (also covers NSC pin-sets) ---
+    ("com/android/org/conscrypt/TrustManagerImpl", "verifyChain",
+     _CERT_CHAIN, "chain"),
+    # --- TrustKit ---
+    ("com/datatheorem/android/trustkit", "checkServerTrusted", _VOID, "void"),
+    # --- getAcceptedIssuers -> empty array (any X509TrustManager) ---
+    (None, "getAcceptedIssuers", _CERT_CHAIN, "empty_array"),
+    # --- HostnameVerifier.verify -> true (OkHttp + generic) ---
+    ("okhttp3/internal/tls/OkHostnameVerifier", "verify", _BOOL, "true"),
+    ("javax/net/ssl/HostnameVerifier", "verify", _BOOL, "true"),
+    ("com/google/android/gms/ads", "verify", _BOOL, "true"),
 )
+
+# Structural fallback for R8-renamed OkHttp: a boolean/void ``check`` in a file
+# that still carries OkHttp pinning signals.
+_OBFUSCATED_OKHTTP: tuple[tuple[str | None, str, str | None, str], ...] = (
+    (None, "check", _VOID, "void"),
+    (None, "check$okhttp", _VOID, "void"),
+)
+_OKHTTP_SIGNALS = ("SSLPeerUnverifiedException", "sha256/", "CertificatePinner")
 
 # Files worth reading at all (path / body prefilter).
 _KEYWORDS = (
@@ -41,9 +90,18 @@ _KEYWORDS = (
     "checkServerTrusted",
     "checkClientTrusted",
     "X509TrustManager",
+    "X509TrustManagerExtensions",
+    "TrustManagerImpl",
+    "conscrypt",
+    "getAcceptedIssuers",
+    "HostnameVerifier",
+    "OkHostnameVerifier",
+    "verifyChain",
+    "datatheorem",
     "onReceivedSslError",
     "TrustManager",
     "SSLContext",
+    "SSLPeerUnverifiedException",
 )
 
 # onReceivedSslError(WebView, SslErrorHandler, SslError) — force proceed().
@@ -68,7 +126,15 @@ class SSLPinningPatcher(BasePatcher):
             norm = filepath.replace("\\", "/")
             original = content
 
-            content, _ = neutralize(content, _TARGETS, norm)
+            content, _ = neutralize_typed(content, _TARGETS, norm)
+            # Structural fallback for obfuscated OkHttp only when the class-hint
+            # pass found nothing AND the file carries pinning signals.
+            if content == original and any(
+                sig in content for sig in _OKHTTP_SIGNALS
+            ):
+                content, _ = neutralize_typed(
+                    content, _OBFUSCATED_OKHTTP, norm,
+                )
             content = self._neutralize_ssl_error(content)
 
             return content if content != original else None

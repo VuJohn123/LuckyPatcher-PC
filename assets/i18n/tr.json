@@ -567,7 +567,7 @@
     "backup_enable": "adb backup ile uygulama verilerini çıkarmak için android:allowBackup=true yap.",
     "anti_analysis": "Java katmanı root/emülatör/Frida-hata ayıklama dedektörlerini false döndürmeye zorla. Beta — yerel algılamayı veya Play Integrity / SafetyNet attestation'ı aşmaz.",
     "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel telemetrisini etkisizleştir. Analitik panolarını bozabilir.",
-    "native_ssl_unpin": "Yalnızca araştırma — yerel .so SSL sabitleme kaldırma uygulanmadı; bu mod güvenli bir no-op'tur. Java katmanı için net:ssl_pinning kullan."
+    "native_ssl_unpin": "lib/<abi>/*.so (Flutter / NDK uygulamaları) içindeki BoringSSL yerel sertifika zinciri doğrulayıcısını yamalayarak yerel SSL sabitlemeyi atlar. ARM64 + x86-64; özgün .so yedeklenir. Aşırı özelleştirilmiş yerel sabitlemeyi veya sunucu tarafı sabitlemeyi atlatmaz."
   },
   "app_controller": {
     "detected_bundle": "Paket algılandı: {name}",

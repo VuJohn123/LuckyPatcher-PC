@@ -102,3 +102,80 @@ def test_idempotent():
         p = SSLPinningPatcher(tmp, log_callback=lambda *_: None)
         assert p.patch() >= 1
         assert p.patch() == 0
+
+
+def test_getacceptedissuers_empty_array():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "com/example/MyTrustManager.smali",
+            ".class public Lcom/example/MyTrustManager;\n"
+            ".method public getAcceptedIssuers()[Ljava/security/cert/X509Certificate;\n"
+            "    .locals 1\n    invoke-virtual {}, Lx;->load()[Ljava/security/cert/X509Certificate;\n"
+            "    move-result-object v0\n    return-object v0\n.end method\n",
+        )
+        assert n >= 1
+        assert "new-array" in content
+        assert "invoke-virtual" not in content
+
+
+def test_x509trustmanagerextensions_returns_chain():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "android/net/http/X509TrustManagerExtensions.smali",
+            ".class public Landroid/net/http/X509TrustManagerExtensions;\n"
+            ".method public checkServerTrusted([Ljava/security/cert/X509Certificate;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;\n"
+            "    .locals 1\n    invoke-virtual {}, Lx;->verify()Ljava/util/List;\n"
+            "    move-result-object v0\n    return-object v0\n.end method\n",
+        )
+        assert n >= 1
+        assert "return-object p1" in content
+        assert "invoke-virtual" not in content
+
+
+def test_conscrypt_verifychain_returns_chain():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "com/android/org/conscrypt/TrustManagerImpl.smali",
+            ".class public Lcom/android/org/conscrypt/TrustManagerImpl;\n"
+            ".method public verifyChain([Ljava/security/cert/X509Certificate;Ljava/lang/String;)[Ljava/security/cert/X509Certificate;\n"
+            "    .locals 1\n    invoke-virtual {}, Lx;->check()V\n    return-object v0\n.end method\n",
+        )
+        assert n >= 1
+        assert "return-object p1" in content
+
+
+def test_hostnameverifier_returns_true():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "okhttp3/internal/tls/OkHostnameVerifier.smali",
+            ".class public Lokhttp3/internal/tls/OkHostnameVerifier;\n"
+            ".method public verify(Ljava/lang/String;Ljavax/net/ssl/SSLSession;)Z\n"
+            "    .locals 1\n    invoke-virtual {}, Lx;->match()Z\n    move-result v0\n    return v0\n.end method\n",
+        )
+        assert n >= 1
+        assert "const/4 v0, 0x1" in content
+        assert "invoke-virtual" not in content
+
+
+def test_okhttp_v2_squareup_check_neutralized():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "com/squareup/okhttp/CertificatePinner.smali",
+            ".class public Lcom/squareup/okhttp/CertificatePinner;\n"
+            ".method public check(Ljava/lang/String;Ljava/util/List;)V\n"
+            "    .locals 1\n    invoke-static {}, Lx;->pin()V\n    return-void\n.end method\n",
+        )
+        assert n >= 1
+        assert "invoke-static" not in content
+
+
+def test_trustkit_check_neutralized():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "com/datatheorem/android/trustkit/TrustKit.smali",
+            ".class public Lcom/datatheorem/android/trustkit/TrustKit;\n"
+            ".method public checkServerTrusted(Ljava/security/cert/X509Certificate;Ljava/lang/String;)V\n"
+            "    .locals 1\n    invoke-virtual {}, Lx;->validate()V\n    return-void\n.end method\n",
+        )
+        assert n >= 1
+        assert "invoke-virtual" not in content

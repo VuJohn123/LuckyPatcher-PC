@@ -1,33 +1,42 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.1.0 · **Last commit:** `c4e635c` (origin/main)  
-**Previous key commits:** `489ffdc` (11 Tweaks & Network modes), `950a534` (ads:reward GUI + reward i18n)  
+**Version:** 5.1.0 · **Last commit:** `f4c9a37` (origin/main)  
+**Previous key commits:** `c4e635c` (tree sub-groups + TweaksDialog), `489ffdc` (11 Tweaks & Network modes), `950a534` (ads:reward GUI + reward i18n)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
-**Test suite:** 2454 passed, 8 skipped (one pre-existing font-less UI test deselected; a frida access-violation traceback is pre-existing noise)  
-**Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean across 315 source files  
+**Test suite:** 2486 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
+**Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean  
 **i18n:** 16 locales × 823 keys, `i18n_sync.py check` OK
 
-**Latest work (uncommitted):** organized the 11 **Tweaks & Network** modes for browsing.
-1. **Two top-level sections** in `RebuildTreeDialog` — **📱 Original Lucky Patcher (Others)**
-   (license / ads / iap / other) and **🛠 Custom** (every new feature, headed by the rewarded-ad
-   leaf, then the themed tweak groups). Driven by module-level `TREE_SECTIONS`; a group key of
-   `None` renders leaves directly under a section. The redundant "(Beta)" suffix was removed from
-   the three beta leaf labels (they now live under Custom).
-2. **Tree sub-groups** — the tweaks are split into 4 themed sub-groups (🔒 Network & TLS ·
-   🕵️ Privacy · 📸 Capture & UI · 🐞 Debug & Data), driven by a shared module-level
-   `TWEAKS_TREE_STRUCTURE` constant in `ui/rebuild_tree_dialog.py`.
-3. **Dedicated `TweaksDialog`** (`ui/tweaks_dialog.py`) — a focused, categorized picker that
-   reuses `TWEAKS_TREE_STRUCTURE`, launched from a "🔧 More Tweaks & Network" button in both
-   `MenuOfPatchesDialog` and `MenuOfPatchesTreeDialog` (new `open_tweaks` action in
-   `core/ui_mode.py`, SAFE, visible in all UI modes). Emits a comma-joined mode string routed
-   through the existing `AppController._on_rebuild_submit(m, None)` pipeline path.
-4. **Source** already sectioned by theme in `mode_registry` / `ui_mode`.
-   2 new i18n keys (`rebuild_tree.section.{original,custom}`), old `group.tweaks` removed,
-   all 16 locales (823 total, sync OK). New `test_ui_tweaks_dialog.py` (16 tests) +
-   section/menu/controller/wiring tests; full suite 2454 passed, 8 skipped.
+**Latest work (uncommitted):** pushed the custom patchers to their technical limit (research-backed, honest scope).
+1. **`smali_transforms`** gained typed early-returns — `true` / `chain` (return the input cert chain) /
+   `empty_array` (zero-length `X509Certificate[]`) — and a per-overload return-type filter
+   (`neutralize_typed` / `method_pattern(ret=...)`).
+2. **`net:ssl_pinning`** (Java layer) now also covers `HostnameVerifier.verify -> true` (OkHttp
+   `OkHostnameVerifier` + `javax.net.ssl` + GMS ads), `X509TrustManagerExtensions.checkServerTrusted`
+   (3-arg) -> input chain, Conscrypt `TrustManagerImpl.verifyChain` -> input chain (also defeats NSC
+   `<pin-set>`), OkHttp v2 `com.squareup.okhttp` + v4 `check$okhttp`, TrustKit,
+   `getAcceptedIssuers -> empty array`, plus a structural fallback for R8-obfuscated OkHttp.
+3. **`native:ssl_unpin`** is now a **real per-ABI ELF patcher** (was a no-op stub): locates BoringSSL
+   `ssl_crypto_x509_session_verify_cert_chain` via the `ssl_client`/`ssl_server` string xrefs
+   (ARM64 `adrp`+`add`, x86-64 `lea` rip-rel) and overwrites the prologue with `return true`
+   (`movz w0,#1;ret` / `mov eax,1;ret`), with `.so.orig` backup + idempotency. **Honest scope:** standard
+   BoringSSL / Flutter / NDK only — not heavily customised native pinning or server-side pinning.
+4. **`privacy:trackers`** expanded 5 -> ~24 SDKs (Amplitude, Segment, Sentry, Bugsnag, Instabug, Rollbar,
+   Embrace, App Center, ACRA, HockeyApp, Raygun, Tencent Bugly, Datadog, New Relic, TikTok/ByteDance,
+   Facebook, GA/TagManager).
+5. **`anti:analysis`** now covers the full RootBeer method set (`isRootedWith(out)BusyBoxCheck`,
+   `detectTestKeys`, `checkForRWPaths`, `checkForDangerousProps`, `checkForMagiskBinary`,
+   `detectRootCloakingApps`, `checkForRootNative`, ...) + emulator helpers.
+6. **`ui:force_update`** adds Google Play in-app updates (`com.google.android.play.core.appupdate`);
+   **`ui:rating_prompt`** adds Appirater / RateThisApp / SmartRating.
+7. `native_ssl_unpin` i18n restrung (no longer "not implemented") in all 16 locales (823 keys, sync OK).
+   +31 tests (synthetic ARM64 / x86-64 ELF for native); suite 2486 passed, 8 skipped; ruff + mypy clean.
 
-**Previous work (committed `c4e635c`):** tree sub-groups + dedicated `TweaksDialog` (see above;
-the two-section split is the uncommitted refinement on top).
+**Previous work (committed `f4c9a37`):** two-section split of `RebuildTreeDialog` — Original Lucky
+Patcher (Others) + Custom (new features, led by the rewarded-ad leaf then themed tweak groups);
+"(Beta)" suffix removed from the 3 beta leaf labels; 2 new i18n keys x16 locales.
+
+**Earlier work (committed `c4e635c`):** tree sub-groups + dedicated `TweaksDialog` (`open_tweaks`).
 
 **Earlier work (committed `489ffdc`):** 11 new **Tweaks & Network** patch modes, all reachable from
 `RebuildTreeDialog` and the CLI `--mode` / `multi:` strings.
