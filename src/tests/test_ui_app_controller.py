@@ -154,6 +154,17 @@ class TestHandleMenuAction:
         controller._handle_menu_action("clone")
         assert called == ["clone"]
 
+    def test_open_tweaks_routes_to_tweaks_dialog(
+        self, controller, monkeypatch,
+    ):
+        called: list = []
+        monkeypatch.setattr(
+            controller, "_open_tweaks_dialog",
+            lambda preselected=None: called.append(preselected),
+        )
+        controller._handle_menu_action("open_tweaks")
+        assert called == [None]
+
     def test_remove_license_runs_pipeline(
         self, controller, monkeypatch,
     ):

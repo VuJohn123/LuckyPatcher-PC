@@ -674,7 +674,8 @@
     "iap_emulation": "💳 IAP Emülasyonu",
     "app_info": "ℹ Uygulama Bilgisi",
     "compatible_patches": "🌐 Bu Uygulama için Özel Yamalar",
-    "ads_reward": "Ödüllü reklam → anında ödül (Beta)"
+    "ads_reward": "Ödüllü reklam → anında ödül (Beta)",
+    "more_tweaks": "🔧 Daha Fazla Ayar ve Ağ"
   },
   "menu_of_patches_tree": {
     "title": "Yama Menüsü (Ağaç) - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 Reklamlar",
       "iap": "💳 IAP",
       "other": "⚙️ Diğer",
-      "tweaks": "🔧 Ayarlar ve Ağ"
+      "net": "🔒 Ağ ve TLS",
+      "privacy": "🕵️ Gizlilik",
+      "capture": "📸 Ekran görüntüsü ve Arayüz",
+      "debug": "🐞 Hata ayıklama ve Veri"
     },
     "license": {
       "auto": "Oto mod",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "Araç kurulumu",
     "setup_failed": "Bazı araçlar indirilemedi: {tools}. `python tools/scripts/fetch_tools.py` komutunu çalıştırın ve yeniden başlatın."
+  },
+  "tweaks_dialog": {
+    "title": "Ayarlar ve Ağ - {name}",
+    "summary": "Seçilen: {count} ayar",
+    "build": "🛠 Ayarları uygula"
   }
 }

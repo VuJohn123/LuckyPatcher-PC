@@ -674,7 +674,8 @@
     "iap_emulation": "💳 Emulasi IAP",
     "app_info": "ℹ Info Aplikasi",
     "compatible_patches": "🌐 Patch Kustom untuk Aplikasi Ini",
-    "ads_reward": "Iklan berhadiah → hadiah instan (Beta)"
+    "ads_reward": "Iklan berhadiah → hadiah instan (Beta)",
+    "more_tweaks": "🔧 Penyetelan & Jaringan Lainnya"
   },
   "menu_of_patches_tree": {
     "title": "Menu Patch (Pohon) - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 Iklan",
       "iap": "💳 IAP",
       "other": "⚙️ Lainnya",
-      "tweaks": "🔧 Penyetelan & Jaringan"
+      "net": "🔒 Jaringan & TLS",
+      "privacy": "🕵️ Privasi",
+      "capture": "📸 Tangkapan layar & UI",
+      "debug": "🐞 Debug & Data"
     },
     "license": {
       "auto": "Mode otomatis",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "Pengaturan alat",
     "setup_failed": "Beberapa alat tidak dapat diunduh: {tools}. Jalankan `python tools/scripts/fetch_tools.py`, lalu mulai ulang."
+  },
+  "tweaks_dialog": {
+    "title": "Penyetelan & Jaringan - {name}",
+    "summary": "Dipilih: {count} penyetelan",
+    "build": "🛠 Terapkan penyetelan"
   }
 }

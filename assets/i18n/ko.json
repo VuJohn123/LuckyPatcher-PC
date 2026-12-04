@@ -674,7 +674,8 @@
     "iap_emulation": "💳 IAP 에뮬레이션",
     "app_info": "ℹ 앱 정보",
     "compatible_patches": "🌐 이 앱의 맞춤 패치",
-    "ads_reward": "보상형 광고 → 즉시 보상 (베타)"
+    "ads_reward": "보상형 광고 → 즉시 보상 (베타)",
+    "more_tweaks": "🔧 추가 조정 및 네트워크"
   },
   "menu_of_patches_tree": {
     "title": "패치 메뉴(트리) - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 광고",
       "iap": "💳 IAP",
       "other": "⚙️ 기타",
-      "tweaks": "🔧 조정 및 네트워크"
+      "net": "🔒 네트워크 및 TLS",
+      "privacy": "🕵️ 개인정보",
+      "capture": "📸 캡처 및 UI",
+      "debug": "🐞 디버깅 및 데이터"
     },
     "license": {
       "auto": "자동 모드",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "도구 설정",
     "setup_failed": "일부 도구를 다운로드할 수 없습니다: {tools}. `python tools/scripts/fetch_tools.py`를 실행한 다음 다시 시작하세요."
+  },
+  "tweaks_dialog": {
+    "title": "조정 및 네트워크 - {name}",
+    "summary": "선택됨: {count}개 조정",
+    "build": "🛠 조정 적용"
   }
 }

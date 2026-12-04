@@ -674,7 +674,8 @@
     "iap_emulation": "💳 مضاهاة IAP",
     "app_info": "ℹ معلومات التطبيق",
     "compatible_patches": "🌐 تصحيحات مخصصة لهذا التطبيق",
-    "ads_reward": "إعلان مكافأة → مكافأة فورية (بيتا)"
+    "ads_reward": "إعلان مكافأة → مكافأة فورية (بيتا)",
+    "more_tweaks": "🔧 مزيد من الضبط والشبكة"
   },
   "menu_of_patches_tree": {
     "title": "قائمة التصحيحات (الشجرة) - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 الإعلانات",
       "iap": "💳IAP",
       "other": "⚙️ أخرى",
-      "tweaks": "🔧 الضبط والشبكة"
+      "net": "🔒 الشبكة و TLS",
+      "privacy": "🕵️ الخصوصية",
+      "capture": "📸 الالتقاط والواجهة",
+      "debug": "🐞 التصحيح والبيانات"
     },
     "license": {
       "auto": "الوضع التلقائي",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "إعداد الأدوات",
     "setup_failed": "لا يمكن تنزيل بعض الأدوات: {tools}. قم بتشغيل `python tools/scripts/fetch_tools.py`، ثم أعد تشغيله."
+  },
+  "tweaks_dialog": {
+    "title": "الضبط والشبكة - {name}",
+    "summary": "المحدد: {count} إعداد(ات)",
+    "build": "🛠 تطبيق الإعدادات"
   }
 }

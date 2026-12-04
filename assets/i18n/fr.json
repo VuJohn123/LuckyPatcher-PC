@@ -674,7 +674,8 @@
     "iap_emulation": "💳 Émulation IAP",
     "app_info": "ℹ Informations sur l'application",
     "compatible_patches": "🌐 Correctifs personnalisés pour cette application",
-    "ads_reward": "Publicité récompensée → récompense instantanée (bêta)"
+    "ads_reward": "Publicité récompensée → récompense instantanée (bêta)",
+    "more_tweaks": "🔧 Plus de réglages et réseau"
   },
   "menu_of_patches_tree": {
     "title": "Menu des correctifs (arborescence) - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 Annonces",
       "iap": "💳IAP",
       "other": "⚙️ Autre",
-      "tweaks": "🔧 Réglages et réseau"
+      "net": "🔒 Réseau et TLS",
+      "privacy": "🕵️ Confidentialité",
+      "capture": "📸 Captures et interface",
+      "debug": "🐞 Débogage et données"
     },
     "license": {
       "auto": "Mode automatique",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "Configuration des outils",
     "setup_failed": "Certains outils n'ont pas pu être téléchargés : {tools}. Exécutez `python tools/scripts/fetch_tools.py`, puis redémarrez."
+  },
+  "tweaks_dialog": {
+    "title": "Réglages et réseau - {name}",
+    "summary": "Sélectionné : {count} réglage(s)",
+    "build": "🛠 Appliquer les réglages"
   }
 }

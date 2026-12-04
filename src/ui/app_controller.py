@@ -391,6 +391,11 @@ class AppController(QObject):
             self._open_clone_dialog()
             return
 
+        # === Dedicated Tweaks & Network picker ===
+        if action == "open_tweaks":
+            self._open_tweaks_dialog()
+            return
+
         # === Rebuild with specific mode ===
         if (action.startswith("license:")
                 or action.startswith("ads:")
@@ -692,6 +697,27 @@ class AppController(QObject):
         )
         dlg.rebuild_requested.connect(
             lambda m, d=dlg: self._on_rebuild_submit(m, d)
+        )
+        dlg.exec()
+
+    def _open_tweaks_dialog(
+        self, preselected: str | None = None,
+    ) -> None:
+        if not self.apk_path:
+            QMessageBox.warning(
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg_browse"),
+            )
+            return
+        from .tweaks_dialog import TweaksDialog
+        dlg = TweaksDialog(
+            self.last_app_name or Path(self.apk_path).stem,
+            self.last_package,
+            preselected_action=preselected,
+            parent=self.window,
+        )
+        dlg.tweaks_requested.connect(
+            lambda m: self._on_rebuild_submit(m, None)
         )
         dlg.exec()
 

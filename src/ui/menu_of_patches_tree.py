@@ -240,6 +240,10 @@ class MenuOfPatchesTreeDialog(QDialog):
             "compatible_patches",
         )
         self._add_leaf(
+            layout, t("menu_of_patches.more_tweaks"),
+            "open_tweaks",
+        )
+        self._add_leaf(
             layout, t("menu_of_patches_tree.change_perms"),
             "change_perms",
         )

@@ -674,7 +674,8 @@
     "iap_emulation": "💳 IAP-Emulation",
     "app_info": "ℹ App-Info",
     "compatible_patches": "🌐 Benutzerdefinierte Patches für diese App",
-    "ads_reward": "Belohnungsanzeige → sofortige Belohnung (Beta)"
+    "ads_reward": "Belohnungsanzeige → sofortige Belohnung (Beta)",
+    "more_tweaks": "🔧 Weitere Anpassungen & Netzwerk"
   },
   "menu_of_patches_tree": {
     "title": "Menü der Patches (Baum) – {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 Werbung",
       "iap": "💳 IAP",
       "other": "⚙️ Sonstiges",
-      "tweaks": "🔧 Anpassungen & Netzwerk"
+      "net": "🔒 Netzwerk & TLS",
+      "privacy": "🕵️ Datenschutz",
+      "capture": "📸 Aufnahmen & UI",
+      "debug": "🐞 Debugging & Daten"
     },
     "license": {
       "auto": "Auto-Modus",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "Tools-Setup",
     "setup_failed": "Einige Tools konnten nicht heruntergeladen werden: {tools}. Führen Sie „python tools/scripts/fetch_tools.py“ aus und starten Sie dann neu."
+  },
+  "tweaks_dialog": {
+    "title": "Anpassungen & Netzwerk - {name}",
+    "summary": "Ausgewählt: {count} Anpassung(en)",
+    "build": "🛠 Anpassungen anwenden"
   }
 }

@@ -674,7 +674,8 @@
     "iap_emulation": "💳 IAP エミュレーション",
     "app_info": "ℹ アプリ情報",
     "compatible_patches": "🌐 このアプリのカスタムパッチ",
-    "ads_reward": "リワード広告 → 即時報酬（ベータ）"
+    "ads_reward": "リワード広告 → 即時報酬（ベータ）",
+    "more_tweaks": "🔧 その他の調整とネットワーク"
   },
   "menu_of_patches_tree": {
     "title": "パッチのメニュー (ツリー) - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 広告",
       "iap": "💳IAP",
       "other": "⚙️その他",
-      "tweaks": "🔧 調整とネットワーク"
+      "net": "🔒 ネットワークと TLS",
+      "privacy": "🕵️ プライバシー",
+      "capture": "📸 キャプチャと UI",
+      "debug": "🐞 デバッグとデータ"
     },
     "license": {
       "auto": "オートモード",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "ツールのセットアップ",
     "setup_failed": "いくつかのツールをダウンロードできませんでした: {tools}。 `python tools/scripts/fetch_tools.py` を実行し、再起動します。"
+  },
+  "tweaks_dialog": {
+    "title": "調整とネットワーク - {name}",
+    "summary": "選択中: {count} 件の調整",
+    "build": "🛠 調整を適用"
   }
 }

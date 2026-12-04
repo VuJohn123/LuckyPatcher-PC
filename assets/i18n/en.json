@@ -674,7 +674,8 @@
     "iap_emulation": "💳 IAP Emulation",
     "app_info": "ℹ App Info",
     "compatible_patches": "🌐 Custom Patches for this App",
-    "ads_reward": "Rewarded ad → instant reward (Beta)"
+    "ads_reward": "Rewarded ad → instant reward (Beta)",
+    "more_tweaks": "🔧 More Tweaks & Network"
   },
   "menu_of_patches_tree": {
     "title": "Menu of Patches (Tree) - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 Ads",
       "iap": "💳 IAP",
       "other": "⚙️ Other",
-      "tweaks": "🔧 Tweaks & Network"
+      "net": "🔒 Network & TLS",
+      "privacy": "🕵️ Privacy",
+      "capture": "📸 Capture & UI",
+      "debug": "🐞 Debug & Data"
     },
     "license": {
       "auto": "Auto mode",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "Tools setup",
     "setup_failed": "Some tools could not be downloaded: {tools}. Run `python tools/scripts/fetch_tools.py`, then restart."
+  },
+  "tweaks_dialog": {
+    "title": "Tweaks & Network - {name}",
+    "summary": "Selected: {count} tweak(s)",
+    "build": "🛠 Apply Tweaks"
   }
 }

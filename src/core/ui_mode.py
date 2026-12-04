@@ -105,6 +105,10 @@ ACTION_META: dict[str, ActionMeta] = {
         beginner=False,
         reversible=False,
     ),
+    "open_tweaks": ActionMeta(
+        "open_tweaks", "menu_of_patches.more_tweaks",
+        risk=RiskLevel.SAFE,
+    ),
     # --- Permission editing: mitigative + advanced ---
     "change_perms": ActionMeta(
         "change_perms", "actions.change_perms",

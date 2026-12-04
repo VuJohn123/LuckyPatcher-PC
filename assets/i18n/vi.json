@@ -674,7 +674,8 @@
     "iap_emulation": "💳 Giả lập IAP",
     "app_info": "ℹ Thông tin ứng dụng",
     "compatible_patches": "🌐 Bản vá tùy chỉnh cho ứng dụng này",
-    "ads_reward": "Quảng cáo có thưởng → nhận thưởng tức thời (Beta)"
+    "ads_reward": "Quảng cáo có thưởng → nhận thưởng tức thời (Beta)",
+    "more_tweaks": "🔧 Thêm Tinh chỉnh & Mạng"
   },
   "menu_of_patches_tree": {
     "title": "Menu of Patches (Cây) - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 Quảng cáo",
       "iap": "💳 IAP",
       "other": "⚙️ Khác",
-      "tweaks": "🔧 Tinh chỉnh & Mạng"
+      "net": "🔒 Mạng & TLS",
+      "privacy": "🕵️ Quyền riêng tư",
+      "capture": "📸 Chụp & Giao diện",
+      "debug": "🐞 Gỡ lỗi & Dữ liệu"
     },
     "license": {
       "auto": "Chế độ tự động",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "Thiết lập công cụ",
     "setup_failed": "Một số công cụ không thể tải xuống: {tools}. Chạy `python tools/scripts/fetch_tools.py`, sau đó khởi động lại."
+  },
+  "tweaks_dialog": {
+    "title": "Tinh chỉnh & Mạng - {name}",
+    "summary": "Đã chọn: {count} tinh chỉnh",
+    "build": "🛠 Áp dụng tinh chỉnh"
   }
 }

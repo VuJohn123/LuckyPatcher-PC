@@ -1,14 +1,29 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.1.0 · **Last commit:** `8b5987f` (origin/main)  
-**Previous key commits:** `f692ba8` (version bump 5.1.0), `c4ab375` (Settings page), `829d56b` (headless MCP imports)  
+**Version:** 5.1.0 · **Last commit:** `489ffdc` (origin/main)  
+**Previous key commits:** `950a534` (ads:reward GUI + reward i18n), `8b5987f` ([Beta] branding + ads:reward patcher)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
-**Test suite:** 2434 passed, 8 skipped (one pre-existing font-less UI test deselected; a frida access-violation traceback is pre-existing noise)  
+**Test suite:** 2450 passed, 8 skipped (one pre-existing font-less UI test deselected; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` clean across 315 source files  
-**i18n:** 16 locales × 814 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 821 keys, `i18n_sync.py check` OK
 
-**Latest work (uncommitted):** 11 new **Tweaks & Network** patch modes, all reachable from
-`RebuildTreeDialog` (new "🔧 Tweaks & Network" group) and the CLI `--mode` / `multi:` strings.
+**Latest work (uncommitted):** organized the 11 **Tweaks & Network** modes for browsing.
+1. **Tree sub-groups** — the flat "🔧 Tweaks & Network" group in `RebuildTreeDialog` is split
+   into 4 themed sub-groups (🔒 Network & TLS · 🕵️ Privacy · 📸 Capture & UI · 🐞 Debug & Data),
+   driven by a new module-level `TWEAKS_TREE_STRUCTURE` constant in `ui/rebuild_tree_dialog.py`
+   (the class `TREE_STRUCTURE` now appends it).
+2. **Dedicated `TweaksDialog`** (`ui/tweaks_dialog.py`) — a focused, categorized picker that
+   reuses `TWEAKS_TREE_STRUCTURE`, launched from a "🔧 More Tweaks & Network" button in both
+   `MenuOfPatchesDialog` and `MenuOfPatchesTreeDialog` (new `open_tweaks` action in
+   `core/ui_mode.py`, SAFE, visible in all UI modes). Emits a comma-joined mode string routed
+   through the existing `AppController._on_rebuild_submit(m, None)` pipeline path.
+3. **Source** already sectioned by theme in `mode_registry` / `ui_mode`.
+   8 new i18n keys (4 group labels + menu button + 3 dialog strings), old
+   `rebuild_tree.group.tweaks` removed, all 16 locales (821 total, sync OK).
+   New `test_ui_tweaks_dialog.py` (16 tests) + menu/controller/wiring tests.
+
+**Previous work (committed `489ffdc`):** 11 new **Tweaks & Network** patch modes, all reachable from
+`RebuildTreeDialog` and the CLI `--mode` / `multi:` strings.
 Shared infra: `patcher/smali_transforms.py` (idempotent, conservative method neutralizer —
 skips abstract/native/annotated, never re-patches) and `patcher/manifest_flag_patcher.py`
 (set/remove `<application>` attributes). Modes:
@@ -23,9 +38,9 @@ skips abstract/native/annotated, never re-patches) and `patcher/manifest_flag_pa
 
 Wired through `mode_registry` (MODE_MAP + `manifest_group` parallel group) / `lazy_loader` /
 `ui_mode` (risk) / `rebuild_tree_dialog`; manifest editors added to `needs_resources` in `main.py`.
-21 new i18n keys × 16 locales (814 total). 58 new tests; full suite 2434 passed, 8 skipped.
+58 new tests.
 
-**Previous work (committed `8b5987f`):** two home-made / **Beta** features.
+**Earlier work (committed `8b5987f`):** two home-made / **Beta** features.
 1. **`[Beta]` branding** — every LP-PC build is home-made (not the real Lucky Patcher), so
    `core/version.py` adds `HOMEBREW_TAG="[Beta]"` / `HOMEBREW_BADGE="Beta, not from real
    LuckyPatcher"` / `HOMEBREW_BADGE_COLOR="#d29922"`; `core/output_namer.build_output_filename(..., origin="homebrew")`

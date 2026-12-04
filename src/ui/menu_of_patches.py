@@ -140,6 +140,11 @@ class MenuOfPatchesDialog(QDialog):
         )
 
         self._add_button(
+            layout, t("menu_of_patches.more_tweaks"),
+            "open_tweaks",
+        )
+
+        self._add_button(
             layout, t("actions.change_perms"),
             "change_perms",   # ← key chuẩn
         )

@@ -674,7 +674,8 @@
     "iap_emulation": "💳 IAP अनुकरण",
     "app_info": "ℹ ऐप की जानकारी",
     "compatible_patches": "🌐इस ऐप के लिए कस्टम पैच",
-    "ads_reward": "पुरस्कृत विज्ञापन → तत्काल पुरस्कार (बीटा)"
+    "ads_reward": "पुरस्कृत विज्ञापन → तत्काल पुरस्कार (बीटा)",
+    "more_tweaks": "🔧 और समायोजन और नेटवर्क"
   },
   "menu_of_patches_tree": {
     "title": "पैच का मेनू (पेड़) - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫विज्ञापन",
       "iap": "💳IAP",
       "other": "⚙️ अन्य",
-      "tweaks": "🔧 समायोजन और नेटवर्क"
+      "net": "🔒 नेटवर्क और TLS",
+      "privacy": "🕵️ गोपनीयता",
+      "capture": "📸 कैप्चर और UI",
+      "debug": "🐞 डिबग और डेटा"
     },
     "license": {
       "auto": "ऑटो मोड",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "उपकरण सेटअप",
     "setup_failed": "कुछ उपकरण डाउनलोड नहीं किये जा सके: {tools}. `python tools/scripts/fetch_tools.py` चलाएँ, फिर पुनरारंभ करें।"
+  },
+  "tweaks_dialog": {
+    "title": "समायोजन और नेटवर्क - {name}",
+    "summary": "चयनित: {count} समायोजन",
+    "build": "🛠 समायोजन लागू करें"
   }
 }

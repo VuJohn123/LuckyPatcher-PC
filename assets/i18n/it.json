@@ -674,7 +674,8 @@
     "iap_emulation": "💳 Emulazione IAP",
     "app_info": "ℹ Informazioni sull'app",
     "compatible_patches": "🌐 Patch personalizzate per questa app",
-    "ads_reward": "Annuncio con premio → ricompensa immediata (beta)"
+    "ads_reward": "Annuncio con premio → ricompensa immediata (beta)",
+    "more_tweaks": "🔧 Altre modifiche e rete"
   },
   "menu_of_patches_tree": {
     "title": "Menu delle patch (albero) - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 Annunci",
       "iap": "💳IAP",
       "other": "⚙️ Altro",
-      "tweaks": "🔧 Modifiche e rete"
+      "net": "🔒 Rete e TLS",
+      "privacy": "🕵️ Privacy",
+      "capture": "📸 Acquisizioni e interfaccia",
+      "debug": "🐞 Debug e dati"
     },
     "license": {
       "auto": "Modalità automatica",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "Configurazione degli strumenti",
     "setup_failed": "Impossibile scaricare alcuni strumenti: {tools}. Esegui `python tools/scripts/fetch_tools.py`, quindi riavvia."
+  },
+  "tweaks_dialog": {
+    "title": "Modifiche e rete - {name}",
+    "summary": "Selezionato: {count} modifica/he",
+    "build": "🛠 Applica modifiche"
   }
 }

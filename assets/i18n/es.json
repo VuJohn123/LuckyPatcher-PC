@@ -674,7 +674,8 @@
     "iap_emulation": "💳 Emulación IAP",
     "app_info": "ℹ Información de la app",
     "compatible_patches": "🌐 Parches Personalizados para esta Aplicación",
-    "ads_reward": "Anuncio con recompensa → recompensa instantánea (beta)"
+    "ads_reward": "Anuncio con recompensa → recompensa instantánea (beta)",
+    "more_tweaks": "🔧 Más ajustes y red"
   },
   "menu_of_patches_tree": {
     "title": "Menú de parches (árbol) - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 Anuncios",
       "iap": "💳 IAP",
       "other": "⚙️ Otros",
-      "tweaks": "🔧 Ajustes y red"
+      "net": "🔒 Red y TLS",
+      "privacy": "🕵️ Privacidad",
+      "capture": "📸 Capturas e interfaz",
+      "debug": "🐞 Depuración y datos"
     },
     "license": {
       "auto": "Modo automático",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "Configuración de herramientas",
     "setup_failed": "Algunas herramientas no se pudieron descargar: {tools}. Ejecute `python tools/scripts/fetch_tools.py`, luego reinicie."
+  },
+  "tweaks_dialog": {
+    "title": "Ajustes y red - {name}",
+    "summary": "Seleccionado: {count} ajuste(s)",
+    "build": "🛠 Aplicar ajustes"
   }
 }

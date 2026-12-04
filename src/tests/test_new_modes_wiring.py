@@ -56,6 +56,12 @@ class TestUIMode:
         assert action_risk("anti:analysis") is RiskLevel.DANGEROUS
         assert action_risk("native:ssl_unpin") is RiskLevel.DANGEROUS
 
+    def test_open_tweaks_action_safe_and_visible(self):
+        assert "open_tweaks" in ACTION_META
+        assert action_risk("open_tweaks") is RiskLevel.SAFE
+        from core.ui_mode import UIMode, action_visible
+        assert action_visible("open_tweaks", UIMode.BEGINNER)
+
 
 class TestPipelineClassification:
     def test_manifest_editors_serialized(self):

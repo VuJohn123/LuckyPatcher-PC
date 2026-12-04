@@ -674,7 +674,8 @@
     "iap_emulation": "💳 IAP 模拟",
     "app_info": "ℹ 应用信息",
     "compatible_patches": "🌐 此应用的自定义补丁",
-    "ads_reward": "激励广告 → 立即发放奖励（测试版）"
+    "ads_reward": "激励广告 → 立即发放奖励（测试版）",
+    "more_tweaks": "🔧 更多调整与网络"
   },
   "menu_of_patches_tree": {
     "title": "补丁菜单（树形） - {name}",
@@ -815,7 +816,10 @@
       "ads": "🚫 广告",
       "iap": "💳 IAP",
       "other": "⚙️ 其他",
-      "tweaks": "🔧 调整与网络"
+      "net": "🔒 网络与 TLS",
+      "privacy": "🕵️ 隐私",
+      "capture": "📸 截屏与界面",
+      "debug": "🐞 调试与数据"
     },
     "license": {
       "auto": "自动模式",
@@ -1016,5 +1020,10 @@
   "tools": {
     "setup_title": "工具设置",
     "setup_failed": "部分工具无法下载：{tools}。运行“python tools/scripts/fetch_tools.py”，然后重新启动。"
+  },
+  "tweaks_dialog": {
+    "title": "调整与网络 - {name}",
+    "summary": "已选择：{count} 项调整",
+    "build": "🛠 应用调整"
   }
 }
