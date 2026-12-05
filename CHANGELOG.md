@@ -2,12 +2,25 @@
 
 ## Unreleased
 
+## 5.3.0 — 2026-12-05
+
+### Added
+- "Update All" button in the Tools page — download + install available tool updates from the GUI (with automatic re-check).
+- `adb` (Google platform-tools) is now fetched by `tools/scripts/fetch_tools.py` (extracted into `tools/bin`, `--no-adb` to skip).
+- Adaptive tuner now also tunes `pipeline.gc_control` and `pipeline.max_decompile_retries` (runs on every pipeline build, not only startup).
+
 ### Changed
-- Renamed branding from "LP-PC Suite" to "Lucky Patcher PC" everywhere.
+- "Clone App" moved from the toolbox grid into the patch tree's **Other** section.
+- Tools table is more compact (shorter fixed height, scroll kept) so it no longer dominates the page.
+- `updater.update_url` in Settings now actually drives the update check (no longer a dead value).
+- GDA is never auto-enabled (proprietary / not bundled); analyzer code kept for compatibility.
 
 ### Fixed
-- Server-side integrity (SSI) findings now display in the selected language.
-- The in-app MCP server now starts and connects correctly.
+- `Run.bat` auto-bootstraps `.venv` on a fresh machine (uv → `python -m venv`) and falls back to system Python; `StartVenv.cmd` now creates the venv if missing.
+- MCP server launches with no console window (no "Starting MCP server…" popup) and reports the real project version.
+- Tool version detection: uber-apk-signer version is detected; `latest_asset` picks the highest-version asset (no more stale 2.5.2 smali fallback).
+- Config editor now saves nested values (e.g. `auto_tune.safety.*`) instead of a literal dotted key that reverted (the "read-only" symptom).
+- AIDL proxy generation no longer errors when the package folder is empty.
 
 ## 5.2.0 — 2026-12-05
 

@@ -275,6 +275,40 @@ class TestSettingsPage:
         # The first persistence call is the editor's own edit.
         assert calls and calls[0] == {"ui": {"font_size": 17}}
 
+    def test_nested_config_save_expands_dotted_key(
+        self, window, monkeypatch, tmp_path,
+    ):
+        """Editing a nested value (e.g. ``auto_tune.safety.enabled``) must emit
+        a real nested mapping, not a literal dotted key (which silently
+        reverted on reload — the "can't edit" symptom)."""
+        import core.settings_io as sio
+
+        cfg = tmp_path / "default.yaml"
+        monkeypatch.setattr(sio, "config_path", lambda: cfg)
+        calls = []
+        monkeypatch.setattr(
+            sio, "update_config_values",
+            lambda updates: (calls.append(updates) or (True, str(cfg), [])),
+        )
+        page = window.settings_page
+        page.reload_config({"auto_tune": {"safety": {"enabled": True}}})
+
+        # Find the nested "safety.enabled" child and flip it.
+        edited = False
+        for i in range(page.config_tree.topLevelItemCount()):
+            section = page.config_tree.topLevelItem(i)
+            for j in range(section.childCount()):
+                child = section.child(j)
+                if child.text(0) == "safety.enabled":
+                    child.setText(1, "false")
+                    edited = True
+        assert edited, "nested child not found in config tree"
+
+        page._on_config_save()
+        assert calls, "save did not emit config_changed"
+        # Must be nested, never a literal "safety.enabled" key.
+        assert calls[0] == {"auto_tune": {"safety": {"enabled": False}}}
+
 
 # ============================================================
 # Toolbar layout

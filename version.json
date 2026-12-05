@@ -1,12 +1,14 @@
 {
-  "version": "5.2.0",
+  "version": "5.3.0",
   "release_date": "2026-12-05",
   "min_python": "3.11",
   "changelog": [
-    "Branding renamed to Lucky Patcher PC everywhere",
-    "Server-side integrity findings now translated in all 16 languages",
-    "Fixed the in-app MCP server launch (could not connect)",
-    "Automatic GitHub releases and in-app self-updater"
+    "Tool updater: apply updates from the GUI, correct latest-version detection",
+    "Run.bat auto-bootstraps .venv on a fresh machine and falls back to system Python",
+    "MCP server starts silently in the background and reports the real version",
+    "Clone App moved into the patch tree's Other section",
+    "Config editor now saves nested values; adb added to the tools fetcher",
+    "GDA auto-tuning disabled (optional/proprietary)"
   ],
   "download_url": "https://github.com/VuJohn123/LuckyPatcher-PC/releases"
 }

@@ -170,12 +170,27 @@ class _SelfUpdateBridge(QObject):
 
 
 def _check_for_updates(bridge: _UpdaterBridge, window: MainWindow) -> None:
-    from core.github_updater import GitHubUpdater
+    from core.github_updater import DEFAULT_UPDATE_URL, GitHubUpdater
+
+    # Honour the in-app configurable ``updater.update_url`` (falls back to the
+    # built-in default when unset/blank) so editing that field in Settings has
+    # a real effect instead of being a dead value.
+    update_url = DEFAULT_UPDATE_URL
+    try:
+        from core.settings_io import read_active_config
+
+        configured = (
+            read_active_config().get("updater", {}).get("update_url")
+        )
+        if isinstance(configured, str) and configured.strip():
+            update_url = configured.strip()
+    except Exception:  # noqa: BLE001 - never block the update check
+        pass
 
     def _on_result(info):
         bridge.update_available.emit(info)
 
-    GitHubUpdater().check_async(_on_result)
+    GitHubUpdater(update_url=update_url).check_async(_on_result)
 
 
 def _run_self_update(window: MainWindow, bridge: _SelfUpdateBridge) -> None:

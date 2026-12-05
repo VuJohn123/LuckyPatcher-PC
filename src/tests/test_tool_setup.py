@@ -116,6 +116,75 @@ class TestLatestAsset:
         with pytest.raises(ToolDownloadError, match="no asset"):
             latest_asset(spec)
 
+    def test_picks_highest_version(self, monkeypatch):
+        """Among several matching assets, the newest version wins (regression:
+        an older asset listed first used to be downloaded)."""
+        spec = ts.SPECS_BY_KEY["smali"]
+        payload = _release([
+            {"name": "smali-2.5.2.jar", "browser_download_url": "u/old"},
+            {"name": "smali-3.0.9.jar", "browser_download_url": "u/new"},
+            {"name": "smali-3.0.6.jar", "browser_download_url": "u/mid"},
+        ])
+        monkeypatch.setattr(ts, "_http_get", lambda url, timeout: payload)
+        assert latest_asset(spec) == ("u/new", "smali-3.0.9.jar")
+
+    def test_smali_has_no_stale_fallback(self):
+        """The pinned 2.5.2 bitbucket fallback was removed; smali/baksmali now
+        resolve the latest GitHub release."""
+        for key in ("smali", "baksmali"):
+            assert not ts.SPECS_BY_KEY[key].fallback_urls
+
+
+# ============================================================
+# adb (platform-tools)
+# ============================================================
+class TestAdb:
+    def test_url_for_current_platform(self):
+        url = ts.adb_url()
+        # Any supported test platform returns a Google platform-tools zip.
+        assert url is None or url.startswith(
+            "https://dl.google.com/android/repository/platform-tools"
+        )
+
+    def test_path_uses_platform_binary_name(self):
+        name = ts.adb_path().name
+        assert name in ("adb", "adb.exe")
+
+    def test_not_installed_when_missing(self, tmp_path):
+        assert not ts.is_adb_installed(tmp_path)
+
+    def test_ensure_adb_extracts_binary(self, tmp_path, monkeypatch):
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr(
+                "platform-tools/adb.exe", b"MZ" + b"\x00" * 4096,
+            )
+            archive.writestr("platform-tools/other.txt", b"hi")
+        payload = buffer.getvalue()
+
+        monkeypatch.setattr(ts, "adb_url", lambda: "https://example/pt.zip")
+        monkeypatch.setattr(ts, "_http_get", lambda url, timeout: payload)
+        # Force the windows binary name regardless of host OS.
+        monkeypatch.setattr(ts, "_ADB_BINARY_NAME", {
+            "win32": "adb.exe", "linux": "adb", "darwin": "adb",
+        })
+        monkeypatch.setattr(ts.sys, "platform", "win32")
+
+        assert ts.ensure_adb(tmp_path) is True
+        assert ts.is_adb_installed(tmp_path)
+        assert ts.adb_path(tmp_path).read_bytes().startswith(b"MZ")
+
+    def test_ensure_adb_skips_when_present(self, tmp_path, monkeypatch):
+        dest = ts.adb_path(tmp_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(b"x" * 5000)
+        # No network call should happen.
+        monkeypatch.setattr(
+            ts, "_http_get",
+            lambda *a, **k: (_ for _ in ()).throw(AssertionError("no net")),
+        )
+        assert ts.ensure_adb(tmp_path) is True
+
 
 # ============================================================
 # download_tool

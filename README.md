@@ -17,22 +17,30 @@ reverse-engineering research. Not affiliated with ChelpuS.
 
 - Python **3.11–3.12**
 - **Java 8+** (apktool / signing)
-- `adb` optional (device features only)
+- `adb` optional (device features only) — fetched automatically by `fetch_tools.py`
+  (Google platform-tools for your OS); skip with `--no-adb`
 - Java tools are **not bundled** — fetched on first run (or `python tools/scripts/fetch_tools.py`); signing keys live in `tools/keys/`
 
 ## Setup
 
-```bat
+On **Windows**, just double-click **`Run.bat`** — on a fresh machine it creates the
+`.venv` (via `uv` if present, else `python -m venv`), installs `requirements.txt`,
+and falls back to the system Python if it can't, so the GUI still launches.
+`StartVenv.cmd` does the same bootstrap and leaves you in an activated shell.
+
+On **Linux/macOS** (or to manage the env manually):
+
+```bash
 uv venv --python 3.11 --seed
 uv pip install -r requirements.txt
 uv pip install pytest pytest-cov pytest-timeout pytest-qt
-python tools\scripts\fetch_tools.py
+python tools/scripts/fetch_tools.py
 ```
 
 ## Usage
 
 ```bat
-Run.bat                 Launch the GUI
+Run.bat                 Launch the GUI (auto-bootstraps .venv on first run)
 Run.bat test            Run the test suite (pytest + coverage)
 Run.bat cli app.apk --mode license:auto,iap:dex --verbose
 Run.bat e2e             Run tools/scripts/e2e_test.py <apk>

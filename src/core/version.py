@@ -6,7 +6,7 @@ lệch nhau (4.0.0 vs v5.0.0). Mọi nơi PHẢI import từ đây.
 """
 from __future__ import annotations
 
-VERSION = "5.2.0"
+VERSION = "5.3.0"
 
 # Dùng cho User-Agent + hiển thị ngắn gọn.
 VERSION_TAG = f"v{VERSION}"

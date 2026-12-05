@@ -129,11 +129,30 @@ class AdaptiveTuner:
             tune_mode, workload, reasoning
         )
 
+        # ---- 8. pipeline.gc_control ----
+        # Keep GC disabled during the heavy decompile/recompile for speed,
+        # except in stress mode where memory safety wins.
+        gc_control = tune_mode != TuneMode.STRESS
+        reasoning.append(
+            f"gc_control={gc_control} (mode {tune_mode.value})"
+        )
+
+        # ---- 9. pipeline.max_decompile_retries ----
+        # Stress workloads get more retries; fast modes fail early.
+        decompile_retries = 2 if tune_mode == TuneMode.STRESS else 1
+        reasoning.append(
+            f"max_decompile_retries={decompile_retries}"
+        )
+
         # ---- Apply ----
         config.setdefault("pipeline", {})["apktool_jobs"] = jobs
         config.setdefault("pipeline", {})["apktool_memory"] = memory
         config.setdefault("pipeline", {})["fast_mode"] = fast
         config.setdefault("pipeline", {})["use_gda"] = use_gda
+        config.setdefault("pipeline", {})["gc_control"] = gc_control
+        config.setdefault("pipeline", {})["max_decompile_retries"] = (
+            decompile_retries
+        )
         config.setdefault("performance", {})["worker_processes"] = workers
         config.setdefault("cache", {})["enabled"] = cache_enabled
         config.setdefault("ui", {})["log_visible"] = log_visible
@@ -347,16 +366,10 @@ class AdaptiveTuner:
     def _tune_gda(
         self, workload, mode: TuneMode, reasoning: list[str]
     ) -> bool:
-        # GDA chậm ~10-30s nhưng chính xác hơn
-        # Chỉ dùng khi: daily/balanced AND workload nhỏ/vừa
-        if mode == TuneMode.DAILY:
-            if workload is None:
-                return False
-            from core.workload_profiler import SizeClass
-            if workload.size_class in (SizeClass.TINY, SizeClass.SMALL):
-                reasoning.append("Small workload + daily → GDA on")
-                return True
-        reasoning.append(f"Mode {mode.value} → GDA off")
+        # GDA is proprietary, never bundled, and effectively never runs. Keep
+        # the analyzer code for backward compatibility but never auto-enable it;
+        # the pipeline default (``use_gda: auto``) resolves to off.
+        reasoning.append("GDA disabled (optional/proprietary, not bundled)")
         return False
 
 

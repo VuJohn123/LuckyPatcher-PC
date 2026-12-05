@@ -10,10 +10,12 @@ Env:
 """
 from __future__ import annotations
 
+import contextlib
 import fnmatch
 import json
 import logging
 import os
+import sys
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -56,18 +58,10 @@ TOOL_SPECS: tuple[ToolSpec, ...] = (
     ToolSpec(
         "smali", "smali.jar", "google/smali",
         ("smali-*.jar",),
-        fallback_urls=(
-            "https://bitbucket.org/JesusFreke/smali/downloads/"
-            "smali-2.5.2.jar",
-        ),
     ),
     ToolSpec(
         "baksmali", "baksmali.jar", "google/smali",
         ("baksmali-*.jar",),
-        fallback_urls=(
-            "https://bitbucket.org/JesusFreke/smali/downloads/"
-            "baksmali-2.5.2.jar",
-        ),
     ),
     ToolSpec(
         "uber-apk-signer", "uber-apk-signer.jar",
@@ -133,21 +127,46 @@ def _http_get(url: str, timeout: float) -> bytes:
         return response.read()
 
 
+def _version_key(name: str) -> tuple[int, ...]:
+    """Best-effort numeric version tuple parsed from an asset filename."""
+    import re as _re
+
+    m = _re.search(r"(\d+(?:\.\d+)+)", name)
+    if not m:
+        return ()
+    try:
+        return tuple(int(x) for x in m.group(1).split("."))
+    except ValueError:
+        return ()
+
+
 def latest_asset(
     spec: ToolSpec, timeout: float = 15.0,
 ) -> tuple[str, str]:
-    """Return ``(download_url, asset_name)`` for the newest matching asset."""
+    """Return ``(download_url, asset_name)`` for the newest matching asset.
+
+    When several assets match (e.g. a repo publishing multiple versions), the
+    one with the highest embedded version number is chosen instead of whichever
+    happens to appear first — this is what previously caused an *older* tool to
+    be downloaded when a newer release was available.
+    """
     payload = _http_get(GITHUB_LATEST.format(repo=spec.repo), timeout)
     data = json.loads(payload.decode("utf-8"))
     assets = data.get("assets") or []
     for pattern in spec.asset_patterns:
+        matches: list[tuple[tuple[int, ...], str, str]] = []
         for asset in assets:
             name = str(asset.get("name", ""))
             if not fnmatch.fnmatch(name.lower(), pattern.lower()):
                 continue
             url = asset.get("browser_download_url")
             if url:
-                return str(url), name
+                matches.append((_version_key(name), str(url), name))
+        if matches:
+            # Highest version first; stable on name for equal versions.
+            matches.sort(key=lambda t: (t[0], t[2]), reverse=True)
+            _, url, name = matches[0]
+            return url, name
     if spec.fallback_urls:
         return spec.fallback_urls[0], spec.filename
     raise ToolDownloadError(
@@ -239,3 +258,111 @@ def failed_optional_tools(result: dict[str, str]) -> list[str]:
         key for key, status in result.items()
         if status in ("missing", "failed") and key in optional
     )
+
+
+# ============================================================
+# ADB (platform-tools) — a platform-specific binary, not a JAR
+# ============================================================
+_ADB_URLS = {
+    "win32": "https://dl.google.com/android/repository/"
+             "platform-tools-latest-windows.zip",
+    "linux": "https://dl.google.com/android/repository/"
+             "platform-tools-latest-linux.zip",
+    "darwin": "https://dl.google.com/android/repository/"
+              "platform-tools-latest-darwin.zip",
+}
+_ADB_BINARY_NAME = {
+    "win32": "adb.exe",
+    "linux": "adb",
+    "darwin": "adb",
+}
+
+
+def adb_url() -> str | None:
+    """Return the platform-tools download URL for this OS, or ``None``."""
+    if sys.platform.startswith("win"):
+        return _ADB_URLS["win32"]
+    if sys.platform.startswith("linux"):
+        return _ADB_URLS["linux"]
+    if sys.platform.startswith("darwin"):
+        return _ADB_URLS["darwin"]
+    return None
+
+
+def adb_path(tools_dir: str | os.PathLike[str] | None = None) -> Path:
+    """Where the ``adb`` binary is (or would be) installed."""
+    name = _ADB_BINARY_NAME.get(
+        "win32" if sys.platform.startswith("win")
+        else "linux" if sys.platform.startswith("linux")
+        else "darwin",
+        "adb",
+    )
+    return bin_dir(tools_dir) / name
+
+
+def is_adb_installed(tools_dir: str | os.PathLike[str] | None = None) -> bool:
+    try:
+        return adb_path(tools_dir).stat().st_size >= 1024
+    except OSError:
+        return False
+
+
+def ensure_adb(
+    tools_dir: str | os.PathLike[str] | None = None,
+    log=logger.info,
+) -> bool:
+    """Download Google's platform-tools zip and extract ``adb`` into tools/bin.
+
+    Returns True when ``adb`` is present afterwards. Never raises — a failure is
+    logged (adb is optional; the GUI/pipelines degrade without it).
+    """
+    import zipfile
+    from io import BytesIO
+
+    if is_adb_installed(tools_dir):
+        log("adb already present")
+        return True
+
+    url = adb_url()
+    if not url:
+        log(f"adb: unsupported platform ({sys.platform})")
+        return False
+
+    dest = adb_path(tools_dir)
+    try:
+        log(f"Downloading adb (platform-tools) from {url}...")
+        payload = _http_get(url, 120.0)
+        if not payload.startswith(_ZIP_MAGIC):
+            raise ToolDownloadError("adb: download is not a ZIP archive")
+        with zipfile.ZipFile(BytesIO(payload)) as zf:
+            target_name = _ADB_BINARY_NAME.get(
+                "win32" if sys.platform.startswith("win")
+                else "linux" if sys.platform.startswith("linux")
+                else "darwin",
+                "adb",
+            )
+            member = None
+            for info in zf.infolist():
+                base = info.filename.rsplit("/", 1)[-1]
+                if base == target_name and "/platform-tools/" in (
+                    "/" + info.filename
+                ):
+                    member = info
+                    break
+            if member is None:
+                raise ToolDownloadError(
+                    f"adb: {target_name} not found in platform-tools zip"
+                )
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with zf.open(member) as src, open(dest, "wb") as out:
+                out.write(src.read())
+        if sys.platform.startswith("linux") or sys.platform.startswith(
+            "darwin"
+        ):
+            with contextlib.suppress(OSError):
+                dest.chmod(0o755)
+        log(f"Installed adb -> {dest}")
+        return True
+    except (ToolDownloadError, OSError, zipfile.BadZipFile) as e:
+        log(f"Failed to install adb: {e}")
+        return False

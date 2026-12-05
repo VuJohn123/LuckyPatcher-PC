@@ -56,7 +56,10 @@
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
     "mcp_started": "MCP server started (stdio) — awaiting AI agent",
-    "mcp_failed": "Failed to start MCP server: {reason}"
+    "mcp_failed": "Failed to start MCP server: {reason}",
+    "tools_update_all": "⬇️ すべて更新",
+    "tools_updating": "ツールを更新中…",
+    "tools_applied": "{count} 個のツールを更新しました"
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -64,7 +67,7 @@
     "detail": "🔍 APK 詳細",
     "tools": "⚙️ツール",
     "settings": "🛠  Settings",
-    "version": "v5.2.0"
+    "version": "v5.3.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 アプリを検索...",

@@ -399,7 +399,7 @@ class AppController(QObject):
             self._open_resign_dialog()
             return
 
-        if action == "clone":
+        if action in ("clone", "clone_app"):
             self.log_message.emit(t("app_controller.open_clone"))
             self._open_clone_dialog()
             return

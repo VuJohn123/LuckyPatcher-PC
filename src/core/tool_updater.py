@@ -47,8 +47,8 @@ _TOOL_REGISTRY: dict[str, dict] = {
     "uber-apk-signer": {
         "repo": "patrickfav/uber-apk-signer",
         "jar": "uber-apk-signer.jar",
-        "version_cmd": None,  # jarsigner không có --version chuẩn
-        "version_regex": None,
+        "version_cmd": ["java", "-jar", "{jar}", "--version"],
+        "version_regex": r"(\d+\.\d+\.\d+)",
     },
     "bundletool": {
         "repo": "google/bundletool",

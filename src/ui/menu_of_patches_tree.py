@@ -251,6 +251,9 @@ class MenuOfPatchesTreeDialog(QDialog):
         # === Other ===
         other = QTreeWidgetItem(root, [t("menu_of_patches_tree.other")])
         other.setExpanded(True)
+        self._add_leaf(
+            other, t("toolbox_menu.clone_app"), "clone_app"
+        )
         self._add_leaf(other, t("menu_of_patches_tree.backup"), "backup")
         self._add_leaf(other, t("menu_of_patches_tree.launch"), "launch")
         self._add_leaf(other, t("menu_of_patches_tree.app_info"), "info")

@@ -48,6 +48,7 @@ class MainWindow(QMainWindow):
 
     # Worker → UI thread marshalling for the tools update check (Issue #2).
     _tools_updates_ready = pyqtSignal(list)
+    _tools_applied = pyqtSignal(list)
 
     def __init__(self):
         super().__init__()
@@ -74,6 +75,7 @@ class MainWindow(QMainWindow):
         self._wire_toolbox()
         self._install_shortcuts()
         self._tools_updates_ready.connect(self._tools_update_done)
+        self._tools_applied.connect(self._tools_apply_done)
 
         self._on_log(t("main_window.startup_log", version=VERSION))
         self._on_log(t("main_window.ready_log"))
@@ -84,7 +86,7 @@ class MainWindow(QMainWindow):
     # TITLE / ICON
     # ============================================================
     def _title_text(self) -> str:
-        """Window title with the concrete version (e.g. ``5.2.0``)."""
+        """Window title with the concrete version (e.g. ``5.3.0``)."""
         base = t("main_window.title")
         # The i18n title carries a ``{version}`` placeholder; substitute the
         # real version. Fall back gracefully if a locale lacks the placeholder.
@@ -445,6 +447,20 @@ class MainWindow(QMainWindow):
         )
         self.btn_check_tools.clicked.connect(self._on_check_tools_updates)
         tools_header.addWidget(self.btn_check_tools)
+
+        self.btn_update_tools = QPushButton(t("main_window.tools_update_all"))
+        self.btn_update_tools.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_update_tools.setStyleSheet(
+            "QPushButton {"
+            "  background-color: #238636; color: #ffffff;"
+            "  border: 1px solid #2ea043; border-radius: 6px;"
+            "  padding: 6px 14px;"
+            "}"
+            "QPushButton:hover { border-color: #3fb950; }"
+            "QPushButton:disabled { background-color: #21262d; color: #6e7681; }"
+        )
+        self.btn_update_tools.clicked.connect(self._on_apply_tools_updates)
+        tools_header.addWidget(self.btn_update_tools)
         layout.addLayout(tools_header)
 
         self.tools_table = QTableWidget(0, 4)
@@ -467,7 +483,7 @@ class MainWindow(QMainWindow):
         if hheader is not None:
             hheader.setStretchLastSection(True)
             hheader.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        self.tools_table.setMaximumHeight(200)
+        self.tools_table.setMaximumHeight(130)
         self.tools_table.setStyleSheet(
             "QTableWidget {"
             "  background-color: #0d1117; color: #c9d1d9;"
@@ -499,10 +515,6 @@ class MainWindow(QMainWindow):
         # (icon, i18n key, handler, section key)
         self._tools_items: list[tuple[QLabel | QPushButton, str, str | None]] = []
         sections: list[tuple[str, list[tuple]]] = [
-            ("toolbox_menu.clone_app", [
-                ("📦", "toolbox_menu.clone_app",
-                 lambda: self.controller._open_clone_dialog()),
-            ]),
             ("toolbox_menu.batch_operations", [
                 ("💳", "toolbox_menu.remove_iap", self._on_iap_manager),
             ]),
@@ -765,7 +777,8 @@ class MainWindow(QMainWindow):
         self.btn_check_tools.setEnabled(True)
         error = getattr(self, "_tools_error", "")
         if error:
-            self._on_log(t("main_window.mcp_failed", reason=error))
+            # Edge case: surface the raw reason without a dedicated key.
+            self._on_log(f"[!] Update check failed: {error}")
         update_map = {u.name: u for u in updates}
 
         # Rebuild rows with version detail from the updater registry.
@@ -802,6 +815,52 @@ class MainWindow(QMainWindow):
             )
         else:
             self._on_log(t("main_window.tools_up_to_date"))
+
+    def _on_apply_tools_updates(self) -> None:
+        """Download + install every available tool update (background)."""
+        from core import tool_setup
+
+        self.btn_update_tools.setEnabled(False)
+        self._tools_error = ""
+        self._on_log(t("main_window.tools_updating"))
+
+        def _worker():
+            from core import tool_updater
+
+            tools_dir = str(tool_setup.tools_root())
+            applied: list[str] = []
+            try:
+                updates = tool_updater.check_all_updates(
+                    tools_dir, log_callback=lambda _m: None
+                )
+                for info in updates:
+                    if tool_updater.apply_tool_update(
+                        info, tools_dir, log_callback=self._on_log
+                    ):
+                        applied.append(info.name)
+            except Exception as e:  # pragma: no cover - defensive
+                self._tools_error = str(e)
+            self._tools_applied.emit(applied)
+
+        import threading
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _tools_apply_done(self, applied: list) -> None:
+        """Re-enable the button, report, then refresh the table."""
+        self.btn_update_tools.setEnabled(True)
+        error = getattr(self, "_tools_error", "")
+        if error:
+            # Edge case: surface the raw reason without a dedicated key.
+            self._on_log(f"[!] Update failed: {error}")
+        if applied:
+            self._on_log(
+                t("main_window.tools_applied", count=len(applied))
+            )
+        else:
+            self._on_log(t("main_window.tools_up_to_date"))
+        # Re-run the check so the table reflects the new installed versions.
+        self._on_check_tools_updates()
 
     # ------------------------------------------------------------
     def _build_log_panel(self) -> QWidget:
@@ -1271,7 +1330,10 @@ class MainWindow(QMainWindow):
         try:
             creation = 0
             if sys.platform == "win32":
-                creation = getattr(subprocess, "CREATE_NEW_CONSOLE", 0)
+                # Run the server with NO console window: a new console would
+                # pop up and surface the server's own "Starting MCP server…"
+                # log line. CREATE_NO_WINDOW keeps it silent in the background.
+                creation = getattr(subprocess, "CREATE_NO_WINDOW", 0)
             self._mcp_proc = subprocess.Popen(
                 cmd, cwd=str(project_root), creationflags=creation
             )

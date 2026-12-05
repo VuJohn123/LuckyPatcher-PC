@@ -199,7 +199,11 @@ def _generate_aidl_proxy_if_needed(
 
     try:
         from patcher.aidl_proxy_generator import generate_aidl_proxy
-        proxy_dir = str(base_dir / "aidl_proxy" / pkg_folder)
+        # ``pkg_folder`` can be empty when the package name is missing and the
+        # APK stem sanitises to nothing; joining an empty segment is legal but
+        # produces a confusing "aidl_proxy/" path. Fall back to a stable name.
+        safe_folder = pkg_folder or "app"
+        proxy_dir = str(base_dir / "aidl_proxy" / safe_folder)
         log_callback(f"[*] [AIDLProxy] Auto-generating → {proxy_dir}")
         result = generate_aidl_proxy(proxy_dir, log_callback=log_callback)
         if result is None or not result.is_valid:

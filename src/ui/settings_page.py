@@ -281,8 +281,18 @@ class SettingsPage(QWidget):
                     continue
                 raw = child.text(1)
                 value = _parse_value(raw, self._config_types.get((section, key)))
-                if value is not None:
-                    updates.setdefault(section, {})[key] = value
+                if value is None:
+                    continue
+                # ``key`` may itself be a dotted path (e.g. "safety.enabled")
+                # for nested config; expand it so the deep-merge writes the
+                # real nested value instead of a literal dotted key (which
+                # silently reverted on reload — the "can't edit" symptom).
+                full_path = f"{section}.{key}" if key else section
+                parts = full_path.split(".")
+                node = updates
+                for part in parts[:-1]:
+                    node = node.setdefault(part, {})
+                node[parts[-1]] = value
         if updates:
             self.config_changed.emit(updates)
 

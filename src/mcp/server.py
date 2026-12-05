@@ -11,6 +11,11 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
+try:  # Single source of truth for the project version.
+    from core.version import VERSION as _VERSION
+except Exception:  # pragma: no cover - fallback when imported standalone
+    _VERSION = "0.0.0"
+
 logger = logging.getLogger(__name__)
 
 
@@ -18,8 +23,8 @@ logger = logging.getLogger(__name__)
 class MCPServerConfig:
     """MCP Server configuration."""
     name: str = "Lucky Patcher PC"
-    version: str = "1.0.0"
-    description: str = "Lucky Patcher PC Suite MCP Server"
+    version: str = _VERSION
+    description: str = "Lucky Patcher PC MCP Server"
     capabilities: dict[str, Any] = field(default_factory=lambda: {
         "tools": True,
         "resources": True,
