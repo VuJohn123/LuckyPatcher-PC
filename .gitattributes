@@ -1,0 +1,3 @@
+# Files excluded from `git archive` (used by the CI release zip).
+# The 84 MB demo APK must never ship in a source release.
+Test.apk export-ignore
