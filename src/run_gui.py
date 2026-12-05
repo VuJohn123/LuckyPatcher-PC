@@ -165,6 +165,10 @@ class _ToolSetupBridge(QObject):
     failed = pyqtSignal(list)
 
 
+class _SelfUpdateBridge(QObject):
+    finished = pyqtSignal(object)
+
+
 def _check_for_updates(bridge: _UpdaterBridge, window: MainWindow) -> None:
     from core.github_updater import GitHubUpdater
 
@@ -174,12 +178,50 @@ def _check_for_updates(bridge: _UpdaterBridge, window: MainWindow) -> None:
     GitHubUpdater().check_async(_on_result)
 
 
+def _run_self_update(window: MainWindow, bridge: _SelfUpdateBridge) -> None:
+    """Apply the update in the background (delta; user data preserved)."""
+    import threading
+
+    from core import self_updater
+
+    def _worker():
+        try:
+            result = self_updater.self_update(
+                log_callback=lambda m: window._on_log(m),
+            )
+        except Exception as e:  # pragma: no cover - defensive
+            logger.exception("Self-update crashed: %s", e)
+            result = None
+        bridge.finished.emit(result)
+
+    threading.Thread(target=_worker, daemon=True).start()
+
+
+def _on_self_update_done(window: MainWindow, result) -> None:
+    from PyQt6.QtWidgets import QMessageBox
+
+    from core.i18n import t
+
+    box = QMessageBox(window)
+    box.setIcon(QMessageBox.Icon.Information)
+    box.setWindowTitle(t("run_gui.update_title"))
+    if result is not None and result.changed:
+        box.setText(t(
+            "run_gui.update_applied",
+            version=result.version, count=len(result.applied),
+        ))
+    else:
+        box.setText(t("run_gui.update_nochange"))
+    box.setStandardButtons(QMessageBox.StandardButton.Ok)
+    box.exec()
+
+
 def _show_update_dialog(window: MainWindow, info) -> None:
     if info is None:
         return
     from PyQt6.QtCore import Qt, QUrl
     from PyQt6.QtGui import QDesktopServices
-    from PyQt6.QtWidgets import QMessageBox
+    from PyQt6.QtWidgets import QMessageBox, QPushButton
 
     from core.i18n import t
 
@@ -187,17 +229,25 @@ def _show_update_dialog(window: MainWindow, info) -> None:
     msg.setWindowTitle(t("run_gui.update_title"))
     msg.setTextFormat(Qt.TextFormat.RichText)
     msg.setText(info.to_html())
-    msg.setStandardButtons(
-        QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close
-    )
-    open_btn = msg.button(QMessageBox.StandardButton.Open)
-    if open_btn is not None:
-        open_btn.setText(t("run_gui.update_open"))
-    close_btn = msg.button(QMessageBox.StandardButton.Close)
-    if close_btn is not None:
-        close_btn.setText(t("run_gui.update_later"))
 
-    if msg.exec() == QMessageBox.StandardButton.Open and info.download_url:
+    now_btn = QPushButton(t("run_gui.update_now"), msg)
+    open_btn = QPushButton(t("run_gui.update_open"), msg)
+    close_btn = QPushButton(t("run_gui.update_later"), msg)
+    msg.addButton(now_btn, QMessageBox.ButtonRole.AcceptRole)
+    msg.addButton(open_btn, QMessageBox.ButtonRole.ActionRole)
+    msg.addButton(close_btn, QMessageBox.ButtonRole.RejectRole)
+    msg.setDefaultButton(now_btn)
+
+    msg.exec()
+    clicked = msg.clickedButton()
+
+    if clicked is now_btn:
+        bridge = _SelfUpdateBridge()
+        bridge.finished.connect(
+            lambda result: _on_self_update_done(window, result)
+        )
+        _run_self_update(window, bridge)
+    elif clicked is open_btn and info.download_url:
         QDesktopServices.openUrl(QUrl(info.download_url))
 
 

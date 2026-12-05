@@ -1,6 +1,6 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – Profesyonel Modding Aracı",
+    "title": "LP-PC Suite {version} – Profesyonel Modding Aracı",
     "startup_log": "LP-PC Suite v{version} başlatıldı",
     "ready_log": "APK almaya veya ADB cihazı bağlamaya hazır",
     "tools_placeholder": "Sistem ara?lar?na, yama yard?mc? programlar?na ve topluluk yamalar?na h?zl? eri?im.",
@@ -882,7 +882,10 @@
   "run_gui": {
     "update_title": "🎉 Yeni bir güncelleme mevcut",
     "update_open": "İndirme sayfasını aç",
-    "update_later": "Daha sonra"
+    "update_later": "Daha sonra",
+    "update_now": "Şimdi güncelle",
+    "update_applied": "{version} güncellemesi uygulandı ({count} dosya değişti).",
+    "update_nochange": "Zaten en son sürümü kullanıyorsunuz."
   },
   "findings": {
     "not_detected": "Tespit edilmedi",

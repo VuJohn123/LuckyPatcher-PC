@@ -87,6 +87,52 @@ class TestQuickClassifyLpMode:
 
 
 # ============================================================
+# Download icon threading
+# ============================================================
+class TestDownloadIconThreading:
+    def test_load_apk_promotes_pending_icon(
+        self, controller, tmp_path, monkeypatch
+    ):
+        # Avoid the real analyzer thread.
+        monkeypatch.setattr(controller, "_analyze_worker", lambda _f: None)
+        apk = tmp_path / "app.apk"
+        apk.write_bytes(b"PK\x03\x04fake")
+
+        captured = {}
+        controller.analysis_ready.connect(
+            lambda info: captured.update(info)
+        )
+        controller._pending_icon_path = str(tmp_path / "app_icon.png")
+
+        controller.load_apk(str(apk))
+
+        assert captured["summary"]["icon_path"] == str(
+            tmp_path / "app_icon.png"
+        )
+        # Pending slot is consumed; current holds it for the analyzer.
+        assert controller._pending_icon_path is None
+        assert controller._current_icon_path == str(
+            tmp_path / "app_icon.png"
+        )
+
+    def test_load_apk_without_icon_has_empty_icon_path(
+        self, controller, tmp_path, monkeypatch
+    ):
+        monkeypatch.setattr(controller, "_analyze_worker", lambda _f: None)
+        apk = tmp_path / "app.apk"
+        apk.write_bytes(b"PK\x03\x04fake")
+
+        captured = {}
+        controller.analysis_ready.connect(
+            lambda info: captured.update(info)
+        )
+        controller._pending_icon_path = None
+
+        controller.load_apk(str(apk))
+        assert captured["summary"]["icon_path"] == ""
+
+
+# ============================================================
 # Menu action dispatch
 # ============================================================
 class TestHandleMenuAction:

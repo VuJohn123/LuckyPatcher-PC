@@ -51,6 +51,43 @@ class TestHeader:
         all_labels = _collect_label_texts(widget)
         assert any("com.example.test" in t for t in all_labels)
 
+    def test_icon_label_falls_back_to_placeholder(self, widget):
+        lbl = widget._make_icon_label("")
+        assert lbl.text() == "📱"
+        assert lbl.pixmap().isNull()
+
+    def test_icon_label_uses_real_icon(self, widget, tmp_path):
+        from PyQt6.QtCore import Qt
+        from PyQt6.QtGui import QPixmap
+
+        pm = QPixmap(32, 32)
+        pm.fill(Qt.GlobalColor.red)
+        icon_file = tmp_path / "icon.png"
+        pm.save(str(icon_file))
+
+        lbl = widget._make_icon_label(str(icon_file))
+        assert not lbl.pixmap().isNull()
+        assert lbl.pixmap().width() <= 64
+        assert lbl.pixmap().height() <= 64
+
+    def test_icon_label_bad_path_falls_back(self, widget):
+        lbl = widget._make_icon_label("/no/such/icon.png")
+        assert lbl.text() == "📱"
+
+    def test_populate_with_icon_path(self, widget, tmp_path):
+        from PyQt6.QtCore import Qt
+        from PyQt6.QtGui import QPixmap
+
+        pm = QPixmap(16, 16)
+        pm.fill(Qt.GlobalColor.blue)
+        icon_file = tmp_path / "app_icon.png"
+        pm.save(str(icon_file))
+
+        result = _sample_result()
+        result["summary"]["icon_path"] = str(icon_file)
+        widget.populate(result)  # must not crash
+        assert widget.content_layout.count() > 0
+
     def test_format_size_mb(self, widget):
         assert "12.0 MB" in widget._format_size(12 * 1024 * 1024)
 

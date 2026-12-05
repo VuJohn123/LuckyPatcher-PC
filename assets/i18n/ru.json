@@ -1,6 +1,6 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – Профессиональный инструмент моддинга",
+    "title": "LP-PC Suite {version} – Профессиональный инструмент моддинга",
     "startup_log": "LP-PC Suite v{version} запущен",
     "ready_log": "Готов к приёму APK или подключению устройства ADB",
     "tools_placeholder": "??????? ?????? ? ????????? ????????????, ???????? ???????? ? ???????????? ??????.",
@@ -882,7 +882,10 @@
   "run_gui": {
     "update_title": "🎉 Доступно новое обновление",
     "update_open": "Открыть страницу загрузки",
-    "update_later": "Позже"
+    "update_later": "Позже",
+    "update_now": "Обновить сейчас",
+    "update_applied": "Обновление {version} применено (изменено файлов: {count}).",
+    "update_nochange": "У вас уже установлена последняя версия."
   },
   "findings": {
     "not_detected": "Не обнаружено",

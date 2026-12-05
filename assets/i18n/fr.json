@@ -1,6 +1,6 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – Outil de modification professionnel",
+    "title": "LP-PC Suite {version} – Outil de modification professionnel",
     "startup_log": "LP-PC Suite v{version} démarré",
     "ready_log": "Prêt pour une connexion d'appareil APK ou ADB",
     "tools_placeholder": "Accès rapide aux outils système, aux utilitaires de correctifs et aux correctifs communautaires.",
@@ -882,7 +882,10 @@
   "run_gui": {
     "update_title": "🎉 Une nouvelle mise à jour est disponible",
     "update_open": "Ouvrir la page de téléchargement",
-    "update_later": "Plus tard"
+    "update_later": "Plus tard",
+    "update_now": "Mettre à jour",
+    "update_applied": "Mise à jour {version} appliquée ({count} fichier(s) modifié(s)).",
+    "update_nochange": "Vous êtes déjà à jour."
   },
   "findings": {
     "not_detected": "Non détecté",

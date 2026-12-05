@@ -1,6 +1,6 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – 전문 모딩 도구",
+    "title": "LP-PC Suite {version} – 전문 모딩 도구",
     "startup_log": "LP-PC Suite v{version}가 시작되었습니다.",
     "ready_log": "APK 또는 ADB 장치 연결 준비",
     "tools_placeholder": "시스템 도구, 패치 유틸리티 및 커뮤니티 패치에 빠르게 액세스합니다.",
@@ -882,7 +882,10 @@
   "run_gui": {
     "update_title": "🎉 새로운 업데이트가 출시되었습니다",
     "update_open": "다운로드 페이지 열기",
-    "update_later": "나중에"
+    "update_later": "나중에",
+    "update_now": "지금 업데이트",
+    "update_applied": "업데이트 {version} 적용됨({count}개 파일 변경됨).",
+    "update_nochange": "이미 최신 버전을 사용하고 있습니다."
   },
   "findings": {
     "not_detected": "감지되지 않음",

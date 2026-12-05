@@ -70,12 +70,16 @@ class TestInstalled:
     def test_missing(self, tmp_path):
         spec = ts.SPECS_BY_KEY["apktool"]
         assert not is_installed(spec, tmp_path)
+        # include_optional defaults True → bundletool is reported too.
         assert [s.key for s in missing_tools(tmp_path)] == [
-            s.key for s in ts.ESSENTIAL_SPECS
+            s.key for s in ts.TOOL_SPECS
         ]
+        # ...but only essential tools count as hard failures.
+        assert [s.key for s in missing_tools(tmp_path, include_optional=False)] \
+            == [s.key for s in ts.ESSENTIAL_SPECS]
 
     def test_present(self, tmp_path):
-        for spec in ts.ESSENTIAL_SPECS:
+        for spec in ts.TOOL_SPECS:
             path = tool_path(spec.key, tmp_path)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b"x" * 10000)
@@ -162,9 +166,14 @@ class TestDownload:
 class TestEnsure:
     def test_offline_reports_missing(self, tmp_path):
         result = ensure_tools(tmp_path, allow_download=False)
-        assert set(result) == {spec.key for spec in ts.ESSENTIAL_SPECS}
+        # bundletool is auto-attempted (include_optional default True).
+        assert set(result) == {spec.key for spec in ts.TOOL_SPECS}
         assert set(result.values()) == {"missing"}
-        assert failed_tools(result)
+        # Only essential tools are hard failures.
+        assert set(failed_tools(result)) == {
+            spec.key for spec in ts.ESSENTIAL_SPECS
+        }
+        assert set(ts.failed_optional_tools(result)) == {"bundletool"}
 
     def test_downloads_missing_only(self, tmp_path, monkeypatch):
         calls: list[str] = []
@@ -185,8 +194,24 @@ class TestEnsure:
         assert result["apktool"] == "ok"
         assert "apktool" not in calls
         assert set(calls) == {
-            spec.key for spec in ts.ESSENTIAL_SPECS if spec.key != "apktool"
+            spec.key for spec in ts.TOOL_SPECS if spec.key != "apktool"
         }
+
+    def test_bundletool_failure_is_non_fatal(self, tmp_path, monkeypatch):
+        def fake_download(spec, tools_dir=None, timeout=120.0, log=None):
+            if spec.key == "bundletool":
+                raise ToolDownloadError("no network")
+            path = tool_path(spec.key, tools_dir)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(_jar_bytes() * 100)
+            return path
+
+        monkeypatch.setattr(ts, "download_tool", fake_download)
+        result = ensure_tools(tmp_path)
+        assert result["bundletool"] == "failed"
+        # Essential tools all installed → no hard failure.
+        assert failed_tools(result) == []
+        assert ts.failed_optional_tools(result) == ["bundletool"]
 
     def test_failure_recorded(self, tmp_path, monkeypatch):
         def boom(spec, tools_dir=None, timeout=120.0, log=None):

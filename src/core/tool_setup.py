@@ -118,7 +118,7 @@ def is_installed(
 
 def missing_tools(
     tools_dir: str | os.PathLike[str] | None = None,
-    include_optional: bool = False,
+    include_optional: bool = True,
 ) -> list[ToolSpec]:
     specs = TOOL_SPECS if include_optional else ESSENTIAL_SPECS
     return [spec for spec in specs if not is_installed(spec, tools_dir)]
@@ -186,11 +186,16 @@ def download_tool(
 
 def ensure_tools(
     tools_dir: str | os.PathLike[str] | None = None,
-    include_optional: bool = False,
+    include_optional: bool = True,
     allow_download: bool | None = None,
     log=logger.info,
 ) -> dict[str, str]:
-    """Install missing tools. Returns ``{key: ok|downloaded|missing|failed}``."""
+    """Install missing tools. Returns ``{key: ok|downloaded|missing|failed}``.
+
+    ``include_optional`` defaults to True so bundletool is auto-installed too;
+    its failure is non-fatal (see :func:`failed_tools`, which only reports
+    essential tools).
+    """
     if allow_download is None:
         allow_download = not _DISABLE
     specs = TOOL_SPECS if include_optional else ESSENTIAL_SPECS
@@ -213,7 +218,24 @@ def ensure_tools(
 
 
 def failed_tools(result: dict[str, str]) -> list[str]:
+    """Essential tools that are missing/failed — these DO abort the pipeline.
+
+    Optional tools (bundletool) are intentionally excluded so a failed
+    bundletool download never blocks a build that does not need AAB support.
+    """
+    essential = {spec.key for spec in ESSENTIAL_SPECS}
     return sorted(
         key for key, status in result.items()
-        if status in ("missing", "failed")
+        if status in ("missing", "failed") and key in essential
+    )
+
+
+def failed_optional_tools(result: dict[str, str]) -> list[str]:
+    """Optional tools (bundletool) that are missing/failed — non-fatal info."""
+    optional = {spec.key for spec in TOOL_SPECS} - {
+        spec.key for spec in ESSENTIAL_SPECS
+    }
+    return sorted(
+        key for key, status in result.items()
+        if status in ("missing", "failed") and key in optional
     )

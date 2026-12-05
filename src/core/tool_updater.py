@@ -18,6 +18,7 @@ Reference:
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import os
@@ -237,3 +238,95 @@ def _save_cache(cache_path: Path, results: list[ToolUpdateInfo]) -> None:
         os.replace(tmp, cache_path)
     except Exception as e:
         logger.debug("Cache save fail: %s", e)
+
+
+# ============================================================
+# APPLY (auto-update)
+# ============================================================
+_AUTO_UPDATE = os.environ.get(
+    "LP_TOOL_AUTO_UPDATE", ""
+).strip().lower() in ("1", "true", "yes", "on")
+
+
+def auto_update_enabled() -> bool:
+    """``LP_TOOL_AUTO_UPDATE=1`` → check + install new tool versions."""
+    return _AUTO_UPDATE and not _DISABLE
+
+
+def apply_tool_update(
+    info: ToolUpdateInfo,
+    tools_dir: str,
+    log_callback=print,
+) -> bool:
+    """Download + atomically install one tool update. Backs up the old jar.
+
+    Returns True on success. Never raises — a failed update is logged and the
+    old tool is left in place (the ``.bak`` copy is the rollback).
+    """
+    import shutil
+
+    from core.tool_setup import (
+        SPECS_BY_KEY,
+        ToolDownloadError,
+        download_tool,
+        tool_path,
+    )
+
+    spec = SPECS_BY_KEY.get(info.name)
+    if spec is None:
+        log_callback(f"[!] [ToolUpdater] Unknown tool: {info.name}")
+        return False
+
+    jar = tool_path(info.name, tools_dir)
+    # 1) Back up the current jar (rollback point).
+    if jar.exists():
+        backup = jar.with_name(jar.name + ".bak")
+        try:
+            shutil.copy2(jar, backup)
+        except OSError as e:
+            log_callback(f"[!] [ToolUpdater] Backup failed {jar.name}: {e}")
+
+    # 2) Download the latest matching asset (validates ZIP magic + size,
+    #    writes atomically via os.replace).
+    try:
+        download_tool(spec, tools_dir, log=log_callback)
+    except (ToolDownloadError, OSError) as e:
+        log_callback(f"[!] [ToolUpdater] Update failed {info.name}: {e}")
+        return False
+
+    # 3) Invalidate the update cache so the next check re-queries.
+    with contextlib.suppress(Exception):
+        (Path(tools_dir) / ".update_cache.json").unlink()
+    return True
+
+
+def apply_all_updates(
+    tools_dir: str,
+    log_callback=print,
+    dry_run: bool = False,
+) -> list[str]:
+    """Check every tool and install available updates. Returns updated names."""
+    if _DISABLE:
+        log_callback("[i] [ToolUpdater] Disabled via env")
+        return []
+
+    updates = check_all_updates(tools_dir, log_callback=log_callback)
+    applied: list[str] = []
+    for info in updates:
+        if dry_run:
+            log_callback(
+                f"[i] [ToolUpdater] DRY-RUN: would update {info.name} "
+                f"{info.installed} → {info.latest}"
+            )
+            continue
+        if apply_tool_update(info, tools_dir, log_callback=log_callback):
+            applied.append(info.name)
+            log_callback(
+                f"[✔] [ToolUpdater] {info.name} updated to {info.latest}"
+            )
+    if applied:
+        log_callback(
+            f"[✔] [ToolUpdater] {len(applied)} tool(s) updated: "
+            f"{', '.join(applied)}"
+        )
+    return applied

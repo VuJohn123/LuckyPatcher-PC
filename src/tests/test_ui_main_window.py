@@ -29,6 +29,18 @@ class TestConstruction:
     def test_window_has_title(self, window):
         assert "LP-PC Suite" in window.windowTitle()
 
+    def test_title_includes_version(self, window):
+        from core.version import VERSION
+
+        assert VERSION in window.windowTitle()
+
+    def test_window_has_icon(self, window):
+        from PyQt6.QtGui import QIcon
+
+        icon = window.windowIcon()
+        assert isinstance(icon, QIcon)
+        assert not icon.isNull()
+
     def test_has_stacked_widget_with_3_pages(self, window):
         assert window.stacked.count() == 4
 

@@ -1,6 +1,6 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – Professional Modding Tool",
+    "title": "LP-PC Suite {version} – Professional Modding Tool",
     "startup_log": "LP-PC Suite v{version} started",
     "ready_log": "Ready for an APK or ADB device connection",
     "tools_placeholder": "Quick access to system tools, patching utilities, and community patches.",
@@ -882,7 +882,10 @@
   "run_gui": {
     "update_title": "🎉 A new update is available",
     "update_open": "Open download page",
-    "update_later": "Later"
+    "update_later": "Later",
+    "update_now": "Update now",
+    "update_applied": "Update {version} applied ({count} file(s) changed).",
+    "update_nochange": "You're already up to date."
   },
   "findings": {
     "not_detected": "Not detected",

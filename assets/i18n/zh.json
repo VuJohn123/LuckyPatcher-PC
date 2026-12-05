@@ -1,6 +1,6 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – 专业修改工具",
+    "title": "LP-PC Suite {version} – 专业修改工具",
     "startup_log": "LP-PC Suite v{version} 已启动",
     "ready_log": "准备接收 APK 或连接 ADB 设备",
     "tools_placeholder": "?????????????????????",
@@ -882,7 +882,10 @@
   "run_gui": {
     "update_title": "🎉 有新版本可用",
     "update_open": "打开下载页面",
-    "update_later": "稍后"
+    "update_later": "稍后",
+    "update_now": "立即更新",
+    "update_applied": "已应用更新 {version}（{count} 个文件已更改）。",
+    "update_nochange": "您已经在使用最新版本。"
   },
   "findings": {
     "not_detected": "未检测到",

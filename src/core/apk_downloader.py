@@ -1,6 +1,7 @@
 """Tải APK từ nhiều nguồn — có retry, timeout, URL validation, size limit."""
 from __future__ import annotations
 
+import contextlib
 import html as html_module
 import ipaddress
 import logging
@@ -473,6 +474,94 @@ class APKDownloader:
         self, url: str, output_path: str | None = None,
     ) -> str | None:
         return self._download(url, output_path, expect_archive=True)
+
+    # ============================================================
+    # ICON
+    # ============================================================
+    # Icons are tiny; cap them hard so a hostile/mislabelled URL can't
+    # pull a huge file through the icon path.
+    MAX_ICON_SIZE = 8 * 1024 * 1024  # 8 MB
+    _ICON_EXTS = (
+        ("webp", ".webp"), ("png", ".png"),
+        ("jpeg", ".jpg"), ("jpg", ".jpg"), ("gif", ".gif"),
+    )
+
+    def download_icon(
+        self, icon_url: str, package: str, output_path: str | None = None,
+    ) -> str | None:
+        """Download an app's store icon next to the APK.
+
+        Returns the local path to the saved image, or ``None`` on any failure
+        (missing URL, unsafe URL, network error, oversize). Never raises — the
+        icon is purely cosmetic, so a failure must not disturb the APK flow.
+        """
+        if not icon_url or not isinstance(icon_url, str):
+            return None
+        try:
+            url = _validate_url(icon_url)
+        except UnsafeDownloadError as e:
+            self.log(f"[!] [Downloader] Icon URL rejected: {e}")
+            return None
+
+        try:
+            resp = self.session.get(
+                url, stream=True, timeout=self.timeout, allow_redirects=True,
+            )
+            resp.raise_for_status()
+
+            content_type = resp.headers.get("Content-Type", "").lower()
+            ext = ".png"
+            for needle, candidate in self._ICON_EXTS:
+                if needle in content_type:
+                    ext = candidate
+                    break
+
+            content_length = int(resp.headers.get("content-length", 0) or 0)
+            if content_length > self.MAX_ICON_SIZE:
+                self.log("[!] [Downloader] Icon too large — skipped")
+                return None
+
+            if output_path is None:
+                safe_pkg = re.sub(
+                    r"[^a-zA-Z0-9._\-]", "_", package or "app"
+                )[:100]
+                output_path = os.path.join(
+                    self.download_dir, f"{safe_pkg}_icon{ext}"
+                )
+            elif not os.path.splitext(output_path)[1]:
+                output_path = output_path + ext
+
+            os.makedirs(os.path.dirname(output_path), exist_ok=True)
+            downloaded = 0
+            with open(output_path, "wb") as f:
+                for chunk in resp.iter_content(chunk_size=65536):
+                    if not chunk:
+                        continue
+                    downloaded += len(chunk)
+                    if downloaded > self.MAX_ICON_SIZE:
+                        f.close()
+                        os.remove(output_path)
+                        self.log("[!] [Downloader] Icon exceeded size — skipped")
+                        return None
+                    f.write(chunk)
+
+            if downloaded == 0:
+                with contextlib.suppress(OSError):
+                    os.remove(output_path)
+                return None
+
+            self.log(f"[✔] [Downloader] Icon saved: {output_path}")
+            return output_path
+        except requests.Timeout:
+            self.log("[!] [Downloader] Icon download timeout")
+        except requests.RequestException as e:
+            self.log(f"[!] [Downloader] Icon network error: {e}")
+        except OSError as e:
+            self.log(f"[!] [Downloader] Icon I/O error: {e}")
+        except Exception as e:  # noqa: BLE001 - cosmetic, never fatal
+            self.log(f"[!] [Downloader] Icon download failed: {e}")
+            logger.debug("Icon download crashed", exc_info=True)
+        return None
 
     # ---------------- INTERNAL ----------------
     def _download(

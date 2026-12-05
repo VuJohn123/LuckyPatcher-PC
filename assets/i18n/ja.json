@@ -1,6 +1,6 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – プロフェッショナルな改造ツール",
+    "title": "LP-PC Suite {version} – プロフェッショナルな改造ツール",
     "startup_log": "LP-PC Suite v{version} が開始されました",
     "ready_log": "APK または ADB デバイス接続の準備ができました",
     "tools_placeholder": "システム ツール、パッチ適用ユーティリティ、コミュニティ パッチにすばやくアクセスできます。",
@@ -882,7 +882,10 @@
   "run_gui": {
     "update_title": "🎉 新しいアップデートが利用可能です",
     "update_open": "ダウンロードページを開く",
-    "update_later": "後で"
+    "update_later": "後で",
+    "update_now": "今すぐ更新",
+    "update_applied": "更新 {version} を適用しました（{count} 個のファイルが変更）。",
+    "update_nochange": "すでに最新バージョンを使用しています。"
   },
   "findings": {
     "not_detected": "検出されませんでした",

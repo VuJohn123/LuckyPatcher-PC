@@ -1,6 +1,6 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – أداة التعديل الاحترافية",
+    "title": "LP-PC Suite {version} – أداة التعديل الاحترافية",
     "startup_log": "بدأ LP-PC Suite v{version}",
     "ready_log": "جاهز للاتصال بجهاز APK أو ADB",
     "tools_placeholder": "الوصول السريع إلى أدوات النظام وأدوات التصحيح وتصحيحات المجتمع.",
@@ -882,7 +882,10 @@
   "run_gui": {
     "update_title": "🎉 يتوفر تحديث جديد",
     "update_open": "افتح صفحة التنزيل",
-    "update_later": "لاحقاً"
+    "update_later": "لاحقاً",
+    "update_now": "حدّث الآن",
+    "update_applied": "تم تطبيق التحديث {version} ({count} ملف تم تغييره).",
+    "update_nochange": "أنت تستخدم أحدث إصدار بالفعل."
   },
   "findings": {
     "not_detected": "لم يتم الكشف عنها",

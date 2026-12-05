@@ -1,6 +1,6 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – Công cụ Modding chuyên nghiệp",
+    "title": "LP-PC Suite {version} – Công cụ Modding chuyên nghiệp",
     "startup_log": "LP-PC Suite v{version} khởi động",
     "ready_log": "Sẵn sàng nhận APK hoặc kết nối thiết bị ADB",
     "tools_placeholder": "Truy cập nhanh các công cụ hệ thống, tiện ích và bản cập nhật.",
@@ -882,7 +882,10 @@
   "run_gui": {
     "update_title": "🎉 Có bản cập nhật mới",
     "update_open": "Mở trang tải",
-    "update_later": "Để sau"
+    "update_later": "Để sau",
+    "update_now": "Cập nhật ngay",
+    "update_applied": "Đã áp dụng bản cập nhật {version} ({count} tệp đã thay đổi).",
+    "update_nochange": "Bạn đang dùng phiên bản mới nhất rồi."
   },
   "findings": {
     "not_detected": "Không phát hiện",

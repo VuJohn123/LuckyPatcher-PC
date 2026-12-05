@@ -60,6 +60,11 @@ class AppController(QObject):
         self.last_package: str = ""
         self.last_app_name: str = ""
         self._last_summary: dict = {}
+        # Icon handling: a download worker stashes the freshly-fetched icon in
+        # ``_pending_icon_path``; ``load_apk`` promotes it to
+        # ``_current_icon_path`` so the analyzer summary can surface it.
+        self._pending_icon_path: str | None = None
+        self._current_icon_path: str | None = None
 
         self._suggest_signal.connect(
             self._handle_suggestions_on_main
@@ -112,6 +117,10 @@ class AppController(QObject):
         self.status_message.emit(t("app_controller.loaded", name=Path(file).name))
         self.log_message.emit(t("app_controller.selected", path=file))
 
+        # Promote any icon fetched during a download into the active summary.
+        self._current_icon_path = self._pending_icon_path
+        self._pending_icon_path = None
+
         try:
             size = Path(file).stat().st_size
         except Exception:
@@ -125,6 +134,7 @@ class AppController(QObject):
                 "version": "",
                 "apk_path": file,
                 "size": size,
+                "icon_path": self._current_icon_path or "",
             },
             "colors": ["white"],
         }
@@ -156,6 +166,9 @@ class AppController(QObject):
             analyzer = AppDeepAnalyzer(file)
             findings = analyzer.analyze()
             summary = analyzer.get_summary()
+            # Carry the downloaded store icon through to the detail header.
+            if self._current_icon_path:
+                summary["icon_path"] = self._current_icon_path
             from core.color_scheme import lp_colors_enabled, remap_findings
 
             lp_mode = lp_colors_enabled()
@@ -1064,6 +1077,8 @@ class AppController(QObject):
         def _worker():
             try:
                 apk_path = None
+                resolved = None
+                resolve_source = "play"
                 if direct_url:
                     apk_path = downloader.download_from_direct_url(
                         direct_url
@@ -1095,6 +1110,23 @@ class AppController(QObject):
                         )
 
                 if apk_path:
+                    # Best-effort: fetch the store icon alongside the APK so
+                    # the analyzer can show the real app icon (non-fatal).
+                    icon_pkg = resolved or package
+                    if icon_pkg:
+                        try:
+                            info = downloader.get_app_info(
+                                icon_pkg, source=resolve_source
+                            )
+                            icon_url = (info or {}).get("icon", "")
+                            if icon_url:
+                                self._pending_icon_path = (
+                                    downloader.download_icon(
+                                        icon_url, icon_pkg
+                                    )
+                                )
+                        except Exception:  # noqa: BLE001 - cosmetic
+                            logger.debug("Icon fetch failed", exc_info=True)
                     self.download_ready.emit(apk_path)
                 else:
                     self.download_error.emit(

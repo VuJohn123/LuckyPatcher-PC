@@ -47,6 +47,41 @@ def _patch_bundletool(monkeypatch, exists: bool = True):
     monkeypatch.setattr(os.path, "exists", _exists)
 
 
+def test_find_bundletool_prefers_bin(tmp_path, monkeypatch):
+    """Installer writes tools/bin/bundletool.jar; that must win."""
+    import core.bundletool_utils as bt
+
+    tools = tmp_path / "tools"
+    (tools / "bin").mkdir(parents=True)
+    bin_jar = tools / "bin" / "bundletool.jar"
+    bin_jar.write_bytes(b"PK\x03\x04")
+    (tools / "bundletool.jar").write_bytes(b"PK\x03\x04")
+
+    monkeypatch.setenv("LP_TOOLS_DIR", str(tools))
+    assert bt._find_bundletool_jar() == str(bin_jar)
+
+
+def test_find_bundletool_falls_back_to_legacy(tmp_path, monkeypatch):
+    import core.bundletool_utils as bt
+
+    tools = tmp_path / "tools"
+    tools.mkdir(parents=True)
+    legacy = tools / "bundletool.jar"
+    legacy.write_bytes(b"PK\x03\x04")
+
+    monkeypatch.setenv("LP_TOOLS_DIR", str(tools))
+    assert bt._find_bundletool_jar() == str(legacy)
+
+
+def test_find_bundletool_missing_returns_bin_target(tmp_path, monkeypatch):
+    import core.bundletool_utils as bt
+
+    tools = tmp_path / "tools"
+    tools.mkdir(parents=True)
+    monkeypatch.setenv("LP_TOOLS_DIR", str(tools))
+    assert bt._find_bundletool_jar() == str(tools / "bin" / "bundletool.jar")
+
+
 def _make_apks(path: str, entries: list[str]) -> None:
     """Tạo fake .apks zip với entries cho trước."""
     with zipfile.ZipFile(path, "w") as z:

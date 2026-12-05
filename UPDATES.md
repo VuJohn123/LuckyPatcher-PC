@@ -120,6 +120,27 @@ upstream EasyList/AdGuard (read-only; prints new domains to consider).
   matches so unrelated code is never cross-patched.
 - Add synthetic fixtures for any new structural (ELF/DEX) logic.
 
+### E. Patch-conflict rules & auto-update (pass 5)
+- **Conflict rules** live in `core/patch_conflict_detector.analyze_mode_selection`
+  (LP-GUI menu rules: alternative IAP methods, exclusive resign identities,
+  license Auto vs Auto-Inverse, fake-archive-last, disable-verify-original-only,
+  memory-prone "other" patches). They are **advisory** — `pipeline_executor`
+  logs `[i] [conflict]` (hard/soft) and keeps going. When you add a new mode that
+  rewrites the archive/manifest or changes the resign identity, add a rule here
+  and a test; never make a conflict block the build.
+- **Tool auto-update** (`tool_updater.apply_tool_update`, `LP_TOOL_AUTO_UPDATE=1`)
+  downloads + atomically replaces a newer tool, keeping the old jar as `.bak`.
+  Keep it opt-in and non-fatal; a failed update must leave the old tool working.
+- **Self-updater** (`core/self_updater.py`) delta-applies the CI release `.zip`
+  over the install root, preserving `_PROTECTED` user/machine paths and backing
+  up originals under `workspace/updates/`. The *download* unit is the whole zip
+  (GitHub has no per-file release URLs); only the *apply* is delta. When the
+  release layout changes, update `_PROTECTED` and `_detect_strip`.
+- **Release automation** (`.github/workflows/ci.yml`) is idempotent: it reads the
+  version from `src/core/version.py` and only publishes when the `v<version>`
+  release is new. To cut a release, bump `VERSION` (and `version.json`); a plain
+  commit does not create a duplicate release.
+
 ---
 
 ## 4. Honest-limits ledger (never remove these caveats)
@@ -132,6 +153,8 @@ upstream EasyList/AdGuard (read-only; prints new domains to consider).
 | IAP emulation | Client-only; proxy SHA-1 signature is not a server secret |
 | Ads block | Reduces/breaks ad delivery; cannot beat server-side ad decisions |
 | Native SSL unpin | Standard BoringSSL/Flutter/NDK only; bespoke pinning out of scope |
+| Self-updater | Downloads the release `.zip` (not a git clone); apply is delta, user data preserved |
+| Downloaded-APK icon | Best-effort; may be absent/blank for some stores; cosmetic only |
 
 If a change would cross one of these lines, it does not ship.
 

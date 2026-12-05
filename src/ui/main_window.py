@@ -51,7 +51,7 @@ class MainWindow(QMainWindow):
 
     def __init__(self):
         super().__init__()
-        self.setWindowTitle(t("main_window.title"))
+        self._apply_title_and_icon()
 
         # Responsive sizing
         screen = QApplication.primaryScreen()
@@ -79,6 +79,27 @@ class MainWindow(QMainWindow):
         self._on_log(t("main_window.ready_log"))
         self.controller.load_device_apps()
         self._refresh_device_gate()
+
+    # ============================================================
+    # TITLE / ICON
+    # ============================================================
+    def _title_text(self) -> str:
+        """Window title with the concrete version (e.g. ``5.1.0``)."""
+        base = t("main_window.title")
+        # The i18n title carries a ``{version}`` placeholder; substitute the
+        # real version. Fall back gracefully if a locale lacks the placeholder.
+        if "{version}" in base:
+            return base.format(version=VERSION)
+        return f"{base} {VERSION}"
+
+    def _apply_title_and_icon(self) -> None:
+        self.setWindowTitle(self._title_text())
+        try:
+            from .app_icon import make_icon
+
+            self.setWindowIcon(make_icon())
+        except Exception:  # pragma: no cover - icon is cosmetic
+            pass
 
     # ============================================================
     # UI CONSTRUCTION
@@ -718,6 +739,14 @@ class MainWindow(QMainWindow):
                 updates = tool_updater.check_all_updates(
                     tools_dir, log_callback=lambda _m: None
                 )
+                # Auto-update: install new tool versions when opted in.
+                if updates and tool_updater.auto_update_enabled():
+                    for info in updates:
+                        tool_updater.apply_tool_update(
+                            info, tools_dir,
+                            log_callback=self._on_log,
+                        )
+                    updates = []  # refreshed; nothing left to flag
             except Exception as e:  # pragma: no cover - defensive
                 self._tools_error = str(e)
                 updates = []
@@ -919,7 +948,7 @@ class MainWindow(QMainWindow):
         self.controller.set_language(lang)
         self._apply_language_direction(lang)
         # Update UI text
-        self.setWindowTitle(t("main_window.title"))
+        self._apply_title_and_icon()
         self.btn_apps.setText(t("sidebar.apps"))
         self.btn_detail.setText(t("sidebar.detail"))
         self.btn_tools.setText(t("sidebar.tools"))

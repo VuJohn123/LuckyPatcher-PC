@@ -1,6 +1,6 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 – Alat Modding Profesional",
+    "title": "LP-PC Suite {version} – Alat Modding Profesional",
     "startup_log": "LP-PC Suite v{version} dimulai",
     "ready_log": "Siap menerima APK atau menghubungkan perangkat ADB",
     "tools_placeholder": "Akses cepat ke alat sistem, utilitas patch, dan patch komunitas.",
@@ -882,7 +882,10 @@
   "run_gui": {
     "update_title": "🎉 Pembaruan baru tersedia",
     "update_open": "Buka halaman unduhan",
-    "update_later": "Nanti"
+    "update_later": "Nanti",
+    "update_now": "Perbarui sekarang",
+    "update_applied": "Pembaruan {version} diterapkan ({count} file diubah).",
+    "update_nochange": "Anda sudah menggunakan versi terbaru."
   },
   "findings": {
     "not_detected": "Tidak terdeteksi",

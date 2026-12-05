@@ -1,13 +1,43 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.1.0 · **Last commit:** `80f0850` (origin/main)  
-**Previous key commits:** `7aebfe0` (pass 2: original LP patchers maxed), `b300d4e` (pass 1: custom modes maxed), `f4c9a37` (tree sections), `c4e635c` (tree sub-groups + TweaksDialog)  
+**Version:** 5.1.0 · **Last commit:** `87613d0` (origin/main)  
+**Previous key commits:** `80f0850` (pass 3/4: limits/blocklist/native maxed + ship gate), `7aebfe0` (pass 2: original LP patchers maxed), `b300d4e` (pass 1: custom modes maxed), `f4c9a37` (tree sections), `c4e635c` (tree sub-groups + TweaksDialog)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
 **Test suite:** 2556 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` — 8 pre-existing errors in `ui/settings_page.py` + `ui/rebuild_tree_dialog.py` (untouched here; newer mypy is stricter), none in changed files  
-**i18n:** 16 locales × 828 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 831 keys, `i18n_sync.py check` OK
 
-**Latest work — pass 4 (this commit):** pushed every limit/blocklist/native path to its technical maximum + a one-command ship gate (research-backed, honest scope).
+**Latest work — pass 5 (this commit):** eight-part UX/automation pass (research-backed, honest scope).
+1. **Patch-conflict rules (Report+Warn, never blocks)** — `core/patch_conflict_detector.py` adds `analyze_mode_selection()`
+   encoding LP-GUI's own menu rules: alternative IAP methods (`iap:dex` vs `iap:proxy`) are mutually exclusive;
+   `resign:original_signature` vs `resign:copy_signature` are exclusive resign identities; license Auto vs Auto-Inverse
+   detect opposite conditions; `signature:fake_archive` must run LAST; `signature:disable_verify` only helps the ORIGINAL
+   apk; memory-conflict-prone "other/special" patches on a large selection. Wired into `pipeline_executor.execute_modes`
+   as `[i] [conflict]` log lines (hard/soft) — non-blocking. Original `detect_conflicts()` preserved.
+2. **Bundletool auto-install** — `tool_setup.ensure_tools`/`missing_tools` default `include_optional=True` (bundletool
+   fetched too); `failed_tools()` is essential-only, new `failed_optional_tools()` reports bundletool non-fatally; fixed
+   the `tools/bin/` vs `tools/` mismatch in `bundletool_utils._find_bundletool_jar` (resolves via `tool_setup.tools_root`/`bin_dir`).
+3. **Tool auto-update** — `tool_updater.apply_tool_update`/`apply_all_updates` download + atomically replace a newer tool
+   (old jar kept as `.bak`, cache invalidated); gated by `LP_TOOL_AUTO_UPDATE=1` (`auto_update_enabled()`), wired into the
+   GUI tools-update check.
+4. **Project self-updater** — new `core/self_updater.py` downloads the CI release `.zip` (not a full repo/git clone) and
+   does a **delta apply** (only changed/new files written; user data/machine paths preserved via `_PROTECTED`; originals
+   backed up under `workspace/updates/`); wired into the GUI update dialog via an "Update now" button. Honest limit: the
+   download unit is the release zip (GitHub exposes no per-file release URLs) — the *apply* is delta.
+5. **Auto GitHub releases (idempotent)** — `.github/workflows/ci.yml` release job reads the version from
+   `src/core/version.py`, skips if the `v<version>` release already exists (no duplicate on a non-bump commit), generates
+   the changelog from `## Unreleased`, publishes `LP-PC-Suite-v<version>.zip`.
+6. **Versioned title** — window title built from `core.version.VERSION` (`main_window.title` carries a `{version}`
+   placeholder in all 16 locales; `MainWindow._title_text`).
+7. **Lucky Patcher window icon** — new `ui/app_icon.py` draws the green clover mark at runtime with QPainter (no binary
+   asset), applied via `setWindowIcon` on the main window (+ retranslate).
+8. **Downloaded-APK icons in the analyzer** — `apk_downloader.download_icon()` fetches the store icon alongside the APK
+   (size-capped, SSRF-checked, best-effort); `AppController` threads the path through `load_apk`/`_analyze_worker` into the
+   summary; `APKDetailWidget._make_icon_label` renders the real `QPixmap` in the header (falls back to the generic 📱).
+   3 new i18n keys (`run_gui.update_{now,applied,nochange}`) × 16 locales (831 keys, sync OK); ruff clean; +tests across all
+   eight parts.
+
+**Previous work — pass 4 (committed `87613d0`):** pushed every limit/blocklist/native path to its technical maximum + a one-command ship gate (research-backed, honest scope).
 1. **Limit detection maxed (Report+Warn, never blocks)** — `scanner/checks/integrity_limit_check.py` now flags the full
    server/native family the client cannot satisfy: Standard Integrity, Play Integrity, SafetyNet/Play Protect, server-managed
    LVL (`ServerManagedPolicy`), a server receipt/entitlement verifier (SSV heuristic), app-update/in-app-update pinning,
@@ -184,7 +214,8 @@ LuckyPatcher-PC/
 │   ├── gui.py                     # Legacy GUI bootstrap
 │   ├── core/
 │   │   ├── tool_setup.py          # Tool registry, GitHub release resolution, ZIP validation, atomic install, ensure_tools()
-│   │   ├── tool_updater.py        # Version check only (no download)
+│   │   ├── tool_updater.py        # Version check + opt-in auto-update (LP_TOOL_AUTO_UPDATE=1)
+│   │   ├── self_updater.py        # In-app delta self-updater (release zip; user data preserved)
 │   │   ├── sign_with_key.py       # APK signing (apksigner → uber-apk-signer → jarsigner fallback)
 │   │   ├── apk_utils.py           # APK verify, sign, merge, recompile
 │   │   ├── i18n.py                # t() translation, language switching
@@ -392,7 +423,7 @@ py -3.11 src/main.py --apk Test.apk --output workspace/output
 - Machine: 4 logical CPUs, 7.9 GB RAM; avoid concurrent pytest runs
 
 ### 7.3 CI (`.github/workflows/ci.yml`)
-GitHub Actions: ruff check + mypy + pytest + `i18n_sync.py check`. Release automation generates .zip + changelogs on each commit.
+GitHub Actions: ruff check + mypy + pytest + `i18n_sync.py check`. Release automation is **idempotent** — it reads the version from `src/core/version.py`, generates .zip + changelog, and publishes a GitHub release only when the `v<version>` tag does not already exist (a commit without a version bump makes no duplicate release).
 
 ---
 

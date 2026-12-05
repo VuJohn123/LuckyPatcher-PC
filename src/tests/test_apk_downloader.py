@@ -346,6 +346,94 @@ class TestDownload:
 
 
 # ============================================================
+# download_icon — best-effort store icon fetch
+# ============================================================
+class TestDownloadIcon:
+    def test_success_writes_icon(self, tmp_path):
+        dl = APKDownloader(download_dir=str(tmp_path),
+                           log_callback=lambda *a: None)
+        resp = _mock_response(
+            headers={"Content-Type": "image/png", "content-length": "9"},
+            chunks=[b"\x89PNG\r\n\x1a\n"],
+        )
+        dl.session = MagicMock()
+        dl.session.get.return_value = resp
+
+        out = dl.download_icon(
+            "https://example.com/icon.png", "com.example.app"
+        )
+        assert out is not None
+        assert out.endswith("_icon.png")
+        assert os.path.exists(out)
+
+    def test_extension_from_content_type(self, tmp_path):
+        dl = APKDownloader(download_dir=str(tmp_path),
+                           log_callback=lambda *a: None)
+        resp = _mock_response(
+            headers={"Content-Type": "image/webp"},
+            chunks=[b"RIFFxxxxWEBP"],
+        )
+        dl.session = MagicMock()
+        dl.session.get.return_value = resp
+
+        out = dl.download_icon(
+            "https://example.com/icon", "com.example.app"
+        )
+        assert out is not None and out.endswith(".webp")
+
+    def test_empty_url_returns_none(self, tmp_path):
+        dl = APKDownloader(download_dir=str(tmp_path),
+                           log_callback=lambda *a: None)
+        assert dl.download_icon("", "com.example.app") is None
+        assert dl.download_icon(None, "com.example.app") is None
+
+    def test_unsafe_url_rejected(self, tmp_path):
+        dl = APKDownloader(download_dir=str(tmp_path),
+                           log_callback=lambda *a: None)
+        assert dl.download_icon(
+            "file:///etc/passwd", "com.example.app"
+        ) is None
+
+    def test_oversize_content_length_skipped(self, tmp_path):
+        dl = APKDownloader(download_dir=str(tmp_path),
+                           log_callback=lambda *a: None)
+        dl.MAX_ICON_SIZE = 100
+        resp = _mock_response(headers={"content-length": "999999"})
+        dl.session = MagicMock()
+        dl.session.get.return_value = resp
+
+        assert dl.download_icon(
+            "https://example.com/icon.png", "com.example.app"
+        ) is None
+
+    def test_streamed_oversize_aborts(self, tmp_path):
+        dl = APKDownloader(download_dir=str(tmp_path),
+                           log_callback=lambda *a: None)
+        dl.MAX_ICON_SIZE = 50
+        resp = _mock_response(
+            headers={"Content-Type": "image/png"},
+            chunks=[b"x" * 40, b"y" * 40],
+        )
+        dl.session = MagicMock()
+        dl.session.get.return_value = resp
+
+        assert dl.download_icon(
+            "https://example.com/icon.png", "com.example.app"
+        ) is None
+
+    def test_network_error_returns_none(self, tmp_path):
+        import requests
+
+        dl = APKDownloader(download_dir=str(tmp_path),
+                           log_callback=lambda *a: None)
+        dl.session = MagicMock()
+        dl.session.get.side_effect = requests.RequestException("boom")
+        assert dl.download_icon(
+            "https://example.com/icon.png", "com.example.app"
+        ) is None
+
+
+# ============================================================
 # _filename — Content-Disposition parsing
 # ============================================================
 class TestFilename:

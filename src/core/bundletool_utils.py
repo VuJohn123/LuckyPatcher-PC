@@ -31,12 +31,38 @@ _MAX_LIST_LOG = 50
 
 
 def _find_bundletool_jar() -> str:
-    """Locate tools/bundletool.jar relative to this file."""
-    tools_dir = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-        "tools",
-    )
-    return os.path.join(tools_dir, "bundletool.jar")
+    """Locate bundletool.jar.
+
+    Resolution order (all relative to the canonical tools root from
+    :mod:`core.tool_setup`, i.e. ``<project>/tools`` or ``$LP_TOOLS_DIR``):
+
+    1. ``tools/bin/bundletool.jar`` — where the auto-installer writes it.
+    2. ``tools/bundletool.jar``    — legacy / manually-placed location.
+
+    If neither exists, return the canonical installer target (``bin/``) so the
+    caller's "not found" message points at the right place.
+    """
+    try:
+        from core.tool_setup import bin_dir, tools_root
+
+        root = tools_root()
+        bin_jar = bin_dir() / "bundletool.jar"
+        legacy_jar = root / "bundletool.jar"
+    except Exception:  # pragma: no cover - tool_setup always importable
+        root = os.path.join(
+            os.path.dirname(
+                os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            ),
+            "tools",
+        )
+        bin_jar = os.path.join(root, "bin", "bundletool.jar")
+        legacy_jar = os.path.join(root, "bundletool.jar")
+
+    if os.path.exists(str(bin_jar)):
+        return str(bin_jar)
+    if os.path.exists(str(legacy_jar)):
+        return str(legacy_jar)
+    return str(bin_jar)
 
 
 def _build_build_apks_cmd(

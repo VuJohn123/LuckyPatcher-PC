@@ -203,6 +203,26 @@ def execute_modes(mapped_modes, decompiled_dir, ad_activities,
         for lim in limitations:
             log_callback(prefix_with_trace(f"[i] [limit] - {lim}"))
 
+    # Patch-conflict analysis (LP-GUI-researched rules). Advisory only — the
+    # selected patches still all run; a conflict never gates the pipeline.
+    try:
+        from core.patch_conflict_detector import analyze_mode_selection
+
+        conflicts = analyze_mode_selection(list(mapped_modes))
+        if conflicts:
+            hard = sum(1 for c in conflicts if c.severity == "hard")
+            log_callback(prefix_with_trace(
+                f"[i] [conflict] {len(conflicts)} potential patch conflict(s) "
+                f"({hard} hard) — reviewing, continuing anyway:"
+            ))
+            for c in conflicts:
+                tag = "HARD" if c.severity == "hard" else "SOFT"
+                log_callback(prefix_with_trace(
+                    f"[i] [conflict] [{tag}] {c.message}"
+                ))
+    except Exception as e:  # never break the pipeline over advisory checks
+        logger.debug("Conflict analysis skipped: %s", e)
+
     patches_applied = []
     patch_reports = {}
     total_modes = len(mapped_modes)

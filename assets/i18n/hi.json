@@ -1,6 +1,6 @@
 {
   "main_window": {
-    "title": "LP-PC Suite v5 - प्रोफेशनल मोडिंग टूल",
+    "title": "LP-PC Suite {version} - प्रोफेशनल मोडिंग टूल",
     "startup_log": "LP-PC Suite v{version} प्रारंभ हुआ",
     "ready_log": "APK या ADB डिवाइस कनेक्शन के लिए तैयार",
     "tools_placeholder": "सिस्टम टूल्स, पैचिंग उपयोगिताओं और सामुदायिक पैच तक त्वरित पहुंच।",
@@ -882,7 +882,10 @@
   "run_gui": {
     "update_title": "🎉 एक नया अपडेट उपलब्ध है",
     "update_open": "डाउनलोड पेज खोलें",
-    "update_later": "बाद में"
+    "update_later": "बाद में",
+    "update_now": "अभी अपडेट करें",
+    "update_applied": "अपडेट {version} लागू किया गया ({count} फ़ाइल बदली गई)।",
+    "update_nochange": "आप पहले से ही नवीनतम संस्करण का उपयोग कर रहे हैं।"
   },
   "findings": {
     "not_detected": "का पता नहीं चला",

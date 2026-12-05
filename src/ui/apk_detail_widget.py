@@ -11,7 +11,7 @@ v5 (2026):
 from __future__ import annotations
 
 from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QAction, QFont, QKeySequence
+from PyQt6.QtGui import QAction, QFont, QKeySequence, QPixmap
 from PyQt6.QtWidgets import (
     QFrame,
     QGroupBox,
@@ -288,20 +288,52 @@ class APKDetailWidget(QWidget):
     # ============================================================
     # HEADER
     # ============================================================
+    def _make_icon_label(self, icon_path: str) -> QLabel:
+        """Build the 64×64 header icon.
+
+        Uses the downloaded store icon when available (and loadable); otherwise
+        falls back to the generic 📱 placeholder so the header never breaks.
+        """
+        label = QLabel()
+        label.setFixedSize(64, 64)
+        label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        label.setStyleSheet(
+            "background-color:#161b22; border:1px solid #30363d;"
+            "border-radius:12px;"
+        )
+
+        pixmap = self._load_icon_pixmap(icon_path)
+        if pixmap is not None and not pixmap.isNull():
+            label.setPixmap(pixmap)
+        else:
+            label.setText("📱")
+            label.setFont(QFont("Segoe UI", 36))
+        return label
+
+    @staticmethod
+    def _load_icon_pixmap(icon_path: str) -> QPixmap | None:
+        """Load and scale a downloaded icon to fit 64×64 (keep aspect ratio)."""
+        if not icon_path:
+            return None
+        try:
+            pm = QPixmap(icon_path)
+            if pm.isNull():
+                return None
+            return pm.scaled(
+                64, 64,
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            )
+        except Exception:  # pragma: no cover - cosmetic
+            return None
+
     def _add_header(self, summary: dict, is_homebrew: bool = False) -> None:
         header = QWidget()
         h = QHBoxLayout(header)
         h.setContentsMargins(0, 0, 0, 0)
         h.setSpacing(16)
 
-        icon = QLabel("📱")
-        icon.setFont(QFont("Segoe UI", 36))
-        icon.setFixedSize(64, 64)
-        icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        icon.setStyleSheet(
-            "background-color:#161b22; border:1px solid #30363d;"
-            "border-radius:12px;"
-        )
+        icon = self._make_icon_label(summary.get("icon_path", ""))
         h.addWidget(icon)
 
         info = QVBoxLayout()

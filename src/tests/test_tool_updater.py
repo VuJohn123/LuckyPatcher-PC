@@ -370,3 +370,108 @@ class TestToolUpdateInfo:
         )
         assert info.name == "x"
         assert info.__dict__["download_url"] == "url"
+
+
+# ============================================================
+# apply_tool_update / apply_all_updates
+# ============================================================
+class TestApplyUpdate:
+    def test_apply_downloads_and_backs_up(self, tmp_path, monkeypatch):
+        import core.tool_setup as ts
+
+        bin_dir = tmp_path / "bin"
+        bin_dir.mkdir()
+        jar = bin_dir / "apktool.jar"
+        jar.write_bytes(b"OLD_JAR_CONTENT")
+
+        calls: list[str] = []
+
+        def fake_download(spec, tools_dir=None, timeout=120.0, log=None):
+            calls.append(spec.key)
+            path = ts.tool_path(spec.key, tools_dir)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"NEW_JAR_CONTENT")
+            return path
+
+        monkeypatch.setattr(ts, "download_tool", fake_download)
+        info = ToolUpdateInfo(
+            name="apktool", installed="2.8.0", latest="2.9.3",
+            update_available=True, download_url="x",
+        )
+        ok = tu.apply_tool_update(info, str(tmp_path), log_callback=lambda *_: None)
+        assert ok is True
+        assert calls == ["apktool"]
+        assert jar.read_bytes() == b"NEW_JAR_CONTENT"
+        # Backup of the old jar exists for rollback.
+        assert (bin_dir / "apktool.jar.bak").read_bytes() == b"OLD_JAR_CONTENT"
+
+    def test_apply_unknown_tool_returns_false(self, tmp_path):
+        info = ToolUpdateInfo(
+            name="nope", installed="", latest="1",
+            update_available=True, download_url="",
+        )
+        assert tu.apply_tool_update(
+            info, str(tmp_path), log_callback=lambda *_: None
+        ) is False
+
+    def test_apply_download_failure_returns_false(self, tmp_path, monkeypatch):
+        import core.tool_setup as ts
+
+        (tmp_path / "bin").mkdir()
+
+        def boom(spec, tools_dir=None, timeout=120.0, log=None):
+            raise ts.ToolDownloadError("network down")
+
+        monkeypatch.setattr(ts, "download_tool", boom)
+        info = ToolUpdateInfo(
+            name="apktool", installed="2.8.0", latest="2.9.3",
+            update_available=True, download_url="x",
+        )
+        msgs: list[str] = []
+        assert tu.apply_tool_update(
+            info, str(tmp_path), log_callback=msgs.append
+        ) is False
+        assert any("failed" in m.lower() for m in msgs)
+
+    def test_apply_all_dry_run_does_not_write(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(tu, "_DISABLE", False)
+        monkeypatch.setattr(
+            tu, "check_all_updates",
+            lambda *a, **kw: [ToolUpdateInfo(
+                name="apktool", installed="2.8.0", latest="2.9.3",
+                update_available=True, download_url="x",
+            )],
+        )
+        called = []
+        monkeypatch.setattr(
+            tu, "apply_tool_update",
+            lambda *a, **kw: called.append(a[0].name) or True,
+        )
+        applied = tu.apply_all_updates(
+            str(tmp_path), log_callback=lambda *_: None, dry_run=True
+        )
+        assert applied == []
+        assert called == []  # dry-run never applies
+
+    def test_apply_all_applies_when_not_dry(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(tu, "_DISABLE", False)
+        monkeypatch.setattr(
+            tu, "check_all_updates",
+            lambda *a, **kw: [ToolUpdateInfo(
+                name="apktool", installed="2.8.0", latest="2.9.3",
+                update_available=True, download_url="x",
+            )],
+        )
+        monkeypatch.setattr(
+            tu, "apply_tool_update",
+            lambda info, *a, **kw: True,
+        )
+        applied = tu.apply_all_updates(
+            str(tmp_path), log_callback=lambda *_: None
+        )
+        assert applied == ["apktool"]
+
+    def test_auto_update_disabled_by_default(self, monkeypatch):
+        monkeypatch.setattr(tu, "_AUTO_UPDATE", False)
+        monkeypatch.setattr(tu, "_DISABLE", False)
+        assert tu.auto_update_enabled() is False
