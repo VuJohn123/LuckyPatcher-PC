@@ -307,6 +307,10 @@ __METHODS_LIST__
 
 ## Warning
 - For test devices only.
+- This is the **AIDL service** proxy (``aidl_proxy`` mode): a fake
+  ``BillingService`` bound via the manifest ``<service>``. It is different from
+  ``iap:proxy`` / ``iap_proxy`` mode, which runs a local **HTTP** proxy server
+  and redirects the device to it. Pick one, not both.
 """
 
 

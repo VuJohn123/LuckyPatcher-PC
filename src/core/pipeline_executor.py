@@ -32,6 +32,10 @@ logger = logging.getLogger(__name__)
 # Module-level state (giữ backward compat với caller cũ)
 file_cache = None
 _strategy = "balanced"
+# Auto-generated AIDL proxy dir (from main._generate_aidl_proxy_if_needed).
+# Consumed by the ``aidl_proxy`` mode so the generated BillingService proxy is
+# actually injected into the target app (previously it was orphaned on disk).
+_aidl_proxy_dir: str | None = None
 
 
 def set_file_cache(cache):
@@ -42,6 +46,17 @@ def set_file_cache(cache):
 def get_file_cache():
     """Return the active FileContentCache (or None when unset)."""
     return file_cache
+
+
+def set_aidl_proxy_dir(path: str | None) -> None:
+    """Register the auto-generated AIDL proxy source dir for ``aidl_proxy``."""
+    global _aidl_proxy_dir
+    _aidl_proxy_dir = path or None
+
+
+def get_aidl_proxy_dir() -> str | None:
+    """Return the active AIDL proxy source dir (or None when unset)."""
+    return _aidl_proxy_dir
 
 
 def set_strategy(strategy: str) -> None:
@@ -134,6 +149,11 @@ def process_mode(mode_name, decompiled_dir, ad_activities,
             kwargs['mode'] = 'dex'
         elif mode_name == 'iap_proxy':
             kwargs['mode'] = 'proxy'
+        # AIDLProxyPatcher needs the generated proxy source dir; without it the
+        # patcher would raise (missing required arg) and the generated proxy
+        # would never be injected. Fall back to "" (patcher no-ops gracefully).
+        if mode_name == 'aidl_proxy':
+            kwargs['proxy_source_dir'] = _aidl_proxy_dir or ""
         patcher = patcher_cls(
             decompiled_dir, log_callback=log_callback, **kwargs
         )

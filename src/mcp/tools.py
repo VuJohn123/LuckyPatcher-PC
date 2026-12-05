@@ -9,6 +9,40 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 
+def _all_patch_modes() -> list[str]:
+    """Every patch mode the GUI can select (single source: the registries).
+
+    The GUI passes mode strings straight to the pipeline, which resolves them
+    via ``mode_registry.MODE_MAP`` (input aliases like ``license:auto``) and
+    ``lazy_loader.PATCHER_MAP`` (canonical names like ``aidl_proxy``), plus a
+    few non-patcher modes handled inline. Union them all so MCP ``patch_apk``
+    is at parity with the GUI. Parameterised modes (e.g.
+    ``resign:change_name``) fall back to pipeline defaults when no extra
+    arguments are supplied.
+    """
+    modes: set[str] = set()
+    try:
+        from core.mode_registry import MODE_MAP
+
+        modes.update(MODE_MAP)
+    except Exception:  # pragma: no cover - defensive
+        pass
+    try:
+        from core.lazy_loader import PATCHER_MAP
+
+        modes.update(PATCHER_MAP)
+    except Exception:  # pragma: no cover - defensive
+        pass
+    # Non-patcher modes handled inline by the executor.
+    modes.update({
+        "clone", "backup", "save_purchase", "auto_repeat", "modded_play",
+    })
+    return sorted(modes) or [
+        "license:auto", "ads:remove_links", "iap:dex", "iap:proxy",
+        "signature:disable_verify", "clone", "aidl_proxy",
+    ]
+
+
 # Tool schemas for MCP registration
 TOOL_SCHEMAS = {
     "analyze_apk": {
@@ -32,15 +66,15 @@ TOOL_SCHEMAS = {
                 "modes": {
                     "type": "array",
                     "items": {"type": "string"},
-                    "description": "Patch modes to apply",
-                    "enum": [
-                        "license:auto", "license:reverse_auto", "license:extreme",
-                        "ads:remove_links", "ads:offline", "ads:full_offline",
-                        "ads:reward",
-                        "iap:dex", "iap:proxy",
-                        "signature:disable_verify", "signature:remove_integrity",
-                        "custom_patch",
-                    ],
+                    "description": (
+                        "Patch modes to apply — the full GUI set "
+                        "(see mode_registry). Examples: license:auto, "
+                        "ads:remove_links, iap:dex, iap:proxy, aidl_proxy, "
+                        "signature:disable_verify, clone, resign:change_name, "
+                        "perms:change, sig_killer, net:ssl_pinning, "
+                        "debug:debuggable, backup:enable."
+                    ),
+                    "enum": _all_patch_modes(),
                 },
                 "key_type": {"type": "string", "enum": ["testkey", "platform", "media", "shared"], "default": "testkey"},
                 "custom_patch_path": {"type": "string", "description": "Path to custom patch file (.txt or .lpzip)"},
@@ -125,6 +159,42 @@ TOOL_SCHEMAS = {
             },
             "required": ["action"],
         },
+    },
+    "system_tool": {
+        "description": (
+            "Run a Toolbox system tool on the connected device "
+            "(install_busybox, install_supersu, clear_dalvik, move_system, "
+            "xposed_iap, xposed_enable, backup). Honest degradation: reports "
+            "failure with guidance when the device/root is unavailable."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tool_name": {
+                    "type": "string",
+                    "enum": [
+                        "install_busybox", "install_supersu", "clear_dalvik",
+                        "move_system", "xposed_iap", "xposed_enable", "backup",
+                    ],
+                    "description": "Toolbox tool to execute",
+                },
+            },
+            "required": ["tool_name"],
+        },
+    },
+    "check_tool_updates": {
+        "description": (
+            "Check the bundled Java tools (apktool/smali/baksmali/signer) "
+            "against their latest GitHub releases. Returns available updates."
+        ),
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    "apply_tool_updates": {
+        "description": (
+            "Download and install all available tool updates into tools/bin "
+            "(backs up the previous jars). Returns the updated tool names."
+        ),
+        "inputSchema": {"type": "object", "properties": {}},
     },
 }
 
@@ -453,6 +523,61 @@ def register_tools(server):
             logger.exception("manage_patches failed")
             return {"success": False, "error": str(e)}
 
+    async def system_tool(tool_name: str) -> dict[str, Any]:
+        """Run a Toolbox system tool on the device (honest degradation)."""
+        try:
+            from core.system_tools import execute as run_system_tool
+
+            result = run_system_tool(tool_name)
+            return {
+                "success": bool(result.success),
+                "tool": tool_name,
+                "message": result.message,
+            }
+        except Exception as e:
+            logger.exception("system_tool failed")
+            return {"success": False, "error": str(e)}
+
+    async def check_tool_updates() -> dict[str, Any]:
+        """Check bundled Java tools against their latest GitHub releases."""
+        try:
+            from core import tool_setup, tool_updater
+
+            tools_dir = str(tool_setup.tools_root())
+            updates = tool_updater.check_all_updates(
+                tools_dir, log_callback=lambda _m: None
+            )
+            return {
+                "success": True,
+                "updates": [
+                    {"name": u.name, "installed": u.installed,
+                     "latest": u.latest}
+                    for u in updates
+                ],
+                "count": len(updates),
+            }
+        except Exception as e:
+            logger.exception("check_tool_updates failed")
+            return {"success": False, "error": str(e)}
+
+    async def apply_tool_updates() -> dict[str, Any]:
+        """Download + install all available tool updates into tools/bin."""
+        try:
+            from core import tool_setup, tool_updater
+
+            tools_dir = str(tool_setup.tools_root())
+            applied = tool_updater.apply_all_updates(
+                tools_dir, log_callback=lambda _m: None
+            )
+            return {
+                "success": True,
+                "updated": list(applied),
+                "count": len(applied),
+            }
+        except Exception as e:
+            logger.exception("apply_tool_updates failed")
+            return {"success": False, "error": str(e)}
+
     # Register all tools with schemas
     server.register_tool("analyze_apk", analyze_apk, TOOL_SCHEMAS["analyze_apk"])
     server.register_tool("patch_apk", patch_apk, TOOL_SCHEMAS["patch_apk"])
@@ -463,6 +588,9 @@ def register_tools(server):
     server.register_tool("get_device_info", get_device_info, TOOL_SCHEMAS["get_device_info"])
     server.register_tool("execute_adb_shell", execute_adb_shell, TOOL_SCHEMAS["execute_adb_shell"])
     server.register_tool("manage_patches", manage_patches, TOOL_SCHEMAS["manage_patches"])
+    server.register_tool("system_tool", system_tool, TOOL_SCHEMAS["system_tool"])
+    server.register_tool("check_tool_updates", check_tool_updates, TOOL_SCHEMAS["check_tool_updates"])
+    server.register_tool("apply_tool_updates", apply_tool_updates, TOOL_SCHEMAS["apply_tool_updates"])
 
 
 # Export tool functions for direct use

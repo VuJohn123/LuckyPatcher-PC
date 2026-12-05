@@ -1,14 +1,12 @@
 {
-  "version": "5.3.0",
+  "version": "5.4.0",
   "release_date": "2026-12-05",
   "min_python": "3.11",
   "changelog": [
-    "Tool updater: apply updates from the GUI, correct latest-version detection",
-    "Run.bat auto-bootstraps .venv on a fresh machine and falls back to system Python",
-    "MCP server starts silently in the background and reports the real version",
-    "Clone App moved into the patch tree's Other section",
-    "Config editor now saves nested values; adb added to the tools fetcher",
-    "GDA auto-tuning disabled (optional/proprietary)"
+    "MCP parity: patch_apk accepts the full GUI mode set; new system_tool, check_tool_updates, apply_tool_updates tools",
+    "AIDL proxy is now actually injected end-to-end (generated smali dir wired into the aidl_proxy mode)",
+    "PRODUCTION.md: platforms, tools, honest-degradation contract, GDA stance, MCP parity, AIDL vs HTTP proxy",
+    "TRANSLATIONS.md: long-horizon locale contribution guide + target-language backlog"
   ],
   "download_url": "https://github.com/VuJohn123/LuckyPatcher-PC/releases"
 }

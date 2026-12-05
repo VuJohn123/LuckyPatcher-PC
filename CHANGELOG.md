@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 5.4.0 — 2026-12-05
+
+### Added
+- `PRODUCTION.md` — operational/support reference (platforms, tools, honest-degradation contract, GDA stance, MCP parity, AIDL vs HTTP proxy, CI gate).
+- `TRANSLATIONS.md` — long-horizon locale contribution guide + target-language backlog.
+- MCP parity: `patch_apk` now accepts the **full** GUI mode set (from `mode_registry` + `lazy_loader`), plus new tools `system_tool`, `check_tool_updates`, `apply_tool_updates`. Enforced by `test_mcp_parity.py`.
+- End-to-end AIDL proxy test (`test_aidl_proxy_e2e.py`) and i18n language-registry smoke test (`test_i18n_languages.py`).
+
+### Fixed
+- AIDL proxy is now actually injected: the generated proxy `smali` dir is registered via `pipeline_executor.set_aidl_proxy_dir` and consumed by the `aidl_proxy` mode (previously generated but orphaned / could raise on the missing `proxy_source_dir`).
+
+### Changed
+- GDA documented as optional / bring-your-own / unsupported / not bundled (stays OFF by default).
+
 ## 5.3.0 — 2026-12-05
 
 ### Added

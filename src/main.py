@@ -872,6 +872,21 @@ def _run_pipeline_body(
     )
     if aidl_proxy_dir:
         _log(f"[*] AIDL proxy dir: {aidl_proxy_dir}")
+        # Register it so the ``aidl_proxy`` mode actually injects the generated
+        # BillingService proxy (previously the dir was generated but orphaned).
+        # AIDLProxyPatcher copies proxy_source_dir's *contents* under
+        # decompiled/smali, so point it at the generated ``smali`` subdir
+        # (not the root, which would double-nest smali/ and drag in the
+        # manifest/README).
+        try:
+            from core.pipeline_executor import set_aidl_proxy_dir
+
+            proxy_src = os.path.join(aidl_proxy_dir, "smali")
+            set_aidl_proxy_dir(
+                proxy_src if os.path.isdir(proxy_src) else aidl_proxy_dir
+            )
+        except Exception as e:  # pragma: no cover - defensive
+            logger.debug("set_aidl_proxy_dir failed: %s", e)
 
     # ---- SafetyGuard ----
     guard = None
