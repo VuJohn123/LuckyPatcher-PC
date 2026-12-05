@@ -1,17 +1,12 @@
 {
-  "version": "5.1.0",
-  "release_date": "2026-12-03",
+  "version": "5.2.0",
+  "release_date": "2026-12-05",
   "min_python": "3.11",
   "changelog": [
-    "GUI: new Settings page (Appearance / MCP Server / Configuration)",
-    "GUI: adjustable base font size and font family, applied live",
-    "GUI: MCP server status with start/stop controls",
-    "GUI: edit configuration values in-app (saved to config/default.yaml)",
-    "GUI: fix white scroll-area background on the APK detail page",
-    "GUI: filter dropdown now works in Vietnamese",
-    "GUI: sidebar highlight follows page changes",
-    "GUI: log no longer jumps while you are reading",
-    "Fix startup update check hitting a non-existent repository"
+    "Branding renamed to Lucky Patcher PC everywhere",
+    "Server-side integrity findings now translated in all 16 languages",
+    "Fixed the in-app MCP server launch (could not connect)",
+    "Automatic GitHub releases and in-app self-updater"
   ],
   "download_url": "https://github.com/VuJohn123/LuckyPatcher-PC/releases"
 }

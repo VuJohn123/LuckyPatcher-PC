@@ -1,7 +1,7 @@
 #Requires -Version 5.0
 $ErrorActionPreference = "Stop"
 
-Write-Host "=== LP-PC Suite Setup ===" -ForegroundColor Cyan
+Write-Host "=== Lucky Patcher PC Setup ===" -ForegroundColor Cyan
 
 # 1. Python check
 $py = (python --version 2>&1) -replace "Python ", ""

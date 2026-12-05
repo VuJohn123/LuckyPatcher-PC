@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – Профессиональный инструмент моддинга",
-    "startup_log": "LP-PC Suite v{version} запущен",
+    "title": "Lucky Patcher PC {version} – Профессиональный инструмент моддинга",
+    "startup_log": "Lucky Patcher PC v{version} запущен",
     "ready_log": "Готов к приёму APK или подключению устройства ADB",
     "tools_placeholder": "??????? ?????? ? ????????? ????????????, ???????? ???????? ? ???????????? ??????.",
     "system_patch_title": "Системный патч",
     "system_patch_msg": "Системный патч требует root + ADB.\nВ разработке.",
     "test_patch_log": "[Toolbox] Запуск тестового патча...",
-    "closing_log": "Закрытие LP-PC Suite",
+    "closing_log": "Закрытие Lucky Patcher PC",
     "safety_detected": "<b>Обнаружено <span style='color:#f85149;'>{reason}</span> превышение порога {count} раз!</b>",
     "safety_details": "<b>Подробности:</b>",
     "safety_continue": "поднять порог на +5% и продолжить",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠 LP-PC Suite",
+    "logo": "🛠 Lucky Patcher PC",
     "apps": "📱  Установленные приложения",
     "detail": "🔍  Детали APK",
     "tools": "⚙️  Инструменты",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Поиск приложений...",
@@ -115,7 +115,7 @@
     "context_open_folder": "Открыть папку",
     "context_copy_package": "Копировать пакет",
     "context_copy_path": "Копировать путь",
-    "patched_by_lppc": "Пропатчено LP-PC Suite",
+    "patched_by_lppc": "Пропатчено Lucky Patcher PC",
     "tooltip_colors": "Цвета: ",
     "tooltip_patched": "🍀 Пропатчено",
     "context_open_patches": "🧩  Открыть меню патчей",
@@ -402,7 +402,7 @@
       "btn_cancel": "Отмена"
     },
     "wizard": {
-      "title": "Мастер LP-PC Suite",
+      "title": "Мастер Lucky Patcher PC",
       "header": "Что вы хотите сделать?",
       "btn_ok": "Начать",
       "btn_cancel": "Выход",
@@ -891,7 +891,7 @@
     "not_detected": "Не обнаружено",
     "not_available": "Недоступно",
     "watermark": {
-      "title": "Патчено LP-PC Suite",
+      "title": "Патчено Lucky Patcher PC",
       "desc": "Патч от {date}"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "Защищено",
       "desc": "Нельзя пропатчить"
+    },
+    "limit_play_integrity": {
+      "title": "Серверная проверка целостности (Play Integrity)",
+      "desc": "Обнаружен Play Integrity API ({name}). Вердикт вычисляется на серверах Google — клиентские патчи не могут его удовлетворить."
+    },
+    "limit_safetynet": {
+      "title": "Аттестация Play Protect / SafetyNet",
+      "desc": "Присутствует API аттестации устройства ({name}). Токен аттестации проверяется на серверах Google; пропатченный клиент не может подделать действительный вердикт."
+    },
+    "limit_server_license": {
+      "title": "Лицензия, управляемая сервером",
+      "desc": "Присутствует LVL ServerManagedPolicy ({name}). Окончательный вердикт лицензии определяется сервером; клиентские патчи меняют только локальный путь разрешения."
+    },
+    "limit_server_receipt": {
+      "title": "Возможна серверная проверка",
+      "desc": "Присутствует серверный проверяющий чеков/прав ({name}). Серверная проверка (SSV) отклонит клиентскую эмуляцию покупки."
+    },
+    "limit_play_update": {
+      "title": "Ограничение обновлений в приложении",
+      "desc": "Присутствует Play in-app update API ({name}). Приложение может отказаться работать на устаревшей сборке; само окно обновления — клиентская поверхность, но политика версий на стороне Play остаётся авторитетной."
+    },
+    "limit_asset_delivery": {
+      "title": "Ограничение доставки пакетов ресурсов",
+      "desc": "Присутствует Play asset-pack delivery ({name}). Отсутствующие/несовпадающие пакеты могут нарушить загрузку контента; доставка контролируется Play."
+    },
+    "limit_native_pairip": {
+      "title": "Нативная VM PairIP (статический уровень частично)",
+      "desc": "Присутствует {name}. Нативная VM PairIP + SignatureCheck вне области статического smali; режим pairip:bypass охватывает только уровень Java/manifest."
+    },
+    "limit_defense_in_depth": {
+      "title": "Многослойная защита (эшелонированная оборона)",
+      "desc": "Обнаружено {count} независимых серверных/нативных проверок ({names}). Это приложение наслаивает защиту — один клиентский патч не удовлетворит весь стек; ожидайте остаточного серверного контроля."
     }
   },
   "unpack": {

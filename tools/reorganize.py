@@ -139,7 +139,7 @@ def _write_readme() -> None:
     readme = TOOLS_DIR / "README.md"
 
     lines = [
-        "# LP-PC Suite - Tools",
+        "# Lucky Patcher PC - Tools",
         "",
         "## Cau truc",
         "",

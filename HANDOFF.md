@@ -1,6 +1,6 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.1.0 · **Last commit:** `87613d0` (origin/main)  
+**Version:** 5.2.0 · **Last commit:** `87613d0` (origin/main)  
 **Previous key commits:** `80f0850` (pass 3/4: limits/blocklist/native maxed + ship gate), `7aebfe0` (pass 2: original LP patchers maxed), `b300d4e` (pass 1: custom modes maxed), `f4c9a37` (tree sections), `c4e635c` (tree sub-groups + TweaksDialog)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
 **Test suite:** 2556 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
@@ -26,7 +26,7 @@
    download unit is the release zip (GitHub exposes no per-file release URLs) — the *apply* is delta.
 5. **Auto GitHub releases (idempotent)** — `.github/workflows/ci.yml` release job reads the version from
    `src/core/version.py`, skips if the `v<version>` release already exists (no duplicate on a non-bump commit), generates
-   the changelog from `## Unreleased`, publishes `LP-PC-Suite-v<version>.zip`.
+   the changelog from `## Unreleased`, publishes `LuckyPatcher-PC-v<version>.zip`.
 6. **Versioned title** — window title built from `core.version.VERSION` (`main_window.title` carries a `{version}`
    placeholder in all 16 locales; `MainWindow._title_text`).
 7. **Lucky Patcher window icon** — new `ui/app_icon.py` draws the green clover mark at runtime with QPainter (no binary
@@ -145,7 +145,7 @@ Wired through `mode_registry` (MODE_MAP + `manifest_group` parallel group) / `la
 58 new tests.
 
 **Earlier work (committed `8b5987f`):** two home-made / **Beta** features.
-1. **`[Beta]` branding** — every LP-PC build is home-made (not the real Lucky Patcher), so
+1. **`[Beta]` branding** — every Lucky Patcher PC build is home-made (not the real Lucky Patcher), so
    `core/version.py` adds `HOMEBREW_TAG="[Beta]"` / `HOMEBREW_BADGE="Beta, not from real
    LuckyPatcher"` / `HOMEBREW_BADGE_COLOR="#d29922"`; `core/output_namer.build_output_filename(..., origin="homebrew")`
    appends `[Beta]` before `.apk` (default origin is home-made; `origin=None` disables);
@@ -169,7 +169,7 @@ Wired through `mode_registry` (MODE_MAP + `manifest_group` parallel group) / `la
 
 ## 1. What This Is
 
-LP-PC Suite is the desktop port of **Lucky Patcher v12.10.4** (mobile). It analyzes, patches, rebuilds, and signs Android APKs. Mobile-only features (ODEX patching, Patch to Android, BootList, Widgets, Xposed, lpzip) are ported through an **ADB orchestration layer** that runs on a connected Android device.
+Lucky Patcher PC is the desktop port of **Lucky Patcher v12.10.4** (mobile). It analyzes, patches, rebuilds, and signs Android APKs. Mobile-only features (ODEX patching, Patch to Android, BootList, Widgets, Xposed, lpzip) are ported through an **ADB orchestration layer** that runs on a connected Android device.
 
 **Authoritative references:**
 - `LP-GUI` — 27 screenshots of the mobile UI (feature parity target)
@@ -302,7 +302,7 @@ Package obfuscation: `ru.aaaaaban.installer` → `ru.hhklsyty.wlkllqrcq`
 
 ### 3.4 MCP Server (`src/mcp/`)
 
-JSON-RPC 2.0 over stdio. Exposes LP-PC Suite to AI agents (Claude, GPT, etc.). **Now launchable** — `python -m src.mcp` (or `python -m src.mcp.server`, or the `lp-pc-mcp` console script) starts the stdio server, and the GUI Tools page has a "🤖 Start AI Agent (MCP)" action that spawns it in a new console. The stdio loop reads stdin on a background thread (Windows-safe; avoids the Proactor `connect_read_pipe` failure).
+JSON-RPC 2.0 over stdio. Exposes Lucky Patcher PC to AI agents (Claude, GPT, etc.). **Now launchable** — `python -m src.mcp` (or `python -m src.mcp.server`, or the `lp-pc-mcp` console script) starts the stdio server, and the GUI Tools page has a "🤖 Start AI Agent (MCP)" action that spawns it in a new console. The stdio loop reads stdin on a background thread (Windows-safe; avoids the Proactor `connect_read_pipe` failure).
 
 - `server.py`: MCPServer, MCPServerConfig, run_mcp_server, JSONRPCError
 - `tools.py`: TOOL_SCHEMAS, register_tools (analyze_apk, patch_apk, rebuild_apk, install_apk, download_custom_patch, list_devices, get_device_info, execute_adb_shell, manage_patches)

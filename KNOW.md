@@ -1,4 +1,4 @@
-# 📚 KNOW — Lucky Patcher Mechanics & LP-PC Suite (v5 — dense reference)
+# 📚 KNOW — Lucky Patcher Mechanics & Lucky Patcher PC (v5 — dense reference)
 
 Reference for contributors. **Every claim below is grounded in this project's
 source or LP 12.10.4 research** (`Freezdy413485/LP-DeCodes`, `Freezdy413485/LP-GUI`).
@@ -11,7 +11,7 @@ contracts (tests are the spec).
 
 ## 0. Big picture
 
-LP-PC Suite reimplements LP's **static** patch side on PC (Python 3.11 + PyQt6)
+Lucky Patcher PC reimplements LP's **static** patch side on PC (Python 3.11 + PyQt6)
 and generates **Xposed modules** for the runtime side. It is not a network MITM
 tool; "proxy" in LP/this project means an **app-side AIDL shim** for Google
 Play Billing.
@@ -147,7 +147,7 @@ Patcher: force `IsInitialized()` true + inject `OnPurchaseSucceeded` call in
 **Google Play Services** (priority over 3rd-party on normal devices). The only
 reliable way to intercept is Xposed-hooking `BillingClient` methods directly,
 or patching `PackageManager.setComponentEnabledSetting` to disable GMS's billing
-service (needs root). LP-PC Suite's Xposed path is the correct one; AIDL proxy
+service (needs root). Lucky Patcher PC's Xposed path is the correct one; AIDL proxy
 is a fallback that works on de-Googled / GMS-renamed devices.
 
 ---
@@ -165,7 +165,7 @@ Removing manifest alone is partial (SDK silently no-ops).
 
 **String replacement (`[ALL_STRINGS]`)** — LP embeds thousands of ad host substrings;
 patcher scans DEX strings and replaces with `""`. Works only for SDKs that do
-string comparison at runtime. Fastest, least invasive. **LP-PC Suite implements
+string comparison at runtime. Fastest, least invasive. **Lucky Patcher PC implements
 this, warns `[HTTP]` requires root**.
 
 **Init bypass**: patch `MobileAds.initialize(Context, …)` → `return-void`;
@@ -192,7 +192,7 @@ Manifest only: `com.google.android.gms.ads.APPLICATION_ID` → AdMob; FAN keys
 ### 4.1 Android signing layers
 v1 (JAR `META-INF/CERT.RSA`+`.SF`+`MANIFEST.MF`), v2 (APK Signature Scheme,
 appended before ZIP Central Directory), v3 (key rotation + proof-of-rotation),
-v4 (streaming). LP-PC Suite re-signs with testkey → **all layers rotate**.
+v4 (streaming). Lucky Patcher PC re-signs with testkey → **all layers rotate**.
 
 ### 4.2 What breaks after re-sign
 1. `PackageManager.checkSignatures(p1, p2)` → returns `SIGNATURE_MISMATCH (-3)`.
@@ -219,7 +219,7 @@ Two distinct meanings depending on context:
 - `PackageParser.PARSE_IGNORE_PACKAGE_INSTALLED = 0x80` (parse flags)
 
 LP's "Patch to Android" modifies `PackageManagerService` to accept mismatched
-signatures (root). LP-PC Suite only uses 0x80 in the app-side `PackageInstaller`
+signatures (root). Lucky Patcher PC only uses 0x80 in the app-side `PackageInstaller`
 flow (rare). Do not conflate with `INSTALL_REPLACE_EXISTING = 0x02`.
 
 ### 4.5 Anti-tamper / anti-root / anti-Frida (integrity patcher)
@@ -328,7 +328,7 @@ return-void
 - **LSPosed** (Android 8.1+, recommended): install zip, enable scope, reboot.
 - **Magisk + Riru + EdXposed**: legacy, Android 10–11.
 - **No LSPosed = no runtime hooks**. Static patches work independently.
-- Verify runtime: check LSPosed logs for `[LP-PC-<Class>]` TAG entries from our `Log.d`.
+- Verify runtime: check LSPosed logs for `[Lucky Patcher PC-<Class>]` TAG entries from our `Log.d`.
 
 ---
 
@@ -373,8 +373,8 @@ https://*.ads.example.com/path*
 *.unityads.unity3d.com
 com/google/ads/.*
 ```
-`*` = glob. `[HTTP]` = hosts/VPN layer (root, LP-PC Suite skips with warning).
-`[ALL_STRINGS]` = substring match on every DEX string (LP-PC Suite static mode).
+`*` = glob. `[HTTP]` = hosts/VPN layer (root, Lucky Patcher PC skips with warning).
+`[ALL_STRINGS]` = substring match on every DEX string (Lucky Patcher PC static mode).
 
 ### 7.2 Hex pattern (`[FILE_IN_APK]`)
 ```
@@ -394,7 +394,7 @@ replace: 55 8B EC 83 EC 00 00 53 56
 Applied **after recompile, before sign** (invalidates existing signature).
 
 ### 7.3 Custom patch (`.txt` / `.lpzip`)
-Declarative smali find/replace. LP-PC Suite supports `**` mask, `<reg>`,
+Declarative smali find/replace. Lucky Patcher PC supports `**` mask, `<reg>`,
 `<label>`, `<any>`. **Not yet**: `[Condition]` blocks.
 
 ### 7.4 `appdata.txt` (saved purchases)
@@ -402,7 +402,7 @@ Line format observed (undocumented):
 ```
 <package>|<product_id>|<purchase_token>|<timestamp>|<receipt_json_b64>
 ```
-LP-PC Suite uses its own `workspace/iap_history.json` (incompatible).
+Lucky Patcher PC uses its own `workspace/iap_history.json` (incompatible).
 
 ---
 
@@ -843,7 +843,7 @@ guards.
 
 ### Original LP 12.10.4 — 4-Layer Architecture
 
-| Layer | Description | Components | LP-PC Status |
+| Layer | Description | Components | Lucky Patcher PC Status |
 |-------|-------------|------------|--------------|
 | **0. OS / Framework** | Modifies `services.jar`, `framework.jar`, `android.policy.jar` | ODEX patching, Modified Play Store (replaces Play services), Patch to Android (system sig check), BootList (re-apply patches on boot), Widgets (home screen) | ❌ Requires ADB + root; **future work** |
 | **1. System / App** | Modified Play Store APK (signed with platform key), standalone billing proxy APK | `com.chelpus.lackypatch.LackyPatchService`, IAP proxy server | ✅ Layer 2 covered (DEX/AIDL proxy); Layer 1 needs ADB install |

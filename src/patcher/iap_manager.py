@@ -78,7 +78,7 @@ class IAPManager:
                     "code": 0,
                     "message": "Success (auto-repeat)",
                     "purchaseData": json.dumps(t.get("data", {})),
-                    "signature": "LP-PC-Suite-AutoRepeat",
+                    "signature": "LuckyPatcher-PC-AutoRepeat",
                 }
         return None
 

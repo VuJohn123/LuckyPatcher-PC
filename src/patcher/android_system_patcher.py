@@ -52,10 +52,10 @@ class AndroidSystemPatcher:
             with open(os.path.join(tmp, "module.prop"), "w") as f:
                 f.write(
                     "id=lp_pc_signature_patch\n"
-                    "name=LP-PC Signature Patch\n"
+                    "name=Lucky Patcher PC Signature Patch\n"
                     "version=v1.0\n"
                     "versionCode=1\n"
-                    "author=LP-PC Suite\n"
+                    "author=Lucky Patcher PC\n"
                     "description=Disable APK signature verification\n"
                 )
             with open(os.path.join(tmp, "post-fs-data.sh"), "w") as f:

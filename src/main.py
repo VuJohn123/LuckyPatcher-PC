@@ -1,5 +1,5 @@
 """
-LP-PC Suite — Entry point chính.
+Lucky Patcher PC — Entry point chính.
 
 Fix G1: enable decompile cache (force=False).
 Fix G2: auto-fallback no_res=False khi recompile fail.
@@ -658,7 +658,7 @@ def _run_pipeline_body(
     """Body thực sự của pipeline — chạy trong trace_context."""
     t0 = time.monotonic()
 
-    _log(f"[*] [tid:{trace_id}] ========== LP-PC Suite — Pipeline Start ==========")
+    _log(f"[*] [tid:{trace_id}] ========== Lucky Patcher PC — Pipeline Start ==========")
     _log(f"[*] Input: {os.path.basename(apk_path)}")
 
     tune_info = config.get("_tune_result", {})
@@ -1254,7 +1254,7 @@ def main() -> int:
 
     parser = argparse.ArgumentParser(
         prog="lp-pc-suite",
-        description="LP-PC Suite — APK patcher (production-ready)",
+        description="Lucky Patcher PC — APK patcher (production-ready)",
     )
     parser.add_argument("apk", nargs="?")
     parser.add_argument("--mode", default="all")

@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – أداة التعديل الاحترافية",
-    "startup_log": "بدأ LP-PC Suite v{version}",
+    "title": "Lucky Patcher PC {version} – أداة التعديل الاحترافية",
+    "startup_log": "بدأ Lucky Patcher PC v{version}",
     "ready_log": "جاهز للاتصال بجهاز APK أو ADB",
     "tools_placeholder": "الوصول السريع إلى أدوات النظام وأدوات التصحيح وتصحيحات المجتمع.",
     "system_patch_title": "تصحيح النظام",
     "system_patch_msg": "يتطلب تصحيح النظام تطوير root + ADB.\nU.",
     "test_patch_log": "[Toolbox] تشغيل تصحيح الاختبار...",
-    "closing_log": "إغلاق LP-PC Suite",
+    "closing_log": "إغلاق Lucky Patcher PC",
     "safety_detected": "<b>تم اكتشاف <span style='color:#f85149;'>{reason}</span> يتجاوز الحد الأقصى للوقت (الأوقات) {count}!</b>",
     "safety_details": "<b> التفاصيل: </b>",
     "safety_continue": "ارفع الحد بنسبة +5% واستمر",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠LP-PC Suite",
+    "logo": "🛠Lucky Patcher PC",
     "apps": "📱 التطبيقات المثبتة",
     "detail": "🔍 التفاصيل APK",
     "tools": "⚙️ الأدوات",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 تطبيقات البحث...",
@@ -115,7 +115,7 @@
     "context_open_folder": "افتح المجلد",
     "context_copy_package": "انسخ Package",
     "context_copy_path": "نسخ المسار",
-    "patched_by_lppc": "مصححة بواسطة LP-PC Suite",
+    "patched_by_lppc": "مصححة بواسطة Lucky Patcher PC",
     "tooltip_colors": "الألوان:",
     "tooltip_patched": "🍀 مصححة",
     "context_open_patches": "🧩 افتح قائمة التصحيحات",
@@ -402,7 +402,7 @@
       "btn_cancel": "يلغي"
     },
     "wizard": {
-      "title": "معالج LP-PC Suite",
+      "title": "معالج Lucky Patcher PC",
       "header": "ماذا تريد أن تفعل؟",
       "btn_ok": "يبدأ",
       "btn_cancel": "مخرج",
@@ -891,7 +891,7 @@
     "not_detected": "لم يتم الكشف عنها",
     "not_available": "غير متوفر",
     "watermark": {
-      "title": "LP-PC Suite مصححة",
+      "title": "Lucky Patcher PC مصححة",
       "desc": "مصححة على {date}"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "محمي",
       "desc": "لا يمكن التصحيح"
+    },
+    "limit_play_integrity": {
+      "title": "سلامة الخادم (Play Integrity)",
+      "desc": "تم اكتشاف Play Integrity API ({name}). يتم احتساب الحكم على خوادم Google — لا يمكن لترقيعات العميل إرضاؤه."
+    },
+    "limit_safetynet": {
+      "title": "شهادة Play Protect / SafetyNet",
+      "desc": "واجهة شهادة الجهاز موجودة ({name}). يتم التحقق من رمز الشهادة على خوادم Google؛ لا يمكن لعميل مرقّع تزوير حكم صالح."
+    },
+    "limit_server_license": {
+      "title": "ترخيص مُدار من الخادم",
+      "desc": "LVL ServerManagedPolicy موجود ({name}). حكم الترخيص النهائي مدعوم من الخادم؛ ترقيعات العميل تفرض فقط مسار السماح المحلي."
+    },
+    "limit_server_receipt": {
+      "title": "تحقق محتمل من جانب الخادم",
+      "desc": "مدقق إيصالات/استحقاقات من جانب الخادم موجود ({name}). التحقق من جانب الخادم (SSV) سيرفض محاكاة الشراء من العميل فقط."
+    },
+    "limit_play_update": {
+      "title": "تقييد التحديث داخل التطبيق",
+      "desc": "Play in-app update API موجود ({name}). قد يرفض التطبيق العمل على بناء قديم؛ موجه التحديث نفسه واجهة عميل، لكن سياسة الإصدار من جانب Play تظل ذات سلطة."
+    },
+    "limit_asset_delivery": {
+      "title": "تقييد تسليم حزم الأصول",
+      "desc": "تسليم حزم أصول Play موجود ({name}). الحزم المفقودة/غير المتطابقة قد تكسر تحميل المحتوى؛ التسليم مُتحكَّم به من Play."
+    },
+    "limit_native_pairip": {
+      "title": "جهاز PairIP الافتراضي الأصلي (طبقة ثابتة جزئية)",
+      "desc": "{name} موجود. جهاز PairIP الأصلي + SignatureCheck خارج نطاق smali الثابت؛ وضع pairip:bypass يغطي طبقة Java/manifest فقط."
+    },
+    "limit_defense_in_depth": {
+      "title": "دفاعات متراكمة (دفاع متعدد الطبقات)",
+      "desc": "تم اكتشاف {count} فحوصات خادم/أصلية مستقلة ({names}). يكدّس هذا التطبيق وسائل الحماية — لن تُرضي ترقيعة عميل واحدة المكدس؛ توقّع إنفاذًا متبقيًا من جانب الخادم."
     }
   },
   "unpack": {

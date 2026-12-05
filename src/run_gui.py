@@ -1,4 +1,4 @@
-"""Entry point cho GUI — chạy LP-PC Suite với giao diện đồ họa."""
+"""Entry point cho GUI — chạy Lucky Patcher PC với giao diện đồ họa."""
 from __future__ import annotations
 
 import contextlib

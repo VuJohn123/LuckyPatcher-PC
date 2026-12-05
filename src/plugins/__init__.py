@@ -1,7 +1,7 @@
 """
 Plugin Architecture — dynamic loading of community detectors/patchers.
 
-LP-PC Suite Plugin System:
+Lucky Patcher PC Plugin System:
 - Plugins are Python packages in src/plugins/
 - Each plugin implements detector and/or patcher interfaces
 - Auto-discovered and registered at startup

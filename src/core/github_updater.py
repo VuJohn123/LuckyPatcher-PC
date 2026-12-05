@@ -6,7 +6,7 @@ emit signal nếu có update mới. Non-blocking, chạy trong thread riêng.
 
 Format version.json (served from this repo's main branch):
 {
-  "version": "5.1.0",
+  "version": "5.2.0",
   "release_date": "2026-12-03",
   "min_python": "3.11",
   "changelog": ["Fix X", "Add Y"],
@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 CURRENT_VERSION = VERSION
 
 # Points at this project's own repository. The old URL referenced
-# Freezdy413485/LP-PC-Suite, which does not exist (404 on every startup).
+# Freezdy413485/LuckyPatcher-PC, which does not exist (404 on every startup).
 DEFAULT_UPDATE_URL = (
     "https://raw.githubusercontent.com/VuJohn123/"
     "LuckyPatcher-PC/main/version.json"
@@ -115,7 +115,7 @@ class GitHubUpdater:
             resp = requests.get(
                 self.update_url,
                 timeout=self.timeout,
-                headers={"User-Agent": f"LP-PC-Suite/{self.current_version}"},
+                headers={"User-Agent": f"LuckyPatcher-PC/{self.current_version}"},
             )
             # A missing version.json is a deployment gap, not an error worth
             # logging at INFO on every startup.

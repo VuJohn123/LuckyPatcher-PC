@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – 전문 모딩 도구",
-    "startup_log": "LP-PC Suite v{version}가 시작되었습니다.",
+    "title": "Lucky Patcher PC {version} – 전문 모딩 도구",
+    "startup_log": "Lucky Patcher PC v{version}가 시작되었습니다.",
     "ready_log": "APK 또는 ADB 장치 연결 준비",
     "tools_placeholder": "시스템 도구, 패치 유틸리티 및 커뮤니티 패치에 빠르게 액세스합니다.",
     "system_patch_title": "시스템 패치",
     "system_patch_msg": "시스템 패치에는 root + ADB.\n가 필요합니다.개발 중입니다.",
     "test_patch_log": "[Toolbox] 테스트 패치 실행 중...",
-    "closing_log": "LP-PC Suite 종료",
+    "closing_log": "Lucky Patcher PC 종료",
     "safety_detected": "<b><span style='color:#f85149;'>{reason}</span>가 임계값 {count} 시간을 초과하는 것을 감지했습니다!</b>",
     "safety_details": "<b>세부정보:</b>",
     "safety_continue": "임계값을 +5% 올리고 계속",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠 LP-PC Suite",
+    "logo": "🛠 Lucky Patcher PC",
     "apps": "📱 설치된 앱",
     "detail": "🔍 APK 세부정보",
     "tools": "⚙️ 도구",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 앱 검색...",
@@ -115,7 +115,7 @@
     "context_open_folder": "폴더 열기",
     "context_copy_package": "Package 복사",
     "context_copy_path": "경로 복사",
-    "patched_by_lppc": "LP-PC Suite로 패치됨",
+    "patched_by_lppc": "Lucky Patcher PC로 패치됨",
     "tooltip_colors": "그림 물감:",
     "tooltip_patched": "☺ 패치됨",
     "context_open_patches": "🧩 패치 메뉴 열기",
@@ -402,7 +402,7 @@
       "btn_cancel": "취소"
     },
     "wizard": {
-      "title": "LP-PC Suite 마법사",
+      "title": "Lucky Patcher PC 마법사",
       "header": "무엇을 하고 싶나요?",
       "btn_ok": "시작",
       "btn_cancel": "출구",
@@ -891,7 +891,7 @@
     "not_detected": "감지되지 않음",
     "not_available": "사용할 수 없음",
     "watermark": {
-      "title": "LP-PC Suite 패치",
+      "title": "Lucky Patcher PC 패치",
       "desc": "{date}에 패치됨"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "보호됨",
       "desc": "패치할 수 없음"
+    },
+    "limit_play_integrity": {
+      "title": "서버 측 무결성 (Play Integrity)",
+      "desc": "Play Integrity API가 감지되었습니다({name}). 판정은 Google 서버에서 계산되므로 클라이언트 측 패치로는 충족할 수 없습니다."
+    },
+    "limit_safetynet": {
+      "title": "Play Protect / SafetyNet 증명",
+      "desc": "기기 증명 API가 있습니다({name}). 증명 토큰은 Google 서버에서 검증되므로 패치된 클라이언트로는 유효한 판정을 위조할 수 없습니다."
+    },
+    "limit_server_license": {
+      "title": "서버 관리 라이선스",
+      "desc": "LVL ServerManagedPolicy가 있습니다({name}). 최종 라이선스 판정은 서버가 지원하며, 클라이언트 패치는 로컬 허용 경로만 강제합니다."
+    },
+    "limit_server_receipt": {
+      "title": "서버 측 검증 가능성",
+      "desc": "서버 측 영수증/권한 검증기가 있습니다({name}). 서버 측 검증(SSV)은 클라이언트 전용 구매 에뮬레이션을 거부합니다."
+    },
+    "limit_play_update": {
+      "title": "인앱 업데이트 제한",
+      "desc": "Play 인앱 업데이트 API가 있습니다({name}). 앱이 오래된 빌드에서 실행을 거부할 수 있습니다. 업데이트 프롬프트 자체는 클라이언트 표면이지만 Play 측 버전 정책은 여전히 권위를 갖습니다."
+    },
+    "limit_asset_delivery": {
+      "title": "에셋 팩 배포 제한",
+      "desc": "Play 에셋 팩 배포가 있습니다({name}). 누락/불일치 팩은 콘텐츠 로딩을 깨뜨릴 수 있으며 배포는 Play가 제어합니다."
+    },
+    "limit_native_pairip": {
+      "title": "네이티브 PairIP VM(정적 계층 부분적)",
+      "desc": "{name}이(가) 있습니다. 네이티브 PairIP VM + SignatureCheck는 정적 smali 범위를 벗어납니다. pairip:bypass 모드는 Java/manifest 계층만 다룹니다."
+    },
+    "limit_defense_in_depth": {
+      "title": "중첩된 방어(다계층 방어)",
+      "desc": "독립적인 서버/네이티브 검사 {count}개를 감지했습니다({names}). 이 앱은 보호를 겹겹이 쌓았으므로 단일 클라이언트 패치로는 스택을 충족할 수 없습니다. 서버 측의 남은 강제를 예상하세요."
     }
   },
   "unpack": {

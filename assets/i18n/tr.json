@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – Profesyonel Modding Aracı",
-    "startup_log": "LP-PC Suite v{version} başlatıldı",
+    "title": "Lucky Patcher PC {version} – Profesyonel Modding Aracı",
+    "startup_log": "Lucky Patcher PC v{version} başlatıldı",
     "ready_log": "APK almaya veya ADB cihazı bağlamaya hazır",
     "tools_placeholder": "Sistem ara?lar?na, yama yard?mc? programlar?na ve topluluk yamalar?na h?zl? eri?im.",
     "system_patch_title": "Sistem Yaması",
     "system_patch_msg": "Sistem yaması root + ADB gerektirir.\nGeliştirme aşamasında.",
     "test_patch_log": "[Toolbox] Test yaması çalıştırılıyor...",
-    "closing_log": "LP-PC Suite kapatılıyor",
+    "closing_log": "Lucky Patcher PC kapatılıyor",
     "safety_detected": "<b><span style='color:#f85149;'>{reason}</span> eşiği {count} kez aştı!</b>",
     "safety_details": "<b>Ayrıntılar:</b>",
     "safety_continue": "eşiği +%5 artır ve devam et",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠 LP-PC Suite",
+    "logo": "🛠 Lucky Patcher PC",
     "apps": "📱  Yüklü Uygulamalar",
     "detail": "🔍  APK Detayları",
     "tools": "⚙️  Araçlar",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Uygulama ara...",
@@ -115,7 +115,7 @@
     "context_open_folder": "Klasörü Aç",
     "context_copy_package": "Paketi Kopyala",
     "context_copy_path": "Yolu Kopyala",
-    "patched_by_lppc": "LP-PC Suite tarafından yamalandı",
+    "patched_by_lppc": "Lucky Patcher PC tarafından yamalandı",
     "tooltip_colors": "Renkler: ",
     "tooltip_patched": "🍀 Yamalandı",
     "context_open_patches": "🧩  Yama Menüsünü Aç",
@@ -402,7 +402,7 @@
       "btn_cancel": "İptal"
     },
     "wizard": {
-      "title": "LP-PC Suite Sihirbazı",
+      "title": "Lucky Patcher PC Sihirbazı",
       "header": "Ne yapmak istiyorsunuz?",
       "btn_ok": "Başlat",
       "btn_cancel": "Çıkış",
@@ -891,7 +891,7 @@
     "not_detected": "Tespit edilmedi",
     "not_available": "Kullanılabilir değil",
     "watermark": {
-      "title": "LP-PC Suite ile yamalandı",
+      "title": "Lucky Patcher PC ile yamalandı",
       "desc": "Yamalama tarihi {date}"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "Korumalı",
       "desc": "Yamalanamaz"
+    },
+    "limit_play_integrity": {
+      "title": "Sunucu Tarafı Bütünlük (Play Integrity)",
+      "desc": "Play Integrity API'si algılandı ({name}). Hüküm Google'ın sunucularında hesaplanır — istemci tarafı yamalar bunu karşılayamaz."
+    },
+    "limit_safetynet": {
+      "title": "Play Protect / SafetyNet Onayı",
+      "desc": "Cihaz onay API'si mevcut ({name}). Onay belirteci Google sunucularında doğrulanır; yamalanmış bir istemci geçerli bir hüküm üretmez."
+    },
+    "limit_server_license": {
+      "title": "Sunucu Tarafından Yönetilen Lisans",
+      "desc": "LVL ServerManagedPolicy mevcut ({name}). Son lisans hükmü sunucu desteklidir; istemci yamaları yalnızca yerel izin yolunu zorlar."
+    },
+    "limit_server_receipt": {
+      "title": "Olası Sunucu Tarafı Doğrulama",
+      "desc": "Sunucu tarafı makbuz/hak doğrulayıcı mevcut ({name}). Sunucu tarafı doğrulama (SSV), yalnızca istemci satın alma taklidini reddedecek."
+    },
+    "limit_play_update": {
+      "title": "Uygulama İçi Güncelleme Kısıtlaması",
+      "desc": "Play uygulama içi güncelleme API'si mevcut ({name}). Uygulama eski bir yapıda çalışmayı reddedebilir; güncelleme istemi bir istemci yüzeyidir, ancak Play tarafı sürüm politikası yetkili olmaya devam eder."
+    },
+    "limit_asset_delivery": {
+      "title": "Varlık Paketi Teslim Kısıtlaması",
+      "desc": "Play varlık paketi teslimi mevcut ({name}). Eksik/uyumsuz paketler içerik yüklemeyi bozabilir; teslimat Play tarafından kontrol edilir."
+    },
+    "limit_native_pairip": {
+      "title": "Native PairIP VM (statik katman kısmi)",
+      "desc": "{name} mevcut. Native PairIP VM + SignatureCheck statik smali kapsamı dışındadır; pairip:bypass modu yalnızca Java/manifest katmanını kapsar."
+    },
+    "limit_defense_in_depth": {
+      "title": "Yığılmış Savunmalar (derinlemesine savunma)",
+      "desc": "{count} bağımsız sunucu/native kontrol algılandı ({names}). Bu uygulama korumaları katmanlar — tek bir istemci yaması yığının tamamını karşılamaz; kalıcı sunucu tarafı zorlaması bekleyin."
     }
   },
   "unpack": {

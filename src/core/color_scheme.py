@@ -1,9 +1,9 @@
 """Colour-scheme translation for LP-exact list colours (opt-in).
 
-Lucky Patcher encodes patchability as list colours. LP-PC's default palette
+Lucky Patcher encodes patchability as list colours. Lucky Patcher PC's default palette
 differs from LP's on three signals:
 
-    feature        LP-PC (classic)   LP-exact
+    feature        Lucky Patcher PC (classic)   LP-exact
     license        green             green
     iap            green             purple
     ads            blue              cyan

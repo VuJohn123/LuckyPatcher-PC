@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – Ferramenta Profissional de Modding",
-    "startup_log": "LP-PC Suite v{version} iniciado",
+    "title": "Lucky Patcher PC {version} – Ferramenta Profissional de Modding",
+    "startup_log": "Lucky Patcher PC v{version} iniciado",
     "ready_log": "Pronto para receber APK ou conectar dispositivo ADB",
     "tools_placeholder": "Acesso r?pido a ferramentas do sistema, utilit?rios de patch e patches da comunidade.",
     "system_patch_title": "Patch de sistema",
     "system_patch_msg": "Patch de sistema requer root + ADB.\nEm desenvolvimento.",
     "test_patch_log": "[Toolbox] Executando patch de teste...",
-    "closing_log": "Fechando LP-PC Suite",
+    "closing_log": "Fechando Lucky Patcher PC",
     "safety_detected": "<b>Detectado <span style='color:#f85149;'>{reason}</span> excedendo o limite {count} vez(es)!</b>",
     "safety_details": "<b>Detalhes:</b>",
     "safety_continue": "aumentar o limite em +5% e continuar",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠 LP-PC Suite",
+    "logo": "🛠 Lucky Patcher PC",
     "apps": "📱  Apps Instalados",
     "detail": "🔍  Detalhes APK",
     "tools": "⚙️  Ferramentas",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Buscar apps...",
@@ -115,7 +115,7 @@
     "context_open_folder": "Abrir Pasta",
     "context_copy_package": "Copiar Pacote",
     "context_copy_path": "Copiar Caminho",
-    "patched_by_lppc": "Patchado por LP-PC Suite",
+    "patched_by_lppc": "Patchado por Lucky Patcher PC",
     "tooltip_colors": "Cores: ",
     "tooltip_patched": "🍀 Patchado",
     "context_open_patches": "🧩  Abrir menu de patches",
@@ -402,7 +402,7 @@
       "btn_cancel": "Cancelar"
     },
     "wizard": {
-      "title": "Assistente do LP-PC Suite",
+      "title": "Assistente do Lucky Patcher PC",
       "header": "O que você quer fazer?",
       "btn_ok": "Iniciar",
       "btn_cancel": "Sair",
@@ -891,7 +891,7 @@
     "not_detected": "Não detectado",
     "not_available": "Não disponível",
     "watermark": {
-      "title": "Corrigido com LP-PC Suite",
+      "title": "Corrigido com Lucky Patcher PC",
       "desc": "Corrigido em {date}"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "Protegido",
       "desc": "Não é possível corrigir"
+    },
+    "limit_play_integrity": {
+      "title": "Integridade do lado do servidor (Play Integrity)",
+      "desc": "API do Play Integrity detectada ({name}). O veredito é calculado nos servidores do Google — os patches do cliente não conseguem satisfazê-lo."
+    },
+    "limit_safetynet": {
+      "title": "Atestação Play Protect / SafetyNet",
+      "desc": "API de atestação do dispositivo presente ({name}). O token de atestação é verificado nos servidores do Google; um cliente corrigido não consegue forjar um veredito válido."
+    },
+    "limit_server_license": {
+      "title": "Licença gerenciada pelo servidor",
+      "desc": "LVL ServerManagedPolicy presente ({name}). O veredito final da licença é suportado pelo servidor; os patches do cliente forçam apenas o caminho de permissão local."
+    },
+    "limit_server_receipt": {
+      "title": "Possível verificação do lado do servidor",
+      "desc": "Verificador de recibos/direitos do lado do servidor presente ({name}). A verificação do lado do servidor (SSV) rejeitará a emulação de compra apenas do cliente."
+    },
+    "limit_play_update": {
+      "title": "Restrição de atualização no aplicativo",
+      "desc": "API de atualização no aplicativo do Play presente ({name}). O aplicativo pode recusar a execução em uma compilação desatualizada; o próprio prompt de atualização é uma superfície do cliente, mas a política de versão do lado do Play permanece autoritativa."
+    },
+    "limit_asset_delivery": {
+      "title": "Restrição de entrega de pacotes de recursos",
+      "desc": "Entrega de pacotes de recursos do Play presente ({name}). Pacotes ausentes/incompatíveis podem quebrar o carregamento de conteúdo; a entrega é controlada pelo Play."
+    },
+    "limit_native_pairip": {
+      "title": "Máquina virtual nativa PairIP (nível estático parcial)",
+      "desc": "{name} presente. A máquina virtual nativa PairIP + SignatureCheck estão fora do escopo do smali estático; o modo pairip:bypass cobre apenas o nível Java/manifest."
+    },
+    "limit_defense_in_depth": {
+      "title": "Defesas empilhadas (defesa em profundidade)",
+      "desc": "{count} verificações independentes de servidor/nativas detectadas ({names}). Este aplicativo empilha proteções — um único patch de cliente não satisfará a pilha; espere aplicação residual do lado do servidor."
     }
   },
   "unpack": {

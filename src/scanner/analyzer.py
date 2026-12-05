@@ -539,7 +539,7 @@ class AppDeepAnalyzer:
         self.findings.append({
             "type": "watermark",
             "color": None,
-            "title": "LP-PC Suite Patched",
+            "title": "Lucky Patcher PC Patched",
             "description": (
                 f"Patched on "
                 f"{tm.strftime('%Y-%m-%d %H:%M', tm.localtime(marker['timestamp']))}"

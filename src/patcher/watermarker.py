@@ -37,7 +37,7 @@ class Watermarker:
             logger.warning("Failed to hash APK: %s", e)
 
         marker = {
-            "tool": "LP-PC Suite",
+            "tool": "Lucky Patcher PC",
             "origin": "homebrew-beta",
             "badge": HOMEBREW_BADGE,
             "timestamp": time.time(),

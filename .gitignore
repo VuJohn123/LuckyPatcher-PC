@@ -1,5 +1,5 @@
 # ============================================================
-# LP-PC Suite — .gitignore
+# Lucky Patcher PC — .gitignore
 # ============================================================
 # Rule: anchor top-level dirs with leading "/" to avoid
 #       accidentally ignoring same-named dirs at deeper levels.

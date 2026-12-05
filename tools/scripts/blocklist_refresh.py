@@ -49,7 +49,7 @@ _TIMEOUT = 20
 
 def _fetch(url: str) -> str | None:
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "LP-PC/refresh"})
+        req = urllib.request.Request(url, headers={"User-Agent": "Lucky Patcher PC/refresh"})
         with urllib.request.urlopen(req, timeout=_TIMEOUT) as resp:  # noqa: S310
             return resp.read().decode("utf-8", "ignore")
     except Exception as e:  # network is best-effort

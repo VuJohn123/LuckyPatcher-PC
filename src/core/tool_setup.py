@@ -1,4 +1,4 @@
-"""Download and verify the external Java tools LP-PC needs.
+"""Download and verify the external Java tools Lucky Patcher PC needs.
 
 The JARs are not committed (see ``.gitignore``): apktool, smali, baksmali,
 uber-apk-signer and bundletool are fetched from their official GitHub
@@ -30,7 +30,7 @@ GITHUB_LATEST = "https://api.github.com/repos/{repo}/releases/latest"
 
 _MIN_JAR_SIZE = 4096
 _ZIP_MAGIC = b"PK\x03\x04"
-_USER_AGENT = "LP-PC-Suite-ToolSetup/1.0"
+_USER_AGENT = "LuckyPatcher-PC-ToolSetup/1.0"
 
 
 class ToolDownloadError(RuntimeError):

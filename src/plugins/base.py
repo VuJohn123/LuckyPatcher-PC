@@ -177,7 +177,7 @@ class UIPanelPlugin(ABC):
     """
     Base class for UI panel plugins.
 
-    Adds new panels to the LP-PC Suite GUI.
+    Adds new panels to the Lucky Patcher PC GUI.
     """
 
     @property
@@ -225,7 +225,7 @@ class IntegrationPlugin(ABC):
     """
     Base class for integration plugins.
 
-    Connects LP-PC Suite with external services.
+    Connects Lucky Patcher PC with external services.
     """
 
     @property

@@ -45,7 +45,7 @@ class ADBLpzipImporter:
         - patch2.lpzip
       - metadata.json (optional)
 
-    LP-PC Suite can:
+    Lucky Patcher PC can:
     - Create lpzip from local patches
     - Push lpzip to device
     - Extract and register patches on device
@@ -109,9 +109,9 @@ class ADBLpzipImporter:
                 else:
                     # Default metadata
                     default_meta = {
-                        "name": "LP-PC Suite Custom Patches",
+                        "name": "Lucky Patcher PC Custom Patches",
                         "version": "1.0",
-                        "created_by": "LP-PC Suite ADB Orchestrator",
+                        "created_by": "Lucky Patcher PC ADB Orchestrator",
                         "patch_count": len(patch_files)
                     }
                     import json

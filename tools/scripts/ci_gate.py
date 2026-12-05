@@ -1,4 +1,4 @@
-"""One-command ship gate for the LP-PC suite.
+"""One-command ship gate for the Lucky Patcher PC suite.
 
 Runs the checks from UPDATES.md §5 in order and reports a single pass/fail:
 
@@ -50,7 +50,7 @@ def _run(label: str, argv: list[str]) -> bool:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="LP-PC ship gate.")
+    parser = argparse.ArgumentParser(description="Lucky Patcher PC ship gate.")
     parser.add_argument("--fast", action="store_true", help="skip pytest")
     parser.add_argument("--strict", action="store_true",
                         help="treat soft checks (mypy/pytest) as fatal")

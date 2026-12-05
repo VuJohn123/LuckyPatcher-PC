@@ -47,7 +47,7 @@ def test_patch_gsignin_disabled():
         spoofer = GMSSpoofer(tmp, log_callback=lambda *_: None)
         spoofer.patch()
         with open(path) as f:
-            assert "Disabled by LP-PC Suite" in f.read()
+            assert "Disabled by Lucky Patcher PC" in f.read()
 
 
 def test_patch_gms_check_returns_zero():

@@ -1,4 +1,4 @@
-"""Download the Java tools LP-PC needs (apktool, smali, baksmali, signer).
+"""Download the Java tools Lucky Patcher PC needs (apktool, smali, baksmali, signer).
 
 Usage:
     python tools/scripts/fetch_tools.py
@@ -24,7 +24,7 @@ from core.tool_setup import (  # noqa: E402
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Download missing LP-PC Java tools.",
+        description="Download missing Lucky Patcher PC Java tools.",
     )
     parser.add_argument(
         "--tools-dir", help="tools directory (default: <repo>/tools)",

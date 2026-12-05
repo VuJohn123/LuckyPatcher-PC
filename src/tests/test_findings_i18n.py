@@ -117,6 +117,65 @@ class TestLocalizeList:
             _reset()
 
 
+class TestLimitFindings:
+    """Server-side/native integrity-limit findings must localize (regression:
+    they used to fall through to English inside a localized UI)."""
+
+    def test_play_integrity_localized_vi(self):
+        set_language("vi")
+        try:
+            f = {"type": "limit_play_integrity", "color": "orange",
+                 "title": "Server-Side Integrity (Play Integrity)",
+                 "description": "Play Integrity API detected (Lcom/x;).",
+                 "details": ["Lcom/x;"], "severity": "hard"}
+            out = localize_finding(f)
+            assert out["title"] == "Tính toàn vẹn phía máy chủ (Play Integrity)"
+            assert "Lcom/x;" in out["description"]
+            # English must be gone.
+            assert "Play Integrity API detected" not in out["description"]
+        finally:
+            _reset()
+
+    def test_play_integrity_english_passthrough(self):
+        _reset()
+        f = {"type": "limit_play_integrity", "color": "orange",
+             "title": "Server-Side Integrity (Play Integrity)",
+             "description": "Play Integrity API detected (Lcom/x;).",
+             "details": ["Lcom/x;"], "severity": "hard"}
+        out = localize_finding(f)
+        assert out["title"] == "Server-Side Integrity (Play Integrity)"
+        assert "Play Integrity API detected" in out["description"]
+
+    def test_defense_in_depth_count_and_names(self):
+        set_language("vi")
+        try:
+            f = {"type": "limit_defense_in_depth", "color": "orange",
+                 "title": "Stacked Defenses (defense-in-depth)",
+                 "description": "2 checks",
+                 "details": ["limit_play_integrity", "limit_safetynet"],
+                 "severity": "hard"}
+            out = localize_finding(f)
+            assert "2" in out["description"]
+            assert "limit_play_integrity, limit_safetynet" in out["description"]
+        finally:
+            _reset()
+
+    def test_every_limit_family_localized(self):
+        set_language("vi")
+        try:
+            for suffix in ("play_integrity", "safetynet", "server_license",
+                           "server_receipt", "play_update", "asset_delivery",
+                           "native_pairip"):
+                f = {"type": f"limit_{suffix}", "color": "orange",
+                     "title": "x", "description": "y",
+                     "details": ["Lcom/x;"], "severity": "hard"}
+                out = localize_finding(f)
+                # Title must be translated (never the English placeholder "x").
+                assert out["title"] != "x", suffix
+        finally:
+            _reset()
+
+
 class TestEmptyDetailFallback:
     """Synthetic app-list findings have no details; localize must not emit
     awkward placeholders like 'Ad networks: ' or '0 patch(es) found'."""

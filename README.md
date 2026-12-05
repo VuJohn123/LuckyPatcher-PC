@@ -1,4 +1,4 @@
-# LuckyPatcher-PC (LP-PC Suite)
+# LuckyPatcher-PC (Lucky Patcher PC)
 
 Unofficial native-PC adaptation of **Lucky Patcher** — a static APK patcher that runs
 directly on Windows/Linux/macOS with **no Android emulator**. Built for education and

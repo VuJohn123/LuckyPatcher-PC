@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 REM ============================================================
-REM Commit.cmd — LP-PC Suite
+REM Commit.cmd — Lucky Patcher PC
 REM
 REM Usage:
 REM   Commit.cmd                  -> interactive prompt (1 line)

@@ -1,6 +1,6 @@
 """Validate assets/AdsBlockList.txt — format, duplicates, hosts derivation.
 
-Thin CLI over :func:`patcher.ads_blocklist.validate_blocklist`. The LP-PC
+Thin CLI over :func:`patcher.ads_blocklist.validate_blocklist`. The Lucky Patcher PC
 suite loads AdsBlockList.txt at patch time; a malformed entry (a duplicate, a
 stray space, a non-hostname in ``[ALL_STRINGS]``) silently degrades coverage
 or produces a bogus ``hosts.lp`` line. Run this before shipping a blocklist
@@ -50,7 +50,7 @@ def _cmd_check(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Validate the LP-PC AdsBlockList.txt.",
+        description="Validate the Lucky Patcher PC AdsBlockList.txt.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

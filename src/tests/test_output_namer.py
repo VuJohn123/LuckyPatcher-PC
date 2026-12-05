@@ -15,7 +15,7 @@ def test_plain_build_has_no_beta_tag_when_origin_none():
 
 def test_homebrew_default_appends_beta_tag():
     fn = build_output_filename("com.example.app", ["iap_dex"])
-    # Default origin is "homebrew" → every LP-PC build is marked beta.
+    # Default origin is "homebrew" → every Lucky Patcher PC build is marked beta.
     assert fn == f"com.example.app.IAP-Dex.{HOMEBREW_TAG}.apk"
 
 

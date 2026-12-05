@@ -114,7 +114,7 @@ jobs:
         run: |
           import os, subprocess
           version = '${{ steps.version.outputs.version }}'
-          zip_name = f'LP-PC-Suite-v{version}.zip'
+          zip_name = f'LuckyPatcher-PC-v{version}.zip'
           # git archive = tracked files at HEAD only (fast, no history walk),
           # and honors .gitattributes `export-ignore` (excludes Test.apk).
           subprocess.run(
@@ -128,9 +128,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.version }}
-          name: LP-PC Suite v${{ steps.version.outputs.version }}
+          name: Lucky Patcher PC v${{ steps.version.outputs.version }}
           body_path: changelog.txt
-          files: LP-PC-Suite-v${{ steps.version.outputs.version }}.zip
+          files: LuckyPatcher-PC-v${{ steps.version.outputs.version }}.zip
           draft: false
           prerelease: false
         env:

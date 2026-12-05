@@ -1,7 +1,7 @@
 """
 Ads reward-grant patcher — "zero-length rewarded ad, still grants the reward".
 
-Goal (LP-PC home-made / Beta): the user taps "watch an ad for X", no video is
+Goal (Lucky Patcher PC home-made / Beta): the user taps "watch an ad for X", no video is
 shown (the ad effectively becomes length 0 / amount 0), yet the app's reward
 path still runs and grants X. This is the *rewarded* counterpart to
 ``ads_init_bypass.py`` (which only makes ads disappear, granting nothing).

@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – เครื่องมือ Modding ระดับมืออาชีพ",
-    "startup_log": "LP-PC Suite v{version} เริ่มต้นแล้ว",
+    "title": "Lucky Patcher PC {version} – เครื่องมือ Modding ระดับมืออาชีพ",
+    "startup_log": "Lucky Patcher PC v{version} เริ่มต้นแล้ว",
     "ready_log": "พร้อมสำหรับการเชื่อมต่ออุปกรณ์ APK หรือ ADB",
     "tools_placeholder": "เข้าถึงเครื่องมือระบบ ยูทิลิตี้การแพตช์ และแพตช์ชุมชนได้อย่างรวดเร็ว",
     "system_patch_title": "แพทช์ระบบ",
     "system_patch_msg": "แพตช์ระบบต้องการ root + ADB.\nอยู่ระหว่างการพัฒนา",
     "test_patch_log": "[Toolbox] วิ่งทดสอบแพทช์...",
-    "closing_log": "ปิด LP-PC Suite",
+    "closing_log": "ปิด Lucky Patcher PC",
     "safety_detected": "<b>ตรวจพบ <span style='color:#f85149;'>{reason}</span> เกินขีดจำกัดเวลา {count}!</b>",
     "safety_details": "<b>รายละเอียด:</b>",
     "safety_continue": "เพิ่มเกณฑ์ +5% และดำเนินการต่อ",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠LP-PC Suite",
+    "logo": "🛠Lucky Patcher PC",
     "apps": "📱 แอพที่ติดตั้ง",
     "detail": "🔍 APK รายละเอียด",
     "tools": "⚙️เครื่องมือ",
     "settings": "🛠  Settings",
-    "version": "เวอร์ชัน 5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 ค้นหาแอป...",
@@ -115,7 +115,7 @@
     "context_open_folder": "เปิดโฟลเดอร์",
     "context_copy_package": "คัดลอก Package",
     "context_copy_path": "คัดลอกเส้นทาง",
-    "patched_by_lppc": "แพตช์โดย LP-PC Suite",
+    "patched_by_lppc": "แพตช์โดย Lucky Patcher PC",
     "tooltip_colors": "สี:",
     "tooltip_patched": "🍀 แพทช์แล้ว",
     "context_open_patches": "🧩 เปิดเมนูของแพทช์",
@@ -402,7 +402,7 @@
       "btn_cancel": "ยกเลิก"
     },
     "wizard": {
-      "title": "ตัวช่วยสร้าง LP-PC Suite",
+      "title": "ตัวช่วยสร้าง Lucky Patcher PC",
       "header": "คุณต้องการทำอะไร?",
       "btn_ok": "เริ่ม",
       "btn_cancel": "ออก",
@@ -891,7 +891,7 @@
     "not_detected": "ตรวจไม่พบ",
     "not_available": "ไม่สามารถใช้ได้",
     "watermark": {
-      "title": "LP-PC Suite ได้รับการแก้ไขแล้ว",
+      "title": "Lucky Patcher PC ได้รับการแก้ไขแล้ว",
       "desc": "แพตช์แล้วบน {date}"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "ได้รับการคุ้มครอง",
       "desc": "ไม่สามารถแพทช์ได้"
+    },
+    "limit_play_integrity": {
+      "title": "ความสมบูรณ์ฝั่งเซิร์ฟเวอร์ (Play Integrity)",
+      "desc": "ตรวจพบ Play Integrity API ({name}) คำตัดสินถูกคำนวณบนเซิร์ฟเวอร์ของ Google — แพตช์ฝั่งไคลเอนต์ไม่สามารถทำให้ผ่านได้"
+    },
+    "limit_safetynet": {
+      "title": "การรับรอง Play Protect / SafetyNet",
+      "desc": "มี API การรับรองอุปกรณ์ ({name}) โทเคนการรับรองถูกตรวจสอบบนเซิร์ฟเวอร์ของ Google ไคลเอนต์ที่แพตช์แล้วจะไม่สามารถปลอมคำตัดสินที่ถูกต้องได้"
+    },
+    "limit_server_license": {
+      "title": "ใบอนุญาตที่จัดการโดยเซิร์ฟเวอร์",
+      "desc": "มี LVL ServerManagedPolicy ({name}) คำตัดสินใบอนุญาตสุดท้ายได้รับการสนับสนุนจากเซิร์ฟเวอร์ แพตช์ไคลเอนต์บังคับเฉพาะเส้นทางอนุญาตในเครื่อง"
+    },
+    "limit_server_receipt": {
+      "title": "อาจมีการตรวจสอบฝั่งเซิร์ฟเวอร์",
+      "desc": "มีตัวตรวจสอบใบเสร็จ/สิทธิ์ฝั่งเซิร์ฟเวอร์ ({name}) การตรวจสอบฝั่งเซิร์ฟเวอร์ (SSV) จะปฏิเสธการจำลองการซื้อฝั่งไคลเอนต์เท่านั้น"
+    },
+    "limit_play_update": {
+      "title": "การจำกัดการอัปเดตในแอป",
+      "desc": "มี Play in-app update API ({name}) แอปอาจปฏิเสธการทำงานบนเบิลด์เก่า ตัวพรอมป์อัปเดตเป็นพื้นที่ฝั่งไคลเอนต์ แต่นโยบายเวอร์ชันฝั่ง Play ยังคงมีอำนาจ"
+    },
+    "limit_asset_delivery": {
+      "title": "การจำกัดการส่งมอบแพ็กเกตแอสเซ็ต",
+      "desc": "มีการส่งมอบแพ็กเกตแอสเซ็ต Play ({name}) แพ็กเกตที่ขาด/ไม่ตรงกันอาจทำให้การโหลดเนื้อหาเสีย การส่งมอบควบคุมโดย Play"
+    },
+    "limit_native_pairip": {
+      "title": "เครื่องเสมือน PairIP เนทีฟ (ชั้นสแตติกบางส่วน)",
+      "desc": "มี {name} เครื่องเสมือน PairIP เนทีฟ + SignatureCheck อยู่นอกขอบเขตสแตติก smali โหมด pairip:bypass ครอบคลุมเฉพาะชั้น Java/manifest"
+    },
+    "limit_defense_in_depth": {
+      "title": "แนวป้องกันซ้อนกัน (แนวป้องกันแบบลึก)",
+      "desc": "ตรวจพบการตรวจสอบฝั่งเซิร์ฟเวอร์/เนทีฟอิสระ {count} รายการ ({names}) แอปนี้ซ้อนชั้นการป้องกัน — แพตช์ไคลเอนต์ตัวเดียวไม่สามารถทำให้สแตกผ่านได้ คาดว่าจะยังมีการบังคับใช้ฝั่งเซิร์ฟเวอร์ที่เหลืออยู่"
     }
   },
   "unpack": {

@@ -1,4 +1,4 @@
-"""Modern dark theme cho LP-PC Suite (v2 — bigger fonts)."""
+"""Modern dark theme cho Lucky Patcher PC (v2 — bigger fonts)."""
 from __future__ import annotations
 
 import re

@@ -74,7 +74,7 @@ class ADBWidgetManager:
         Build widget provider APK.
 
         Note: In real implementation, this would be a pre-built APK
-        included with LP-PC Suite. For now, we generate a minimal one.
+        included with Lucky Patcher PC. For now, we generate a minimal one.
         """
         self.log("[*] [Widgets] Building widget APK...")
 

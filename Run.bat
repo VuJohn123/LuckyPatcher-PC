@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================
-REM run.bat — Launch LP-PC Suite GUI with .venv
+REM run.bat — Launch Lucky Patcher PC GUI with .venv
 REM ============================================================
 REM Usage:
 REM   run.bat           → chạy GUI
@@ -45,7 +45,7 @@ REM ============================================================
 REM :run_gui — Launch GUI
 REM ============================================================
 :run_gui
-echo [*] Launching LP-PC Suite GUI...
+echo [*] Launching Lucky Patcher PC GUI...
 python src\run_gui.py
 set EXIT_CODE=%ERRORLEVEL%
 echo.

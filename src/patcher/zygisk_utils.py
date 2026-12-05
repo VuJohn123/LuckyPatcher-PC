@@ -45,10 +45,10 @@ def create_zygisk_module(
         with open(os.path.join(tmp, "module.prop"), "w") as f:
             f.write(
                 "id=lp_pc_zygisk_patch\n"
-                "name=LP-PC Zygisk Signature Patch\n"
+                "name=Lucky Patcher PC Zygisk Signature Patch\n"
                 f"version=v1-{variant}\n"
                 "versionCode=1\n"
-                "author=LP-PC Suite\n"
+                "author=Lucky Patcher PC\n"
                 "description=Disable APK signature verification (Zygisk)\n"
             )
 

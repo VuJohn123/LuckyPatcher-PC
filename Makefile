@@ -1,7 +1,7 @@
 .PHONY: help setup test lint fmt e2e clean audit quality security
 
 help:
-	@echo "LP-PC Suite — Make targets"
+	@echo "Lucky Patcher PC — Make targets"
 	@echo "  setup     - Create venv + install deps"
 	@echo "  test      - Run all tests"
 	@echo "  test-cov  - Run with coverage"

@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – 专业修改工具",
-    "startup_log": "LP-PC Suite v{version} 已启动",
+    "title": "Lucky Patcher PC {version} – 专业修改工具",
+    "startup_log": "Lucky Patcher PC v{version} 已启动",
     "ready_log": "准备接收 APK 或连接 ADB 设备",
     "tools_placeholder": "?????????????????????",
     "system_patch_title": "系统补丁",
     "system_patch_msg": "系统补丁需要 root + ADB。\n开发中。",
     "test_patch_log": "[Toolbox] 运行测试补丁...",
-    "closing_log": "关闭 LP-PC Suite",
+    "closing_log": "关闭 Lucky Patcher PC",
     "safety_detected": "<b>检测到 <span style='color:#f85149;'>{reason}</span> 超过阈值 {count} 次！</b>",
     "safety_details": "<b>详情:</b>",
     "safety_continue": "提高阈值 +5% 并继续",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠 LP-PC Suite",
+    "logo": "🛠 Lucky Patcher PC",
     "apps": "📱  已安装应用",
     "detail": "🔍  APK 详情",
     "tools": "⚙️  工具",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  搜索应用...",
@@ -115,7 +115,7 @@
     "context_open_folder": "打开文件夹",
     "context_copy_package": "复制包名",
     "context_copy_path": "复制路径",
-    "patched_by_lppc": "已由 LP-PC Suite 修补",
+    "patched_by_lppc": "已由 Lucky Patcher PC 修补",
     "tooltip_colors": "颜色: ",
     "tooltip_patched": "🍀 已修补",
     "context_open_patches": "🧩  打开补丁菜单",
@@ -402,7 +402,7 @@
       "btn_cancel": "取消"
     },
     "wizard": {
-      "title": "LP-PC Suite 向导",
+      "title": "Lucky Patcher PC 向导",
       "header": "你想做什么？",
       "btn_ok": "开始",
       "btn_cancel": "退出",
@@ -891,7 +891,7 @@
     "not_detected": "未检测到",
     "not_available": "不可用",
     "watermark": {
-      "title": "已使用 LP-PC Suite 修补",
+      "title": "已使用 Lucky Patcher PC 修补",
       "desc": "修补时间 {date}"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "受保护",
       "desc": "无法修补"
+    },
+    "limit_play_integrity": {
+      "title": "服务器端完整性（Play Integrity）",
+      "desc": "检测到 Play Integrity API（{name}）。判定在 Google 服务器上计算——客户端补丁无法满足。"
+    },
+    "limit_safetynet": {
+      "title": "Play Protect / SafetyNet 认证",
+      "desc": "存在设备认证 API（{name}）。认证令牌在 Google 服务器上验证；已修补的客户端无法伪造有效判定。"
+    },
+    "limit_server_license": {
+      "title": "服务器托管许可证",
+      "desc": "存在 LVL ServerManagedPolicy（{name}）。最终许可证判定由服务器决定；客户端补丁只能强制本地允许路径。"
+    },
+    "limit_server_receipt": {
+      "title": "可能存在服务器端验证",
+      "desc": "存在服务器端收据/授权验证器（{name}）。服务器端验证（SSV）会拒绝仅客户端的购买模拟。"
+    },
+    "limit_play_update": {
+      "title": "应用内更新限制",
+      "desc": "存在 Play 应用内更新 API（{name}）。应用可能拒绝在旧版本上运行；更新提示本身是客户端界面，但 Play 端的版本策略仍具权威。"
+    },
+    "limit_asset_delivery": {
+      "title": "资源包分发限制",
+      "desc": "存在 Play 资源包分发（{name}）。缺失/不匹配的资源包可能破坏内容加载；分发受 Play 控制。"
+    },
+    "limit_native_pairip": {
+      "title": "原生 PairIP 虚拟机（静态层仅部分）",
+      "desc": "存在 {name}。原生 PairIP 虚拟机 + SignatureCheck 不在静态 smali 范围内；只有 pairip:bypass 模式覆盖 Java/manifest 层。"
+    },
+    "limit_defense_in_depth": {
+      "title": "多层防御（纵深防御）",
+      "desc": "检测到 {count} 项独立的服务器/原生检查（{names}）。此应用叠加多层保护——单个客户端补丁无法满足整个堆栈；预计仍有服务器端强制执行。"
     }
   },
   "unpack": {

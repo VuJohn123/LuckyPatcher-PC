@@ -27,7 +27,7 @@ def window(qtbot, monkeypatch):
 # ============================================================
 class TestConstruction:
     def test_window_has_title(self, window):
-        assert "LP-PC Suite" in window.windowTitle()
+        assert "Lucky Patcher PC" in window.windowTitle()
 
     def test_title_includes_version(self, window):
         from core.version import VERSION

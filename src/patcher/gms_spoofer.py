@@ -123,7 +123,7 @@ class GMSSpoofer:
 
             if "GoogleSignIn" in content and "getLastSignedInAccount" in content:
                 new_content, n = pattern_signin.subn(
-                    r"# \1  # Disabled by LP-PC Suite", content
+                    r"# \1  # Disabled by Lucky Patcher PC", content
                 )
                 if n > 0:
                     content = new_content

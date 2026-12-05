@@ -1,5 +1,5 @@
 """
-i18n — Đa ngôn ngữ cho LP-PC Suite.
+i18n — Đa ngôn ngữ cho Lucky Patcher PC.
 
 Cơ chế:
   - Danh sách ngôn ngữ: `assets/i18n/languages.json`.
@@ -14,7 +14,7 @@ Cơ chế:
 Usage:
     from core.i18n import t, set_language, get_language
 
-    t("main_window.title")             # → "LP-PC Suite v4"
+    t("main_window.title")             # → "Lucky Patcher PC v4"
     t("sidebar.apps")                  # → "Ứng dụng đã cài"
     t("status.loaded", count=5)        # → "Đã tải 5 ứng dụng"
 

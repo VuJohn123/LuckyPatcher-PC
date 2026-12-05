@@ -1,5 +1,5 @@
 """
-LP-PC custom-patch builder — author `.txt` / `.lpzip` patches in-app.
+Lucky Patcher PC custom-patch builder — author `.txt` / `.lpzip` patches in-app.
 
 LP's custom-patch format (both the plain `.txt` and the zipped `.lpzip`
 container) is a sequence of target-file sections, each holding one or more
@@ -124,7 +124,7 @@ def write_lpzip(
         "name": patch.name,
         "description": patch.description,
         "version": "1.0",
-        "created_by": "LP-PC Suite",
+        "created_by": "Lucky Patcher PC",
         "patch_count": 1,
     }
     # LP archive layout: patches/<name>.txt + metadata.json.

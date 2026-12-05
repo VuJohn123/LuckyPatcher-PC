@@ -1,7 +1,7 @@
 """
 MCP Server — Model Context Protocol server for AI agent integration.
 
-Exposes LP-PC Suite capabilities via MCP protocol:
+Exposes Lucky Patcher PC capabilities via MCP protocol:
 - analyze_apk: Deep analysis of APK (license, ads, IAP, root, packer detection)
 - patch_apk: Apply patches (license, ads, IAP, signature, custom)
 - rebuild_apk: Rebuild and sign patched APK

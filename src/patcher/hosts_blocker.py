@@ -29,7 +29,7 @@ class HostsBlocker(BasePatcher):
 
         try:
             out.write_text(
-                "# LP-PC hosts block\n" + "\n".join(entries) + "\n",
+                "# Lucky Patcher PC hosts block\n" + "\n".join(entries) + "\n",
                 encoding="utf-8",
             )
         except OSError as e:

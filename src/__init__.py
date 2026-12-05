@@ -1,4 +1,4 @@
-"""LP-PC Suite — package root.
+"""Lucky Patcher PC — package root.
 
 `src/` itself is normally added to `sys.path` (see `src/tests/conftest.py`),
 so subpackages import as top-level `core`, `ui`, ... Importing them eagerly

@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – Alat Modding Profesional",
-    "startup_log": "LP-PC Suite v{version} dimulai",
+    "title": "Lucky Patcher PC {version} – Alat Modding Profesional",
+    "startup_log": "Lucky Patcher PC v{version} dimulai",
     "ready_log": "Siap menerima APK atau menghubungkan perangkat ADB",
     "tools_placeholder": "Akses cepat ke alat sistem, utilitas patch, dan patch komunitas.",
     "system_patch_title": "Patch Sistem",
     "system_patch_msg": "Patch sistem membutuhkan root + ADB.\nSedang dikembangkan.",
     "test_patch_log": "[Toolbox] Menjalankan patch uji...",
-    "closing_log": "Menutup LP-PC Suite",
+    "closing_log": "Menutup Lucky Patcher PC",
     "safety_detected": "<b>Terdeteksi <span style='color:#f85149;'>{reason}</span> melebihi ambang {count} kali!</b>",
     "safety_details": "<b>Detail:</b>",
     "safety_continue": "naikkan ambang +5% dan lanjutkan",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠 LP-PC Suite",
+    "logo": "🛠 Lucky Patcher PC",
     "apps": "📱  Aplikasi Terpasang",
     "detail": "🔍  Detail APK",
     "tools": "⚙️  Alat",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Cari aplikasi...",
@@ -115,7 +115,7 @@
     "context_open_folder": "Buka Folder",
     "context_copy_package": "Salin Paket",
     "context_copy_path": "Salin Jalur",
-    "patched_by_lppc": "Ditambal oleh LP-PC Suite",
+    "patched_by_lppc": "Ditambal oleh Lucky Patcher PC",
     "tooltip_colors": "Warna: ",
     "tooltip_patched": "🍀 Ditambal",
     "context_open_patches": "🧩  Buka Menu Patch",
@@ -402,7 +402,7 @@
       "btn_cancel": "Batal"
     },
     "wizard": {
-      "title": "Wizard LP-PC Suite",
+      "title": "Wizard Lucky Patcher PC",
       "header": "Apa yang ingin Anda lakukan?",
       "btn_ok": "Mulai",
       "btn_cancel": "Keluar",
@@ -891,7 +891,7 @@
     "not_detected": "Tidak terdeteksi",
     "not_available": "Tidak tersedia",
     "watermark": {
-      "title": "Ditambal dengan LP-PC Suite",
+      "title": "Ditambal dengan Lucky Patcher PC",
       "desc": "Ditambal pada {date}"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "Terlindungi",
       "desc": "Tidak dapat ditambal"
+    },
+    "limit_play_integrity": {
+      "title": "Integritas Sisi Server (Play Integrity)",
+      "desc": "API Play Integrity terdeteksi ({name}). Putusan dihitung di server Google — patch sisi klien tidak dapat memenuhinya."
+    },
+    "limit_safetynet": {
+      "title": "Attestasi Play Protect / SafetyNet",
+      "desc": "API attestasi perangkat ada ({name}). Token attestasi diverifikasi di server Google; klien yang sudah dipatch tidak dapat memalsukan putusan yang valid."
+    },
+    "limit_server_license": {
+      "title": "Lisensi yang Dikelola Server",
+      "desc": "LVL ServerManagedPolicy ada ({name}). Putusan lisensi akhir didukung server; patch klien hanya memaksa jalur izin lokal."
+    },
+    "limit_server_receipt": {
+      "title": "Kemungkinan Verifikasi Sisi Server",
+      "desc": "Pemeriksa tanda terima/entitlement sisi server ada ({name}). Verifikasi sisi server (SSV) akan menolak emulasi pembelian sisi klien saja."
+    },
+    "limit_play_update": {
+      "title": "Pembatasan Pembaruan Dalam Aplikasi",
+      "desc": "API pembaruan dalam aplikasi Play ada ({name}). Aplikasi dapat menolak berjalan pada build lama; prompt pembaruan itu sendiri adalah permukaan klien, tetapi kebijakan versi sisi Play tetap berwibawa."
+    },
+    "limit_asset_delivery": {
+      "title": "Pembatasan Pengiriman Paket Aset",
+      "desc": "Pengiriman paket aset Play ada ({name}). Paket yang hilang/tidak cocok dapat merusak pemuatan konten; pengiriman dikontrol Play."
+    },
+    "limit_native_pairip": {
+      "title": "VM PairIP Native (tier statis sebagian)",
+      "desc": "{name} ada. VM PairIP native + SignatureCheck di luar cakupan smali statis; mode pairip:bypass hanya mencakup tier Java/manifest."
+    },
+    "limit_defense_in_depth": {
+      "title": "Pertahanan Bertumpuk (pertahanan berlapis)",
+      "desc": "{count} pemeriksaan server/native independen terdeteksi ({names}). Aplikasi ini melapisi proteksi — satu patch klien tidak akan memenuhi tumpukan; harapkan penegakan sisa sisi server."
     }
   },
   "unpack": {

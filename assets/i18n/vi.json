@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – Công cụ Modding chuyên nghiệp",
-    "startup_log": "LP-PC Suite v{version} khởi động",
+    "title": "Lucky Patcher PC {version} – Công cụ Modding chuyên nghiệp",
+    "startup_log": "Lucky Patcher PC v{version} khởi động",
     "ready_log": "Sẵn sàng nhận APK hoặc kết nối thiết bị ADB",
     "tools_placeholder": "Truy cập nhanh các công cụ hệ thống, tiện ích và bản cập nhật.",
     "system_patch_title": "Vá hệ thống",
     "system_patch_msg": "System patch yêu cầu root + ADB.\nĐang phát triển.",
     "test_patch_log": "[Toolbox] Chạy test patch...",
-    "closing_log": "Đóng LP-PC Suite",
+    "closing_log": "Đóng Lucky Patcher PC",
     "safety_detected": "<b>Phát hiện <span style='color:#f85149;'>{reason}</span> vượt ngưỡng {count} lần!</b>",
     "safety_details": "<b>Chi tiết:</b>",
     "safety_continue": "nâng ngưỡng +5% và tiếp tục",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠 LP-PC Suite",
+    "logo": "🛠 Lucky Patcher PC",
     "apps": "📱  Ứng dụng đã cài",
     "detail": "🔍  Chi tiết APK",
     "tools": "⚙️  Công cụ",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Tìm ứng dụng...",
@@ -115,7 +115,7 @@
     "context_open_folder": "Mở thư mục",
     "context_copy_package": "Sao chép package",
     "context_copy_path": "Sao chép đường dẫn",
-    "patched_by_lppc": "Đã patch bởi LP-PC Suite",
+    "patched_by_lppc": "Đã patch bởi Lucky Patcher PC",
     "tooltip_colors": "Màu: ",
     "tooltip_patched": "🍀 Đã patch",
     "context_open_patches": "🧩  Mở Menu of Patches",
@@ -402,7 +402,7 @@
       "btn_cancel": "Hủy"
     },
     "wizard": {
-      "title": "Trình hướng dẫn LP-PC Suite",
+      "title": "Trình hướng dẫn Lucky Patcher PC",
       "header": "Bạn muốn làm gì?",
       "btn_ok": "Bắt đầu",
       "btn_cancel": "Thoát",
@@ -891,7 +891,7 @@
     "not_detected": "Không phát hiện",
     "not_available": "Không khả dụng",
     "watermark": {
-      "title": "Đã vá bằng LP-PC Suite",
+      "title": "Đã vá bằng Lucky Patcher PC",
       "desc": "Vá lúc {date}"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "Được bảo vệ",
       "desc": "Không thể vá"
+    },
+    "limit_play_integrity": {
+      "title": "Tính toàn vẹn phía máy chủ (Play Integrity)",
+      "desc": "Đã phát hiện Play Integrity API ({name}). Phán quyết được tính trên máy chủ của Google — bản vá phía client không thể đáp ứng."
+    },
+    "limit_safetynet": {
+      "title": "Chứng thực Play Protect / SafetyNet",
+      "desc": "Có API chứng thực thiết bị ({name}). Token chứng thực được xác minh trên máy chủ của Google; client đã vá không thể tạo ra phán quyết hợp lệ."
+    },
+    "limit_server_license": {
+      "title": "Giấy phép do máy chủ quản lý",
+      "desc": "Có LVL ServerManagedPolicy ({name}). Phán quyết giấy phép cuối cùng do máy chủ quyết định; bản vá client chỉ ép được đường cho phép cục bộ."
+    },
+    "limit_server_receipt": {
+      "title": "Có thể có xác minh phía máy chủ",
+      "desc": "Có trình xác minh biên nhận/quyền phía máy chủ ({name}). Xác minh phía máy chủ (SSV) sẽ từ chối việc giả lập mua hàng chỉ ở client."
+    },
+    "limit_play_update": {
+      "title": "Giới hạn cập nhật trong ứng dụng",
+      "desc": "Có Play in-app update API ({name}). Ứng dụng có thể từ chối chạy trên bản cũ; bản thân lời nhắc cập nhật là bề mặt client, nhưng chính sách phiên bản phía Play vẫn có thẩm quyền."
+    },
+    "limit_asset_delivery": {
+      "title": "Giới hạn phân phối gói tài nguyên",
+      "desc": "Có Play asset-pack delivery ({name}). Gói bị thiếu / không khớp có thể làm hỏng việc tải nội dung; việc phân phối do Play kiểm soát."
+    },
+    "limit_native_pairip": {
+      "title": "Máy ảo PairIP native (mức tĩnh chỉ một phần)",
+      "desc": "Có {name}. Máy ảo PairIP native + SignatureCheck nằm ngoài phạm vi smali tĩnh; chế độ pairip:bypass chỉ áp dụng cho tầng Java/manifest."
+    },
+    "limit_defense_in_depth": {
+      "title": "Nhiều lớp bảo vệ (phòng thủ theo chiều sâu)",
+      "desc": "Đã phát hiện {count} kiểm tra máy chủ/native độc lập ({names}). Ứng dụng này xếp chồng nhiều lớp bảo vệ — một bản vá client đơn lẻ không thể đáp ứng cả cụm; hãy lường trước việc máy chủ vẫn cưỡng chế phần còn lại."
     }
   },
   "unpack": {

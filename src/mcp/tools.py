@@ -1,5 +1,5 @@
 """
-MCP Tools — LP-PC Suite capabilities exposed as MCP tools.
+MCP Tools — Lucky Patcher PC capabilities exposed as MCP tools.
 """
 from __future__ import annotations
 

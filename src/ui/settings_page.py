@@ -1,5 +1,5 @@
 """
-SettingsPage — in-app settings for LP-PC Suite.
+SettingsPage — in-app settings for Lucky Patcher PC.
 
 One ``QGroupBox`` per section so the page stays organized and easy to extend:
 

@@ -1,5 +1,5 @@
 """
-MainWindow — UI shell cho LP-PC Suite.
+MainWindow — UI shell cho Lucky Patcher PC.
 
 v4 (2026):
   - Log panel RESIZABLE qua QSplitter (drag handle giữa content/log).
@@ -84,7 +84,7 @@ class MainWindow(QMainWindow):
     # TITLE / ICON
     # ============================================================
     def _title_text(self) -> str:
-        """Window title with the concrete version (e.g. ``5.1.0``)."""
+        """Window title with the concrete version (e.g. ``5.2.0``)."""
         base = t("main_window.title")
         # The i18n title carries a ``{version}`` placeholder; substitute the
         # real version. Fall back gracefully if a locale lacks the placeholder.
@@ -1262,8 +1262,12 @@ class MainWindow(QMainWindow):
                 self.settings_page.set_mcp_running(True)
             return
 
-        project_root = Path(__file__).resolve().parent.parent
-        cmd = [sys.executable, "-m", "src.mcp.server"]
+        # main_window.py -> ui/ -> src/ -> <repo root>. ``python -m src.mcp``
+        # needs the *repo root* on sys.path (that is where the ``src`` package
+        # lives); using ``.../src`` as cwd made the module unresolvable
+        # ("No module named 'src'") so the server never started.
+        project_root = Path(__file__).resolve().parent.parent.parent
+        cmd = [sys.executable, "-m", "src.mcp"]
         try:
             creation = 0
             if sys.platform == "win32":

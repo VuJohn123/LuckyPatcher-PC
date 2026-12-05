@@ -56,7 +56,7 @@ async def test_initialize_handshake():
         "params": {"clientInfo": {"name": "test", "version": "0"}},
     })
     assert response["result"]["protocolVersion"]
-    assert response["result"]["serverInfo"]["name"] == "LP-PC Suite"
+    assert response["result"]["serverInfo"]["name"] == "Lucky Patcher PC"
 
 
 def _run_stdio(requests: list[dict]) -> list[dict]:

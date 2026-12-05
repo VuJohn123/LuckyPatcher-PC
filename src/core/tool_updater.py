@@ -180,7 +180,7 @@ def _fetch_latest_release(repo: str, timeout_sec: float) -> dict | None:
     url = f"https://api.github.com/repos/{repo}/releases/latest"
     req = urllib.request.Request(url, headers={
         "Accept": "application/vnd.github+json",
-        "User-Agent": "LP-PC-Suite-ToolUpdater/1.0",
+        "User-Agent": "LuckyPatcher-PC-ToolUpdater/1.0",
     })
 
     try:

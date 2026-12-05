@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} - प्रोफेशनल मोडिंग टूल",
-    "startup_log": "LP-PC Suite v{version} प्रारंभ हुआ",
+    "title": "Lucky Patcher PC {version} - प्रोफेशनल मोडिंग टूल",
+    "startup_log": "Lucky Patcher PC v{version} प्रारंभ हुआ",
     "ready_log": "APK या ADB डिवाइस कनेक्शन के लिए तैयार",
     "tools_placeholder": "सिस्टम टूल्स, पैचिंग उपयोगिताओं और सामुदायिक पैच तक त्वरित पहुंच।",
     "system_patch_title": "सिस्टम पैच",
     "system_patch_msg": "सिस्टम पैच के लिए विकास के तहत root + ADB.\n की आवश्यकता है।",
     "test_patch_log": "[Toolbox] रनिंग टेस्ट पैच...",
-    "closing_log": "LP-PC Suite को बंद करना",
+    "closing_log": "Lucky Patcher PC को बंद करना",
     "safety_detected": "<b> का पता चला कि <span style='color:#f85149;'>{reason}</span> सीमा {count} समय से अधिक है!</b>",
     "safety_details": "<b>विवरण:</b>",
     "safety_continue": "सीमा +5% बढ़ाएँ और जारी रखें",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠LP-PC Suite",
+    "logo": "🛠Lucky Patcher PC",
     "apps": "📱 इंस्टॉल किए गए ऐप्स",
     "detail": "🔍 APK विवरण",
     "tools": "⚙️ उपकरण",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 ऐप्स खोजें...",
@@ -115,7 +115,7 @@
     "context_open_folder": "फोल्डर खोलें",
     "context_copy_package": "Package कॉपी करें",
     "context_copy_path": "पथ कॉपी करें",
-    "patched_by_lppc": "LP-PC Suite द्वारा पैच किया गया",
+    "patched_by_lppc": "Lucky Patcher PC द्वारा पैच किया गया",
     "tooltip_colors": "रंग:",
     "tooltip_patched": "🍀पैच किया गया",
     "context_open_patches": "🧩पैच का मेनू खोलें",
@@ -402,7 +402,7 @@
       "btn_cancel": "रद्द करना"
     },
     "wizard": {
-      "title": "LP-PC Suite विज़ार्ड",
+      "title": "Lucky Patcher PC विज़ार्ड",
       "header": "आप क्या करना चाहते हैं?",
       "btn_ok": "शुरू",
       "btn_cancel": "बाहर निकलना",
@@ -891,7 +891,7 @@
     "not_detected": "का पता नहीं चला",
     "not_available": "उपलब्ध नहीं है",
     "watermark": {
-      "title": "LP-PC Suite पैच किया गया",
+      "title": "Lucky Patcher PC पैच किया गया",
       "desc": "{date} पर पैच किया गया"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "संरक्षित",
       "desc": "पैच नहीं किया जा सकता"
+    },
+    "limit_play_integrity": {
+      "title": "सर्वर-साइड इंटीग्रिटी (Play Integrity)",
+      "desc": "Play Integrity API का पता चला ({name})। निर्णय Google के सर्वर पर गणना की जाती है — क्लाइंट-साइड पैच इसे संतुष्ट नहीं कर सकते।"
+    },
+    "limit_safetynet": {
+      "title": "Play Protect / SafetyNet प्रमाणीकरण",
+      "desc": "डिवाइस-प्रमाणीकरण API मौजूद है ({name})। प्रमाणीकरण टोकन Google के सर्वर पर सत्यापित होता है; पैच किया गया क्लाइंट मान्य निर्णय की जालसाजी नहीं कर सकता।"
+    },
+    "limit_server_license": {
+      "title": "सर्वर-प्रबंधित लाइसेंस",
+      "desc": "LVL ServerManagedPolicy मौजूद है ({name})। अंतिम लाइसेंस निर्णय सर्वर-समर्थित है; क्लाइंट पैच केवल स्थानीय अनुमति पथ को बाध्य करते हैं।"
+    },
+    "limit_server_receipt": {
+      "title": "संभावित सर्वर-साइड सत्यापन",
+      "desc": "सर्वर-साइड रसीद/एंटाइटलमेंट सत्यापक मौजूद है ({name})। सर्वर-साइड सत्यापन (SSV) क्लाइंट-केवल खरीद अनुकरण को अस्वीकार करेगा।"
+    },
+    "limit_play_update": {
+      "title": "इन-ऐप अपडेट प्रतिबंध",
+      "desc": "Play इन-ऐप अपडेट API मौजूद है ({name})। ऐप पुराने बिल्ड पर चलने से इनकार कर सकता है; अपडेट प्रॉम्प्ट स्वयं एक क्लाइंट सतह है, लेकिन Play-साइड संस्करण नीति प्राधिकृत बनी रहती है।"
+    },
+    "limit_asset_delivery": {
+      "title": "एसेट-पैक वितरण प्रतिबंध",
+      "desc": "Play एसेट-पैक वितरण मौजूद है ({name})। गायब/मेल न खाते पैक सामग्री लोडिंग को तोड़ सकते हैं; वितरण Play-नियंत्रित है।"
+    },
+    "limit_native_pairip": {
+      "title": "नेटिव PairIP VM (स्थैतिक स्तर आंशिक)",
+      "desc": "{name} मौजूद है। नेटिव PairIP VM + SignatureCheck स्थैतिक smali के दायरे से बाहर हैं; pairip:bypass मोड केवल Java/manifest स्तर को कवर करता है।"
+    },
+    "limit_defense_in_depth": {
+      "title": "स्तंभित रक्षा (गहन रक्षा)",
+      "desc": "{count} स्वतंत्र सर्वर/नेटिव जांच का पता चला ({names})। यह ऐप सुरक्षा की परतें बनाता है — एकल क्लाइंट पैच स्टैक को संतुष्ट नहीं करेगा; शेष सर्वर-साइड प्रवर्तन की अपेक्षा करें।"
     }
   },
   "unpack": {

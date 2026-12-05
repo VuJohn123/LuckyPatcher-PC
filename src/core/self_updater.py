@@ -42,7 +42,7 @@ logger = logging.getLogger(__name__)
 
 _REPO = "VuJohn123/LuckyPatcher-PC"
 _LATEST_URL = f"https://api.github.com/repos/{_REPO}/releases/latest"
-_UA = "LP-PC-Suite-SelfUpdater/1.0"
+_UA = "LuckyPatcher-PC-SelfUpdater/1.0"
 _DISABLE = os.environ.get("LP_SELF_UPDATE_DISABLE", "").strip().lower() in (
     "1", "true", "yes", "on",
 )
@@ -158,7 +158,7 @@ def _detect_strip(names: list[str]) -> str:
 
     Only strips a genuine release wrapper — a single top-level folder whose
     name identifies the project (GitHub's ``LuckyPatcher-PC-<branch>`` or our
-    own ``LP-PC-Suite-vX``). A legitimate source dir like ``src/`` is NOT a
+    own ``LuckyPatcher-PC-vX``). A legitimate source dir like ``src/`` is NOT a
     wrapper and must be preserved.
     """
     tops = {n.split("/", 1)[0] for n in names if "/" in n}
@@ -183,7 +183,7 @@ def _iter_zip_files(zip_path: str):
 def plan_delta(zip_path: str, install_root: str) -> DeltaPlan:
     """Compare the release zip against ``install_root`` → a :class:`DeltaPlan`.
 
-    A zip that contains a single top-level folder (e.g. ``LP-PC-Suite-v5/``) is
+    A zip that contains a single top-level folder (e.g. ``LuckyPatcher-PC-v5/``) is
     handled transparently — that prefix is stripped.
     """
     plan = DeltaPlan(version="")

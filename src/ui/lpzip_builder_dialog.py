@@ -1,4 +1,4 @@
-"""LP-PC custom-patch builder dialog — author .txt / .lpzip patches in-app.
+"""Lucky Patcher PC custom-patch builder dialog — author .txt / .lpzip patches in-app.
 
 A flat operations table (target file | search | replace) is grouped by target
 file into LP sections on save. Masks (** * ? <reg> <label> <any>) are supported

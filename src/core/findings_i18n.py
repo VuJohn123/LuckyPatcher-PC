@@ -243,6 +243,27 @@ def _localize_one(finding: dict) -> dict:
             out["description"] = t("findings.lp_detection.desc_no")
         return out
 
+    # ---- server-side / native integrity limits --------------------------
+    # These ``limit_*`` findings are emitted in English by
+    # ``scanner/checks/integrity_limit_check.py``; localize them here so the
+    # caution block renders in the UI language. ``details[0]`` carries the
+    # detected class / marker (``{name}``); ``limit_defense_in_depth`` uses
+    # ``{count}`` + ``{names}`` instead.
+    if ftype.startswith("limit_"):
+        suffix = ftype[len("limit_"):]
+        if suffix == "defense_in_depth":
+            out["title"] = t("findings.limit_defense_in_depth.title")
+            out["description"] = t(
+                "findings.limit_defense_in_depth.desc",
+                count=len(details),
+                names=_join_details(details),
+            )
+        else:
+            out["title"] = t(f"findings.{ftype}.title")
+            name = str(details[0]) if details else ""
+            out["description"] = t(f"findings.{ftype}.desc", name=name)
+        return out
+
     # Unknown type — leave the finding untouched.
     return out
 

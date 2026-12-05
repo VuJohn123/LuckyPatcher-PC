@@ -1,5 +1,5 @@
 /*
- * LP-PC Suite — Frida dex-dumper agent.
+ * Lucky Patcher PC — Frida dex-dumper agent.
  *
  * Recovers decrypted dex bytecode from a running, packed Android app.
  *

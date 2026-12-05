@@ -33,7 +33,7 @@ def main() -> int:
         return 1
 
     print("=" * 70)
-    print("E2E Test — LP-PC Suite")
+    print("E2E Test — Lucky Patcher PC")
     print("=" * 70)
     print(f"Input:  {args.apk}")
     print(f"Mode:   {args.mode}")

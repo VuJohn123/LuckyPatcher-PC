@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – Professional Modding Tool",
-    "startup_log": "LP-PC Suite v{version} started",
+    "title": "Lucky Patcher PC {version} – Professional Modding Tool",
+    "startup_log": "Lucky Patcher PC v{version} started",
     "ready_log": "Ready for an APK or ADB device connection",
     "tools_placeholder": "Quick access to system tools, patching utilities, and community patches.",
     "system_patch_title": "System Patch",
     "system_patch_msg": "System patch requires root + ADB.\nUnder development.",
     "test_patch_log": "[Toolbox] Running test patch...",
-    "closing_log": "Closing LP-PC Suite",
+    "closing_log": "Closing Lucky Patcher PC",
     "safety_detected": "<b>Detected <span style='color:#f85149;'>{reason}</span> exceeding the threshold {count} time(s)!</b>",
     "safety_details": "<b>Details:</b>",
     "safety_continue": "raise the threshold by +5% and continue",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠 LP-PC Suite",
+    "logo": "🛠 Lucky Patcher PC",
     "apps": "📱  Installed Apps",
     "detail": "🔍  APK Detail",
     "tools": "⚙️  Tools",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Search apps...",
@@ -115,7 +115,7 @@
     "context_open_folder": "Open Folder",
     "context_copy_package": "Copy Package",
     "context_copy_path": "Copy Path",
-    "patched_by_lppc": "Patched by LP-PC Suite",
+    "patched_by_lppc": "Patched by Lucky Patcher PC",
     "tooltip_colors": "Colors: ",
     "tooltip_patched": "🍀 Patched",
     "context_open_patches": "🧩  Open Menu of Patches",
@@ -402,7 +402,7 @@
       "btn_cancel": "Cancel"
     },
     "wizard": {
-      "title": "LP-PC Suite Wizard",
+      "title": "Lucky Patcher PC Wizard",
       "header": "What do you want to do?",
       "btn_ok": "Start",
       "btn_cancel": "Exit",
@@ -891,7 +891,7 @@
     "not_detected": "Not detected",
     "not_available": "Not available",
     "watermark": {
-      "title": "LP-PC Suite Patched",
+      "title": "Lucky Patcher PC Patched",
       "desc": "Patched on {date}"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "Protected",
       "desc": "Cannot patch"
+    },
+    "limit_play_integrity": {
+      "title": "Server-Side Integrity (Play Integrity)",
+      "desc": "Play Integrity API detected ({name}). The verdict is computed on Google's servers — client-side patches cannot satisfy it."
+    },
+    "limit_safetynet": {
+      "title": "Play Protect / SafetyNet Attestation",
+      "desc": "Device-attestation API present ({name}). The attestation token is verified on Google's servers; a patched client cannot forge a valid verdict."
+    },
+    "limit_server_license": {
+      "title": "Server-Managed License",
+      "desc": "LVL ServerManagedPolicy present ({name}). The final license verdict is server-backed; client patches force only the local allow-path."
+    },
+    "limit_server_receipt": {
+      "title": "Possible Server-Side Verification",
+      "desc": "Server-side receipt/entitlement verifier present ({name}). Server-side verification (SSV) will reject client-only purchase emulation."
+    },
+    "limit_play_update": {
+      "title": "In-App Update Gating",
+      "desc": "Play in-app update API present ({name}). The app may refuse to run on a stale build; the update prompt itself is a client surface, but the Play-side version policy remains authoritative."
+    },
+    "limit_asset_delivery": {
+      "title": "Asset-Pack Delivery Gating",
+      "desc": "Play asset-pack delivery present ({name}). Missing / mismatched packs can break content loading; delivery is Play-gated."
+    },
+    "limit_native_pairip": {
+      "title": "Native PairIP VM (static tier partial)",
+      "desc": "{name} present. The native PairIP VM + SignatureCheck are out of scope for static smali; the pairip:bypass mode covers the Java/manifest tier only."
+    },
+    "limit_defense_in_depth": {
+      "title": "Stacked Defenses (defense-in-depth)",
+      "desc": "{count} independent server/native checks detected ({names}). This app layers protections — a single client patch will not satisfy the stack; expect residual server-side enforcement."
     }
   },
   "unpack": {

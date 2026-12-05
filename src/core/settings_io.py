@@ -1,4 +1,4 @@
-"""Settings import/export — round-trip the LP-PC configuration file.
+"""Settings import/export — round-trip the Lucky Patcher PC configuration file.
 
 Export writes the active configuration to a ``.yaml`` or ``.json`` file for
 sharing or backup. Import reads such a file, validates its structure against

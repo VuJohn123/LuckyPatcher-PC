@@ -169,7 +169,7 @@ _BILLING_SERVICE_SMALI = r""".class public Lcom/chelpus/lackypatch/BillingServic
 .super Lcom/chelpus/lackypatch/IInAppBillingService$Stub;
 .source "BillingService.java"
 
-.field private static final TAG:Ljava/lang/String; = "LP-PC-BillingProxy"
+.field private static final TAG:Ljava/lang/String; = "Lucky Patcher PC-BillingProxy"
 
 .field private static final FAKE_PURCHASE_DATA:Ljava/lang/String; = "{\"orderId\":\"GPA.1234-5678-9012-34567\",\"packageName\":\"com.example\",\"productId\":\"fake_product\",\"purchaseTime\":1700000000000,\"purchaseState\":0,\"purchaseToken\":\"fake_token\",\"acknowledged\":true,\"autoRenewing\":false}"
 
@@ -263,7 +263,7 @@ _ANDROID_MANIFEST_TEMPLATE = """<?xml version="1.0" encoding="utf-8"?>
     <uses-permission android:name="com.android.vending.BILLING" />
 
     <application
-        android:label="LP-PC IAP Proxy"
+        android:label="Lucky Patcher PC IAP Proxy"
         android:allowBackup="false">
 
         <service
@@ -284,7 +284,7 @@ _ANDROID_MANIFEST_TEMPLATE = """<?xml version="1.0" encoding="utf-8"?>
 </manifest>
 """
 
-_README_TEMPLATE = """# AIDL Proxy — LP-PC Suite
+_README_TEMPLATE = """# AIDL Proxy — Lucky Patcher PC
 
 Generated proxy package: `__PACKAGE_NAME__`
 
@@ -300,7 +300,7 @@ Generated proxy package: `__PACKAGE_NAME__`
 4. Install: `adb install proxy-aligned-debugSigned.apk`
 
 5. Static patch target app redirect BIND action:
-   `--mode "iap:proxy"` (LP-PC Suite auto-generate)
+   `--mode "iap:proxy"` (Lucky Patcher PC auto-generate)
 
 ## Methods (__METHOD_COUNT__)
 __METHODS_LIST__

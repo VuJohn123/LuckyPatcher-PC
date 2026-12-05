@@ -3,7 +3,7 @@ Repack / signing-scheme integrity check.
 
 Detects which Android APK Signature Scheme versions are present (v1 JAR, v2/v3
 APK Signing Block) and whether the certificate looks like the AOSP test key
-(the default LP-PC re-sign key). This complements the packer checks: a v1-only
+(the default Lucky Patcher PC re-sign key). This complements the packer checks: a v1-only
 or testkey-signed APK is a strong repack / mod indicator, and the absence of a
 v2/v3 block means signature-level integrity checks in the app are weaker.
 

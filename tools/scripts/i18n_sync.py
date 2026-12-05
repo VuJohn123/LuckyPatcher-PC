@@ -81,7 +81,7 @@ def _cmd_add(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Check and sync LP-PC translation catalogs.",
+        description="Check and sync Lucky Patcher PC translation catalogs.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – Professionelles Modding-Tool",
-    "startup_log": "LP-PC Suite v{version} gestartet",
+    "title": "Lucky Patcher PC {version} – Professionelles Modding-Tool",
+    "startup_log": "Lucky Patcher PC v{version} gestartet",
     "ready_log": "Bereit für einen APK- oder ADB-Geräteanschluss",
     "tools_placeholder": "Schneller Zugriff auf Systemtools, Patch-Dienstprogramme und Community-Patches.",
     "system_patch_title": "Systempatch",
     "system_patch_msg": "Der Systempatch erfordert root + ADB.\nunter Entwicklung.",
     "test_patch_log": "[Toolbox] Test-Patch wird ausgeführt...",
-    "closing_log": "Schließen LP-PC Suite",
+    "closing_log": "Schließen Lucky Patcher PC",
     "safety_detected": "<b>Erkannt: <span style='color:#f85149;'>{reason}</span> überschreitet den Schwellenwert {count} Zeit(en)!</b>",
     "safety_details": "<b>Details:</b>",
     "safety_continue": "Erhöhen Sie den Schwellenwert um +5 % und fahren Sie fort",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠 LP-PC Suite",
+    "logo": "🛠 Lucky Patcher PC",
     "apps": "📱 Installierte Apps",
     "detail": "🔍 APK Detail",
     "tools": "⚙️ Werkzeuge",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 Apps suchen...",
@@ -115,7 +115,7 @@
     "context_open_folder": "Ordner öffnen",
     "context_copy_package": "Kopieren Sie Package",
     "context_copy_path": "Pfad kopieren",
-    "patched_by_lppc": "Gepatcht von LP-PC Suite",
+    "patched_by_lppc": "Gepatcht von Lucky Patcher PC",
     "tooltip_colors": "Farben:",
     "tooltip_patched": "🍀 Gepatcht",
     "context_open_patches": "🧩 Öffnen Sie das Patch-Menü",
@@ -402,7 +402,7 @@
       "btn_cancel": "Stornieren"
     },
     "wizard": {
-      "title": "LP-PC Suite-Assistent",
+      "title": "Lucky Patcher PC-Assistent",
       "header": "Was möchten Sie tun?",
       "btn_ok": "Start",
       "btn_cancel": "Ausfahrt",
@@ -891,7 +891,7 @@
     "not_detected": "Nicht erkannt",
     "not_available": "Nicht verfügbar",
     "watermark": {
-      "title": "LP-PC Suite Gepatcht",
+      "title": "Lucky Patcher PC Gepatcht",
       "desc": "Gepatcht auf {date}"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "Geschützt",
       "desc": "Kann nicht gepatcht werden"
+    },
+    "limit_play_integrity": {
+      "title": "Serverseitige Integrität (Play Integrity)",
+      "desc": "Play Integrity API erkannt ({name}). Das Urteil wird auf Googles Servern berechnet — Client-seitige Patches können es nicht erfüllen."
+    },
+    "limit_safetynet": {
+      "title": "Play Protect / SafetyNet-Attestierung",
+      "desc": "Geräte-Attestierungs-API vorhanden ({name}). Das Attestierungstoken wird auf Googles Servern verifiziert; ein gepatchter Client kann kein gültiges Urteil fälschen."
+    },
+    "limit_server_license": {
+      "title": "Serverseitig verwaltete Lizenz",
+      "desc": "LVL ServerManagedPolicy vorhanden ({name}). Das endgültige Lizenzurteil ist servergestützt; Client-Patches erzwingen nur den lokalen Erlaubnispfad."
+    },
+    "limit_server_receipt": {
+      "title": "Mögliche serverseitige Verifizierung",
+      "desc": "Serverseitiger Beleg-/Anspruchsprüfer vorhanden ({name}). Die serverseitige Verifizierung (SSV) lehnt eine reine Client-Kaufemulation ab."
+    },
+    "limit_play_update": {
+      "title": "Einschränkung von In-App-Updates",
+      "desc": "Play In-App-Update-API vorhanden ({name}). Die App kann sich weigern, auf einem veralteten Build zu laufen; die Update-Aufforderung selbst ist eine Client-Oberfläche, aber die Versionsrichtlinie seitens Play bleibt maßgeblich."
+    },
+    "limit_asset_delivery": {
+      "title": "Einschränkung der Asset-Pack-Lieferung",
+      "desc": "Play Asset-Pack-Lieferung vorhanden ({name}). Fehlende/nicht passende Packs können das Laden von Inhalten brechen; die Lieferung wird von Play kontrolliert."
+    },
+    "limit_native_pairip": {
+      "title": "Native PairIP-VM (statische Ebene teilweise)",
+      "desc": "{name} vorhanden. Die native PairIP-VM + SignatureCheck sind außerhalb des statischen Smali-Bereichs; der Modus pairip:bypass deckt nur die Java/Manifest-Ebene ab."
+    },
+    "limit_defense_in_depth": {
+      "title": "Gestapelte Abwehrmaßnahmen (Verteidigung in der Tiefe)",
+      "desc": "{count} unabhängige Server-/Native-Prüfungen erkannt ({names}). Diese App stapelt Schutzmaßnahmen — ein einzelner Client-Patch erfüllt den Stapel nicht; erwarten Sie verbleibende serverseitige Durchsetzung."
     }
   },
   "unpack": {

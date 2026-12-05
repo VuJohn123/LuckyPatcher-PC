@@ -8,7 +8,7 @@
 #                   full endpoints). hosts.lp is derived from the valid
 #                   hostnames in this section (see hosts_blocker.py).
 #
-# LP-PC Suite auto-loads this file if present at assets/AdsBlockList.txt
+# Lucky Patcher PC auto-loads this file if present at assets/AdsBlockList.txt
 # User overrides go in assets/AdsBlockList_user_edit.txt (merged).
 
 [HTTP]

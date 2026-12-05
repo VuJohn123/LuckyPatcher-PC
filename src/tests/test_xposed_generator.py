@@ -423,7 +423,7 @@ class TestSignatureSpoof:
             / "xposed" / "hooks" / "InstallHook$0.smali"
         ).read_text()
         assert "afterHookedMethod" in inner
-        assert "LP-PC-InstallHook" in inner
+        assert "Lucky Patcher PC-InstallHook" in inner
 
     def test_signature_spoof_does_not_break_other_hooks(self, tmp_path):
         gen = XposedModuleGenerator(log_callback=lambda *a: None)

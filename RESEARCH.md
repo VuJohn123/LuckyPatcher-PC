@@ -1,4 +1,4 @@
-# Research: Lucky Patcher (Android) → LP-PC map
+# Research: Lucky Patcher (Android) → Lucky Patcher PC map
 
 Sources: luckypatchers.com, patch.chelpus.com (custom-patch cloud DB), Freezdy413485/LP-GUI (screenshot deep-report, 16p), LP-DeCodes (LP 12.10.4 binaries). DeepSeek share gated.
 
@@ -42,7 +42,7 @@ LP-DeCodes confirms version 12.10.4 + standalone proxy server APK (covered by ou
 
 ### Original LP 12.10.4 Architecture (4 Layers)
 
-| Layer | Description | Components | LP-PC Status |
+| Layer | Description | Components | Lucky Patcher PC Status |
 |-------|-------------|------------|--------------|
 | **0. OS / Framework** | Modifies `services.jar`, `framework.jar`, `android.policy.jar` | ODEX patching, Modified Play Store (replaces Play services), Patch to Android (system sig check), BootList (re-apply patches on boot), Widgets (home screen) | ❌ Requires ADB + root; **future work** |
 | **1. System / App** | Modified Play Store APK (signed with platform key), standalone billing proxy APK | `com.chelpus.lackypatch.LackyPatchService`, IAP proxy server | ✅ Layer 2 covered (DEX/AIDL proxy); Layer 1 needs ADB install |

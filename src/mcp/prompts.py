@@ -14,7 +14,7 @@ def register_prompts(server):
         return [
             {
                 "role": "system",
-                "content": "You are an expert Android reverse engineer analyzing APKs with LP-PC Suite."
+                "content": "You are an expert Android reverse engineer analyzing APKs with Lucky Patcher PC."
             },
             {
                 "role": "user",
@@ -38,7 +38,7 @@ Return a structured analysis report."""
         return [
             {
                 "role": "system",
-                "content": "You are an expert Android patcher using LP-PC Suite."
+                "content": "You are an expert Android patcher using Lucky Patcher PC."
             },
             {
                 "role": "user",
@@ -63,7 +63,7 @@ Return the patching result with output APK path."""
         return [
             {
                 "role": "system",
-                "content": "You are an Android deployment expert using LP-PC Suite."
+                "content": "You are an Android deployment expert using Lucky Patcher PC."
             },
             {
                 "role": "user",
@@ -98,7 +98,7 @@ Return installation result."""
         return [
             {
                 "role": "system",
-                "content": "You are an expert Android modder using LP-PC Suite for complete APK modification pipeline."
+                "content": "You are an expert Android modder using Lucky Patcher PC for complete APK modification pipeline."
             },
             {
                 "role": "user",
@@ -134,7 +134,7 @@ Return complete pipeline report with all steps."""
         return [
             {
                 "role": "system",
-                "content": "You are an ADB device management expert using LP-PC Suite."
+                "content": "You are an ADB device management expert using Lucky Patcher PC."
             },
             {
                 "role": "user",
@@ -174,7 +174,7 @@ Please use the manage_patches tool to perform this action."""
         return [
             {
                 "role": "system",
-                "content": "You are an expert troubleshooter for LP-PC Suite APK patching issues."
+                "content": "You are an expert troubleshooter for Lucky Patcher PC APK patching issues."
             },
             {
                 "role": "user",

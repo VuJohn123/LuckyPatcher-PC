@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class MCPServerConfig:
     """MCP Server configuration."""
-    name: str = "LP-PC Suite"
+    name: str = "Lucky Patcher PC"
     version: str = "1.0.0"
     description: str = "Lucky Patcher PC Suite MCP Server"
     capabilities: dict[str, Any] = field(default_factory=lambda: {

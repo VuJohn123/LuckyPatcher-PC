@@ -2,7 +2,7 @@
 
 Lucky Patcher users recognise a small set of failure codes when a patch or
 install goes wrong. This module maps a raw exception/message onto that taxonomy
-so LP-PC's log speaks the same language:
+so Lucky Patcher PC's log speaks the same language:
 
     N1  Signature / verification failure
     N2  Permission denied / no root
@@ -53,7 +53,7 @@ _RULES: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
     (
         "N2",
         "Permission denied / no root",
-        "Verify root access and grant it to LP-PC; check file permissions.",
+        "Verify root access and grant it to Lucky Patcher PC; check file permissions.",
         (
             "permission denied", "operation not permitted", "eacces",
             "access denied", "must be root", "require root", "requires root",

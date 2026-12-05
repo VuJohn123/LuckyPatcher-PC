@@ -41,7 +41,7 @@ def test_create_module_prop_content(tmp_path):
     with zipfile.ZipFile(out, "r") as z:
         prop = z.read("module.prop").decode()
     assert "id=lp_pc_signature_patch" in prop
-    assert "name=LP-PC Signature Patch" in prop
+    assert "name=Lucky Patcher PC Signature Patch" in prop
 
 
 def test_create_module_script_content(tmp_path):

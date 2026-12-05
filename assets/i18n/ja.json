@@ -1,13 +1,13 @@
 {
   "main_window": {
-    "title": "LP-PC Suite {version} – プロフェッショナルな改造ツール",
-    "startup_log": "LP-PC Suite v{version} が開始されました",
+    "title": "Lucky Patcher PC {version} – プロフェッショナルな改造ツール",
+    "startup_log": "Lucky Patcher PC v{version} が開始されました",
     "ready_log": "APK または ADB デバイス接続の準備ができました",
     "tools_placeholder": "システム ツール、パッチ適用ユーティリティ、コミュニティ パッチにすばやくアクセスできます。",
     "system_patch_title": "システムパッチ",
     "system_patch_msg": "システムパッチにはroot + ADB.\nが必要です開発中。",
     "test_patch_log": "[Toolbox] テスト パッチを実行しています...",
-    "closing_log": "LP-PC Suite を終了します",
+    "closing_log": "Lucky Patcher PC を終了します",
     "safety_detected": "<b><span style='color:#f85149;'>{reason}</span> がしきい値 {count} 時間超過を検出しました!</b>",
     "safety_details": "<b>詳細:</b>",
     "safety_continue": "しきい値を +5% 上げて続行します",
@@ -59,12 +59,12 @@
     "mcp_failed": "Failed to start MCP server: {reason}"
   },
   "sidebar": {
-    "logo": "🛠 LP-PC Suite",
+    "logo": "🛠 Lucky Patcher PC",
     "apps": "📱 インストールされているアプリ",
     "detail": "🔍 APK 詳細",
     "tools": "⚙️ツール",
     "settings": "🛠  Settings",
-    "version": "v5.1.0"
+    "version": "v5.2.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 アプリを検索...",
@@ -115,7 +115,7 @@
     "context_open_folder": "フォルダーを開く",
     "context_copy_package": "Packageをコピーする",
     "context_copy_path": "パスのコピー",
-    "patched_by_lppc": "LP-PC Suite によってパッチが適用されました",
+    "patched_by_lppc": "Lucky Patcher PC によってパッチが適用されました",
     "tooltip_colors": "色：",
     "tooltip_patched": "🍀 パッチ適用済み",
     "context_open_patches": "🧩 パッチのメニューを開く",
@@ -402,7 +402,7 @@
       "btn_cancel": "キャンセル"
     },
     "wizard": {
-      "title": "LP-PC Suite ウィザード",
+      "title": "Lucky Patcher PC ウィザード",
       "header": "あなたは何をしたいですか？",
       "btn_ok": "始める",
       "btn_cancel": "出口",
@@ -891,7 +891,7 @@
     "not_detected": "検出されませんでした",
     "not_available": "利用不可",
     "watermark": {
-      "title": "LP-PC Suite パッチ適用済み",
+      "title": "Lucky Patcher PC パッチ適用済み",
       "desc": "{date} にパッチを適用しました"
     },
     "custom_patch": {
@@ -1000,6 +1000,38 @@
     "protected": {
       "title": "保護されています",
       "desc": "パッチを適用できません"
+    },
+    "limit_play_integrity": {
+      "title": "サーバー側の完全性（Play Integrity）",
+      "desc": "Play Integrity API を検出しました（{name}）。判定は Google のサーバーで計算されるため、クライアント側の修正では満たせません。"
+    },
+    "limit_safetynet": {
+      "title": "Play Protect / SafetyNet 証明",
+      "desc": "デバイス証明 API が存在します（{name}）。証明トークンは Google のサーバーで検証されるため、修正済みクライアントでは有効な判定を偽造できません。"
+    },
+    "limit_server_license": {
+      "title": "サーバー管理ライセンス",
+      "desc": "LVL ServerManagedPolicy が存在します（{name}）。最終的なライセンス判定はサーバー側で決まり、クライアントの修正はローカルの許可パスのみ強制します。"
+    },
+    "limit_server_receipt": {
+      "title": "サーバー側検証の可能性",
+      "desc": "サーバー側のレシート/権利検証ツールが存在します（{name}）。サーバー側検証（SSV）はクライアントのみの購入エミュレーションを拒否します。"
+    },
+    "limit_play_update": {
+      "title": "アプリ内更新の制限",
+      "desc": "Play アプリ内更新 API が存在します（{name}）。アプリは古いビルドでの実行を拒否することがあります。更新プロンプト自体はクライアント面ですが、Play 側のバージョン方針は引き続き権威を持ちます。"
+    },
+    "limit_asset_delivery": {
+      "title": "アセットパック配信の制限",
+      "desc": "Play アセットパック配信が存在します（{name}）。不足/不一致のパックはコンテンツの読み込みを壊すことがあり、配信は Play によって制御されます。"
+    },
+    "limit_native_pairip": {
+      "title": "ネイティブ PairIP VM（静的階層は部分的）",
+      "desc": "{name} が存在します。ネイティブ PairIP VM + SignatureCheck は静的 smali の範囲外です。pairip:bypass モードは Java/manifest 階層のみを対象とします。"
+    },
+    "limit_defense_in_depth": {
+      "title": "積み重ねた防御（多層防御）",
+      "desc": "{count} 個の独立したサーバー/ネイティブ検査を検出しました（{names}）。このアプリは保護を重ねているため、単一のクライアント修正ではスタックを満たせません。サーバー側の残存的な強制を想定してください。"
     }
   },
   "unpack": {
