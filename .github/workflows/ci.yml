@@ -109,21 +109,32 @@ jobs:
           zip_name = f'LP-PC-Suite-v{version}.zip'
           skip_dirs = {'.git', '__pycache__', '.pytest_cache', '.venv', 'venv',
                        'env', '.github', 'node_modules', 'dist', 'build',
-                       '.mypy_cache', '.ruff_cache'}
+                       '.mypy_cache', '.ruff_cache', 'workspace', 'logs',
+                       'tools/bin', 'tools/keys'}
+          # Files that must never ship in a source release (large demo / secrets).
+          skip_files = {'Test.apk', '.gitignore', '.gitattributes', '.DS_Store'}
+          skip_ext = ('.pyc', '.pyo', '.pyd', '.log', '.tmp', '.bak', '.part',
+                      '.apk', '.xapk', '.apks', '.aab', '.jar', '.pk8', '.pem')
+          max_bytes = 20 * 1024 * 1024  # keep the release lean + the zip fast
+          count = 0
           with zipfile.ZipFile(zip_name, 'w', zipfile.ZIP_DEFLATED) as zf:
               for root, dirs, files in os.walk('.'):
                   dirs[:] = [d for d in dirs if d not in skip_dirs]
                   for file in files:
-                      if file.endswith(('.pyc', '.pyo', '.pyd', '.log',
-                                        '.tmp', '.bak', '.part')):
-                          continue
-                      if file in {'.gitignore', '.gitattributes', '.DS_Store'}:
+                      if file in skip_files or file.endswith(skip_ext):
                           continue
                       fp = os.path.join(root, file)
                       arc = os.path.relpath(fp, '.')
-                      if not arc.startswith('.github'):
-                          zf.write(fp, arc)
-          print('Created', zip_name)
+                      if arc.startswith('.github'):
+                          continue
+                      try:
+                          if os.path.getsize(fp) > max_bytes:
+                              continue
+                      except OSError:
+                          continue
+                      zf.write(fp, arc)
+                      count += 1
+          print('Created', zip_name, 'with', count, 'files')
 
       - name: Create Release
         if: steps.check.outputs.exists != 'true'
