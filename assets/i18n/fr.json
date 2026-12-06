@@ -1122,6 +1122,18 @@
     "connect_failed": "Connexion impossible. Vérifiez l'adresse et que le débogage sans fil est activé.",
     "scanning": "Scan des ports courants sur {host}...",
     "scan_none": "Aucun port ADB ouvert trouvé sur {host}.",
-    "scan_found": "Ports ouverts : {found}. Cliquez sur Connecter pour le premier."
+    "scan_found": "Ports ouverts : {found}. Cliquez sur Connecter pour le premier.",
+    "mode_direct": "Direct (ip:port)",
+    "mode_special": "Cloud / commande spéciale",
+    "special_hint": "Collez la commande de connexion du fournisseur (p. ex. un tunnel SSH + adb connect). Nous l'exécutons, puis nous connectons.",
+    "template": "Modèle",
+    "tpl_custom": "Personnalisé",
+    "run": "Exécuter",
+    "running": "Exécution de la commande de configuration...",
+    "run_ok": "Configuration terminée.",
+    "run_failed": "La commande de configuration a échoué. Voir la sortie ci-dessus.",
+    "scan_subnet": "Analyse du sous-réseau local (optimisé)...",
+    "scan_found_multi": "Ports ADB ouverts : {found}. Choisissez-en un, puis cliquez sur Connecter.",
+    "no_subnet": "Impossible de déterminer le sous-réseau local. Saisissez ip:port manuellement."
   }
 }

@@ -1122,6 +1122,18 @@
     "connect_failed": "Não foi possível conectar. Verifique o endereço e se a depuração sem fio está ativada.",
     "scanning": "Verificando portas comuns em {host}...",
     "scan_none": "Nenhuma porta ADB aberta encontrada em {host}.",
-    "scan_found": "Portas abertas: {found}. Clique em Conectar para usar a primeira."
+    "scan_found": "Portas abertas: {found}. Clique em Conectar para usar a primeira.",
+    "mode_direct": "Direto (ip:port)",
+    "mode_special": "Nuvem / comando especial",
+    "special_hint": "Cole o comando de conexão do provedor (ex.: um túnel SSH + adb connect). Nós o executamos e depois conectamos.",
+    "template": "Modelo",
+    "tpl_custom": "Personalizado",
+    "run": "Executar",
+    "running": "Executando o comando de configuração...",
+    "run_ok": "Configuração concluída.",
+    "run_failed": "O comando de configuração falhou. Veja a saída acima.",
+    "scan_subnet": "Verificando a sub-rede local (otimizado)...",
+    "scan_found_multi": "Portas ADB abertas: {found}. Escolha uma e clique em Conectar.",
+    "no_subnet": "Não foi possível determinar a sub-rede local. Digite ip:port manualmente."
   }
 }

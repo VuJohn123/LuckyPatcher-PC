@@ -1122,6 +1122,18 @@
     "connect_failed": "Tidak dapat terhubung. Periksa alamat dan pastikan debug nirkabel aktif.",
     "scanning": "Memindai port umum di {host}...",
     "scan_none": "Tidak ada port ADB terbuka di {host}.",
-    "scan_found": "Port terbuka: {found}. Klik Hubungkan untuk yang pertama."
+    "scan_found": "Port terbuka: {found}. Klik Hubungkan untuk yang pertama.",
+    "mode_direct": "Langsung (ip:port)",
+    "mode_special": "Cloud / perintah khusus",
+    "special_hint": "Tempel perintah koneksi penyedia (mis. terowongan SSH + adb connect). Kami menjalankannya, lalu menghubungkan.",
+    "template": "Templat",
+    "tpl_custom": "Khusus",
+    "run": "Jalankan",
+    "running": "Menjalankan perintah penyiapan...",
+    "run_ok": "Penyiapan selesai.",
+    "run_failed": "Perintah penyiapan gagal. Lihat keluaran di atas.",
+    "scan_subnet": "Memindai subnet lokal (dioptimalkan)...",
+    "scan_found_multi": "Port ADB terbuka: {found}. Pilih satu, lalu klik Connect.",
+    "no_subnet": "Tidak dapat menentukan subnet lokal. Masukkan ip:port secara manual."
   }
 }

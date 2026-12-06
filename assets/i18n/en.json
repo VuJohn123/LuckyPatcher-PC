@@ -1122,6 +1122,18 @@
     "connect_failed": "Could not connect. Check the address and that wireless debugging is on.",
     "scanning": "Scanning common ports on {host}...",
     "scan_none": "No open ADB ports found on {host}.",
-    "scan_found": "Open ports: {found}. Click Connect to use the first."
+    "scan_found": "Open ports: {found}. Click Connect to use the first.",
+    "mode_direct": "Direct (ip:port)",
+    "mode_special": "Cloud / special command",
+    "special_hint": "Paste the provider's connect command (e.g. an SSH tunnel + adb connect). We run it, then connect.",
+    "template": "Template",
+    "tpl_custom": "Custom",
+    "run": "Run",
+    "running": "Running setup command...",
+    "run_ok": "Setup done.",
+    "run_failed": "Setup command failed. See the output above.",
+    "scan_subnet": "Scanning the local subnet (optimized)...",
+    "scan_found_multi": "Open ADB ports: {found}. Pick one, then Connect.",
+    "no_subnet": "Could not determine the local subnet. Enter ip:port manually."
   }
 }

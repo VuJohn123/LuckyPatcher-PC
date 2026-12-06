@@ -1122,6 +1122,18 @@
     "connect_failed": "Impossibile connettersi. Controlla l'indirizzo e che il debug wireless sia attivo.",
     "scanning": "Scansione porte comuni su {host}...",
     "scan_none": "Nessuna porta ADB aperta trovata su {host}.",
-    "scan_found": "Porte aperte: {found}. Fai clic su Connetti per usare la prima."
+    "scan_found": "Porte aperte: {found}. Fai clic su Connetti per usare la prima.",
+    "mode_direct": "Diretto (ip:port)",
+    "mode_special": "Cloud / comando speciale",
+    "special_hint": "Incolla il comando di connessione del provider (es. un tunnel SSH + adb connect). Lo eseguiamo e poi connettiamo.",
+    "template": "Modello",
+    "tpl_custom": "Personalizzato",
+    "run": "Esegui",
+    "running": "Esecuzione del comando di configurazione...",
+    "run_ok": "Configurazione completata.",
+    "run_failed": "Comando di configurazione non riuscito. Vedi l'output sopra.",
+    "scan_subnet": "Scansione della sottorete locale (ottimizzata)...",
+    "scan_found_multi": "Porte ADB aperte: {found}. Scegline una, poi fai clic su Connetti.",
+    "no_subnet": "Impossibile determinare la sottorete locale. Inserisci ip:port manualmente."
   }
 }

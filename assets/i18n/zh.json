@@ -1122,6 +1122,18 @@
     "connect_failed": "无法连接。请检查地址并确认已开启无线调试。",
     "scanning": "正在扫描 {host} 上的常见端口...",
     "scan_none": "在 {host} 上未找到开放的 ADB 端口。",
-    "scan_found": "开放端口：{found}。点击连接使用第一个。"
+    "scan_found": "开放端口：{found}。点击连接使用第一个。",
+    "mode_direct": "直接 (ip:port)",
+    "mode_special": "云端 / 特殊命令",
+    "special_hint": "粘贴服务商的连接命令（例如 SSH 隧道 + adb connect）。我们会运行它，然后连接。",
+    "template": "模板",
+    "tpl_custom": "自定义",
+    "run": "运行",
+    "running": "正在运行设置命令...",
+    "run_ok": "设置完成。",
+    "run_failed": "设置命令失败。请查看上面的输出。",
+    "scan_subnet": "正在扫描本地子网（已优化）...",
+    "scan_found_multi": "开放的 ADB 端口：{found}。请选择一个，然后点击连接。",
+    "no_subnet": "无法确定本地子网。请手动输入 ip:port。"
   }
 }

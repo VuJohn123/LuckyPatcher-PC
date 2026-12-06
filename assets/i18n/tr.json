@@ -1122,6 +1122,18 @@
     "connect_failed": "Bağlanılamadı. Adresi ve kablosuz hata ayıklamanın açık olduğunu kontrol edin.",
     "scanning": "{host} üzerinde yaygın portlar taranıyor...",
     "scan_none": "{host} üzerinde açık ADB portu bulunamadı.",
-    "scan_found": "Açık portlar: {found}. İlkini kullanmak için Bağla'ya tıklayın."
+    "scan_found": "Açık portlar: {found}. İlkini kullanmak için Bağla'ya tıklayın.",
+    "mode_direct": "Doğrudan (ip:port)",
+    "mode_special": "Bulut / özel komut",
+    "special_hint": "Sağlayıcının bağlantı komutunu yapıştırın (ör. bir SSH tüneli + adb connect). Çalıştırır ve bağlanırız.",
+    "template": "Şablon",
+    "tpl_custom": "Özel",
+    "run": "Çalıştır",
+    "running": "Kurulum komutu çalıştırılıyor...",
+    "run_ok": "Kurulum tamamlandı.",
+    "run_failed": "Kurulum komutu başarısız oldu. Yukarıdaki çıktıya bakın.",
+    "scan_subnet": "Yerel alt ağ taranıyor (optimize)...",
+    "scan_found_multi": "Açık ADB bağlantı noktaları: {found}. Birini seçin, sonra Bağlan'a tıklayın.",
+    "no_subnet": "Yerel alt ağ belirlenemedi. ip:port'u elle girin."
   }
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- **Device-connect wizard — subnet scan + cloud providers**: Quick scan now sweeps the *whole local subnet* (default /24) concurrently (optimized thread pool) instead of only `127.0.0.1`, and no longer suggests the ADB server port `5037` (it is not a device). Added a **Cloud / special command** mode that runs a pasted provider command (Appetize.io SSH tunnel, Genymotion, Corellium, BrowserStack, custom) and then `adb connect`s the target. New i18n keys × 16 locales.
+
 ## 5.6.0 — 2026-12-06
 
 ### Added

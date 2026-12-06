@@ -1122,6 +1122,18 @@
     "connect_failed": "Không thể kết nối. Kiểm tra địa chỉ và bật gỡ lỗi không dây.",
     "scanning": "Đang quét các cổng phổ biến trên {host}...",
     "scan_none": "Không tìm thấy cổng ADB mở trên {host}.",
-    "scan_found": "Cổng mở: {found}. Nhấn Kết nối để dùng cổng đầu."
+    "scan_found": "Cổng mở: {found}. Nhấn Kết nối để dùng cổng đầu.",
+    "mode_direct": "Trực tiếp (ip:port)",
+    "mode_special": "Đám mây / lệnh đặc biệt",
+    "special_hint": "Dán lệnh kết nối của nhà cung cấp (ví dụ SSH tunnel + adb connect). Chúng tôi sẽ chạy rồi kết nối.",
+    "template": "Mẫu",
+    "tpl_custom": "Tùy chọn",
+    "run": "Chạy",
+    "running": "Đang chạy lệnh thiết lập...",
+    "run_ok": "Thiết lập xong.",
+    "run_failed": "Lệnh thiết lập thất bại. Xem kết quả ở trên.",
+    "scan_subnet": "Đang quét subnet cục bộ (tối ưu)...",
+    "scan_found_multi": "Cổng ADB đang mở: {found}. Chọn một cổng rồi bấm Kết nối.",
+    "no_subnet": "Không xác định được subnet cục bộ. Hãy nhập ip:port thủ công."
   }
 }

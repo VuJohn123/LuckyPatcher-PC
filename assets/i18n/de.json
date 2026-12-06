@@ -1122,6 +1122,18 @@
     "connect_failed": "Verbindung fehlgeschlagen. Prüfen Sie die Adresse und ob drahtloses Debugging aktiv ist.",
     "scanning": "Scanne gängige Ports auf {host}...",
     "scan_none": "Keine offenen ADB-Ports auf {host} gefunden.",
-    "scan_found": "Offene Ports: {found}. Klicken Sie auf Verbinden, um den ersten zu nutzen."
+    "scan_found": "Offene Ports: {found}. Klicken Sie auf Verbinden, um den ersten zu nutzen.",
+    "mode_direct": "Direkt (ip:port)",
+    "mode_special": "Cloud / Sonderbefehl",
+    "special_hint": "Fügen Sie den Verbindungsbefehl des Anbieters ein (z. B. SSH-Tunnel + adb connect). Wir führen ihn aus und verbinden dann.",
+    "template": "Vorlage",
+    "tpl_custom": "Benutzerdefiniert",
+    "run": "Ausführen",
+    "running": "Einrichtungsbefehl wird ausgeführt...",
+    "run_ok": "Einrichtung fertig.",
+    "run_failed": "Einrichtungsbefehl fehlgeschlagen. Siehe Ausgabe oben.",
+    "scan_subnet": "Lokales Subnetz wird gescannt (optimiert)...",
+    "scan_found_multi": "Offene ADB-Ports: {found}. Wählen Sie einen und klicken Sie auf Verbinden.",
+    "no_subnet": "Lokales Subnetz konnte nicht ermittelt werden. ip:port manuell eingeben."
   }
 }
