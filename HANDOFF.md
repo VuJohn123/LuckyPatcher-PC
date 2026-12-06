@@ -1,6 +1,6 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.7.0 · **Last commit:** (pending) (origin/main)  
+**Version:** 5.7.0 · **Last commit:** `a2f2fa8` (origin/main)  
 **Previous key commits:** `10979cc` (MCP capabilities objects + dialog no-freeze), `05ef1ef` (subnet scan + cloud connect), `b17e48f` (pass 6 / v5.6.0)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
 **Test suite:** see run below (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
