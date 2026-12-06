@@ -67,7 +67,7 @@
     "detail": "🔍  APK Detayları",
     "tools": "⚙️  Araçlar",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Uygulama ara...",
@@ -572,6 +572,9 @@
     "backup_enable": "adb backup ile uygulama verilerini çıkarmak için android:allowBackup=true yap.",
     "anti_analysis": "Java katmanı root/emülatör/Frida-hata ayıklama dedektörlerini false döndürmeye zorla. Beta — yerel algılamayı veya Play Integrity / SafetyNet attestation'ı aşmaz.",
     "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel telemetrisini etkisizleştir. Analitik panolarını bozabilir.",
+    "strip_dangerous_perms": "Seçilen tehlikeli çalışma zamanı izinlerini (SMS, aramalar, kişiler, konum, kamera, mikrofon, takvim, depolama) kaldırır. Uygulama bu özellikleri kaybedebilir.",
+    "net_offline": "Uygulamanın tüm boolean ağ kontrollerini uygulama genelinde çevrimdışıymış gibi raporlamaya zorlar. Yalnızca istemci tarafındadır; trafiği ağ katmanında engellemez.",
+    "disable_crc": "İstemci tarafındaki boolean CRC / sağlama kontrollerini geçerliymiş gibi raporlamaya zorlar. İmza doğrulamasını veya sunucu / donanım atestasyonunu yenmez.",
     "native_ssl_unpin": "lib/<abi>/*.so (Flutter / NDK uygulamaları) içindeki BoringSSL yerel sertifika zinciri doğrulayıcısını yamalayarak yerel SSL sabitlemeyi atlar. ARM64 + x86-64; özgün .so yedeklenir. Aşırı özelleştirilmiş yerel sabitlemeyi veya sunucu tarafı sabitlemeyi atlatmaz.",
     "pairip_bypass": "Google Play PairIP'yi (Otomatik Bütünlük Koruması) atla: yalnızca statik Java + manifest katmanı. Yerel libpairipcore.so VM ve sunucu tarafı doğrulama etkilenmez."
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "AIDL Proxy",
     "misc": "⚙️ Diğer",
     "change_perms": "İzinleri Değiştir",
+    "strip_dangerous_perms": "Tehlikeli izinleri kaldır",
+    "disable_crc": "CRC / Sağlama denetimini devre dışı bırak",
+    "network_header": "🌐 Ağ",
+    "net_offline": "Çevrimdışı mod (tüm uygulama)",
     "resign": "APK'yı Yeniden İmzala",
     "custom": "Özel Yama",
     "direct_actions": "🎯 Doğrudan İşlemler",

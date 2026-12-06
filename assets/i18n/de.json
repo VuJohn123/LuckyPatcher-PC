@@ -67,7 +67,7 @@
     "detail": "🔍 APK Detail",
     "tools": "⚙️ Werkzeuge",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 Apps suchen...",
@@ -572,6 +572,9 @@
     "backup_enable": "Setzt android:allowBackup=true, um App-Daten per adb backup zu extrahieren.",
     "anti_analysis": "Zwingt Java-Root-/Emulator-/Frida-Detektoren, false zurückzugeben. Beta — besiegt keine native Erkennung oder Play-Integrity-/SafetyNet-Attestierung.",
     "privacy_trackers": "Deaktiviert Telemetrie von Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Kann Analyse-Dashboards brechen.",
+    "strip_dangerous_perms": "Entfernt eine Auswahl gefährlicher Laufzeitberechtigungen (SMS, Anrufe, Kontakte, Standort, Kamera, Mikrofon, Kalender, Speicher). Die App kann diese Funktionen verlieren.",
+    "net_offline": "Zwingt alle booleschen Netzwerkprüfungen der App, app-weit offline zu melden. Nur clientseitig; blockiert keinen Datenverkehr auf Netzwerkebene.",
+    "disable_crc": "Zwingt clientseitige boolesche CRC-/Prüfsummenprüfungen, gültig zu melden. Umgeht keine Signaturprüfung oder Server-/Hardware-Attestierung.",
     "native_ssl_unpin": "Patcht den nativen BoringSSL-Zertifikatsketten-Prüfer in lib/<abi>/*.so (Flutter-/NDK-Apps) und umgeht so natives SSL-Pinning. ARM64 + x86-64; die ursprüngliche .so wird gesichert. Sehr individuelles natives Pinning oder Server-Pinning wird nicht umgangen.",
     "pairip_bypass": "Google Play PairIP (automatischer Integritätsschutz) umgehen: nur statische Java- + Manifest-Ebene. Die native libpairipcore.so-VM und die serverseitige Attestierung bleiben unberührt."
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "AIDL-Proxy",
     "misc": "⚙️ Sonstiges",
     "change_perms": "Berechtigungen ändern",
+    "strip_dangerous_perms": "Gefährliche Berechtigungen entfernen",
+    "disable_crc": "CRC-/Prüfsummenprüfung deaktivieren",
+    "network_header": "🌐 Netzwerk",
+    "net_offline": "Offline-Modus (gesamte App)",
     "resign": "Zurücktreten APK",
     "custom": "Benutzerdefinierter Patch",
     "direct_actions": "🎯 Direkte Aktionen",

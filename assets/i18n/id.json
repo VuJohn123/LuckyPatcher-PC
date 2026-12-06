@@ -67,7 +67,7 @@
     "detail": "🔍  Detail APK",
     "tools": "⚙️  Alat",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Cari aplikasi...",
@@ -572,6 +572,9 @@
     "backup_enable": "Setel android:allowBackup=true agar data aplikasi dapat diekstrak via adb backup.",
     "anti_analysis": "Paksa detektor root/emulator/Frida-debug lapisan Java mengembalikan false. Beta — tidak mengalahkan deteksi native atau attestation Play Integrity / SafetyNet.",
     "privacy_trackers": "Nonaktifkan telemetri Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Dapat merusak dasbor analitik.",
+    "strip_dangerous_perms": "Menghapus sekumpulan izin runtime berbahaya (SMS, panggilan, kontak, lokasi, kamera, mikrofon, kalender, penyimpanan). Aplikasi dapat kehilangan fitur tersebut.",
+    "net_offline": "Memaksa semua pemeriksaan jaringan boolean aplikasi melaporkan offline di seluruh aplikasi. Hanya sisi klien; tidak memblokir lalu lintas di lapisan jaringan.",
+    "disable_crc": "Memaksa pemeriksaan CRC / checksum boolean sisi klien melaporkan valid. Tidak mengalahkan verifikasi tanda tangan atau attestasi server / perangkat keras.",
     "native_ssl_unpin": "Menambal verifier rantai sertifikat native BoringSSL di lib/<abi>/*.so (aplikasi Flutter / NDK) agar pinning SSL native dilewati. ARM64 + x86-64; .so asli dicadangkan. Tidak mengalahkan pinning native yang sangat khusus atau pinning sisi server.",
     "pairip_bypass": "Lewati Google Play PairIP (Perlindungan Integritas Otomatis): hanya lapisan statis Java + manifest. VM native libpairipcore.so dan attestasi sisi server tidak terpengaruh."
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "Proxy AIDL",
     "misc": "⚙️ Lainnya",
     "change_perms": "Ubah Izin",
+    "strip_dangerous_perms": "Hapus Izin Berbahaya",
+    "disable_crc": "Nonaktifkan Pemeriksaan CRC / Checksum",
+    "network_header": "🌐 Jaringan",
+    "net_offline": "Mode offline (seluruh aplikasi)",
     "resign": "Tandatangani Ulang APK",
     "custom": "Patch Kustom",
     "direct_actions": "🎯 Tindakan Langsung",

@@ -91,6 +91,15 @@ TARGET_METHODS = [
     "onPurchaseHistoryResponse", "getBuyIntentExtraParams",
     "setObfuscatedAccountIdHash", "createAlternativeBilling",
     "showInAppMessages", "isFeatureSupported",
+    # === Huawei IAP (HMS) ===
+    "createPurchase", "consumeOwnedPurchase", "queryOwnedPurchases",
+    "queryPurchases", "queryProducts", "startIapActivity",
+    # === Samsung IAP ===
+    "startPayment", "consumePurchase", "queryOwnedItems",
+    "startItemPurchase", "getProductsDetails",
+    # === Xiaomi GetApps / Amazon / Oculus ===
+    "getPurchaseUpdates", "verifyPurchase", "queryPurchasesV2",
+    "purchaseWithProduct", "getProductDetails",
 ]
 
 
@@ -115,6 +124,10 @@ STRONG_IAP_METHODS_LOWER = frozenset({
     "verifylicense", "allowaccess", "checkaccess",
     "restorepurchases", "getownedpurchases", "ispurchased",
     "querylicense", "getpurchasestate",
+    # Huawei / Samsung / Amazon strong signals
+    "createpurchase", "consumeownedpurchase", "queryownedpurchases",
+    "startpayment", "getitempurchase", "getitempurchases",
+    "getpurchaseupdates", "verifypurchase",
 })
 
 

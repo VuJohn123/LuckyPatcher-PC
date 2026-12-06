@@ -70,10 +70,16 @@ _TARGETS: tuple[tuple[str | None, str, str | None, str], ...] = (
     ("com/datatheorem/android/trustkit", "checkServerTrusted", _VOID, "void"),
     # --- getAcceptedIssuers -> empty array (any X509TrustManager) ---
     (None, "getAcceptedIssuers", _CERT_CHAIN, "empty_array"),
+    # --- TrustRootIndex -> empty array (OkHttp platform trust) ---
+    (None, "findSubjectTrustRoot", _CERT_CHAIN, "empty_array"),
     # --- HostnameVerifier.verify -> true (OkHttp + generic) ---
     ("okhttp3/internal/tls/OkHostnameVerifier", "verify", _BOOL, "true"),
     ("javax/net/ssl/HostnameVerifier", "verify", _BOOL, "true"),
     ("com/google/android/gms/ads", "verify", _BOOL, "true"),
+    # --- React Native / generic OkHttp CertificatePinner (obfuscated) ---
+    ("com/facebook/react/modules/network", "check", _VOID, "void"),
+    # --- io.netty SSL handler (no-op the handshake pin check) ---
+    ("io/netty/handler/ssl", "verify", _BOOL, "true"),
 )
 
 # Structural fallback for R8-renamed OkHttp: a boolean/void ``check`` in a file
@@ -94,10 +100,14 @@ _KEYWORDS = (
     "TrustManagerImpl",
     "conscrypt",
     "getAcceptedIssuers",
+    "findSubjectTrustRoot",
+    "TrustRootIndex",
     "HostnameVerifier",
     "OkHostnameVerifier",
     "verifyChain",
     "datatheorem",
+    "netty",
+    "react/modules/network",
     "onReceivedSslError",
     "TrustManager",
     "SSLContext",

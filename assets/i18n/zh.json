@@ -67,7 +67,7 @@
     "detail": "🔍  APK 详情",
     "tools": "⚙️  工具",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  搜索应用...",
@@ -572,6 +572,9 @@
     "backup_enable": "设置 android:allowBackup=true 以便通过 adb backup 提取应用数据。",
     "anti_analysis": "强制 Java 层 root/模拟器/Frida 调试检测器返回 false。Beta — 无法击败原生检测或 Play Integrity / SafetyNet 认证。",
     "privacy_trackers": "屏蔽 Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel 遥测。可能破坏分析仪表板。",
+    "strip_dangerous_perms": "移除精选的危险运行时权限（短信、通话、联系人、位置、相机、麦克风、日历、存储）。应用可能会失去这些功能。",
+    "net_offline": "强制应用所有布尔网络检查报告离线（全应用）。仅限客户端，不会在网络层阻止流量。",
+    "disable_crc": "强制客户端布尔 CRC / 校验和自检报告有效。不能击败签名验证或服务器端 / 硬件认证。",
     "native_ssl_unpin": "修补 lib/<abi>/*.so（Flutter / NDK 应用）中 BoringSSL 的原生证书链验证器，从而绕过原生 SSL 固定。支持 ARM64 + x86-64；原始 .so 会被备份。无法绕过高度定制的原生固定或服务端固定。",
     "pairip_bypass": "绕过 Google Play PairIP（自动完整性保护）：仅限静态 Java + manifest 层。不影响原生 libpairipcore.so 虚拟机或服务器端认证。"
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "AIDL 代理",
     "misc": "⚙️ 其他",
     "change_perms": "更改权限",
+    "strip_dangerous_perms": "移除危险权限",
+    "disable_crc": "禁用 CRC / 校验和检查",
+    "network_header": "🌐 网络",
+    "net_offline": "离线模式（全应用）",
     "resign": "重新签名 APK",
     "custom": "自定义补丁",
     "direct_actions": "🎯 直接操作",

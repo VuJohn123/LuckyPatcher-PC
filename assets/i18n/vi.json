@@ -67,7 +67,7 @@
     "detail": "🔍  Chi tiết APK",
     "tools": "⚙️  Công cụ",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Tìm ứng dụng...",
@@ -572,6 +572,9 @@
     "backup_enable": "Đặt android:allowBackup=true để trích xuất dữ liệu ứng dụng qua adb backup.",
     "anti_analysis": "Buộc các hàm phát hiện root/giả lập/Frida-debug tầng Java trả về false. Beta — không đánh bại phát hiện native hay Play Integrity / SafetyNet.",
     "privacy_trackers": "Vô hiệu hoá telemetry của Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Có thể làm hỏng bảng điều khiển phân tích.",
+    "strip_dangerous_perms": "Xóa các quyền nguy hiểm được chọn lọc (SMS, cuộc gọi, danh bạ, vị trí, máy ảnh, mic, lịch, bộ nhớ). Ứng dụng có thể mất các tính năng đó.",
+    "net_offline": "Buộc các kiểm tra mạng dạng boolean của ứng dụng báo offline trên toàn ứng dụng. Chỉ phía client, không chặn lưu lượng ở tầng mạng.",
+    "disable_crc": "Buộc các kiểm tra CRC / checksum dạng boolean phía client báo hợp lệ. Không đánh bại xác minh chữ ký hay chứng thực phía máy chủ / phần cứng.",
     "native_ssl_unpin": "Vá lỗi trình xác minh chuỗi chứng chỉ native của BoringSSL trong lib/<abi>/*.so (ứng dụng Flutter / NDK) để bỏ qua ghim SSL native. ARM64 + x86-64; .so gốc được sao lưu. Không vượt qua ghim native tùy biến cao hoặc ghim phía máy chủ.",
     "pairip_bypass": "Bỏ qua PairIP (Bảo vệ toàn vẹn tự động của Google Play): chỉ ở tầng Java + manifest tĩnh. Không ảnh hưởng máy ảo libpairipcore.so gốc hay chứng thực phía máy chủ."
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "AIDL Proxy",
     "misc": "⚙️ Khác",
     "change_perms": "Đổi quyền (Permissions)",
+    "strip_dangerous_perms": "Xóa quyền nguy hiểm",
+    "disable_crc": "Tắt kiểm tra CRC / Checksum",
+    "network_header": "🌐 Mạng",
+    "net_offline": "Chế độ ngoại tuyến (toàn ứng dụng)",
     "resign": "Ký lại APK (Resign)",
     "custom": "Bản vá tùy chỉnh",
     "direct_actions": "🎯 Hành động trực tiếp",

@@ -67,7 +67,7 @@
     "detail": "🔍APK Dettaglio",
     "tools": "⚙️ Strumenti",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 Cerca app...",
@@ -572,6 +572,9 @@
     "backup_enable": "Imposta android:allowBackup=true per estrarre i dati via adb backup.",
     "anti_analysis": "Forza i rilevatori Java root/emulatore/Frida a restituire false. Beta — non sconfigge il rilevamento nativo o l'attestazione Play Integrity / SafetyNet.",
     "privacy_trackers": "Disattiva la telemetria di Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Può rompere le dashboard di analisi.",
+    "strip_dangerous_perms": "Rimuove un insieme selezionato di autorizzazioni di runtime pericolose (SMS, chiamate, contatti, posizione, fotocamera, microfono, calendario, archiviazione). L'app potrebbe perdere tali funzionalità.",
+    "net_offline": "Forza tutti i controlli di rete booleani dell'app a segnalare offline in tutta l'app. Solo lato client; non blocca il traffico a livello di rete.",
+    "disable_crc": "Forza i controlli booleani CRC / checksum lato client a segnalare validi. Non sconfigge la verifica della firma né l’attestazione server / hardware.",
     "native_ssl_unpin": "Patcha il verificatore nativo della catena di certificati BoringSSL in lib/<abi>/*.so (app Flutter / NDK) per aggirare il pinning SSL nativo. ARM64 + x86-64; il .so originale viene salvato. Non aggira il pinning nativo fortemente personalizzato né quello lato server.",
     "pairip_bypass": "Aggira Google Play PairIP (Protezione integrità automatica): solo il livello statico Java + manifest. La VM nativa libpairipcore.so e l'attestazione lato server non sono interessate."
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "AIDLProxy",
     "misc": "⚙️ Altro",
     "change_perms": "Modifica autorizzazioni",
+    "strip_dangerous_perms": "Rimuovi autorizzazioni pericolose",
+    "disable_crc": "Disabilita controllo CRC / checksum",
+    "network_header": "🌐 Rete",
+    "net_offline": "Modalità offline (intera app)",
     "resign": "Dimettersi APK",
     "custom": "Toppa personalizzata",
     "direct_actions": "🎯 Azioni dirette",

@@ -17,6 +17,9 @@ NEW_MODES = {
     "backup:enable": "backup_enable",
     "anti:analysis": "anti_analysis",
     "privacy:trackers": "privacy_trackers",
+    "privacy:strip_dangerous_perms": "strip_dangerous_perms",
+    "net:offline": "net_offline",
+    "integrity:disable_crc": "disable_crc",
     "native:ssl_unpin": "native_ssl_unpin",
 }
 
@@ -39,11 +42,13 @@ class TestModeRegistry:
     def test_manifest_group_serializes_editors(self):
         assert set(PARALLEL_GROUPS["manifest_group"]) == {
             "debug_debuggable", "backup_enable", "net_cleartext", "pairip",
+            "strip_dangerous_perms",
         }
 
     def test_manifest_editors_grouped(self):
         for m in (
             "debug_debuggable", "backup_enable", "net_cleartext", "pairip",
+            "strip_dangerous_perms",
         ):
             assert get_mode_group(m) == "manifest_group"
 

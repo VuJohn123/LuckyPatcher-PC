@@ -67,7 +67,7 @@
     "detail": "🔍  Detalles APK",
     "tools": "⚙️  Herramientas",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Buscar apps...",
@@ -572,6 +572,9 @@
     "backup_enable": "Establece android:allowBackup=true para extraer datos con adb backup.",
     "anti_analysis": "Fuerza los detectores Java de root/emulador/Frida a devolver false. Beta — no vence la detección nativa ni la atestación Play Integrity / SafetyNet.",
     "privacy_trackers": "Anula la telemetría de Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Puede romper paneles de analítica.",
+    "strip_dangerous_perms": "Elimina un conjunto seleccionado de permisos de ejecución peligrosos (SMS, llamadas, contactos, ubicación, cámara, micrófono, calendario, almacenamiento). La app puede perder esas funciones.",
+    "net_offline": "Fuerza que todas las comprobaciones de red booleanas de la app informen sin conexión en toda la app. Solo del lado del cliente; no bloquea el tráfico a nivel de red.",
+    "disable_crc": "Fuerza que las comprobaciones booleanas CRC / suma de verificación del lado del cliente informen válidas. No derrota la verificación de firma ni la atestación de servidor / hardware.",
     "native_ssl_unpin": "Parchea el verificador nativo de cadena de certificados de BoringSSL en lib/<abi>/*.so (apps Flutter / NDK) para eludir el fijado SSL nativo. ARM64 + x86-64; se respalda el .so original. No elude el fijado nativo muy personalizado ni el del servidor.",
     "pairip_bypass": "Evitar Google Play PairIP (protección de integridad automática): solo la capa estática Java + manifest. La VM nativa libpairipcore.so y la atestación del servidor no se ven afectadas."
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "Proxy AIDL",
     "misc": "⚙️ Otros",
     "change_perms": "Cambiar permisos",
+    "strip_dangerous_perms": "Eliminar permisos peligrosos",
+    "disable_crc": "Desactivar comprobación CRC / suma de verificación",
+    "network_header": "🌐 Red",
+    "net_offline": "Modo sin conexión (toda la app)",
     "resign": "Firmar APK de nuevo",
     "custom": "Parche personalizado",
     "direct_actions": "🎯 Acciones directas",

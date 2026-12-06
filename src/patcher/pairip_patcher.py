@@ -55,6 +55,11 @@ _PAIRIP_SMALI_TARGETS: tuple[
 ] = (
     ("com/pairip/licensecheck", "onCreate", "Z", "true"),
     ("com/pairip/licensecheck", "checkLicense", "V", "void"),
+    ("com/pairip/licensecheck", "checkLicense", "Z", "true"),
+    ("com/pairip/licensecheck", "attachBaseContext", "V", "void"),
+    ("com/pairip/pip", "onCreate", "Z", "true"),
+    ("com/pairip/zip", "onCreate", "Z", "true"),
+    ("com/pairip/BuildConfig", "onCreate", "Z", "true"),
 )
 
 # Path prefilter for the smali pass.

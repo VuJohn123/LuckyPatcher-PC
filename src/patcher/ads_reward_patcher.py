@@ -94,6 +94,16 @@ _READY_TARGETS: tuple[tuple[str, str], ...] = (
     ("com/inmobi", "isReady"),
     # StartApp
     ("com/startapp", "isReady"),
+    # Meta / Facebook Audience Network
+    ("com/facebook/ads", "isAdReady"),
+    ("com/facebook/ads", "isReady"),
+    # Xiaomi ads
+    ("com/xiaomi/ad", "isReady"),
+    ("com/xiaomi/ad", "isAdReady"),
+    # Amazon extra
+    ("com/amazon/device/ads", "isReady"),
+    # Vungle extra
+    ("com/vungle", "isReady"),
 )
 
 # --------------------------------------------------------------------------- #
@@ -119,6 +129,9 @@ _LOAD_TARGETS: tuple[tuple[str, str], ...] = (
     ("com/amazon/device/ads", "loadAd"),
     ("com/inmobi", "loadRewardedAd"),
     ("com/startapp", "loadAd"),
+    ("com/facebook/ads", "loadRewardedAd"),
+    ("com/xiaomi/ad", "loadRewardedAd"),
+    ("com/amazon/device/ads", "loadRewardedAd"),
 )
 
 # --------------------------------------------------------------------------- #

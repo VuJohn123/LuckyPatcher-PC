@@ -37,6 +37,14 @@ _TARGETS: tuple[tuple[str | None, str, str], ...] = (
     ("com/google/android/play/core/appupdate", "isUpdateAvailable", "bool"),
     ("com/google/android/play/core/appupdate", "checkForUpdate", "void"),
     ("com/google/android/play/core/appupdate", "requestUpdate", "void"),
+    ("com/google/android/play/core/appupdate", "requestUpdateFlow", "void"),
+    ("com/google/android/play/core/appupdate", "completeUpdate", "void"),
+    # Extra version-gate names
+    (None, "isNewVersionAvailable", "bool"),
+    (None, "isAppOutdated", "bool"),
+    (None, "shouldForceUpdate", "bool"),
+    (None, "updateRequired", "bool"),
+    (None, "checkVersion", "void"),
 )
 
 _KEYWORDS = (
@@ -53,6 +61,11 @@ _KEYWORDS = (
     "forceUpdate",
     "updateRequired",
     "appupdate",
+    "isNewVersionAvailable",
+    "isAppOutdated",
+    "shouldForceUpdate",
+    "requestUpdateFlow",
+    "completeUpdate",
 )
 
 

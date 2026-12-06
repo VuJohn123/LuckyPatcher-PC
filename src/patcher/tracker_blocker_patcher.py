@@ -77,6 +77,19 @@ _TARGETS: tuple[tuple[str | None, str, str], ...] = (
     ("com/bytedance/applog", "logEvent", "void"),
     # Facebook analytics
     ("com/facebook/appevents", "logEvent", "void"),
+    # OpenTelemetry
+    ("io/opentelemetry", "logEvent", "void"),
+    # PostHog
+    ("com/posthog", "capture", "void"),
+    ("com/posthog", "track", "void"),
+    # Umeng / Alibaba UT / Baidu
+    ("com/umeng/analytics", "onEvent", "void"),
+    ("com/taobao/tao", "track", "void"),
+    ("com/baidu/mobstat", "logEvent", "void"),
+    # Cloudflare / Vungle / IronSource analytics
+    ("com/cloudflare", "logEvent", "void"),
+    ("com/vungle/analytics", "logEvent", "void"),
+    ("com/ironsource/analytics", "logEvent", "void"),
 )
 
 _KEYWORDS = (
@@ -109,6 +122,14 @@ _KEYWORDS = (
     "newrelic/agent",
     "bytedance/applog",
     "facebook/appevents",
+    "io/opentelemetry",
+    "posthog",
+    "umeng/analytics",
+    "taobao/tao",
+    "baidu/mobstat",
+    "cloudflare",
+    "vungle/analytics",
+    "ironsource/analytics",
 )
 
 # Path tokens that scope each hint to its SDK.
@@ -137,6 +158,13 @@ _PATH_HINTS = (
     "newrelic/agent",
     "bytedance/applog",
     "facebook/appevents",
+    "io/opentelemetry",
+    "posthog",
+    "umeng/analytics",
+    "taobao/tao",
+    "baidu/mobstat",
+    "vungle/analytics",
+    "ironsource/analytics",
 )
 
 

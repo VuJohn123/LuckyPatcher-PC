@@ -36,6 +36,11 @@ _KEYWORDS = (
     # Tamper detection
     "tamper", "Tamper", "anti-tamper", "validatePayload",
     "verifyCRC", "verifyChecksum", "checkIntegrity",
+    "getChecksum", "CRC32", "Adler32", "validateCRC", "isCRCValid",
+    "verifyZipIntegrity", "verifyDexIntegrity",
+    # VirtualApp / parallel-space / cloner
+    "VirtualApp", "virtualEnvironment", "ParallelSpace", "CloneApp",
+    "MultiAccount", "MultiInstance", "WorkProfile", "DualApp",
     "checkTamper", "detectTamper", "validateHash",
     # Anti-debug / anti-root / anti-Frida
     "isDebug", "isDebuggable", "detectDebug", "checkDebug",
@@ -72,6 +77,13 @@ _INTEGRITY_METHOD_ACTIONS: tuple[tuple[str, str], ...] = (
     ("verifymessagedigest", "return_true"),
     ("checkcrc", "return_true"),
     ("checksum", "return_true"),
+    ("getchecksum", "return_true"),
+    ("crc32", "return_true"),
+    ("adler32", "return_true"),
+    ("validatecrc", "return_true"),
+    ("iscrcvalid", "return_true"),
+    ("verifyzipintegrity", "return_true"),
+    ("verifydexintegrity", "return_true"),
     # === Tamper detection ===
     ("tamper", "return_false"),
     ("checktamper", "return_false"),
@@ -92,6 +104,17 @@ _INTEGRITY_METHOD_ACTIONS: tuple[tuple[str, str], ...] = (
     ("detectemulator", "return_false"),
     ("checkemulator", "return_false"),
     ("isvirtual", "return_false"),
+    # === VirtualApp / parallel-space / cloner / multi-account ===
+    ("isvirtualapp", "return_false"),
+    ("virtualenvironment", "return_false"),
+    ("parallelspace", "return_false"),
+    ("parallelapp", "return_false"),
+    ("cloneapp", "return_false"),
+    ("appclone", "return_false"),
+    ("multiaccount", "return_false"),
+    ("multiinstance", "return_false"),
+    ("workprofile", "return_false"),
+    ("isdualapp", "return_false"),
     # === Debug detection ===
     ("isdebug", "return_false"),
     ("isdebuggable", "return_false"),
@@ -131,6 +154,7 @@ _PATH_HINTS = (
     "checksum", "verify", "tamper", "anti",
     "root", "debug", "emulator", "frida",
     "safetynet", "attestation",
+    "virtual", "parallel", "clone", "multiuser",
 )
 
 

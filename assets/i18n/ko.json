@@ -67,7 +67,7 @@
     "detail": "🔍 APK 세부정보",
     "tools": "⚙️ 도구",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 앱 검색...",
@@ -572,6 +572,9 @@
     "backup_enable": "android:allowBackup=true로 설정하여 adb backup으로 앱 데이터를 추출할 수 있게 합니다.",
     "anti_analysis": "Java 계층 root/에뮬레이터/Frida-디버그 탐지를 false를 반환하도록 강제합니다. 베타 — 네이티브 탐지나 Play Integrity / SafetyNet 인증은 우회하지 못합니다.",
     "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel 텔레메트리를 무력화합니다. 분석 대시보드가 깨질 수 있습니다.",
+    "strip_dangerous_perms": "선택한 위험한 런타임 권한(SMS, 통화, 연락처, 위치, 카메라, 마이크, 캘린더, 저장소)을 제거합니다. 앱이 해당 기능을 잃을 수 있습니다.",
+    "net_offline": "앱의 모든 불리언 네트워크 검사가 앱 전체에서 오프라인으로 보고하도록 강제합니다. 클라이언트 측 전용이며 네트워크 계층의 트래픽을 차단하지 않습니다.",
+    "disable_crc": "클라이언트 측 불리언 CRC / 체크섬 검사가 유효하다고 보고하도록 강제합니다. 서명 검증이나 서버 / 하드웨어 증명을 무력화하지 않습니다.",
     "native_ssl_unpin": "lib/<abi>/*.so(Flutter / NDK 앱)의 BoringSSL 네이티브 인증서 체인 검증기를 패치하여 네이티브 SSL 고정을 우회합니다. ARM64 + x86-64; 원본 .so는 백업됩니다. 심하게 커스터마이즈된 네이티브 고정이나 서버 측 고정은 우회하지 않습니다.",
     "pairip_bypass": "Google Play PairIP(자동 무결성 보호) 우회: 정적 Java + manifest 계층만 해당. 네이티브 libpairipcore.so VM이나 서버측 증명에는 영향을 주지 않습니다."
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "AIDL 프록시",
     "misc": "⚙️ 기타",
     "change_perms": "권한 변경",
+    "strip_dangerous_perms": "위험한 권한 제거",
+    "disable_crc": "CRC / 체크섬 검사 비활성화",
+    "network_header": "🌐 네트워크",
+    "net_offline": "오프라인 모드(전체 앱)",
     "resign": "APK 사임",
     "custom": "맞춤 패치",
     "direct_actions": "🎯 직접 행동",

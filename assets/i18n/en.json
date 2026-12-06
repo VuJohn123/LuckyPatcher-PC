@@ -67,7 +67,7 @@
     "detail": "🔍  APK Detail",
     "tools": "⚙️  Tools",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Search apps...",
@@ -572,6 +572,9 @@
     "backup_enable": "Set android:allowBackup=true so app data can be extracted via adb backup.",
     "anti_analysis": "Force Java-layer root / emulator / Frida-debug detectors to return false. Beta — does not defeat native detection or Play Integrity / SafetyNet attestation.",
     "privacy_trackers": "Stub out Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel telemetry. May break analytics dashboards.",
+    "strip_dangerous_perms": "Remove a curated set of dangerous runtime permissions (SMS, calls, contacts, location, camera, mic, calendar, storage). The app may lose those features.",
+    "net_offline": "Force the app's boolean network checks to report offline app-wide. Client-side only — it does not block traffic at the network layer.",
+    "disable_crc": "Force client-side boolean CRC / checksum self-checks to report valid. Does not defeat signature verification or server-side / hardware attestation.",
     "native_ssl_unpin": "Patch BoringSSL's native certificate-chain verifier in lib/<abi>/*.so (Flutter / NDK apps) so native SSL pinning is bypassed. ARM64 + x86-64; the original .so is backed up. Does not defeat heavily customised native pinning or server-side pinning.",
     "pairip_bypass": "Bypass Google Play PairIP (Automatic Integrity Protection): static Java + manifest tier only. Native libpairipcore.so VM and server-side attestation are not affected."
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "AIDL Proxy",
     "misc": "⚙️ Other",
     "change_perms": "Change Permissions",
+    "strip_dangerous_perms": "Strip Dangerous Permissions",
+    "disable_crc": "Disable CRC / Checksum Check",
+    "network_header": "🌐 Network",
+    "net_offline": "Offline mode (app-wide)",
     "resign": "Resign APK",
     "custom": "Custom Patch",
     "direct_actions": "🎯 Direct Actions",

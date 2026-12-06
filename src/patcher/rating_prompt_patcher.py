@@ -39,6 +39,12 @@ _TARGETS: tuple[tuple[str | None, str, str], ...] = (
     # Appirater / RateThisApp style helpers
     ("com/dlewandowski/appirater", "showRateDialog", "void"),
     ("jp/co/mixi/ratethisapp", "showRateDialog", "void"),
+    # Extra rating-gate names
+    (None, "showReviewDialog", "void"),
+    (None, "launchRateApp", "void"),
+    (None, "maybeShowRateDialog", "void"),
+    (None, "onRateNow", "void"),
+    (None, "shouldShowNps", "bool"),
 )
 
 _KEYWORDS = (
@@ -53,6 +59,11 @@ _KEYWORDS = (
     "shouldShowRating",
     "RateThisApp",
     "Appirater",
+    "showReviewDialog",
+    "launchRateApp",
+    "maybeShowRateDialog",
+    "onRateNow",
+    "shouldShowNps",
 )
 
 

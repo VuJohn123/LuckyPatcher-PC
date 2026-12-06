@@ -76,9 +76,13 @@ MCP server uses. Launch the AI-agent server headlessly with `python -m src.mcp`
 
 ### Modes
 
-`license:*` · `ads:*` · `iap:*` · `signature:*` · `resign:*` · `perms:change` · `backup` ·
-`clone` · `gms_spoof` · `event_logger` · `hosts_block` · `fake_pkg` · `install_dir` ·
-`modded_play`. Full map: [`src/core/mode_registry.py`](src/core/mode_registry.py).
+`license:*` · `ads:*` · `iap:*` · `signature:*` · `resign:*` · `perms:change` ·
+`privacy:strip_dangerous_perms` · `backup` · `clone` · `gms_spoof` · `event_logger` ·
+`hosts_block` · `fake_pkg` · `install_dir` · `modded_play` · `net:ssl_pinning` ·
+`net:cleartext` · `net:offline` · `ui:flag_secure` · `ui:force_update` ·
+`ui:rating_prompt` · `debug:debuggable` · `backup:enable` · `anti:analysis` ·
+`privacy:trackers` · `integrity:disable_crc`. Full map:
+[`src/core/mode_registry.py`](src/core/mode_registry.py).
 
 ### Configuration
 

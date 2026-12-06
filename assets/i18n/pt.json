@@ -67,7 +67,7 @@
     "detail": "🔍  Detalhes APK",
     "tools": "⚙️  Ferramentas",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Buscar apps...",
@@ -572,6 +572,9 @@
     "backup_enable": "Define android:allowBackup=true para extrair dados via adb backup.",
     "anti_analysis": "Força os detetores Java de root/emulador/Frida a devolver false. Beta — não vence a deteção nativa nem a atestação Play Integrity / SafetyNet.",
     "privacy_trackers": "Neutraliza a telemetria de Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Pode partir painéis de análise.",
+    "strip_dangerous_perms": "Remove um conjunto selecionado de permissões de execução perigosas (SMS, chamadas, contatos, localização, câmera, microfone, calendário, armazenamento). O app pode perder esses recursos.",
+    "net_offline": "Força todas as verificações booleanas de rede do app a relatar offline em todo o app. Apenas no cliente; não bloqueia o tráfego na camada de rede.",
+    "disable_crc": "Força verificações booleanas de CRC / checksum do lado do cliente a relatar válidas. Não derrota a verificação de assinatura nem a atestação de servidor / hardware.",
     "native_ssl_unpin": "Corrige o verificador nativo de cadeia de certificados do BoringSSL em lib/<abi>/*.so (apps Flutter / NDK) para contornar o pinning SSL nativo. ARM64 + x86-64; o .so original é guardado em backup. Não contorna pinning nativo muito personalizado nem pinning do lado do servidor.",
     "pairip_bypass": "Ignorar o Google Play PairIP (Proteção de Integridade Automática): apenas a camada estática Java + manifest. A VM nativa libpairipcore.so e a atestação do servidor não são afetadas."
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "Proxy AIDL",
     "misc": "⚙️ Outros",
     "change_perms": "Alterar permissões",
+    "strip_dangerous_perms": "Remover permissões perigosas",
+    "disable_crc": "Desativar verificação CRC / checksum",
+    "network_header": "🌐 Rede",
+    "net_offline": "Modo offline (todo o app)",
     "resign": "Assinar APK novamente",
     "custom": "Patch personalizado",
     "direct_actions": "🎯 Ações diretas",

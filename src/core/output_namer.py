@@ -48,6 +48,11 @@ MODE_TO_LABEL: dict[str, str] = {
     "sig_zip_disable": "Sig-Zip-Disable",
     # Permissions
     "change_perms": "Change-Perms",
+    "strip_dangerous_perms": "Strip-Dangerous-Perms",
+    # Network
+    "net_offline": "Net-Offline",
+    # Integrity
+    "disable_crc": "Disable-CRC",
     # Resign
     "resign_name": "Resign-Name",
     "resign_version": "Resign-Version",

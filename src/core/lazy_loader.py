@@ -37,6 +37,7 @@ PATCHER_MAP: dict[str, str] = {
     # Network / TLS
     "net_ssl_pinning": "patcher.ssl_pinning_patcher",
     "net_cleartext": "patcher.manifest_flag_patcher",
+    "net_offline": "patcher.net_offline_patcher",
     # UI / capture / prompts
     "ui_flag_secure": "patcher.flag_secure_patcher",
     "ui_force_update": "patcher.force_update_patcher",
@@ -47,6 +48,9 @@ PATCHER_MAP: dict[str, str] = {
     # Anti-analysis / privacy
     "anti_analysis": "patcher.anti_analysis_patcher",
     "privacy_trackers": "patcher.tracker_blocker_patcher",
+    "strip_dangerous_perms": "patcher.permission_changer",
+    # Integrity (client-side)
+    "disable_crc": "patcher.crc_disable_patcher",
     # Native (research stub)
     "native_ssl_unpin": "patcher.native_ssl_patcher",
 }
@@ -82,6 +86,7 @@ CLASS_NAME_MAP: dict[str, str] = {
     # Network / TLS
     "net_ssl_pinning": "SSLPinningPatcher",
     "net_cleartext": "CleartextPatcher",
+    "net_offline": "NetOfflinePatcher",
     # UI / capture / prompts
     "ui_flag_secure": "FlagSecurePatcher",
     "ui_force_update": "ForceUpdatePatcher",
@@ -92,6 +97,9 @@ CLASS_NAME_MAP: dict[str, str] = {
     # Anti-analysis / privacy
     "anti_analysis": "AntiAnalysisPatcher",
     "privacy_trackers": "TrackerBlockerPatcher",
+    "strip_dangerous_perms": "DangerousPermissionStripper",
+    # Integrity (client-side)
+    "disable_crc": "CRCDisablePatcher",
     # Native (research stub)
     "native_ssl_unpin": "NativeSSLUnpinPatcher",
 }

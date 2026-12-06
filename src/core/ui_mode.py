@@ -257,6 +257,22 @@ ACTION_META: dict[str, ActionMeta] = {
         risk=RiskLevel.CAUTION,
         beginner=False,
     ),
+    "privacy:strip_dangerous_perms": ActionMeta(
+        "privacy:strip_dangerous_perms", "actions.strip_dangerous_perms",
+        risk=RiskLevel.CAUTION,
+        beginner=False,
+    ),
+    "net:offline": ActionMeta(
+        "net:offline", "actions.net_offline",
+        risk=RiskLevel.CAUTION,
+        beginner=False,
+    ),
+    "integrity:disable_crc": ActionMeta(
+        "integrity:disable_crc", "actions.disable_crc",
+        risk=RiskLevel.DANGEROUS,
+        beginner=False,
+        mitigative=False,
+    ),
     "native:ssl_unpin": ActionMeta(
         "native:ssl_unpin", "actions.native_ssl_unpin",
         risk=RiskLevel.DANGEROUS,

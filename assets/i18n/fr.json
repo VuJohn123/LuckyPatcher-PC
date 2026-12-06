@@ -67,7 +67,7 @@
     "detail": "🔍 APK Détail",
     "tools": "⚙️ Outils",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 Rechercher des applications...",
@@ -572,6 +572,9 @@
     "backup_enable": "Définit android:allowBackup=true pour extraire les données via adb backup.",
     "anti_analysis": "Force les détecteurs Java root/émulateur/Frida à renvoyer false. Bêta — ne contourne pas la détection native ni l'attestation Play Integrity / SafetyNet.",
     "privacy_trackers": "Neutralise la télémétrie Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel. Peut casser les tableaux d'analyse.",
+    "strip_dangerous_perms": "Supprime un ensemble d'autorisations d'exécution dangereuses (SMS, appels, contacts, localisation, caméra, micro, calendrier, stockage). L'application peut perdre ces fonctionnalités.",
+    "net_offline": "Force toutes les vérifications réseau booléennes de l'application à signaler hors ligne dans toute l'application. Côté client uniquement ; ne bloque pas le trafic au niveau réseau.",
+    "disable_crc": "Force les vérifications booléennes CRC / somme de contrôle côté client à signaler valides. Ne contourne pas la vérification de signature ni l’attestation serveur / matérielle.",
     "native_ssl_unpin": "Corrige le vérificateur natif de chaîne de certificats BoringSSL dans lib/<abi>/*.so (apps Flutter / NDK) pour contourner l'épinglage SSL natif. ARM64 + x86-64 ; le .so d'origine est sauvegardé. Ne contourne pas l'épinglage natif fortement personnalisé ni celui côté serveur.",
     "pairip_bypass": "Contourner Google Play PairIP (protection d'intégrité automatique) : couche statique Java + manifest uniquement. La VM native libpairipcore.so et l'attestation côté serveur ne sont pas affectées."
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "AIDL Proxy",
     "misc": "⚙️ Autre",
     "change_perms": "Modifier les autorisations",
+    "strip_dangerous_perms": "Supprimer les autorisations dangereuses",
+    "disable_crc": "Désactiver la vérification CRC / somme de contrôle",
+    "network_header": "🌐 Réseau",
+    "net_offline": "Mode hors ligne (toute l'application)",
     "resign": "Démissionner APK",
     "custom": "Correctif personnalisé",
     "direct_actions": "🎯 Actions directes",

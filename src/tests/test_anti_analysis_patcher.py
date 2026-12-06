@@ -112,3 +112,52 @@ def test_check_for_dangerous_props():
         )
         assert n >= 1
         assert "invoke-static" not in content
+
+
+def test_cloner_virtualapp_returns_false():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "com/example/VirtualApp.smali", _bool_method("isVirtualApp"),
+        )
+        assert n >= 1
+        assert "const/4 v0, 0x0" in content
+
+
+def test_cloner_parallel_space_returns_false():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "com/example/Clone.smali",
+            _bool_method("isParallelSpace") + _bool_method("isCloneApp"),
+        )
+        # One file patched; both detector methods neutralized within it.
+        assert n == 1
+        assert content.count("const/4 v0, 0x0") == 2
+
+
+def test_cloner_subtoggle_disables():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, _ = _patch(
+            tmp, "com/example/VirtualApp.smali", _bool_method("isVirtualApp"),
+            cloner=False,
+        )
+        assert n == 0
+
+
+def test_magisk_zygisk_detectors():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "com/example/Root.smali",
+            _bool_method("detectMagisk") + _bool_method("checkForZygisk"),
+        )
+        assert n == 1
+        assert content.count("const/4 v0, 0x0") == 2
+
+
+def test_ptrace_tracerpid_detectors():
+    with tempfile.TemporaryDirectory() as tmp:
+        n, content = _patch(
+            tmp, "com/example/Anti.smali",
+            _bool_method("detectTracerPid") + _bool_method("checkPtrace"),
+        )
+        assert n == 1
+        assert content.count("const/4 v0, 0x0") == 2

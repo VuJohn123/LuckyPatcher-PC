@@ -1,12 +1,11 @@
 {
-  "version": "5.4.0",
+  "version": "5.5.0",
   "release_date": "2026-12-05",
   "min_python": "3.11",
   "changelog": [
-    "MCP parity: patch_apk accepts the full GUI mode set; new system_tool, check_tool_updates, apply_tool_updates tools",
-    "AIDL proxy is now actually injected end-to-end (generated smali dir wired into the aidl_proxy mode)",
-    "PRODUCTION.md: platforms, tools, honest-degradation contract, GDA stance, MCP parity, AIDL vs HTTP proxy",
-    "TRANSLATIONS.md: long-horizon locale contribution guide + target-language backlog"
+    "New modes: net:offline (app-wide offline), privacy:strip_dangerous_perms, integrity:disable_crc",
+    "Strengthened every detector: anti:analysis cloner/VirtualApp category, expanded root/emulator/frida sets, sig_integrity cloner+CRC, license Samsung/Huawei/Microsoft, iap Huawei/Samsung/Xiaomi/Amazon, ssl_pinning TrustRootIndex/RN/netty, pairip extra gates, trackers OpenTelemetry/PostHog/Umeng, ads_reward Meta/Xiaomi/Amazon, force_update/rating extra names",
+    "Shared detector_patterns.py registry keeps anti:analysis and sig_integrity in sync"
   ],
   "download_url": "https://github.com/VuJohn123/LuckyPatcher-PC/releases"
 }

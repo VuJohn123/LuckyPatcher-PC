@@ -67,7 +67,7 @@
     "detail": "🔍 APK รายละเอียด",
     "tools": "⚙️เครื่องมือ",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 ค้นหาแอป...",
@@ -572,6 +572,9 @@
     "backup_enable": "ตั้ง android:allowBackup=true เพื่อดึงข้อมูลแอปผ่าน adb backup",
     "anti_analysis": "บังคับให้ตัวตรวจจับ root/จำลอง/Frida-ดีบัก ชั้น Java คืนค่า false เบต้า — ไม่เอาชนะการตรวจจับแบบ native หรือการรับรอง Play Integrity / SafetyNet",
     "privacy_trackers": "ปิดใช้งาน telemetry ของ Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel อาจทำให้แดชบอร์ดวิเคราะห์เสีย",
+    "strip_dangerous_perms": "ลบชุดสิทธิ์ขณะทำงานที่เป็นอันตราย (SMS, การโทร, รายชื่อ, ตำแหน่ง, กล้อง, ไมค์, ปฏิทิน, ที่เก็บ) แอปอาจเสียความสามารถเหล่านั้น",
+    "net_offline": "บังคับให้การตรวจสอบเครือข่ายแบบ boolean ทั้งหมดของแอปรายงานว่าออฟไลน์ทั้งแอป เฉพาะฝั่งไคลเอนต์ ไม่บล็อกทราฟฟิกที่ชั้นเครือข่าย",
+    "disable_crc": "บังคับให้การตรวจสอบ CRC / เช็คซัมแบบ boolean ฝั่งไคลเอนต์รายงานว่าถูกต้อง ไม่ทำลายการตรวจสอบลายเซ็นหรือการรับรองฝั่งเซิร์ฟเวอร์ / ฮาร์ดแวร์",
     "native_ssl_unpin": "แพตช์ตัวตรวจสอบลูกโซ่ใบรับรองแบบ native ของ BoringSSL ใน lib/<abi>/*.so (แอป Flutter / NDK) เพื่อหลบเลี่ยงการปักหมุด SSL แบบ native รองรับ ARM64 + x86-64; มีการสำรองไฟล์ .so ต้นฉบับ ไม่สามารถเอาชนะการปักหมุด native ที่ปรับแต่งอย่างมากหรือแบบฝั่งเซิร์ฟเวอร์ได้",
     "pairip_bypass": "ข้าม Google Play PairIP (Automatic Integrity Protection): เฉพาะระดับ Java + manifest แบบคงที่ ไม่กระทบ VM ใน libpairipcore.so หรือ การรับรองฝั่งเซิร์ฟเวอร์"
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "พร็อกซี AIDL",
     "misc": "⚙️อื่นๆ",
     "change_perms": "เปลี่ยนสิทธิ์",
+    "strip_dangerous_perms": "ลบสิทธิ์ที่เป็นอันตราย",
+    "disable_crc": "ปิดการตรวจสอบ CRC / เช็คซัม",
+    "network_header": "🌐 เครือข่าย",
+    "net_offline": "โหมดออฟไลน์ (ทั้งแอป)",
     "resign": "ลาออก APK",
     "custom": "แพทช์ที่กำหนดเอง",
     "direct_actions": "🎯 การดำเนินการโดยตรง",

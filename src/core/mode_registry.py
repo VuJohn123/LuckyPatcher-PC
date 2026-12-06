@@ -48,6 +48,7 @@ MODE_MAP: dict[str, str] = {
     # Network / TLS
     "net:ssl_pinning": "net_ssl_pinning",
     "net:cleartext": "net_cleartext",
+    "net:offline": "net_offline",
     # UI / capture / prompts
     "ui:flag_secure": "ui_flag_secure",
     "ui:force_update": "ui_force_update",
@@ -58,6 +59,9 @@ MODE_MAP: dict[str, str] = {
     # Anti-analysis / privacy
     "anti:analysis": "anti_analysis",
     "privacy:trackers": "privacy_trackers",
+    "privacy:strip_dangerous_perms": "strip_dangerous_perms",
+    # Integrity (client-side)
+    "integrity:disable_crc": "disable_crc",
     # Native (research stub)
     "native:ssl_unpin": "native_ssl_unpin",
     "backup": "backup",
@@ -89,7 +93,7 @@ PARALLEL_GROUPS: dict[str, list[str]] = {
     # Manifest editors all write AndroidManifest.xml — serialize them so
     # concurrent writes through FileContentCache don't clobber each other.
     "manifest_group": ["debug_debuggable", "backup_enable", "net_cleartext",
-                       "pairip"],
+                       "pairip", "strip_dangerous_perms"],
 }
 
 

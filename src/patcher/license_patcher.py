@@ -45,6 +45,11 @@ LICENSE_KEYWORDS = frozenset({
     "isamazonlicensed", "checkamazonlicense",
     # Samsung
     "issamsunglicensed",
+    # Huawei
+    "ishuaweilicensed",
+    "checkhuaweilicense",
+    # Microsoft Store
+    "isstorelicensed", "checkstorelicense",
 })
 
 # Content-level signals — 1 hit đủ để coi file có license logic
@@ -57,6 +62,8 @@ _CONTENT_SIGNALS = (
     "com.google.android.vending.licensing",
     "com.amazon.venezia",
     "com.sec.android.iap",
+    "com.huawei.hms.iap",
+    "com.microsoft.deviceLicensing",
     "isProUser", "isPremiumUser",
 )
 
@@ -103,6 +110,15 @@ _LICENSE_CLASS_TARGETS: tuple[
      "void"),
     # Amazon DRM — com.amazon.venezia.*
     ("com/amazon/venezia", "verify", "Z", "true"),
+    # Samsung IAP / license — com.sec.android.iap / samsung licensing
+    ("com/sec/android/iap", "verify", "Z", "true"),
+    ("com/samsung/android/iap", "verify", "Z", "true"),
+    # Huawei IAP / license — com.huawei.hwid / com.huawei.hms
+    ("com/huawei/hwid", "verify", "Z", "true"),
+    ("com/huawei/hms/iap", "verify", "Z", "true"),
+    # Microsoft Store license (com.microsoft.store / com.microsoft.deviceLicensing)
+    ("com/microsoft/store", "verify", "Z", "true"),
+    ("com/microsoft/devicelicensing", "verify", "Z", "true"),
 )
 
 

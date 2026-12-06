@@ -206,12 +206,29 @@ class MenuOfPatchesTreeDialog(QDialog):
         self._add_leaf(
             misc, t("menu_of_patches_tree.change_perms"), "change_perms"
         )
+        self._add_leaf(
+            misc, t("menu_of_patches_tree.strip_dangerous_perms"),
+            "privacy:strip_dangerous_perms",
+        )
         self._add_leaf(misc, t("menu_of_patches_tree.resign"), "resign")
         self._add_leaf(misc, t("menu_of_patches_tree.custom"), "custom")
         self._add_leaf(misc, "Sig Disable", "sig_disable")
         self._add_leaf(misc, "Sig Integrity", "sig_integrity")
         self._add_leaf(misc, "Sig Fake Archive", "sig_fake_archive")
         self._add_leaf(misc, "Sig Killer", "sig_killer")
+        self._add_leaf(
+            misc, t("menu_of_patches_tree.disable_crc"),
+            "integrity:disable_crc",
+        )
+
+        # Network submenu
+        net = QTreeWidgetItem(
+            rebuild, [t("menu_of_patches_tree.network_header")]
+        )
+        net.setExpanded(self._has_finding("net"))
+        self._add_leaf(
+            net, t("menu_of_patches_tree.net_offline"), "net:offline"
+        )
 
         # === Direct actions ===
         layout = QTreeWidgetItem(

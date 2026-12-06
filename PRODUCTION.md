@@ -44,6 +44,11 @@ checks, modded Play Store, Xposed, SuperSU, native packers), the pipeline emits 
 **This project does not bypass server-side integrity, hardware attestation, or
 DRM.** Claims to the contrary are out of scope and unsupported.
 
+Client-side self-check modes (`integrity:disable_crc`, `anti:analysis`,
+`sig_integrity`, `net:offline`, `privacy:strip_dangerous_perms`) are **static,
+best-effort** smali/manifest edits. They defeat only the app's own local checks;
+native detection, server verdicts and hardware attestation remain out of scope.
+
 ## 4. GDA — optional, unsupported, not bundled
 
 `src/scanner/gda_analyzer.py` can drive a user-supplied `tools/GDA.exe`

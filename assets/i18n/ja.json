@@ -67,7 +67,7 @@
     "detail": "🔍 APK 詳細",
     "tools": "⚙️ツール",
     "settings": "🛠  Settings",
-    "version": "v5.4.0"
+    "version": "v5.5.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 アプリを検索...",
@@ -572,6 +572,9 @@
     "backup_enable": "android:allowBackup=true を設定し、adb backup でアプリデータを抽出できるようにします。",
     "anti_analysis": "Java 層の root/エミュレータ/Frida デバッグ検出を false を返すよう強制します。ベータ — ネイティブ検出や Play Integrity / SafetyNet の証明は突破しません。",
     "privacy_trackers": "Firebase / Crashlytics / AppsFlyer / Adjust / Mixpanel のテレメトリを無効化します。分析ダッシュボードが壊れる場合があります。",
+    "strip_dangerous_perms": "選択した危険な実行時権限（SMS、通話、連絡先、位置情報、カメラ、マイク、カレンダー、ストレージ）を削除します。アプリがこれらの機能を失う可能性があります。",
+    "net_offline": "アプリのすべてのブール型ネットワークチェックをアプリ全体でオフラインと報告するよう強制します。クライアント側のみで、ネットワーク層のトラフィックはブロックしません。",
+    "disable_crc": "クライアント側のブール型 CRC / チェックサムチェックを有効と報告するよう強制します。署名検証やサーバー / ハードウェア証明は突破しません。",
     "native_ssl_unpin": "lib/<abi>/*.so（Flutter / NDK アプリ）内の BoringSSL ネイティブ証明書チェーン検証をパッチし、ネイティブ SSL ピンニングを回避します。ARM64 + x86-64；元の .so はバックアップされます。高度にカスタマイズされたネイティブ固定やサーバー側の固定には対応しません。",
     "pairip_bypass": "Google Play PairIP（自動整合性保護）をバイパス：静的Java + manifest層のみ。ネイティブの libpairipcore.so VM やサーバー側証明には影響しません。"
   },
@@ -706,6 +709,10 @@
     "iap_aidl": "AIDL プロキシ",
     "misc": "⚙️その他",
     "change_perms": "権限の変更",
+    "strip_dangerous_perms": "危険な権限を削除",
+    "disable_crc": "CRC / チェックサムチェックを無効化",
+    "network_header": "🌐 ネットワーク",
+    "net_offline": "オフラインモード（アプリ全体）",
     "resign": "辞任 APK",
     "custom": "カスタムパッチ",
     "direct_actions": "🎯 直接的なアクション",

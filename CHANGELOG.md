@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+## 5.5.0 — 2026-12-05
+
+### Added
+- **`net:offline`** mode — app-wide boolean network-check neutralizer (`NetOfflinePatcher`); generalises `ads:offline` to the whole app, boolean-only (`)Z`) so int helpers are untouched.
+- **`privacy:strip_dangerous_perms`** mode — one-shot curated dangerous-permission stripper (`DangerousPermissionStripper`); env `LP_STRIP_DANGEROUS_PERMS` adds to the curated floor.
+- **`integrity:disable_crc`** mode — client-side boolean CRC/checksum self-check disabler (`CRCDisablePatcher`), precise `)Z` targeting.
+- `patcher/detector_patterns.py` — shared detector-name registry (root/emulator/frida/cloner) used by `anti:analysis` and `sig_integrity` so they never drift.
+
+### Changed
+- **Strengthened every detector:**
+  - `anti:analysis` — new **cloner / VirtualApp / parallel-space / multi-account** category + `cloner` toggle; expanded root (Magisk/Zygisk/Knox), emulator (BlueStacks/Nox/LDPlayer/MuMu/Genymotion), Frida (server/gadget/ptrace/TracerPid) name sets.
+  - `sig_integrity` — cloner/virtual-environment names + more CRC/hash variants.
+  - `license` — Samsung / Huawei / Microsoft Store class targets + keywords.
+  - `iap:dex` — Huawei / Samsung / Xiaomi / Amazon / Oculus strong signals.
+  - `net:ssl_pinning` — TrustRootIndex / findSubjectTrustRoot / React Native / netty targets.
+  - `pairip` — extra `com/pairip/*` onCreate / checkLicense gates.
+  - `privacy:trackers` — OpenTelemetry / PostHog / Umeng / Alibaba / Baidu / Cloudflare / Vungle / ironSource analytics.
+  - `ads:reward` — Meta / Xiaomi / Amazon / Vungle ready+load targets.
+  - `ui:force_update` / `ui:rating_prompt` — extra version-gate / rating-gate names.
+
 ## 5.4.0 — 2026-12-05
 
 ### Added

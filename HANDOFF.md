@@ -1,6 +1,6 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.4.0 · **Last commit:** `87613d0` (origin/main)  
+**Version:** 5.5.0 · **Last commit:** `87613d0` (origin/main)  
 **Previous key commits:** `80f0850` (pass 3/4: limits/blocklist/native maxed + ship gate), `7aebfe0` (pass 2: original LP patchers maxed), `b300d4e` (pass 1: custom modes maxed), `f4c9a37` (tree sections), `c4e635c` (tree sub-groups + TweaksDialog)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
 **Test suite:** 2556 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
