@@ -64,7 +64,8 @@
     "updates_check_failed": "Update check failed: {reason}",
     "updates_new_version": "New version available: {version}",
     "updates_new_patches": "{count} new custom patch(es) available.",
-    "updates_up_to_date": "You're up to date."
+    "updates_up_to_date": "You're up to date.",
+    "mcp_already_running": "MCP already running on {url} — reusing it"
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍  APK Detail",
     "tools": "⚙️  Tools",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Search apps...",
@@ -1134,6 +1135,73 @@
     "run_failed": "Setup command failed. See the output above.",
     "scan_subnet": "Scanning the local subnet (optimized)...",
     "scan_found_multi": "Open ADB ports: {found}. Pick one, then Connect.",
-    "no_subnet": "Could not determine the local subnet. Enter ip:port manually."
+    "no_subnet": "Could not determine the local subnet. Enter ip:port manually.",
+    "hint_appetize": "Enable ADB in the Appetize console, then copy the 'adb connect localhost:6000' command from the Adb Tunnel panel.",
+    "hint_genymotion": "Use the instance's public IP with port 5555 (the default Genymotion ADB port).",
+    "hint_corellium": "Run Quick Connect in the Corellium UI and copy the 'adb connect localhost:5001' command.",
+    "hint_browserstack": "Start the device tunnel; it prints 'ADB port: 7005' — connect to localhost with that port.",
+    "hint_saucelabs": "Run access-api-connect with your session id, then adb connect localhost:7001.",
+    "hint_aws": "Use AWS Device Farm Device Connect: start the bridge, add your session, then run adb devices.",
+    "hint_samsung": "Open Remote Debug Bridge in Samsung Remote Test Lab and copy the 'adb connect localhost:<port>' command.",
+    "hint_custom": "Paste any provider's connect command (an SSH tunnel + adb connect), then Run."
+  },
+  "recommendations": {
+    "title": "Recommended Patches",
+    "subtitle": "Advisory suggestions based on this APK's analysis. You choose what to apply.",
+    "select_all": "Select these modes",
+    "priority": "Priority",
+    "confidence": "Confidence",
+    "order": "Step {value}",
+    "evidence": "Evidence: {value}",
+    "companion": "Companion",
+    "limit": {
+      "title": "Server/Native Check",
+      "desc": "This protection is enforced server-side or in a native VM; client patches cannot satisfy it."
+    },
+    "conf_high": "high",
+    "conf_medium": "medium",
+    "conf_low": "low",
+    "license": {
+      "title": "Remove License Verification",
+      "desc": "Neutralize the local license check. If a server-managed license is present, the server verdict remains authoritative."
+    },
+    "ads": {
+      "title": "Remove Ads",
+      "desc": "Strip ad SDKs and ad links from the app."
+    },
+    "iap": {
+      "title": "Emulate In-App Purchases",
+      "desc": "Emulate billing locally. Server-side receipt verification (if present) will still reject emulated purchases."
+    },
+    "companion_autorepeat": {
+      "desc": "Auto-repeat saved IAP transactions (enable in the IAP Manager)."
+    },
+    "companion_save": {
+      "desc": "Save IAP transactions for later replay (enable in the IAP Manager)."
+    },
+    "perms": {
+      "title": "Review Dangerous Permissions",
+      "desc": "Change or strip dangerous permissions requested by the app."
+    },
+    "custom": {
+      "title": "Apply Custom Patch",
+      "desc": "A compatible custom patch (.txt/.lpzip) is available for this APK."
+    },
+    "resign": {
+      "title": "Re-sign APK",
+      "desc": "The APK is test-key / v1-only signed; re-sign it for a consistent signature."
+    },
+    "pairip": {
+      "title": "PairIP (partial)",
+      "desc": "The Java/manifest tier can be patched, but the native PairIP VM and SignatureCheck remain authoritative."
+    },
+    "native": {
+      "title": "Native Protection Detected",
+      "desc": "Native libraries contain protection markers; client-side smali patches cannot change native checks."
+    },
+    "remaining": "Will remain authoritative"
+  },
+  "notifications": {
+    "strong_recommendation": "Recommended: {patch}"
   }
 }

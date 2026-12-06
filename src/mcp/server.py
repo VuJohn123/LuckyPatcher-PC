@@ -32,6 +32,10 @@ class MCPServerConfig:
         "tools": {"listChanged": True},
         "resources": {"subscribe": False, "listChanged": True},
         "prompts": {"listChanged": True},
+        # Spec-allowed empty capability objects — advertise a fully-formed
+        # server so newer clients see logging + argument autocompletion.
+        "logging": {},
+        "completions": {},
     })
     log_level: str = "INFO"
 
@@ -152,7 +156,7 @@ class MCPServer:
         logger.info(f"MCP initialize from {client_name} {client_version}")
 
         return self._success_response(request_id, {
-            "protocolVersion": "2024-11-05",
+            "protocolVersion": "2025-06-18",
             "capabilities": self.config.capabilities,
             "serverInfo": {
                 "name": self.config.name,

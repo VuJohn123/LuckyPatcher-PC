@@ -1,17 +1,12 @@
 {
-  "version": "5.6.0",
+  "version": "5.7.0",
   "release_date": "2026-12-06",
   "min_python": "3.11",
   "changelog": [
-    "MCP streamable-HTTP transport (python -m src.mcp --http) binds 127.0.0.1:8765/mcp so remote clients connect instead of ECONNREFUSED",
-    "Fixed Update-All crash (0xC0000005): worker threads marshal logs via a Qt signal instead of touching widgets off-thread",
-    "Tool updater no longer flags equal/unknown versions as updates (fixes 1.3.0 -> 1.3.0 false positive); cache self-heals",
-    "Menu of Patches: unshortened Signature labels + collapsible per-mode Explanation rows",
-    "Settings config editor is now fully editable (scalars + comma-separated lists)",
-    "Real APK launcher icons extracted on import and shown in the detail header and app list",
-    "Installed-apps empty state + ADB connect wizard (ip:port, quick port scan, green-tick checklist)",
-    "Online update check (Toolbox -> Check for Updates): cached version + remote patch index",
-    "Docs merged: DEPLOYMENT.md -> PRODUCTION.md, RESEARCH.md -> KNOW.md"
+    "MCP initialize is spec-current: protocolVersion 2025-06-18 + object capabilities (tools/resources/prompts/logging/completions); Start MCP reuses an already-running server on 127.0.0.1:8765 instead of spawning a doomed process",
+    "Accurate cloud/special ADB connect templates (Appetize.io, Genymotion, Corellium, BrowserStack, Sauce Labs, AWS Device Farm, Samsung Remote Test Lab) each with a 'where to get the command' hint",
+    "Top switches (Billing/Proxy/Auto-repeat/Save/Reset) now retranslate on language change; corrected it/th/ja labels and emoji spacing",
+    "New Advanced Intelligence & Adaptive Patch Recommendation System: evidence-bound, multi-axis prioritised plan with dependencies/conflicts/exec-order and honest Report+Warn limits (server/native/DRM/SSV/Attestation never a 'bypass'); one-click 'Select these modes' pre-selects the Menu of Patches (you still press Apply)"
   ],
   "download_url": "https://github.com/VuJohn123/LuckyPatcher-PC/releases"
 }

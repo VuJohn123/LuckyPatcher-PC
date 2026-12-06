@@ -154,10 +154,11 @@ def run_http(
     httpd = make_http_server(server, host, port, path)
     url = f"http://{host}:{port}{path}"
     logger.info(
-        "Starting MCP server (HTTP): %s v%s at %s",
+        "Starting MCP server (HTTP): %s v%s at %s | capabilities=%s",
         server.config.name,
         server.config.version,
         url,
+        json.dumps(server.config.capabilities, sort_keys=True),
     )
     try:
         httpd.serve_forever()

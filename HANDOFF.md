@@ -1,13 +1,20 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.6.0 · **Last commit:** `87613d0` (origin/main)  
-**Previous key commits:** `80f0850` (pass 3/4: limits/blocklist/native maxed + ship gate), `7aebfe0` (pass 2: original LP patchers maxed), `b300d4e` (pass 1: custom modes maxed), `f4c9a37` (tree sections), `c4e635c` (tree sub-groups + TweaksDialog)  
+**Version:** 5.7.0 · **Last commit:** (pending) (origin/main)  
+**Previous key commits:** `10979cc` (MCP capabilities objects + dialog no-freeze), `05ef1ef` (subnet scan + cloud connect), `b17e48f` (pass 6 / v5.6.0)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
-**Test suite:** 2676 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
+**Test suite:** see run below (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` — 8 pre-existing errors in `ui/settings_page.py` + `ui/rebuild_tree_dialog.py` (untouched here; newer mypy is stricter), none in changed files  
-**i18n:** 16 locales × 899 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 953 keys, `i18n_sync.py check` OK
 
-**Latest work — pass 6 (this commit, v5.6.0):** eight-workstream UX/correctness pass (GUI testing deferred — manual pass needed).
+**Latest work — pass 7 (this commit, v5.7.0):** four-item pass (GUI-only behaviours need a manual pass).
+1. **MCP `initialize` fix + hardening** — `capabilities` are objects (done earlier); now `protocolVersion 2025-06-18` + `logging`/`completions` capability objects; "Start MCP" pre-probes `127.0.0.1:8765` and reuses an already-running server (no doomed spawn); HTTP server logs name/version/capabilities. **Operational:** restart the GUI MCP once so any stale pre-fix server on 8765 is gone.
+2. **Accurate cloud/special templates** — `CONNECTION_TEMPLATES` is now `{id: ConnectionTemplate(command, hint_key)}` for Appetize/Genymotion/Corellium/BrowserStack/Sauce/AWS Device Farm/Samsung/Custom (docs-verified); dialog shows a per-provider hint `QLabel`. Removed the fake Firebase command.
+3. **Five top buttons retranslate** — `ToggleSwitch.retranslate()` + `SwitchesPanel.retranslate()` wired into `_on_language_changed`; fixed it/th/ja labels + emoji spacing.
+4. **Advanced Intelligence & Adaptive Patch Recommendation System** — new pure `core/patch_recommender.py` (`recommend(findings, ui_mode) -> Plan`): evidence-bound, multi-axis priority, dependencies/conflicts (reuse `analyze_mode_selection`)/exec-order, honest limits (`limit_*`/`native_*`/hard → `client_patchable:false`, Report+Warn). UI: detail-page "Recommended Patches" panel (`set_recommendations`) + one-click `select_recommended_requested` → `controller.open_recommended_patches` (pre-selects `RebuildTreeDialog` via `preselected_keys`; user still presses Build) + proactive status-bar notification. Wired via `app_controller.recommendations_ready`.
+   New i18n keys × 16 (`recommendations.*`, `notifications.*`, `device_connect.hint_*`, `main_window.mcp_already_running`); +tests (`test_patch_recommender`, `TestConnectionTemplates`, `TestRetranslate`, `TestRecommendations`).
+
+**Previous work — pass 6 (v5.6.0):** eight-workstream UX/correctness pass (GUI testing deferred — manual pass needed).
 1. **MCP streamable-HTTP transport** — new `src/mcp/http_server.py` (stdlib) binds `127.0.0.1:8765/mcp` so remote MCP
    clients connect instead of `ECONNREFUSED`; `python -m src.mcp --http [--host --port --path]`; `build_server()` in
    `server.py`; GUI "Start MCP" launches it and logs the URL. stdio stays the default.

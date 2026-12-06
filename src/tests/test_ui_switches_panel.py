@@ -203,3 +203,38 @@ class TestDeviceGating:
         from core.i18n import t
         panel.set_device_connected(False)
         assert panel.btn_billing.toolTip() == t("switches.no_device")
+
+
+# ============================================================
+# Retranslate (language change) — v5.7.0
+# ============================================================
+class TestRetranslate:
+    def test_toggle_retranslate_picks_up_new_language(self, qtbot):
+        from core.i18n import set_language, t
+        set_language("vi")
+        s = ToggleSwitch(
+            t("switches.billing"), label_key="switches.billing",
+        )
+        qtbot.addWidget(s)
+        assert t("switches.billing") in s.text()
+        set_language("en")
+        s.retranslate()
+        assert t("switches.billing") in s.text()
+        set_language("vi")
+
+    def test_panel_retranslate_updates_all_labels(self, panel):
+        from core.i18n import set_language, t
+        set_language("vi")
+        panel.retranslate()
+        set_language("en")
+        panel.retranslate()
+        assert t("switches.billing") in panel.btn_billing.text()
+        assert t("switches.proxy") in panel.btn_proxy.text()
+        assert t("switches.autorepeat") in panel.btn_autorepeat.text()
+        assert t("switches.save") in panel.btn_save.text()
+        assert panel.btn_reset.text() == t("switches.reset")
+
+    def test_panel_retranslate_preserves_checked_state(self, panel):
+        panel.btn_autorepeat.setChecked(True)
+        panel.retranslate()
+        assert panel.btn_autorepeat.isChecked() is True

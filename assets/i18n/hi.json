@@ -64,7 +64,8 @@
     "updates_check_failed": "अपडेट जाँच विफल: {reason}",
     "updates_new_version": "नया संस्करण उपलब्ध: {version}",
     "updates_new_patches": "{count} नए कस्टम पैच उपलब्ध।",
-    "updates_up_to_date": "आप अद्यतन हैं।"
+    "updates_up_to_date": "आप अद्यतन हैं।",
+    "mcp_already_running": "MCP पहले से {url} पर चल रहा है — पुनः उपयोग किया जा रहा है"
   },
   "sidebar": {
     "logo": "🛠Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍 APK विवरण",
     "tools": "⚙️ उपकरण",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 ऐप्स खोजें...",
@@ -1134,6 +1135,73 @@
     "run_failed": "सेटअप कमांड विफल रही। ऊपर आउटपुट देखें।",
     "scan_subnet": "लोकल सबनेट स्कैन किया जा रहा है (अनुकूलित)...",
     "scan_found_multi": "खुले ADB पोर्ट: {found}। एक चुनें, फिर Connect पर क्लिक करें।",
-    "no_subnet": "लोकल सबनेट निर्धारित नहीं हो सका। ip:port मैन्युअल दर्ज करें।"
+    "no_subnet": "लोकल सबनेट निर्धारित नहीं हो सका। ip:port मैन्युअल दर्ज करें।",
+    "hint_appetize": "Appetize कंसोल में ADB सक्षम करें, फिर Adb Tunnel पैनल से 'adb connect localhost:6000' कमांड कॉपी करें।",
+    "hint_genymotion": "इंस्टेंस के सार्वजनिक IP और पोर्ट 5555 (Genymotion का डिफ़ॉल्ट ADB पोर्ट) का उपयोग करें।",
+    "hint_corellium": "Corellium UI में Quick Connect चलाएँ और 'adb connect localhost:5001' कमांड कॉपी करें।",
+    "hint_browserstack": "डिवाइस टनल शुरू करें; यह 'ADB port: 7005' छापता है — उस पोर्ट से localhost से कनेक्ट करें।",
+    "hint_saucelabs": "अपने सेशन ID के साथ access-api-connect चलाएँ, फिर adb connect localhost:7001।",
+    "hint_aws": "AWS Device Farm Device Connect का उपयोग करें: ब्रिज शुरू करें, अपना सेशन जोड़ें, फिर adb devices चलाएँ।",
+    "hint_samsung": "Samsung Remote Test Lab में Remote Debug Bridge खोलें और 'adb connect localhost:<port>' कमांड कॉपी करें।",
+    "hint_custom": "किसी भी प्रदाता का कनेक्ट कमांड (SSH टनल + adb connect) चिपकाएँ, फिर Run।"
+  },
+  "recommendations": {
+    "title": "अनुशंसित पैच",
+    "subtitle": "इस APK के विश्लेषण पर आधारित सुझाव। आप चुनते हैं कि क्या लागू करें।",
+    "select_all": "ये मोड चुनें",
+    "priority": "प्राथमिकता",
+    "confidence": "विश्वास",
+    "order": "चरण {value}",
+    "evidence": "प्रमाण: {value}",
+    "companion": "सहायक",
+    "limit": {
+      "title": "सर्वर/नेटिव जाँच",
+      "desc": "यह सुरक्षा सर्वर-साइड या नेटिव VM में लागू होती है; क्लाइंट पैच इसे पूरा नहीं कर सकते।"
+    },
+    "conf_high": "उच्च",
+    "conf_medium": "मध्यम",
+    "conf_low": "निम्न",
+    "license": {
+      "title": "लाइसेंस सत्यापन हटाएँ",
+      "desc": "स्थानीय लाइसेंस जाँच को निष्क्रिय करें। यदि सर्वर-प्रबंधित लाइसेंस मौजूद है, तो सर्वर का निर्णय प्रामाणिक बना रहता है।"
+    },
+    "ads": {
+      "title": "विज्ञापन हटाएँ",
+      "desc": "ऐप से विज्ञापन SDK और विज्ञापन लिंक हटाएँ।"
+    },
+    "iap": {
+      "title": "इन-ऐप खरीद का अनुकरण करें",
+      "desc": "बिलिंग को स्थानीय रूप से अनुकरण करें। सर्वर-साइड रसीद सत्यापन (यदि मौजूद हो) अनुकरणित खरीद को अभी भी अस्वीकार करेगा।"
+    },
+    "companion_autorepeat": {
+      "desc": "सहेजे गए IAP लेन-देन को स्वतः दोहराएँ (IAP प्रबंधक में सक्षम करें)।"
+    },
+    "companion_save": {
+      "desc": "बाद में दोबारा चलाने के लिए IAP लेन-देन सहेजें (IAP प्रबंधक में सक्षम करें)।"
+    },
+    "perms": {
+      "title": "खतरनाक अनुमतियों की समीक्षा करें",
+      "desc": "ऐप द्वारा अनुरोधित खतरनाक अनुमतियों को बदलें या हटाएँ।"
+    },
+    "custom": {
+      "title": "कस्टम पैच लागू करें",
+      "desc": "इस APK के लिए एक संगत कस्टम पैच (.txt/.lpzip) उपलब्ध है।"
+    },
+    "resign": {
+      "title": "APK पर पुनः हस्ताक्षर करें",
+      "desc": "APK पर test-key / केवल v1 हस्ताक्षर हैं; सुसंगत हस्ताक्षर के लिए पुनः हस्ताक्षर करें।"
+    },
+    "pairip": {
+      "title": "PairIP (आंशिक)",
+      "desc": "Java/manifest स्तर को पैच किया जा सकता है, लेकिन नेटिव PairIP VM और SignatureCheck प्रामाणिक बने रहते हैं।"
+    },
+    "native": {
+      "title": "नेटिव सुरक्षा का पता चला",
+      "desc": "नेटिव लाइब्रेरी में सुरक्षा मार्कर हैं; क्लाइंट-साइड smali पैच नेटिव जाँच को नहीं बदल सकते।"
+    },
+    "remaining": "प्रामाणिक बना रहेगा"
+  },
+  "notifications": {
+    "strong_recommendation": "अनुशंसित: {patch}"
   }
 }

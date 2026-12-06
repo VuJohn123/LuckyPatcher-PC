@@ -64,7 +64,8 @@
     "updates_check_failed": "Error al buscar actualizaciones: {reason}",
     "updates_new_version": "Nueva versión disponible: {version}",
     "updates_new_patches": "{count} parche(s) personalizado(s) nuevo(s) disponible(s).",
-    "updates_up_to_date": "Estás al día."
+    "updates_up_to_date": "Estás al día.",
+    "mcp_already_running": "MCP ya se está ejecutando en {url} — reutilizándolo"
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍  Detalles APK",
     "tools": "⚙️  Herramientas",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Buscar apps...",
@@ -1134,6 +1135,73 @@
     "run_failed": "El comando de configuración falló. Consulta la salida de arriba.",
     "scan_subnet": "Escaneando la subred local (optimizado)...",
     "scan_found_multi": "Puertos ADB abiertos: {found}. Elige uno y pulsa Conectar.",
-    "no_subnet": "No se pudo determinar la subred local. Introduce ip:port manualmente."
+    "no_subnet": "No se pudo determinar la subred local. Introduce ip:port manualmente.",
+    "hint_appetize": "Habilita ADB en la consola de Appetize y copia el comando 'adb connect localhost:6000' del panel Adb Tunnel.",
+    "hint_genymotion": "Usa la IP pública de la instancia con el puerto 5555 (puerto ADB predeterminado de Genymotion).",
+    "hint_corellium": "Ejecuta Quick Connect en la interfaz de Corellium y copia el comando 'adb connect localhost:5001'.",
+    "hint_browserstack": "Inicia el túnel del dispositivo; imprime 'ADB port: 7005' — conecta a localhost con ese puerto.",
+    "hint_saucelabs": "Ejecuta access-api-connect con el id de tu sesión y luego adb connect localhost:7001.",
+    "hint_aws": "Usa AWS Device Farm Device Connect: inicia el puente, agrega tu sesión y ejecuta adb devices.",
+    "hint_samsung": "Abre Remote Debug Bridge en Samsung Remote Test Lab y copia el comando 'adb connect localhost:<port>'.",
+    "hint_custom": "Pega el comando de conexión de cualquier proveedor (túnel SSH + adb connect) y pulsa Ejecutar."
+  },
+  "recommendations": {
+    "title": "Parches recomendados",
+    "subtitle": "Sugerencias basadas en el análisis de este APK. Tú decides qué aplicar.",
+    "select_all": "Seleccionar estos modos",
+    "priority": "Prioridad",
+    "confidence": "Confianza",
+    "order": "Paso {value}",
+    "evidence": "Evidencia: {value}",
+    "companion": "Complementario",
+    "limit": {
+      "title": "Comprobación de servidor/nativa",
+      "desc": "Esta protección se aplica en el servidor o en una VM nativa; los parches del cliente no pueden satisfacerla."
+    },
+    "conf_high": "alta",
+    "conf_medium": "media",
+    "conf_low": "baja",
+    "license": {
+      "title": "Eliminar verificación de licencia",
+      "desc": "Neutraliza la comprobación local de licencia. Si hay una licencia gestionada por servidor, el veredicto del servidor sigue siendo autoritativo."
+    },
+    "ads": {
+      "title": "Eliminar anuncios",
+      "desc": "Elimina los SDK de anuncios y los enlaces publicitarios de la aplicación."
+    },
+    "iap": {
+      "title": "Emular compras dentro de la aplicación",
+      "desc": "Emula la facturación localmente. La verificación de recibos del servidor (si existe) seguirá rechazando las compras emuladas."
+    },
+    "companion_autorepeat": {
+      "desc": "Repite automáticamente las transacciones IAP guardadas (actívalo en el gestor de IAP)."
+    },
+    "companion_save": {
+      "desc": "Guarda las transacciones IAP para reproducirlas después (actívalo en el gestor de IAP)."
+    },
+    "perms": {
+      "title": "Revisar permisos peligrosos",
+      "desc": "Cambia o elimina los permisos peligrosos solicitados por la aplicación."
+    },
+    "custom": {
+      "title": "Aplicar parche personalizado",
+      "desc": "Hay un parche personalizado compatible (.txt/.lpzip) disponible para este APK."
+    },
+    "resign": {
+      "title": "Volver a firmar el APK",
+      "desc": "El APK está firmado con clave de prueba / solo v1; vuelve a firmarlo para una firma coherente."
+    },
+    "pairip": {
+      "title": "PairIP (parcial)",
+      "desc": "Se puede parchear el nivel Java/manifest, pero la VM nativa de PairIP y SignatureCheck siguen siendo autoritativos."
+    },
+    "native": {
+      "title": "Protección nativa detectada",
+      "desc": "Las bibliotecas nativas contienen marcadores de protección; los parches smali del cliente no pueden cambiar las comprobaciones nativas."
+    },
+    "remaining": "Seguirá siendo autoritativo"
+  },
+  "notifications": {
+    "strong_recommendation": "Recomendado: {patch}"
   }
 }

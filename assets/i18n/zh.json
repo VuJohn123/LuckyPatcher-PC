@@ -64,7 +64,8 @@
     "updates_check_failed": "检查更新失败：{reason}",
     "updates_new_version": "有新版本可用：{version}",
     "updates_new_patches": "有 {count} 个新的自定义补丁可用。",
-    "updates_up_to_date": "已是最新版本。"
+    "updates_up_to_date": "已是最新版本。",
+    "mcp_already_running": "MCP 已在 {url} 上运行 — 正在复用"
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍  APK 详情",
     "tools": "⚙️  工具",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  搜索应用...",
@@ -1134,6 +1135,73 @@
     "run_failed": "设置命令失败。请查看上面的输出。",
     "scan_subnet": "正在扫描本地子网（已优化）...",
     "scan_found_multi": "开放的 ADB 端口：{found}。请选择一个，然后点击连接。",
-    "no_subnet": "无法确定本地子网。请手动输入 ip:port。"
+    "no_subnet": "无法确定本地子网。请手动输入 ip:port。",
+    "hint_appetize": "在 Appetize 控制台中启用 ADB，然后从 Adb Tunnel 面板复制 'adb connect localhost:6000' 命令。",
+    "hint_genymotion": "使用该实例的公网 IP 和端口 5555（Genymotion 默认 ADB 端口）。",
+    "hint_corellium": "在 Corellium 界面中运行 Quick Connect，并复制 'adb connect localhost:5001' 命令。",
+    "hint_browserstack": "启动设备隧道；它会打印 'ADB port: 7005' — 用该端口连接 localhost。",
+    "hint_saucelabs": "使用你的会话 ID 运行 access-api-connect，然后 adb connect localhost:7001。",
+    "hint_aws": "使用 AWS Device Farm Device Connect：启动桥接，添加你的会话，然后运行 adb devices。",
+    "hint_samsung": "在 Samsung Remote Test Lab 中打开 Remote Debug Bridge，并复制 'adb connect localhost:<port>' 命令。",
+    "hint_custom": "粘贴任意提供商的连接命令（SSH 隧道 + adb connect），然后运行。"
+  },
+  "recommendations": {
+    "title": "推荐的补丁",
+    "subtitle": "基于此 APK 分析的建议。由你决定应用哪些。",
+    "select_all": "选择这些模式",
+    "priority": "优先级",
+    "confidence": "置信度",
+    "order": "步骤 {value}",
+    "evidence": "证据：{value}",
+    "companion": "配套",
+    "limit": {
+      "title": "服务器/原生检查",
+      "desc": "此保护在服务器端或原生虚拟机中执行；客户端补丁无法满足。"
+    },
+    "conf_high": "高",
+    "conf_medium": "中",
+    "conf_low": "低",
+    "license": {
+      "title": "移除许可证验证",
+      "desc": "中和本地许可证检查。如果存在服务器管理的许可证，服务器裁决仍然有效。"
+    },
+    "ads": {
+      "title": "移除广告",
+      "desc": "从应用中移除广告 SDK 和广告链接。"
+    },
+    "iap": {
+      "title": "模拟应用内购买",
+      "desc": "在本地模拟计费。服务器端收据验证（如果存在）仍会拒绝模拟的购买。"
+    },
+    "companion_autorepeat": {
+      "desc": "自动重复已保存的 IAP 交易（在 IAP 管理器中启用）。"
+    },
+    "companion_save": {
+      "desc": "保存 IAP 交易以供稍后重放（在 IAP 管理器中启用）。"
+    },
+    "perms": {
+      "title": "审查危险权限",
+      "desc": "更改或移除应用请求的危险权限。"
+    },
+    "custom": {
+      "title": "应用自定义补丁",
+      "desc": "此 APK 有兼容的自定义补丁 (.txt/.lpzip)。"
+    },
+    "resign": {
+      "title": "重新签名 APK",
+      "desc": "该 APK 使用测试密钥 / 仅 v1 签名；请重新签名以获得一致的签名。"
+    },
+    "pairip": {
+      "title": "PairIP（部分）",
+      "desc": "可以修补 Java/manifest 层，但原生 PairIP 虚拟机和 SignatureCheck 仍然有效。"
+    },
+    "native": {
+      "title": "检测到原生保护",
+      "desc": "原生库包含保护标记；客户端 smali 补丁无法更改原生检查。"
+    },
+    "remaining": "将仍然有效"
+  },
+  "notifications": {
+    "strong_recommendation": "推荐：{patch}"
   }
 }

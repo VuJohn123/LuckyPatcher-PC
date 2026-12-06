@@ -1,13 +1,18 @@
 # Changelog
 
-## Unreleased
+## 5.7.0 — 2026-12-06
+
+### Added
+- **Advanced Intelligence & Adaptive Patch Recommendation System** (`core/patch_recommender.py`): a pure, evidence-bound engine that turns analyzer findings into a prioritised plan. Each recommendation carries `necessity`/`effectiveness`/`compatibility`/`impact` scores → priority, the triggering **evidence**, **dependencies**, **conflicts** (reusing `analyze_mode_selection`), a concrete **execution order** (fake-archive last, sig-disable original-only, IAP methods exclusive, license Auto→Inverse→Extreme fallback), and **honest limits MAXED**: server/native checks (`limit_*`, `native_*`, `severity:"hard"` — Play Integrity, SafetyNet/Play Protect, SSV, DRM, native PairIP VM) are Report+Warn with `client_patchable:false` and never a "bypass". Surfaced as a detail-page **"Recommended Patches"** panel (prioritised, evidence-tagged cards) with one-click **"Select these modes"** (pre-selects the Menu of Patches; you still press Apply) plus a proactive status-bar notification when a strong mechanism is found. Companion modes (auto-repeat / save / backup) suggested for IAP/license.
+- **Accurate cloud/special ADB connect templates** (`core/adb_connect.py`, `ui/device_connect_dialog.py`): per-provider structs (command + "where to get it" hint) for **Appetize.io, Genymotion Cloud, Corellium, BrowserStack, Sauce Labs, AWS Device Farm, Samsung Remote Test Lab, Custom** — commands verified against each provider's own docs. The dialog shows the hint under the picker; the bogus Firebase command was removed.
 
 ### Changed
-- **Device-connect wizard — subnet scan + cloud providers**: Quick scan now sweeps the *whole local subnet* (default /24) concurrently (optimized thread pool) instead of only `127.0.0.1`, and no longer suggests the ADB server port `5037` (it is not a device). Added a **Cloud / special command** mode that runs a pasted provider command (Appetize.io SSH tunnel, Genymotion, Corellium, BrowserStack, custom) and then `adb connect`s the target. New i18n keys × 16 locales.
-- **Device-connect wizard — no more UI freeze**: the ADB status probe (`adb devices`) now runs on a worker thread instead of blocking the UI thread, and the subnet scan is cancellable (closing the dialog aborts it) with a lighter, bounded thread pool.
+- **Top switches retranslate on language change**: `ToggleSwitch`/`SwitchesPanel` gained `retranslate()`, called from `main_window._on_language_changed`, so Billing/Proxy/Auto-repeat/Save/Reset update live (previously stayed English). Corrected `it` (`Procura`→`Proxy`, `Risparmia`→`Salva`), `th` proxy (`หนังสือมอบฉันทะ`→`พร็อกซี`), and post-emoji spacing (it/ja/th).
+- **MCP protocol currency + self-healing start**: `initialize` now returns `protocolVersion 2025-06-18` and adds spec-allowed `logging`/`completions` capability objects (alongside the object `tools`/`resources`/`prompts`). "Start MCP" pre-probes `127.0.0.1:8765` and **reuses an already-running server** instead of spawning a doomed process, and the HTTP server logs its name/version/capabilities at startup.
+- **Device-connect wizard — subnet scan + cloud providers**: Quick scan sweeps the *whole local subnet* (default /24) concurrently and no longer suggests the ADB server port `5037`. New i18n keys × 16 locales (952 → 953 keys).
 
 ### Fixed
-- **MCP `initialize` rejected by strict clients**: `capabilities.tools/resources/prompts` were emitted as booleans (`true`) but the MCP spec (and OpenCode's schema) requires objects. They are now proper capability objects (`{"listChanged": true}`, etc.), so the server connects instead of failing with `Invalid result for initialize`.
+- **MCP `initialize` rejected by strict clients**: `capabilities.tools/resources/prompts` were emitted as booleans but the spec (and OpenCode's schema) requires objects — now proper capability objects, so the server connects instead of failing with `Invalid result for initialize`.
 
 ## 5.6.0 — 2026-12-06
 

@@ -117,11 +117,13 @@ class RebuildTreeDialog(QDialog):
         package: str = "",
         preselected_action: str | None = None,
         parent=None,
+        preselected_keys: list[str] | None = None,
     ):
         super().__init__(parent)
         self.app_name = app_name
         self.package = package
         self.preselected = preselected_action
+        self.preselected_keys = preselected_keys or []
         self.item_map: dict[str, QTreeWidgetItem] = {}
 
         # Summary label reference (initialized None — set in _init_ui)
@@ -145,6 +147,8 @@ class RebuildTreeDialog(QDialog):
         self._init_ui()
         if preselected_action:
             self._preselect(preselected_action)
+        if self.preselected_keys:
+            self._preselect_keys(self.preselected_keys)
 
     # ============================================================
     # UI
@@ -316,6 +320,21 @@ class RebuildTreeDialog(QDialog):
         for key, item in self.item_map.items():
             if key == action or key.startswith(action + ":"):
                 item.setCheckState(0, Qt.CheckState.Checked)
+
+    def _preselect_keys(self, keys: list[str]) -> None:
+        """Preselect exact tree keys (e.g. ``license:auto``, ``iap:dex``).
+
+        A key matches exactly, or — when it carries no ``:mode`` suffix — every
+        ``key:mode`` leaf under it (mirrors :meth:`_preselect`).
+        """
+        for key, item in self.item_map.items():
+            for want in keys:
+                if key == want or (
+                    ":" not in want and key.startswith(want + ":")
+                ):
+                    item.setCheckState(0, Qt.CheckState.Checked)
+                    break
+        self._update_summary()
 
     def _select_all(self) -> None:
         for item in self.item_map.values():

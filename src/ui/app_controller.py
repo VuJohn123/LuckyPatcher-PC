@@ -46,6 +46,7 @@ class AppController(QObject):
     step_update = pyqtSignal(str, int)
     safety_prompt_requested = pyqtSignal(str, dict, int, object)
     _suggest_signal = pyqtSignal(list)
+    recommendations_ready = pyqtSignal(object)  # core.patch_recommender.Plan
     compatible_patches_ready = pyqtSignal(list)
     download_ready = pyqtSignal(str)
     download_error = pyqtSignal(str)
@@ -65,6 +66,7 @@ class AppController(QObject):
         # ``_current_icon_path`` so the analyzer summary can surface it.
         self._pending_icon_path: str | None = None
         self._current_icon_path: str | None = None
+        self.last_plan = None  # core.patch_recommender.Plan | None
 
         self._suggest_signal.connect(
             self._handle_suggestions_on_main
@@ -245,8 +247,16 @@ class AppController(QObject):
         self._suggest_signal.emit(findings)
 
     def _handle_suggestions_on_main(self, findings: list[dict]) -> None:
-        # Không auto popup — user tự click Quick Actions.
-        return
+        # Compute an adaptive, evidence-bound recommendation plan (pure) and
+        # surface it to the UI. Advisory only — the user still presses Apply.
+        try:
+            from core.patch_recommender import recommend
+
+            plan = recommend(findings)
+            self.last_plan = plan
+            self.recommendations_ready.emit(plan)
+        except Exception as e:  # noqa: BLE001 - never break analysis
+            logger.debug("Recommendation failed: %s", e)
 
     # ============================================================
     # PIPELINE
@@ -724,6 +734,34 @@ class AppController(QObject):
             self.last_app_name or Path(self.apk_path).stem,
             self.last_package,
             preselected_action=preselected,
+            parent=self.window,
+        )
+        dlg.rebuild_requested.connect(
+            lambda m, d=dlg: self._on_rebuild_submit(m, d)
+        )
+        dlg.exec()
+
+    def open_recommended_patches(self, keys: list[str] | None = None) -> None:
+        """Open the Menu of Patches with the recommended modes pre-selected.
+
+        Advisory: the dialog opens with the recommendation's ``select_key`` set
+        already ticked; the user reviews and presses Build/Apply. Nothing runs
+        automatically.
+        """
+        if not self.apk_path:
+            QMessageBox.warning(
+                self.window, t("app_controller.no_apk_title"),
+                t("app_controller.no_apk_msg_browse"),
+            )
+            return
+        if keys is None:
+            plan = getattr(self, "last_plan", None)
+            keys = list(plan.selectable_keys) if plan else []
+        from .rebuild_tree_dialog import RebuildTreeDialog
+        dlg = RebuildTreeDialog(
+            self.last_app_name or Path(self.apk_path).stem,
+            self.last_package,
+            preselected_keys=keys,
             parent=self.window,
         )
         dlg.rebuild_requested.connect(

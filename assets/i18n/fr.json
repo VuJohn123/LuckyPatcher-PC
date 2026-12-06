@@ -64,7 +64,8 @@
     "updates_check_failed": "Échec de la recherche : {reason}",
     "updates_new_version": "Nouvelle version disponible : {version}",
     "updates_new_patches": "{count} nouveau(x) patch(s) personnalisé(s) disponible(s).",
-    "updates_up_to_date": "Vous êtes à jour."
+    "updates_up_to_date": "Vous êtes à jour.",
+    "mcp_already_running": "MCP déjà en cours d'exécution sur {url} — réutilisation"
   },
   "sidebar": {
     "logo": "🛠Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍 APK Détail",
     "tools": "⚙️ Outils",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 Rechercher des applications...",
@@ -1134,6 +1135,73 @@
     "run_failed": "La commande de configuration a échoué. Voir la sortie ci-dessus.",
     "scan_subnet": "Analyse du sous-réseau local (optimisé)...",
     "scan_found_multi": "Ports ADB ouverts : {found}. Choisissez-en un, puis cliquez sur Connecter.",
-    "no_subnet": "Impossible de déterminer le sous-réseau local. Saisissez ip:port manuellement."
+    "no_subnet": "Impossible de déterminer le sous-réseau local. Saisissez ip:port manuellement.",
+    "hint_appetize": "Activez ADB dans la console Appetize, puis copiez la commande 'adb connect localhost:6000' depuis le panneau Adb Tunnel.",
+    "hint_genymotion": "Utilisez l'IP publique de l'instance avec le port 5555 (port ADB par défaut de Genymotion).",
+    "hint_corellium": "Exécutez Quick Connect dans l'interface Corellium et copiez la commande 'adb connect localhost:5001'.",
+    "hint_browserstack": "Démarrez le tunnel de l'appareil ; il affiche 'ADB port: 7005' — connectez-vous à localhost avec ce port.",
+    "hint_saucelabs": "Exécutez access-api-connect avec l'identifiant de votre session, puis adb connect localhost:7001.",
+    "hint_aws": "Utilisez AWS Device Farm Device Connect : démarrez le pont, ajoutez votre session, puis exécutez adb devices.",
+    "hint_samsung": "Ouvrez Remote Debug Bridge dans Samsung Remote Test Lab et copiez la commande 'adb connect localhost:<port>'.",
+    "hint_custom": "Collez la commande de connexion de tout fournisseur (tunnel SSH + adb connect), puis Exécuter."
+  },
+  "recommendations": {
+    "title": "Correctifs recommandés",
+    "subtitle": "Suggestions basées sur l'analyse de cet APK. Vous choisissez ce que vous appliquez.",
+    "select_all": "Sélectionner ces modes",
+    "priority": "Priorité",
+    "confidence": "Confiance",
+    "order": "Étape {value}",
+    "evidence": "Preuve : {value}",
+    "companion": "Complémentaire",
+    "limit": {
+      "title": "Vérification serveur/native",
+      "desc": "Cette protection est appliquée côté serveur ou dans une VM native ; les correctifs client ne peuvent pas la satisfaire."
+    },
+    "conf_high": "élevée",
+    "conf_medium": "moyenne",
+    "conf_low": "faible",
+    "license": {
+      "title": "Supprimer la vérification de licence",
+      "desc": "Neutralisez la vérification locale de licence. Si une licence gérée par serveur est présente, le verdict du serveur reste faisant autorité."
+    },
+    "ads": {
+      "title": "Supprimer les publicités",
+      "desc": "Supprimez les SDK publicitaires et les liens publicitaires de l'application."
+    },
+    "iap": {
+      "title": "Émuler les achats intégrés",
+      "desc": "Émulez la facturation localement. La vérification des reçus côté serveur (si présente) rejettera toujours les achats émulés."
+    },
+    "companion_autorepeat": {
+      "desc": "Répétez automatiquement les transactions IAP enregistrées (activez dans le gestionnaire IAP)."
+    },
+    "companion_save": {
+      "desc": "Enregistrez les transactions IAP pour les rejouer plus tard (activez dans le gestionnaire IAP)."
+    },
+    "perms": {
+      "title": "Vérifier les autorisations dangereuses",
+      "desc": "Modifiez ou supprimez les autorisations dangereuses demandées par l'application."
+    },
+    "custom": {
+      "title": "Appliquer un correctif personnalisé",
+      "desc": "Un correctif personnalisé compatible (.txt/.lpzip) est disponible pour cet APK."
+    },
+    "resign": {
+      "title": "Re-signer l'APK",
+      "desc": "L'APK est signé avec une clé de test / v1 uniquement ; re-signez-le pour une signature cohérente."
+    },
+    "pairip": {
+      "title": "PairIP (partiel)",
+      "desc": "La couche Java/manifest peut être corrigée, mais la VM native PairIP et SignatureCheck restent faisant autorité."
+    },
+    "native": {
+      "title": "Protection native détectée",
+      "desc": "Les bibliothèques natives contiennent des marqueurs de protection ; les correctifs smali côté client ne peuvent pas modifier les vérifications natives."
+    },
+    "remaining": "Restera faisant autorité"
+  },
+  "notifications": {
+    "strong_recommendation": "Recommandé : {patch}"
   }
 }

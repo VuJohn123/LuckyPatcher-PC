@@ -90,6 +90,7 @@ class APKDetailWidget(QWidget):
     patch_action_requested = pyqtSignal(str)
     rebuild_requested = pyqtSignal()
     menu_of_patches_requested = pyqtSignal()
+    select_recommended_requested = pyqtSignal(list)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -115,6 +116,7 @@ class APKDetailWidget(QWidget):
         self.content_layout.setSpacing(14)
         scroll.setWidget(self.content_widget)
         main_layout.addWidget(scroll)
+        self._rec_panel = None
 
         # Enable context menu for copy-paste
         self.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
@@ -252,6 +254,7 @@ class APKDetailWidget(QWidget):
     # PUBLIC
     # ============================================================
     def clear(self) -> None:
+        self._rec_panel = None
         while self.content_layout.count():
             child = self.content_layout.takeAt(0)
             widget = child.widget()
@@ -612,6 +615,129 @@ class APKDetailWidget(QWidget):
 
         h.addLayout(text_col, 1)
         return row
+
+    # ============================================================
+    # RECOMMENDED PATCHES — adaptive, evidence-bound (advisory)
+    # ============================================================
+    def set_recommendations(self, plan) -> None:
+        """Insert/replace the Recommended Patches panel from a Plan.
+
+        Called after :meth:`populate` (which clears the layout and appends a
+        trailing stretch). The panel is inserted *before* that stretch so it
+        sits directly under the quick actions.
+        """
+        self._remove_recommendations()
+        if plan is None or plan.is_empty:
+            return
+        panel = self._build_recommendations(plan)
+        self._rec_panel = panel
+        # Insert before the trailing stretch (last item, widget() is None).
+        idx = self.content_layout.count() - 1
+        if idx < 0:
+            idx = 0
+        self.content_layout.insertWidget(idx, panel)
+
+    def _remove_recommendations(self) -> None:
+        panel = getattr(self, "_rec_panel", None)
+        if panel is not None:
+            self.content_layout.removeWidget(panel)
+            panel.hide()
+            panel.setParent(None)
+            panel.deleteLater()
+            self._rec_panel = None
+
+    def _build_recommendations(self, plan):
+        group = QGroupBox(t("recommendations.title"))
+        v = QVBoxLayout(group)
+        v.setSpacing(8)
+        v.setContentsMargins(12, 16, 12, 12)
+
+        sub = QLabel(t("recommendations.subtitle"))
+        sub.setStyleSheet("color: #8b949e; font-size: 11px;")
+        sub.setWordWrap(True)
+        v.addWidget(sub)
+
+        for rec in plan.recommendations:
+            v.addWidget(self._build_rec_card(rec))
+
+        for rec in plan.limits:
+            v.addWidget(self._build_rec_card(rec))
+
+        if plan.conflicts:
+            for c in plan.conflicts:
+                warn = QLabel(f"⚠️ {c.message}")
+                warn.setStyleSheet(
+                    "color: #d29922; font-size: 11px;"
+                    " background: transparent;"
+                )
+                warn.setWordWrap(True)
+                v.addWidget(warn)
+
+        keys = list(plan.selectable_keys)
+        if keys:
+            sel = QPushButton(t("recommendations.select_all"))
+            sel.setStyleSheet(
+                "QPushButton {"
+                "  background-color:#238636; color:#fff; font-weight:bold;"
+                "  border-radius:6px; padding:8px 16px;"
+                "}"
+                "QPushButton:hover { background-color:#2ea043; }"
+            )
+            sel.setCursor(Qt.CursorShape.PointingHandCursor)
+            sel.setMinimumHeight(36)
+            sel.clicked.connect(
+                lambda _=None, k=keys:
+                self.select_recommended_requested.emit(k)
+            )
+            v.addWidget(sel)
+
+        return group
+
+    def _build_rec_card(self, rec):
+        card = QFrame()
+        border = "#f85149" if not rec.client_patchable else "#30363d"
+        card.setStyleSheet(
+            "background-color:#161b22; border:1px solid "
+            + border + "; border-radius:6px;"
+        )
+        h = QHBoxLayout(card)
+        h.setContentsMargins(10, 8, 10, 8)
+        h.setSpacing(8)
+
+        col = QVBoxLayout()
+        col.setSpacing(2)
+
+        title_txt = t(rec.title_key)
+        if rec.companion:
+            title_txt = f"{title_txt} · {t('recommendations.companion')}"
+        if not rec.client_patchable:
+            title_txt = f"{title_txt} · {t('recommendations.remaining')}"
+        title = QLabel(f"<b>{title_txt}</b>")
+        title.setStyleSheet("color: #f0f6fc; background: transparent;")
+        title.setWordWrap(True)
+        col.addWidget(title)
+
+        desc = QLabel(t(rec.desc_key))
+        desc.setStyleSheet("color: #8b949e; font-size: 11px;")
+        desc.setWordWrap(True)
+        col.addWidget(desc)
+
+        badges = [f"{t('recommendations.priority')} {rec.priority}"]
+        badges.append(f"{t('recommendations.confidence')}: "
+                      f"{t('recommendations.conf_' + rec.confidence)}")
+        if rec.order:
+            badges.append(t("recommendations.order", value=rec.order))
+        if rec.evidence:
+            badges.append(
+                t("recommendations.evidence", value=", ".join(rec.evidence))
+            )
+        badge_lbl = QLabel(" | ".join(badges))
+        badge_lbl.setStyleSheet("color: #58a6ff; font-size: 10px;")
+        badge_lbl.setWordWrap(True)
+        col.addWidget(badge_lbl)
+
+        h.addLayout(col, 1)
+        return card
 
     # ============================================================
     # QUICK ACTIONS — robust + i18n

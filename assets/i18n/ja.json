@@ -64,7 +64,8 @@
     "updates_check_failed": "更新の確認に失敗しました: {reason}",
     "updates_new_version": "新しいバージョンがあります: {version}",
     "updates_new_patches": "新しいカスタムパッチが {count} 件利用できます。",
-    "updates_up_to_date": "最新です。"
+    "updates_up_to_date": "最新です。",
+    "mcp_already_running": "MCP はすでに {url} で実行中 — 再利用します"
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍 APK 詳細",
     "tools": "⚙️ツール",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 アプリを検索...",
@@ -355,8 +356,8 @@
     "billing": "💰 請求",
     "proxy": "🌐 プロキシ",
     "autorepeat": "🔄 自動繰り返し",
-    "save": "💾保存",
-    "reset": "♻️リセット",
+    "save": "💾 保存",
+    "reset": "♻️ リセット",
     "billing_tip": "Google 課金エミュレーションの有効化/無効化",
     "proxy_tip": "ローカル IAP プロキシを有効/無効にする",
     "autorepeat_tip": "保存された IAP トランザクションを自動的に繰り返す",
@@ -1134,6 +1135,73 @@
     "run_failed": "セットアップコマンドが失敗しました。上の出力を確認してください。",
     "scan_subnet": "ローカルサブネットをスキャン中（最適化済み）...",
     "scan_found_multi": "開いているADBポート: {found}。1つ選んで「接続」をクリックしてください。",
-    "no_subnet": "ローカルサブネットを判定できませんでした。ip:portを手動で入力してください。"
+    "no_subnet": "ローカルサブネットを判定できませんでした。ip:portを手動で入力してください。",
+    "hint_appetize": "Appetize コンソールで ADB を有効にし、Adb Tunnel パネルから 'adb connect localhost:6000' コマンドをコピーします。",
+    "hint_genymotion": "インスタンスのグローバル IP とポート 5555（Genymotion のデフォルト ADB ポート）を使用します。",
+    "hint_corellium": "Corellium の UI で Quick Connect を実行し、'adb connect localhost:5001' コマンドをコピーします。",
+    "hint_browserstack": "デバイス トンネルを起動すると 'ADB port: 7005' が表示されます — そのポートで localhost に接続します。",
+    "hint_saucelabs": "セッション ID で access-api-connect を実行し、次に adb connect localhost:7001 を実行します。",
+    "hint_aws": "AWS Device Farm Device Connect を使用します: ブリッジを起動し、セッションを追加して、adb devices を実行します。",
+    "hint_samsung": "Samsung Remote Test Lab で Remote Debug Bridge を開き、'adb connect localhost:<port>' コマンドをコピーします。",
+    "hint_custom": "任意のプロバイダーの接続コマンド（SSH トンネル + adb connect）を貼り付けて、実行します。"
+  },
+  "recommendations": {
+    "title": "推奨パッチ",
+    "subtitle": "この APK の解析に基づく提案です。適用するものはユーザーが選びます。",
+    "select_all": "これらのモードを選択",
+    "priority": "優先度",
+    "confidence": "信頼度",
+    "order": "ステップ {value}",
+    "evidence": "根拠: {value}",
+    "companion": "付随",
+    "limit": {
+      "title": "サーバー/ネイティブ チェック",
+      "desc": "この保護はサーバー側またはネイティブ VM で強制されます。クライアント パッチでは満たせません。"
+    },
+    "conf_high": "高",
+    "conf_medium": "中",
+    "conf_low": "低",
+    "license": {
+      "title": "ライセンス検証を削除",
+      "desc": "ローカルのライセンス検証を無効化します。サーバー管理のライセンスがある場合、サーバーの判定が引き続き有効です。"
+    },
+    "ads": {
+      "title": "広告を削除",
+      "desc": "アプリから広告 SDK と広告リンクを削除します。"
+    },
+    "iap": {
+      "title": "アプリ内購入をエミュレート",
+      "desc": "課金をローカルでエミュレートします。サーバー側のレシート検証（存在する場合）はエミュレートされた購入を拒否し続けます。"
+    },
+    "companion_autorepeat": {
+      "desc": "保存した IAP トランザクションを自動反復します（IAP マネージャーで有効化）。"
+    },
+    "companion_save": {
+      "desc": "後で再生するために IAP トランザクションを保存します（IAP マネージャーで有効化）。"
+    },
+    "perms": {
+      "title": "危険な権限を確認",
+      "desc": "アプリが要求する危険な権限を変更または削除します。"
+    },
+    "custom": {
+      "title": "カスタムパッチを適用",
+      "desc": "この APK 向けの互換性のあるカスタム パッチ (.txt/.lpzip) があります。"
+    },
+    "resign": {
+      "title": "APK を再署名",
+      "desc": "APK はテストキー / v1 のみで署名されています。一貫した署名のため再署名してください。"
+    },
+    "pairip": {
+      "title": "PairIP（部分的）",
+      "desc": "Java/manifest 層はパッチ可能ですが、ネイティブ PairIP VM と SignatureCheck は引き続き有効です。"
+    },
+    "native": {
+      "title": "ネイティブ保護を検出",
+      "desc": "ネイティブ ライブラリに保護マーカーがあります。クライアント側の smali パッチではネイティブ チェックを変更できません。"
+    },
+    "remaining": "引き続き有効です"
+  },
+  "notifications": {
+    "strong_recommendation": "推奨: {patch}"
   }
 }

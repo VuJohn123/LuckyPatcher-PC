@@ -503,6 +503,9 @@ class MainWindow(QMainWindow):
         self.apk_detail.menu_of_patches_requested.connect(
             self._on_menu_of_patches_clicked
         )
+        self.apk_detail.select_recommended_requested.connect(
+            self._on_select_recommended
+        )
         layout.addWidget(self.apk_detail, 1)
         return page
 
@@ -1047,6 +1050,9 @@ class MainWindow(QMainWindow):
         self.controller.compatible_patches_ready.connect(
             self._on_compatible_patches
         )
+        self.controller.recommendations_ready.connect(
+            self._on_recommendations_ready
+        )
 
     def _wire_toolbox(self) -> None:
         self.toolbox = ToolboxMenu(self)
@@ -1172,6 +1178,8 @@ class MainWindow(QMainWindow):
         self.toolbox.retranslate()
         if hasattr(self, "settings_page"):
             self.settings_page.retranslate()
+        if hasattr(self, "switches_panel"):
+            self.switches_panel.retranslate()
         for widget, key, icon in self._tools_items:
             text = t(key)
             widget.setText(f"{icon}  {text}" if icon else text)
@@ -1475,6 +1483,24 @@ class MainWindow(QMainWindow):
         from mcp.http_server import DEFAULT_HOST, DEFAULT_PATH, DEFAULT_PORT
 
         self._mcp_url = f"http://{DEFAULT_HOST}:{DEFAULT_PORT}{DEFAULT_PATH}"
+
+        # If something is already listening on the port (e.g. a server started
+        # by a previous run of the app), spawning another would crash with
+        # "address already in use" and the client would keep talking to the old
+        # one. Detect that and reuse it instead.
+        import socket
+
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.settimeout(0.3)
+            in_use = s.connect_ex((DEFAULT_HOST, DEFAULT_PORT)) == 0
+        if in_use:
+            self._mcp_proc = None
+            self._on_log(t("main_window.mcp_already_running", url=self._mcp_url))
+            self.status_bar.showMessage(t("main_window.mcp_already_running", url=self._mcp_url))
+            if hasattr(self, "settings_page"):
+                self.settings_page.set_mcp_running(True)
+            return
+
         cmd = [sys.executable, "-m", "src.mcp", "--http",
                "--host", DEFAULT_HOST, "--port", str(DEFAULT_PORT),
                "--path", DEFAULT_PATH]
@@ -1608,6 +1634,21 @@ class MainWindow(QMainWindow):
 
     def _on_analysis_ready(self, result: dict) -> None:
         self.apk_detail.populate(result)
+
+    def _on_recommendations_ready(self, plan) -> None:
+        # Advisory recommendation panel + proactive status-bar notification.
+        self.apk_detail.set_recommendations(plan)
+        if plan is not None and plan.has_strong:
+            strongest = plan.strongest
+            label = ""
+            if strongest is not None:
+                label = t(strongest.title_key)
+            self.status_bar.showMessage(
+                t("notifications.strong_recommendation", patch=label)
+            )
+
+    def _on_select_recommended(self, keys: list) -> None:
+        self.controller.open_recommended_patches(list(keys))
 
     def _on_progress(self, current: int, total: int) -> None:
         if total > 0:

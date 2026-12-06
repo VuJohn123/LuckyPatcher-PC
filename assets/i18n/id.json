@@ -64,7 +64,8 @@
     "updates_check_failed": "Pemeriksaan pembaruan gagal: {reason}",
     "updates_new_version": "Versi baru tersedia: {version}",
     "updates_new_patches": "{count} tambalan kustom baru tersedia.",
-    "updates_up_to_date": "Sudah versi terbaru."
+    "updates_up_to_date": "Sudah versi terbaru.",
+    "mcp_already_running": "MCP sudah berjalan di {url} — menggunakan ulang"
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍  Detail APK",
     "tools": "⚙️  Alat",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Cari aplikasi...",
@@ -1134,6 +1135,73 @@
     "run_failed": "Perintah penyiapan gagal. Lihat keluaran di atas.",
     "scan_subnet": "Memindai subnet lokal (dioptimalkan)...",
     "scan_found_multi": "Port ADB terbuka: {found}. Pilih satu, lalu klik Connect.",
-    "no_subnet": "Tidak dapat menentukan subnet lokal. Masukkan ip:port secara manual."
+    "no_subnet": "Tidak dapat menentukan subnet lokal. Masukkan ip:port secara manual.",
+    "hint_appetize": "Aktifkan ADB di konsol Appetize, lalu salin perintah 'adb connect localhost:6000' dari panel Adb Tunnel.",
+    "hint_genymotion": "Gunakan IP publik instans dengan port 5555 (port ADB default Genymotion).",
+    "hint_corellium": "Jalankan Quick Connect di UI Corellium dan salin perintah 'adb connect localhost:5001'.",
+    "hint_browserstack": "Mulai tunnel perangkat; akan mencetak 'ADB port: 7005' — hubungkan ke localhost dengan port itu.",
+    "hint_saucelabs": "Jalankan access-api-connect dengan id sesi Anda, lalu adb connect localhost:7001.",
+    "hint_aws": "Gunakan AWS Device Farm Device Connect: mulai bridge, tambahkan sesi Anda, lalu jalankan adb devices.",
+    "hint_samsung": "Buka Remote Debug Bridge di Samsung Remote Test Lab dan salin perintah 'adb connect localhost:<port>'.",
+    "hint_custom": "Tempel perintah koneksi penyedia mana pun (tunnel SSH + adb connect), lalu Run."
+  },
+  "recommendations": {
+    "title": "Patch yang Direkomendasikan",
+    "subtitle": "Saran berdasarkan analisis APK ini. Anda yang memilih apa yang diterapkan.",
+    "select_all": "Pilih mode ini",
+    "priority": "Prioritas",
+    "confidence": "Keyakinan",
+    "order": "Langkah {value}",
+    "evidence": "Bukti: {value}",
+    "companion": "Pelengkap",
+    "limit": {
+      "title": "Pemeriksaan Server/Native",
+      "desc": "Perlindungan ini ditegakkan di sisi server atau VM native; patch klien tidak dapat memenuhinya."
+    },
+    "conf_high": "tinggi",
+    "conf_medium": "sedang",
+    "conf_low": "rendah",
+    "license": {
+      "title": "Hapus Verifikasi Lisensi",
+      "desc": "Netralisir pemeriksaan lisensi lokal. Jika ada lisensi yang dikelola server, keputusan server tetap berwibawa."
+    },
+    "ads": {
+      "title": "Hapus Iklan",
+      "desc": "Hapus SDK iklan dan tautan iklan dari aplikasi."
+    },
+    "iap": {
+      "title": "Emulasikan Pembelian Dalam Aplikasi",
+      "desc": "Emulasikan penagihan secara lokal. Verifikasi tanda terima sisi server (jika ada) tetap menolak pembelian yang diemulasikan."
+    },
+    "companion_autorepeat": {
+      "desc": "Ulangi otomatis transaksi IAP tersimpan (aktifkan di Manajer IAP)."
+    },
+    "companion_save": {
+      "desc": "Simpan transaksi IAP untuk diputar ulang nanti (aktifkan di Manajer IAP)."
+    },
+    "perms": {
+      "title": "Tinjau Izin Berbahaya",
+      "desc": "Ubah atau hapus izin berbahaya yang diminta aplikasi."
+    },
+    "custom": {
+      "title": "Terapkan Patch Khusus",
+      "desc": "Tersedia patch khusus yang kompatibel (.txt/.lpzip) untuk APK ini."
+    },
+    "resign": {
+      "title": "Tandatangani Ulang APK",
+      "desc": "APK ditandatangani dengan test-key / hanya v1; tandatangani ulang agar konsisten."
+    },
+    "pairip": {
+      "title": "PairIP (sebagian)",
+      "desc": "Lapisan Java/manifest dapat ditambal, tetapi VM PairIP native dan SignatureCheck tetap berwibawa."
+    },
+    "native": {
+      "title": "Perlindungan Native Terdeteksi",
+      "desc": "Pustaka native mengandung penanda perlindungan; patch smali sisi klien tidak dapat mengubah pemeriksaan native."
+    },
+    "remaining": "Akan tetap berwibawa"
+  },
+  "notifications": {
+    "strong_recommendation": "Direkomendasikan: {patch}"
   }
 }

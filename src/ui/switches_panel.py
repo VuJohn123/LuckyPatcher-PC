@@ -13,9 +13,12 @@ class ToggleSwitch(QPushButton):
     def __init__(
         self, label: str, initial: bool = False,
         tooltip: str = "", parent=None,
+        label_key: str | None = None, tooltip_key: str | None = None,
     ):
         super().__init__(parent)
         self._label = label
+        self._label_key = label_key
+        self._tooltip_key = tooltip_key
         self.setCheckable(True)
         self.setChecked(initial)
         self.setFixedHeight(34)
@@ -64,6 +67,14 @@ class ToggleSwitch(QPushButton):
             style.polish(self)
         self.update()
 
+    def retranslate(self) -> None:
+        """Re-resolve the label/tooltip from i18n (on language change)."""
+        if self._label_key:
+            self._label = t(self._label_key)
+        if self._tooltip_key:
+            self.setToolTip(t(self._tooltip_key))
+        self._refresh(self.isChecked())
+
 
 class SwitchesPanel(QWidget):
     def __init__(self, iap_manager, parent=None):
@@ -79,6 +90,7 @@ class SwitchesPanel(QWidget):
         self.btn_billing = ToggleSwitch(
             t("switches.billing"), initial=True,
             tooltip=t("switches.billing_tip"),
+            label_key="switches.billing", tooltip_key="switches.billing_tip",
         )
         self.btn_billing.toggled.connect(self._toggle_billing)
         layout.addWidget(self.btn_billing)
@@ -86,6 +98,7 @@ class SwitchesPanel(QWidget):
         self.btn_proxy = ToggleSwitch(
             t("switches.proxy"), initial=True,
             tooltip=t("switches.proxy_tip"),
+            label_key="switches.proxy", tooltip_key="switches.proxy_tip",
         )
         self.btn_proxy.toggled.connect(self._toggle_proxy)
         layout.addWidget(self.btn_proxy)
@@ -93,6 +106,7 @@ class SwitchesPanel(QWidget):
         self.btn_autorepeat = ToggleSwitch(
             t("switches.autorepeat"), initial=False,
             tooltip=t("switches.autorepeat_tip"),
+            label_key="switches.autorepeat", tooltip_key="switches.autorepeat_tip",
         )
         self.btn_autorepeat.toggled.connect(self._toggle_autorepeat)
         layout.addWidget(self.btn_autorepeat)
@@ -100,6 +114,7 @@ class SwitchesPanel(QWidget):
         self.btn_save = ToggleSwitch(
             t("switches.save"), initial=False,
             tooltip=t("switches.save_tip"),
+            label_key="switches.save", tooltip_key="switches.save_tip",
         )
         self.btn_save.toggled.connect(self._toggle_save)
         layout.addWidget(self.btn_save)
@@ -186,3 +201,15 @@ class SwitchesPanel(QWidget):
         self.btn_proxy.setChecked(True)
         self.btn_autorepeat.setChecked(False)
         self.btn_save.setChecked(False)
+
+    def retranslate(self) -> None:
+        """Re-resolve all labels/tooltips from i18n (on language change)."""
+        for btn in (
+            self.btn_billing, self.btn_proxy,
+            self.btn_autorepeat, self.btn_save,
+        ):
+            btn.retranslate()
+        self.btn_reset.setText(t("switches.reset"))
+        self.btn_reset.setToolTip(t("switches.reset_tip"))
+        # Re-apply the device-dependent enable/tooltip state.
+        self.set_device_connected(getattr(self, "_device_connected", False))

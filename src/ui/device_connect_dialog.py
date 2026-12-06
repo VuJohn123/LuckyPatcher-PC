@@ -59,6 +59,9 @@ class DeviceConnectDialog(QDialog):
         ("genymotion", "Genymotion Cloud"),
         ("corellium", "Corellium"),
         ("browserstack", "BrowserStack"),
+        ("saucelabs", "Sauce Labs"),
+        ("awsdevicefarm", "AWS Device Farm"),
+        ("samsung", "Samsung Remote Test Lab"),
         ("custom", None),  # None → use t("device_connect.tpl_custom")
     )
 
@@ -144,6 +147,10 @@ class DeviceConnectDialog(QDialog):
             " border:1px solid #21262d; border-radius:6px; padding:6px; }"
         )
         special.addWidget(self.cmd_edit)
+        self.tpl_hint = QLabel("")
+        self.tpl_hint.setStyleSheet("color: #6e7681; font-size: 11px;")
+        self.tpl_hint.setWordWrap(True)
+        special.addWidget(self.tpl_hint)
         self._on_template_changed(self.tpl_combo.currentIndex())
 
         self.btn_run = QPushButton(t("device_connect.run"))
@@ -199,7 +206,10 @@ class DeviceConnectDialog(QDialog):
 
     def _on_template_changed(self, idx: int) -> None:
         tid = self._TEMPLATES[idx][0] if 0 <= idx < len(self._TEMPLATES) else "custom"
-        self.cmd_edit.setPlainText(adb_connect.CONNECTION_TEMPLATES.get(tid, ""))
+        tmpl = adb_connect.CONNECTION_TEMPLATES.get(tid)
+        self.cmd_edit.setPlainText(tmpl.command if tmpl else "")
+        if hasattr(self, "tpl_hint"):
+            self.tpl_hint.setText(t(tmpl.hint_key) if tmpl else "")
 
     def _set_check(self, key: str, ok: bool) -> None:
         mark = self._checks.get(key)

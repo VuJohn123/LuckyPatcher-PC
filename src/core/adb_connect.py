@@ -219,18 +219,54 @@ class SpecialConnection:
     target: str
 
 
+@dataclass(frozen=True)
+class ConnectionTemplate:
+    """A ready-to-edit provider command plus an i18n hint key.
+
+    ``hint_key`` resolves (via ``t()``) to a short "where to get this" line
+    shown under the picker in the dialog.
+    """
+
+    command: str
+    hint_key: str
+
+
 # Ready-to-edit templates keyed by a stable id (the UI shows brand names; only
-# "custom" needs a translated label).
-CONNECTION_TEMPLATES: dict[str, str] = {
-    "appetize": (
+# "custom" needs a translated label). Commands are verified against each
+# provider's own docs (see KNOW.md references).
+CONNECTION_TEMPLATES: dict[str, ConnectionTemplate] = {
+    "appetize": ConnectionTemplate(
         "ssh -fN -o StrictHostKeyChecking=no -oHostKeyAlgorithms=+ssh-rsa "
         "-p 2200 <user>@<device>.appetize.io -L6000:localhost:5601 "
-        "&& adb connect localhost:6000"
+        "&& adb connect localhost:6000",
+        "device_connect.hint_appetize",
     ),
-    "genymotion": "adb connect <ip>:5555",
-    "corellium": "adb connect <ip>:5001",
-    "browserstack": "adb connect localhost:<port>",
-    "custom": "",
+    "genymotion": ConnectionTemplate(
+        "adb connect <public-ip>:5555",
+        "device_connect.hint_genymotion",
+    ),
+    "corellium": ConnectionTemplate(
+        "adb connect localhost:5001",
+        "device_connect.hint_corellium",
+    ),
+    "browserstack": ConnectionTemplate(
+        "adb connect localhost:<adb-port>",
+        "device_connect.hint_browserstack",
+    ),
+    "saucelabs": ConnectionTemplate(
+        "access-api-connect <session-id> && adb connect localhost:7001",
+        "device_connect.hint_saucelabs",
+    ),
+    "awsdevicefarm": ConnectionTemplate(
+        "devicefarm-connect bridge start && "
+        "devicefarm-connect device add --session-arn <session-arn> && adb devices",
+        "device_connect.hint_aws",
+    ),
+    "samsung": ConnectionTemplate(
+        "adb connect localhost:<port>",
+        "device_connect.hint_samsung",
+    ),
+    "custom": ConnectionTemplate("", "device_connect.hint_custom"),
 }
 
 

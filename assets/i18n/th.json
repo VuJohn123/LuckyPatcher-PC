@@ -64,7 +64,8 @@
     "updates_check_failed": "ตรวจสอบการอัปเดตล้มเหลว: {reason}",
     "updates_new_version": "มีรุ่นใหม่: {version}",
     "updates_new_patches": "มีแพตช์กำหนดเองใหม่ {count} รายการ",
-    "updates_up_to_date": "คุณอัปเดตแล้ว"
+    "updates_up_to_date": "คุณอัปเดตแล้ว",
+    "mcp_already_running": "MCP ทำงานอยู่บน {url} แล้ว — กำลังนำมาใช้ซ้ำ"
   },
   "sidebar": {
     "logo": "🛠Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍 APK รายละเอียด",
     "tools": "⚙️เครื่องมือ",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 ค้นหาแอป...",
@@ -353,10 +354,10 @@
   },
   "switches": {
     "billing": "💰 การเรียกเก็บเงิน",
-    "proxy": "🌐 หนังสือมอบฉันทะ",
+    "proxy": "🌐 พร็อกซี",
     "autorepeat": "🔄 ทำซ้ำอัตโนมัติ",
     "save": "💾 บันทึก",
-    "reset": "♻️รีเซ็ต",
+    "reset": "♻️ รีเซ็ต",
     "billing_tip": "เปิด/ปิดการจำลองการเรียกเก็บเงิน Google",
     "proxy_tip": "เปิด/ปิดใช้งานพร็อกซี IAP ในเครื่อง",
     "autorepeat_tip": "ทำซ้ำธุรกรรม IAP ที่บันทึกไว้โดยอัตโนมัติ",
@@ -1134,6 +1135,73 @@
     "run_failed": "คำสั่งตั้งค่าล้มเหลว ดูเอาต์พุตด้านบน",
     "scan_subnet": "กำลังสแกนเซตเน็ตท้องถิ่น (ปรับให้เหมาะสม)...",
     "scan_found_multi": "พอร์ต ADB ที่เปิด: {found} เลือกหนึ่งรายการแล้วคลิก เชื่อมต่อ",
-    "no_subnet": "ไม่สามารถกำหนดเซตเน็ตท้องถิ่นได้ กรุณากรอก ip:port ด้วยตนเอง"
+    "no_subnet": "ไม่สามารถกำหนดเซตเน็ตท้องถิ่นได้ กรุณากรอก ip:port ด้วยตนเอง",
+    "hint_appetize": "เปิดใช้งาน ADB ในคอนโซล Appetize แล้วคัดลอกคำสั่ง 'adb connect localhost:6000' จากแผง Adb Tunnel",
+    "hint_genymotion": "ใช้ IP สาธารณะของอินสแตนซ์กับพอร์ต 5555 (พอร์ต ADB เริ่มต้นของ Genymotion)",
+    "hint_corellium": "รัน Quick Connect ในหน้าจอ Corellium และคัดลอกคำสั่ง 'adb connect localhost:5001'",
+    "hint_browserstack": "เริ่ม device tunnel ของอุปกรณ์; จะแสดง 'ADB port: 7005' — เชื่อมต่อ localhost ด้วยพอร์ตนั้น",
+    "hint_saucelabs": "รัน access-api-connect ด้วยรหัสเซสชันของคุณ แล้ว adb connect localhost:7001",
+    "hint_aws": "ใช้ AWS Device Farm Device Connect: เริ่มบริดจ์ เพิ่มเซสชันของคุณ แล้วรัน adb devices",
+    "hint_samsung": "เปิด Remote Debug Bridge ใน Samsung Remote Test Lab และคัดลอกคำสั่ง 'adb connect localhost:<port>'",
+    "hint_custom": "วางคำสั่งเชื่อมต่อของผู้ให้บริการใดก็ได้ (SSH tunnel + adb connect) แล้วกด Run"
+  },
+  "recommendations": {
+    "title": "ปลั๊กแพตที่แนะนำ",
+    "subtitle": "ข้อเสนอแนะตามการวิเคราะห์ APK นี้ คุณเลือกเองว่าจะใช้สิ่งใด",
+    "select_all": "เลือกโหมดเหล่านี้",
+    "priority": "ลำดับความสำคัญ",
+    "confidence": "ความเชื่อมั่น",
+    "order": "ขั้นที่ {value}",
+    "evidence": "หลักฐาน: {value}",
+    "companion": "ประกอบ",
+    "limit": {
+      "title": "การตรวจสอบเซิร์ฟเวอร์/เนทีฟ",
+      "desc": "การป้องกันนี้บังคับใช้ฝั่งเซิร์ฟเวอร์หรือใน VM เนทีฟ แพตช์ฝั่งลูกค้าไม่สามารถตอบสนองได้"
+    },
+    "conf_high": "สูง",
+    "conf_medium": "ปานกลาง",
+    "conf_low": "ต่ำ",
+    "license": {
+      "title": "ลบการยืนยันใบอนุญาต",
+      "desc": "ปิดใช้งานการตรวจสอบใบอนุญาตในเครื่อง หากมีใบอนุญาตที่จัดการโดย सर्वเวอร์ คำตัดสินของเซิร์ฟเวอร์ยังคงมีผล"
+    },
+    "ads": {
+      "title": "ลบโฆษณา",
+      "desc": "นำ SDK โฆษณาและลิงก์โฆษณาออกจากแอป"
+    },
+    "iap": {
+      "title": "จำลองการซื้อในแอป",
+      "desc": "จำลองการเรียกเก็บเงินในเครื่อง การยืนยันใบเสร็จฝั่งเซิร์ฟเวอร์ (หากมี) ยังคงปฏิเสธการซื้อที่จำลอง"
+    },
+    "companion_autorepeat": {
+      "desc": "ทำซ้ำธุรกรรม IAP ที่บันทึกไว้อัตโนมัติ (เปิดในตัวจัดการ IAP)"
+    },
+    "companion_save": {
+      "desc": "บันทึกธุรกรรม IAP สำหรับเล่นซ้ำภายหลัง (เปิดในตัวจัดการ IAP)"
+    },
+    "perms": {
+      "title": "ตรวจสอบสิทธิ์ที่เป็นอันตราย",
+      "desc": "เปลี่ยนหรือนำสิทธิ์ที่เป็นอันตรายที่แอปขอออก"
+    },
+    "custom": {
+      "title": "ใช้ปลั๊กแพตกำหนดเอง",
+      "desc": "มีปลั๊กแพตกำหนดเองที่เข้ากันได้ (.txt/.lpzip) สำหรับ APK นี้"
+    },
+    "resign": {
+      "title": "เซ็น APK ใหม่",
+      "desc": "APK ลงนามด้วยคีย์ทดสอบ / v1 เท่านั้น ลงนามใหม่เพื่อลายเซ็นที่สอดคล้อง"
+    },
+    "pairip": {
+      "title": "PairIP (บางส่วน)",
+      "desc": "สามารถแพตช์เลเยอร์ Java/manifest แต่ VM PairIP ดั้งเดิมและ SignatureCheck ยังคงมีผล"
+    },
+    "native": {
+      "title": "ตรวจพบการป้องกันแบบเนทีฟ",
+      "desc": "ไลบรารีเนทีฟมีมาร์กเกอร์การป้องกัน แพตช์ smali ฝั่งลูกค้าไม่สามารถเปลี่ยนการตรวจสอบแบบเนทีฟได้"
+    },
+    "remaining": "ยังคงมีผลอยู่"
+  },
+  "notifications": {
+    "strong_recommendation": "แนะนำ: {patch}"
   }
 }

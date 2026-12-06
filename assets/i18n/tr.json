@@ -64,7 +64,8 @@
     "updates_check_failed": "Güncelleme kontrolü başarısız: {reason}",
     "updates_new_version": "Yeni sürüm mevcut: {version}",
     "updates_new_patches": "{count} yeni özel yama mevcut.",
-    "updates_up_to_date": "Güncelsiniz."
+    "updates_up_to_date": "Güncelsiniz.",
+    "mcp_already_running": "MCP zaten {url} üzerinde çalışıyor — yeniden kullanılıyor"
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍  APK Detayları",
     "tools": "⚙️  Araçlar",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Uygulama ara...",
@@ -1134,6 +1135,73 @@
     "run_failed": "Kurulum komutu başarısız oldu. Yukarıdaki çıktıya bakın.",
     "scan_subnet": "Yerel alt ağ taranıyor (optimize)...",
     "scan_found_multi": "Açık ADB bağlantı noktaları: {found}. Birini seçin, sonra Bağlan'a tıklayın.",
-    "no_subnet": "Yerel alt ağ belirlenemedi. ip:port'u elle girin."
+    "no_subnet": "Yerel alt ağ belirlenemedi. ip:port'u elle girin.",
+    "hint_appetize": "Appetize konsolunda ADB'yi etkinleştirin, ardından Adb Tunnel panelinden 'adb connect localhost:6000' komutunu kopyalayın.",
+    "hint_genymotion": "Örneğin genel IP'sini 5555 portuyla kullanın (Genymotion varsayılan ADB portu).",
+    "hint_corellium": "Corellium arayüzünde Quick Connect'i çalıştırın ve 'adb connect localhost:5001' komutunu kopyalayın.",
+    "hint_browserstack": "Cihaz tünelini başlatın; 'ADB port: 7005' yazdırır — o port ile localhost'a bağlanın.",
+    "hint_saucelabs": "access-api-connect'i oturum kimliğinizle çalıştırın, ardından adb connect localhost:7001.",
+    "hint_aws": "AWS Device Farm Device Connect kullanın: köprüyü başlatın, oturumunuzu ekleyin, ardından adb devices çalıştırın.",
+    "hint_samsung": "Samsung Remote Test Lab'de Remote Debug Bridge'i açın ve 'adb connect localhost:<port>' komutunu kopyalayın.",
+    "hint_custom": "Herhangi bir sağlayıcının bağlantı komutunu (SSH tüneli + adb connect) yapıştırın, ardından Çalıştır'a basın."
+  },
+  "recommendations": {
+    "title": "Önerilen Yamalar",
+    "subtitle": "Bu APK analizine dayalı öneriler. Neyi uygulayacağınıza siz karar verirsiniz.",
+    "select_all": "Bu modları seç",
+    "priority": "Öncelik",
+    "confidence": "Güven",
+    "order": "Adım {value}",
+    "evidence": "Kanıt: {value}",
+    "companion": "Eşlik eden",
+    "limit": {
+      "title": "Sunucu/Yerel Denetim",
+      "desc": "Bu koruma sunucu tarafında veya yerel bir VM'de uygulanır; istemci yamaları bunu karşılayamaz."
+    },
+    "conf_high": "yüksek",
+    "conf_medium": "orta",
+    "conf_low": "düşük",
+    "license": {
+      "title": "Lisans Doğrulamasını Kaldır",
+      "desc": "Yerel lisans denetimini etkisizleştirin. Sunucu yönetimli bir lisans varsa sunucu kararı geçerli kalır."
+    },
+    "ads": {
+      "title": "Reklamları Kaldır",
+      "desc": "Uygulamadan reklam SDK'larını ve reklam bağlantılarını kaldırın."
+    },
+    "iap": {
+      "title": "Uygulama İçi Satın Alımları taklit et",
+      "desc": "Faturalandırmayı yerel olarak taklit edin. Sunucu tarafı makbuz doğrulaması (varsa) taklit edilen satın alımları yine reddeder."
+    },
+    "companion_autorepeat": {
+      "desc": "Kaydedilen IAP işlemlerini otomatik tekrarla (IAP Yöneticisi'nde etkinleştirin)."
+    },
+    "companion_save": {
+      "desc": "Sonra yeniden oynatmak için IAP işlemlerini kaydedin (IAP Yöneticisi'nde etkinleştirin)."
+    },
+    "perms": {
+      "title": "Tehlikeli İzinleri İncele",
+      "desc": "Uygulamanın istediği tehlikeli izinleri değiştirin veya kaldırın."
+    },
+    "custom": {
+      "title": "Özel Yamayı Uygula",
+      "desc": "Bu APK için uyumlu bir özel yama (.txt/.lpzip) mevcut."
+    },
+    "resign": {
+      "title": "APK'yi Yeniden İmzala",
+      "desc": "APK test anahtarı / yalnızca v1 ile imzalı; tutarlı bir imza için yeniden imzalayın."
+    },
+    "pairip": {
+      "title": "PairIP (kısmi)",
+      "desc": "Java/manifest katmanı yamalanabilir, ancak yerel PairIP VM ve SignatureCheck geçerli kalır."
+    },
+    "native": {
+      "title": "Yerel Koruması Algılandı",
+      "desc": "Yerel kitaplıklar koruma işaretleri içerir; istemci tarafı smali yamaları yerel denetimleri değiştiremez."
+    },
+    "remaining": "Geçerli olmaya devam edecek"
+  },
+  "notifications": {
+    "strong_recommendation": "Önerilen: {patch}"
   }
 }

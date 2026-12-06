@@ -64,7 +64,8 @@
     "updates_check_failed": "Kiểm tra cập nhật lỗi: {reason}",
     "updates_new_version": "Có phiên bản mới: {version}",
     "updates_new_patches": "Có {count} bản vá tùy chỉnh mới.",
-    "updates_up_to_date": "Bạn đã dùng bản mới nhất."
+    "updates_up_to_date": "Bạn đã dùng bản mới nhất.",
+    "mcp_already_running": "MCP đã chạy trên {url} — đang tái sử dụng"
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍  Chi tiết APK",
     "tools": "⚙️  Công cụ",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Tìm ứng dụng...",
@@ -1134,6 +1135,73 @@
     "run_failed": "Lệnh thiết lập thất bại. Xem kết quả ở trên.",
     "scan_subnet": "Đang quét subnet cục bộ (tối ưu)...",
     "scan_found_multi": "Cổng ADB đang mở: {found}. Chọn một cổng rồi bấm Kết nối.",
-    "no_subnet": "Không xác định được subnet cục bộ. Hãy nhập ip:port thủ công."
+    "no_subnet": "Không xác định được subnet cục bộ. Hãy nhập ip:port thủ công.",
+    "hint_appetize": "Bật ADB trong bảng điều khiển Appetize, sau đó sao chép lệnh 'adb connect localhost:6000' từ bảng Adb Tunnel.",
+    "hint_genymotion": "Dùng IP công khai của instance với cổng 5555 (cổng ADB mặc định của Genymotion).",
+    "hint_corellium": "Chạy Quick Connect trong giao diện Corellium và sao chép lệnh 'adb connect localhost:5001'.",
+    "hint_browserstack": "Khởi động device tunnel; nó in ra 'ADB port: 7005' — kết nối tới localhost với cổng đó.",
+    "hint_saucelabs": "Chạy access-api-connect với session id của bạn, rồi adb connect localhost:7001.",
+    "hint_aws": "Dùng AWS Device Farm Device Connect: khởi động bridge, thêm session của bạn, rồi chạy adb devices.",
+    "hint_samsung": "Mở Remote Debug Bridge trong Samsung Remote Test Lab và sao chép lệnh 'adb connect localhost:<port>'.",
+    "hint_custom": "Dán lệnh kết nối của bất kỳ nhà cung cấp nào (SSH tunnel + adb connect), rồi Run."
+  },
+  "recommendations": {
+    "title": "Bản vá đề xuất",
+    "subtitle": "Gợi ý dựa trên phân tích APK này. Bạn tự chọn nội dung áp dụng.",
+    "select_all": "Chọn các chế độ này",
+    "priority": "Ưu tiên",
+    "confidence": "Độ tin cậy",
+    "order": "Bước {value}",
+    "evidence": "Bằng chứng: {value}",
+    "companion": "Đi kèm",
+    "limit": {
+      "title": "Kiểm tra máy chủ/gốc",
+      "desc": "Bảo vệ này được thực thi phía máy chủ hoặc trong máy ảo gốc; bản vá client không thể đáp ứng."
+    },
+    "conf_high": "cao",
+    "conf_medium": "trung bình",
+    "conf_low": "thấp",
+    "license": {
+      "title": "Gỡ xác minh giấy phép",
+      "desc": "Vô hiệu hóa kiểm tra giấy phép cục bộ. Nếu có giấy phép do máy chủ quản lý, phán quyết của máy chủ vẫn có hiệu lực."
+    },
+    "ads": {
+      "title": "Gỡ quảng cáo",
+      "desc": "Loại bỏ SDK quảng cáo và liên kết quảng cáo khỏi ứng dụng."
+    },
+    "iap": {
+      "title": "Mô phỏng mua hàng trong ứng dụng",
+      "desc": "Mô phỏng thanh toán cục bộ. Xác minh biên nhận phía máy chủ (nếu có) vẫn từ chối giao dịch mô phỏng."
+    },
+    "companion_autorepeat": {
+      "desc": "Tự động lặp lại giao dịch IAP đã lưu (bật trong IAP Manager)."
+    },
+    "companion_save": {
+      "desc": "Lưu giao dịch IAP để phát lại sau (bật trong IAP Manager)."
+    },
+    "perms": {
+      "title": "Xem lại quyền nguy hiểm",
+      "desc": "Thay đổi hoặc gỡ các quyền nguy hiểm mà ứng dụng yêu cầu."
+    },
+    "custom": {
+      "title": "Áp dụng bản vá tùy chỉnh",
+      "desc": "Có bản vá tùy chỉnh tương thích (.txt/.lpzip) cho APK này."
+    },
+    "resign": {
+      "title": "Ký lại APK",
+      "desc": "APK được ký bằng test-key / chỉ v1; hãy ký lại để có chữ ký nhất quán."
+    },
+    "pairip": {
+      "title": "PairIP (một phần)",
+      "desc": "Có thể vá tầng Java/manifest, nhưng máy ảo PairIP gốc và SignatureCheck vẫn có hiệu lực."
+    },
+    "native": {
+      "title": "Phát hiện bảo vệ gốc",
+      "desc": "Thư viện gốc chứa dấu hiệu bảo vệ; bản vá smali phía client không thể thay đổi kiểm tra gốc."
+    },
+    "remaining": "Sẽ vẫn có hiệu lực"
+  },
+  "notifications": {
+    "strong_recommendation": "Đề xuất: {patch}"
   }
 }

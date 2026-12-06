@@ -348,6 +348,62 @@ class TestPrimarySignals:
 
 
 # ============================================================
+# Recommended Patches panel (v5.7.0)
+# ============================================================
+class TestRecommendations:
+    def test_set_recommendations_inserts_panel(self, widget):
+        from core.patch_recommender import recommend
+
+        widget.populate(_sample_result())
+        plan = recommend([{
+            "type": "license", "color": "green",
+            "title": "License Verification Found",
+            "description": "Class: Lx/LicenseValidator;",
+            "details": ["Lx/LicenseValidator;"], "action": "remove_license",
+        }])
+        widget.set_recommendations(plan)
+        assert widget._rec_panel is not None
+        labels = _collect_label_texts(widget)
+        assert any("Remove License Verification" in t for t in labels)
+
+    def test_empty_plan_adds_no_panel(self, widget):
+        from core.patch_recommender import recommend
+
+        widget.populate(_sample_result())
+        widget.set_recommendations(recommend([]))
+        assert widget._rec_panel is None
+
+    def test_select_button_emits_keys(self, widget, qtbot):
+        from core.patch_recommender import recommend
+
+        widget.populate(_sample_result())
+        plan = recommend([{
+            "type": "license", "color": "green", "title": "License",
+            "description": "x", "details": ["x"], "action": "remove_license",
+        }])
+        widget.set_recommendations(plan)
+        btn = _find_button(widget, "Select these modes")
+        assert btn is not None
+        with qtbot.waitSignal(
+            widget.select_recommended_requested, timeout=1000
+        ) as blocker:
+            btn.click()
+        assert blocker.args == [["license:auto"]]
+
+    def test_repopulate_clears_stale_panel(self, widget):
+        from core.patch_recommender import recommend
+
+        widget.populate(_sample_result())
+        widget.set_recommendations(recommend([{
+            "type": "license", "color": "green", "title": "License",
+            "description": "x", "details": ["x"], "action": "remove_license",
+        }]))
+        assert widget._rec_panel is not None
+        widget.populate(_sample_result())
+        assert widget._rec_panel is None
+
+
+# ============================================================
 # Helpers
 # ============================================================
 def _collect_label_texts(widget) -> list[str]:

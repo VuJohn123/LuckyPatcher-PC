@@ -64,7 +64,8 @@
     "updates_check_failed": "فشل التحقق من التحديثات: {reason}",
     "updates_new_version": "يتوفر إصدار جديد: {version}",
     "updates_new_patches": "يتوفر {count} رقعة مخصصة جديدة.",
-    "updates_up_to_date": "أنت على أحدث إصدار."
+    "updates_up_to_date": "أنت على أحدث إصدار.",
+    "mcp_already_running": "MCP يعمل بالفعل على {url} — يُعاد استخدامه"
   },
   "sidebar": {
     "logo": "🛠Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍 التفاصيل APK",
     "tools": "⚙️ الأدوات",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 تطبيقات البحث...",
@@ -1134,6 +1135,73 @@
     "run_failed": "فشل أمر الإعداد. راجع المخرجات أعلاه.",
     "scan_subnet": "جارٍ فحص الشبكة الفرعية المحلية (مُحسَّن)...",
     "scan_found_multi": "منافذ ADB المفتوحة: {found}. اختر واحدًا ثم اضغط اتصال.",
-    "no_subnet": "تعذّر تحديد الشبكة الفرعية المحلية. أدخل ip:port يدويًا."
+    "no_subnet": "تعذّر تحديد الشبكة الفرعية المحلية. أدخل ip:port يدويًا.",
+    "hint_appetize": "فعّل ADB في وحدة تحكم Appetize، ثم انسخ الأمر 'adb connect localhost:6000' من لوحة Adb Tunnel.",
+    "hint_genymotion": "استخدم عنوان IP العام للنسخة مع المنفذ 5555 (منفذ ADB الافتراضي في Genymotion).",
+    "hint_corellium": "شغّل Quick Connect في واجهة Corellium وانسخ الأمر 'adb connect localhost:5001'.",
+    "hint_browserstack": "ابدأ نفق الجهاز؛ سيطبع 'ADB port: 7005' — اتصل بـ localhost بهذا المنفذ.",
+    "hint_saucelabs": "شغّل access-api-connect باستخدام معرّف جلستك، ثم adb connect localhost:7001.",
+    "hint_aws": "استخدم AWS Device Farm Device Connect: ابدأ الجسر، أضف جلستك، ثم شغّل adb devices.",
+    "hint_samsung": "افتح Remote Debug Bridge في Samsung Remote Test Lab وانسخ الأمر 'adb connect localhost:<port>'.",
+    "hint_custom": "الصق أمر اتصال أي مزوّد (نفق SSH + adb connect)، ثم Run."
+  },
+  "recommendations": {
+    "title": "الترقيعات الموصى بها",
+    "subtitle": "اقتراحات بناءً على تحليل هذا APK. أنت تختار ما تطبّقه.",
+    "select_all": "تحديد هذه الأوضاع",
+    "priority": "الأولوية",
+    "confidence": "الثقة",
+    "order": "الخطوة {value}",
+    "evidence": "الدليل: {value}",
+    "companion": "مرافق",
+    "limit": {
+      "title": "فحص خادم/أصلي",
+      "desc": "يُفرَض هذا الحماية على الخادم أو في VM أصلي؛ لا يمكن لترقيعات العميل تلبيته."
+    },
+    "conf_high": "عالية",
+    "conf_medium": "متوسطة",
+    "conf_low": "منخفضة",
+    "license": {
+      "title": "إزالة التحقق من الترخيص",
+      "desc": "قم بتحييد التحقق المحلي من الترخيص. إذا وجد ترخيص مُدار من الخادم، يبقى حكم الخادم موثوقًا."
+    },
+    "ads": {
+      "title": "إزالة الإعلانات",
+      "desc": "أزل حزم SDK الإعلانية وروابط الإعلانات من التطبيق."
+    },
+    "iap": {
+      "title": "محاكاة عمليات الشراء داخل التطبيق",
+      "desc": "حاكِ الفوترة محليًا. سيظل التحقق من الإيصالات على الخادم (إن وُجد) يرفض عمليات الشراء المحاكاة."
+    },
+    "companion_autorepeat": {
+      "desc": "كرّر معاملات IAP المحفوظة تلقائيًا (فعّلها في مدير IAP)."
+    },
+    "companion_save": {
+      "desc": "احفظ معاملات IAP لإعادة تشغيلها لاحقًا (فعّلها في مدير IAP)."
+    },
+    "perms": {
+      "title": "مراجعة الأذونات الخطرة",
+      "desc": "غيّر أو أزل الأذونات الخطرة التي يطلبها التطبيق."
+    },
+    "custom": {
+      "title": "تطبيق ترقيع مخصص",
+      "desc": "يتوفر ترقيع مخصص متوافق (.txt/.lpzip) لهذا الـ APK."
+    },
+    "resign": {
+      "title": "إعادة توقيع APK",
+      "desc": "تم توقيع الـ APK بمفتاح اختبار / v1 فقط؛ أعد توقيعه للحصول على توقيع متسق."
+    },
+    "pairip": {
+      "title": "PairIP (جزئي)",
+      "desc": "يمكن ترقيع طبقة Java/manifest، لكن VM PairIP الأصلي وSignatureCheck يبقيان موثوقين."
+    },
+    "native": {
+      "title": "تم اكتشاف حماية أصلية",
+      "desc": "تحتوي المكتبات الأصلية على علامات حماية؛ لا يمكن لترقيعات smali على العميل تغيير الفحوصات الأصلية."
+    },
+    "remaining": "سيبقى موثوقًا"
+  },
+  "notifications": {
+    "strong_recommendation": "موصى به: {patch}"
   }
 }

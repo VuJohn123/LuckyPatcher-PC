@@ -64,7 +64,8 @@
     "updates_check_failed": "Verifica aggiornamenti fallita: {reason}",
     "updates_new_version": "Nuova versione disponibile: {version}",
     "updates_new_patches": "{count} nuovo/i patch personalizzato/i disponibile/i.",
-    "updates_up_to_date": "Sei aggiornato."
+    "updates_up_to_date": "Sei aggiornato.",
+    "mcp_already_running": "MCP già in esecuzione su {url} — lo si riusa"
   },
   "sidebar": {
     "logo": "🛠Lucky Patcher PC",
@@ -72,7 +73,7 @@
     "detail": "🔍APK Dettaglio",
     "tools": "⚙️ Strumenti",
     "settings": "🛠  Settings",
-    "version": "v5.6.0"
+    "version": "v5.7.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 Cerca app...",
@@ -353,10 +354,10 @@
   },
   "switches": {
     "billing": "💰 Fatturazione",
-    "proxy": "🌐Procura",
+    "proxy": "🌐 Proxy",
     "autorepeat": "🔄 Ripetizione automatica",
-    "save": "💾 Risparmia",
-    "reset": "♻️Reimposta",
+    "save": "💾 Salva",
+    "reset": "♻️ Reimposta",
     "billing_tip": "Abilita/disabilita l'emulazione di fatturazione Google",
     "proxy_tip": "Abilita/disabilita il proxy IAP locale",
     "autorepeat_tip": "Ripetizione automatica delle transazioni IAP salvate",
@@ -1134,6 +1135,73 @@
     "run_failed": "Comando di configurazione non riuscito. Vedi l'output sopra.",
     "scan_subnet": "Scansione della sottorete locale (ottimizzata)...",
     "scan_found_multi": "Porte ADB aperte: {found}. Scegline una, poi fai clic su Connetti.",
-    "no_subnet": "Impossibile determinare la sottorete locale. Inserisci ip:port manualmente."
+    "no_subnet": "Impossibile determinare la sottorete locale. Inserisci ip:port manualmente.",
+    "hint_appetize": "Abilita ADB nella console Appetize, poi copia il comando 'adb connect localhost:6000' dal pannello Adb Tunnel.",
+    "hint_genymotion": "Usa l'IP pubblico dell'istanza con la porta 5555 (porta ADB predefinita di Genymotion).",
+    "hint_corellium": "Esegui Quick Connect nell'interfaccia Corellium e copia il comando 'adb connect localhost:5001'.",
+    "hint_browserstack": "Avvia il tunnel del dispositivo; stampa 'ADB port: 7005' — connettiti a localhost con quella porta.",
+    "hint_saucelabs": "Esegui access-api-connect con l'ID della tua sessione, poi adb connect localhost:7001.",
+    "hint_aws": "Usa AWS Device Farm Device Connect: avvia il bridge, aggiungi la tua sessione, poi esegui adb devices.",
+    "hint_samsung": "Apri Remote Debug Bridge in Samsung Remote Test Lab e copia il comando 'adb connect localhost:<port>'.",
+    "hint_custom": "Incolla il comando di connessione di qualsiasi fornitore (tunnel SSH + adb connect), poi Esegui."
+  },
+  "recommendations": {
+    "title": "Patch consigliati",
+    "subtitle": "Suggerimenti basati sull'analisi di questo APK. Scegli tu cosa applicare.",
+    "select_all": "Seleziona queste modalità",
+    "priority": "Priorità",
+    "confidence": "Affidabilità",
+    "order": "Passo {value}",
+    "evidence": "Prova: {value}",
+    "companion": "Complementare",
+    "limit": {
+      "title": "Controllo server/nativo",
+      "desc": "Questa protezione è applicata lato server o in una VM nativa; le patch client non possono soddisfarla."
+    },
+    "conf_high": "alta",
+    "conf_medium": "media",
+    "conf_low": "bassa",
+    "license": {
+      "title": "Rimuovi verifica licenza",
+      "desc": "Neutralizza la verifica locale della licenza. Se è presente una licenza gestita dal server, il verdetto del server rimane autoritativo."
+    },
+    "ads": {
+      "title": "Rimuovi annunci",
+      "desc": "Rimuovi gli SDK pubblicitari e i link pubblicitari dall'app."
+    },
+    "iap": {
+      "title": "Emula acquisti in-app",
+      "desc": "Emula la fatturazione localmente. La verifica delle ricevute lato server (se presente) continuerà a rifiutare gli acquisti emulati."
+    },
+    "companion_autorepeat": {
+      "desc": "Ripeti automaticamente le transazioni IAP salvate (attiva nell'IAP Manager)."
+    },
+    "companion_save": {
+      "desc": "Salva le transazioni IAP per riprodurle in seguito (attiva nell'IAP Manager)."
+    },
+    "perms": {
+      "title": "Verifica autorizzazioni pericolose",
+      "desc": "Modifica o rimuovi le autorizzazioni pericolose richieste dall'app."
+    },
+    "custom": {
+      "title": "Applica patch personalizzato",
+      "desc": "È disponibile un patch personalizzato compatibile (.txt/.lpzip) per questo APK."
+    },
+    "resign": {
+      "title": "Ri-firma APK",
+      "desc": "L'APK è firmato con test-key / solo v1; firmalo di nuovo per una firma coerente."
+    },
+    "pairip": {
+      "title": "PairIP (parziale)",
+      "desc": "Il livello Java/manifest può essere patchato, ma la VM nativa PairIP e SignatureCheck rimangono autoritativi."
+    },
+    "native": {
+      "title": "Rilevata protezione nativa",
+      "desc": "Le librerie native contengono marcatori di protezione; le patch smali lato client non possono modificare i controlli nativi."
+    },
+    "remaining": "Rimarrà autoritativo"
+  },
+  "notifications": {
+    "strong_recommendation": "Consigliato: {patch}"
   }
 }

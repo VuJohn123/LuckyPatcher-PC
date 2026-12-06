@@ -204,3 +204,38 @@ class TestDeviceStatus:
             status = adb_connect.device_status()
         assert status["device_connected"] is True
         assert status["devices"] == ["emulator-5554"]
+
+
+class TestConnectionTemplates:
+    def test_all_templates_have_command_and_hint(self):
+        tmpls = adb_connect.CONNECTION_TEMPLATES
+        # Every provider the dialog offers must be present.
+        for tid in ("appetize", "genymotion", "corellium", "browserstack",
+                    "saucelabs", "awsdevicefarm", "samsung", "custom"):
+            assert tid in tmpls
+            tmpl = tmpls[tid]
+            assert isinstance(tmpl.command, str)
+            assert tmpl.hint_key.startswith("device_connect.hint_")
+
+    def test_appetize_template_is_ssh_tunnel(self):
+        cmd = adb_connect.CONNECTION_TEMPLATES["appetize"].command
+        assert cmd.startswith("ssh ")
+        assert "appetize.io" in cmd
+        assert "adb connect localhost:6000" in cmd
+
+    def test_genymotion_uses_5555(self):
+        assert adb_connect.CONNECTION_TEMPLATES["genymotion"].command == \
+            "adb connect <public-ip>:5555"
+
+    def test_corellium_uses_5001(self):
+        assert adb_connect.CONNECTION_TEMPLATES["corellium"].command == \
+            "adb connect localhost:5001"
+
+    def test_custom_is_empty(self):
+        assert adb_connect.CONNECTION_TEMPLATES["custom"].command == ""
+
+    def test_hint_keys_resolve(self):
+        from core.i18n import t
+        for tmpl in adb_connect.CONNECTION_TEMPLATES.values():
+            # Must resolve to a non-empty localized string in the base locale.
+            assert t(tmpl.hint_key).strip()
