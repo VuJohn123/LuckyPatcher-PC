@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "تم بدء خادم MCP — في انتظار وكيل AI",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ تحديث الكل",
     "tools_updating": "جارٍ تحديث الأداوات…",
-    "tools_applied": "تم تحديث {count} أداة"
+    "tools_applied": "تم تحديث {count} أداة",
+    "updates_checking": "جارٍ التحقق من التحديثات...",
+    "updates_check_failed": "فشل التحقق من التحديثات: {reason}",
+    "updates_new_version": "يتوفر إصدار جديد: {version}",
+    "updates_new_patches": "يتوفر {count} رقعة مخصصة جديدة.",
+    "updates_up_to_date": "أنت على أحدث إصدار."
   },
   "sidebar": {
     "logo": "🛠Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍 التفاصيل APK",
     "tools": "⚙️ الأدوات",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 تطبيقات البحث...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋 انسخ كلا من (الاسم + Package)",
     "context_copy_apk_path": "📋 انسخ مسار APK",
     "odex_changed": "تم تغيير ODEX",
-    "context_reinstall": "♻️ إعادة التثبيت"
+    "context_reinstall": "♻️ إعادة التثبيت",
+    "empty_title": "لا توجد أجهزة متصلة؟",
+    "empty_hint": "وصّل هاتفًا عبر USB (فعّل تصحيح USB) أو أضف جهازًا لاسلكيًا لعرض تطبيقاته المثبتة.",
+    "empty_setup": "لا تعرف كيف تتصل؟ الإعداد"
   },
   "detail_panel": {
     "title": "تفاصيل APK",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "انقر نقرًا مزدوجًا على قيمة لتعديلها. القوائم مفصولة بفواصل (مثل 1، 2، 3).",
+    "config_value_editable": "انقر نقرًا مزدوجًا لتعديل هذه القيمة.",
+    "config_value_readonly": "هذه القيمة ذات بنية معقدة ولا يمكن تعديلها هنا."
   },
   "toolbox": {
     "title": "صندوق الأدوات",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "فشل الإدخال/الإخراج في الإعدادات",
     "settings_io_warn_title": "الإعدادات المستوردة مع التحذيرات",
     "download_patch_url": "🌐 قم بتنزيل التصحيح من URL",
-    "search_community": "🔍 البحث في تصحيحات المجتمع"
+    "search_community": "🔍 البحث في تصحيحات المجتمع",
+    "check_updates": "التحقق من التحديثات"
   },
   "ui_mode": {
     "label": "وضع",
@@ -724,7 +736,22 @@
     "backup": "💾 تطبيق النسخ الاحتياطي",
     "launch": "◀ إطلاق التطبيق",
     "app_info": "ℹ معلومات التطبيق",
-    "compatible_patches": "🌐 تصحيحات مخصصة لهذا التطبيق"
+    "compatible_patches": "🌐 تصحيحات مخصصة لهذا التطبيق",
+    "license_amazon": "Amazon Market",
+    "license_samsung": "Samsung Apps",
+    "sig_disable": "تعطيل التوقيع",
+    "sig_integrity": "سلامة التوقيع",
+    "sig_fake_archive": "توقيع مزيف (أرشيف)",
+    "sig_killer": "قاتل التوقيع",
+    "desc_license_dex": "يرقّع فحص الترخيص مباشرةً في بايت كود DEX (يكتشف طريقة التحقق تلقائيًا).",
+    "desc_license_reverse": "يعكس نتيجة الترخيص بحيث يُعامل الفحص الفاشل كصالح (والعكس).",
+    "desc_license_extreme": "إزالة ترخيص متعددة الأنماط بقوة للفحوص العنيدة أو المُعمّاة. قد يؤثر على سلوك التطبيق.",
+    "desc_license_amazon": "يعطّل التحقق من ترخيص Amazon Appstore (LVL).",
+    "desc_license_samsung": "يعطّل التحقق من ترخيص Samsung Apps.",
+    "desc_ads_offline": "يجبر فحوص الإعلانات/الشبكة على الإبلاغ عن عدم الاتصال لتخطي أنشطة الإعلانات.",
+    "desc_ads_links": "يزيل عناوين URL ونطاقات شبكات الإعلانات المضمّنة من التطبيق.",
+    "desc_ads_full_offline": "يجمع بين عدم الاتصال وإزالة الروابط لأوسع حظر للإعلانات من جهة العميل.",
+    "desc_iap_proxy": "يشغّل وكيلًا محليًا يزيّف ردود الشراء. من جهة العميل فقط - عمليات الشراء المتحقق منها من الخادم (SSV) غير متأثرة."
   },
   "preview_dialog": {
     "title": "معاينة التغييرات",
@@ -1079,5 +1106,22 @@
     "title": "الضبط والشبكة - {name}",
     "summary": "المحدد: {count} إعداد(ات)",
     "build": "🛠 تطبيق الإعدادات"
+  },
+  "device_connect": {
+    "title": "ربط جهاز",
+    "intro": "أدخل ip:port للجهاز (تصحيح لاسلكي) أو افحص المنافذ الشائعة ثم اتصل.",
+    "connect": "اتصل",
+    "quick_scan": "فحص سريع",
+    "check_adb": "ADB مثبت",
+    "check_authorized": "الجهاز مصرح به",
+    "check_visible": "الجهاز مرئي لـ adb",
+    "already_connected": "متصل بالفعل: {devices}",
+    "invalid_addr": "عنوان غير صالح. استخدم host:port، مثل 192.168.1.10:5555.",
+    "connecting": "جارٍ الاتصال بـ {target}...",
+    "connect_ok": "تم الاتصال.",
+    "connect_failed": "تعذّر الاتصال. تحقق من العنوان وأن التصحيح اللاسلكي مفعّل.",
+    "scanning": "جارٍ فحص المنافذ الشائعة على {host}...",
+    "scan_none": "لم يتم العثور على منافذ ADB مفتوحة على {host}.",
+    "scan_found": "المنافذ المفتوحة: {found}. انقر اتصل لاستخدام الأول."
   }
 }

@@ -1,13 +1,35 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.5.0 · **Last commit:** `87613d0` (origin/main)  
+**Version:** 5.6.0 · **Last commit:** `87613d0` (origin/main)  
 **Previous key commits:** `80f0850` (pass 3/4: limits/blocklist/native maxed + ship gate), `7aebfe0` (pass 2: original LP patchers maxed), `b300d4e` (pass 1: custom modes maxed), `f4c9a37` (tree sections), `c4e635c` (tree sub-groups + TweaksDialog)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
-**Test suite:** 2556 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
+**Test suite:** 2676 passed, 8 skipped (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` — 8 pre-existing errors in `ui/settings_page.py` + `ui/rebuild_tree_dialog.py` (untouched here; newer mypy is stricter), none in changed files  
-**i18n:** 16 locales × 831 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 899 keys, `i18n_sync.py check` OK
 
-**Latest work — pass 5 (this commit):** eight-part UX/automation pass (research-backed, honest scope).
+**Latest work — pass 6 (this commit, v5.6.0):** eight-workstream UX/correctness pass (GUI testing deferred — manual pass needed).
+1. **MCP streamable-HTTP transport** — new `src/mcp/http_server.py` (stdlib) binds `127.0.0.1:8765/mcp` so remote MCP
+   clients connect instead of `ECONNREFUSED`; `python -m src.mcp --http [--host --port --path]`; `build_server()` in
+   `server.py`; GUI "Start MCP" launches it and logs the URL. stdio stays the default.
+2. **Update-All crash fixed (`0xC0000005`)** — worker threads were touching Qt widgets off the UI thread; they now marshal
+   logs through a `_tools_log` pyqtSignal (`main_window.py`). Tool version compare `_is_newer` no longer flags unknown/equal
+   versions as updates (fixes "1.3.0 → 1.3.0"); the 24h cache self-heals stale false positives (`tool_updater.py`).
+3. **Menu of Patches labels + explanations** — signature labels unshortened ("Sig Disable" → "Signature Disable", etc.);
+   every leaf has a collapsible grey-italic "Explanation" child row (sentinel-marked, not an action).
+4. **Editable Settings config editor** — root cause was `QTreeWidgetItem` defaults omitting `ItemIsEditable`; scalars *and*
+   lists (comma-separated) are now editable, tinted + badged, with a hint line (`settings_page.py`).
+5. **Real APK icons** — new `core/apk_icon.py` extracts the APK's own launcher icon (androguard) off-thread; shown in the
+   detail header + app list (emoji fallback); wired through `app_controller._analyze_worker` + installed-apps list.
+6. **Device-connect wizard + empty state** — new `core/adb_connect.py` + `ui/device_connect_dialog.py` (ip:port connect,
+   common-port quick scan, green-tick readiness checklist); installed-apps empty-state panel + Setup button.
+7. **Online update check** — new `core/update_checker.py` (cached 12h `version.json` + remote `patches.json` index);
+   Toolbox → "Check for Updates" + non-blocking startup check; honest Report+Warn offline.
+8. **Docs merged** — `DEPLOYMENT.md` → `PRODUCTION.md` (§11), `RESEARCH.md` → `KNOW.md` (§19 research appendix); MCP
+   `file://research` repointed; cross-refs updated; both old files deleted.
+   New i18n keys × 16 locales (899 keys, sync OK); ruff clean; +tests (`test_mcp_http`, `test_apk_icon`, `test_adb_connect`,
+   `test_update_checker`, updated `test_tool_updater`/`test_ui_menu_of_patches_tree`). Suite: 2676 passed, 8 skipped.
+
+**Previous work — pass 5 (committed `87613d0`):** eight-part UX/automation pass (research-backed, honest scope).
 1. **Patch-conflict rules (Report+Warn, never blocks)** — `core/patch_conflict_detector.py` adds `analyze_mode_selection()`
    encoding LP-GUI's own menu rules: alternative IAP methods (`iap:dex` vs `iap:proxy`) are mutually exclusive;
    `resign:original_signature` vs `resign:copy_signature` are exclusive resign identities; license Auto vs Auto-Inverse

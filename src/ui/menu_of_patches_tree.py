@@ -10,6 +10,7 @@ v2 (2026):
 from __future__ import annotations
 
 from PyQt6.QtCore import Qt, pyqtSignal
+from PyQt6.QtGui import QColor, QFont
 from PyQt6.QtWidgets import (
     QDialog,
     QHBoxLayout,
@@ -21,6 +22,10 @@ from PyQt6.QtWidgets import (
 )
 
 from core.i18n import t
+
+# Marker stored in the UserRole of description ("Explanation") rows so they are
+# distinguishable from real action leaves (which carry a real action key).
+_DESC_SENTINEL = "__description__"
 
 # Map a scan color to (emoji, i18n key under "colors"). Labels are resolved
 # at render time via t() so a language switch re-renders translated badges.
@@ -124,6 +129,7 @@ class MenuOfPatchesTreeDialog(QDialog):
         self.tree.setIndentation(20)
         self.tree.setAnimated(True)
         self.tree.setExpandsOnDoubleClick(False)
+        self.tree.setWordWrap(True)
         self.tree.itemDoubleClicked.connect(self._on_double_click)
         self._build_tree()
         layout.addWidget(self.tree, 1)
@@ -161,20 +167,18 @@ class MenuOfPatchesTreeDialog(QDialog):
             rebuild, [t("menu_of_patches_tree.license_header")]
         )
         lic.setExpanded(self._has_finding("license"))
-        self._add_leaf(
-            lic, t("menu_of_patches_tree.license_auto"), "license:auto"
-        )
-        self._add_leaf(
-            lic, t("menu_of_patches_tree.license_dex"), "license:dex"
-        )
-        self._add_leaf(
-            lic, t("menu_of_patches_tree.license_reverse"), "license:reverse"
-        )
-        self._add_leaf(
-            lic, t("menu_of_patches_tree.license_extreme"), "license:extreme"
-        )
-        self._add_leaf(lic, "Amazon Market", "license:amazon")
-        self._add_leaf(lic, "Samsung Apps", "license:samsung")
+        self._add_leaf(lic, t("menu_of_patches_tree.license_auto"),
+                       "license:auto")
+        self._add_leaf(lic, t("menu_of_patches_tree.license_dex"),
+                       "license:dex")
+        self._add_leaf(lic, t("menu_of_patches_tree.license_reverse"),
+                       "license:reverse")
+        self._add_leaf(lic, t("menu_of_patches_tree.license_extreme"),
+                       "license:extreme")
+        self._add_leaf(lic, t("menu_of_patches_tree.license_amazon"),
+                       "license:amazon")
+        self._add_leaf(lic, t("menu_of_patches_tree.license_samsung"),
+                       "license:samsung")
 
         # Ads submenu
         ads = QTreeWidgetItem(
@@ -212,10 +216,14 @@ class MenuOfPatchesTreeDialog(QDialog):
         )
         self._add_leaf(misc, t("menu_of_patches_tree.resign"), "resign")
         self._add_leaf(misc, t("menu_of_patches_tree.custom"), "custom")
-        self._add_leaf(misc, "Sig Disable", "sig_disable")
-        self._add_leaf(misc, "Sig Integrity", "sig_integrity")
-        self._add_leaf(misc, "Sig Fake Archive", "sig_fake_archive")
-        self._add_leaf(misc, "Sig Killer", "sig_killer")
+        self._add_leaf(misc, t("menu_of_patches_tree.sig_disable"),
+                       "sig_disable")
+        self._add_leaf(misc, t("menu_of_patches_tree.sig_integrity"),
+                       "sig_integrity")
+        self._add_leaf(misc, t("menu_of_patches_tree.sig_fake_archive"),
+                       "sig_fake_archive")
+        self._add_leaf(misc, t("menu_of_patches_tree.sig_killer"),
+                       "sig_killer")
         self._add_leaf(
             misc, t("menu_of_patches_tree.disable_crc"),
             "integrity:disable_crc",
@@ -283,7 +291,73 @@ class MenuOfPatchesTreeDialog(QDialog):
     ) -> None:
         item = QTreeWidgetItem(parent, [text])
         item.setData(0, Qt.ItemDataRole.UserRole, action)
-        item.setToolTip(0, f"Action: {action}")
+
+        # Collapsible "Explanation": a short description shown as an indented,
+        # grey, italic child row. The leaf's expand/collapse arrow toggles it,
+        # giving each mode a small description without cluttering the tree.
+        desc = self._describe(action)
+        item.setToolTip(0, desc or f"Action: {action}")
+        if desc:
+            child = QTreeWidgetItem(item, [desc])
+            child.setForeground(0, QColor("#8b949e"))
+            font = QFont(child.font(0))
+            font.setItalic(True)
+            font.setPointSize(max(8, font.pointSize() - 1))
+            child.setFont(0, font)
+            # The description row is informational only: it carries no action,
+            # so double-clicking it does nothing. Keep it non-editable.
+            child.setFlags(
+                (child.flags() | Qt.ItemFlag.ItemIsEnabled)
+                & ~Qt.ItemFlag.ItemIsEditable
+            )
+            child.setData(0, Qt.ItemDataRole.UserRole, _DESC_SENTINEL)
+
+    # Map each action to its description i18n key. Reuses the rich ``actions.*``
+    # tooltips where they exist; falls back to ``menu_of_patches_tree.desc_*``.
+    _DESC_KEYS = {
+        "license:auto": "actions.license_auto",
+        "license:dex": "menu_of_patches_tree.desc_license_dex",
+        "license:reverse": "menu_of_patches_tree.desc_license_reverse",
+        "license:extreme": "menu_of_patches_tree.desc_license_extreme",
+        "license:amazon": "menu_of_patches_tree.desc_license_amazon",
+        "license:samsung": "menu_of_patches_tree.desc_license_samsung",
+        "ads:remove": "actions.ads_remove",
+        "ads:offline": "menu_of_patches_tree.desc_ads_offline",
+        "ads:links": "menu_of_patches_tree.desc_ads_links",
+        "ads:full_offline": "menu_of_patches_tree.desc_ads_full_offline",
+        "ads:reward": "actions.ads_reward",
+        "iap:dex": "actions.iap_dex",
+        "iap:proxy": "menu_of_patches_tree.desc_iap_proxy",
+        "aidl_proxy": "actions.aidl_proxy",
+        "change_perms": "actions.change_perms",
+        "privacy:strip_dangerous_perms": "actions.strip_dangerous_perms",
+        "integrity:disable_crc": "actions.disable_crc",
+        "net:offline": "actions.net_offline",
+        "resign": "actions.resign",
+        "custom": "actions.custom",
+        "sig_disable": "actions.sig_disable",
+        "sig_integrity": "actions.sig_integrity",
+        "sig_fake_archive": "actions.sig_fake_archive",
+        "sig_killer": "actions.sig_killer",
+        "remove_license": "actions.remove_license",
+        "remove_ads": "actions.remove_ads",
+        "iap_emulation": "actions.iap_emulation",
+        "apply_custom_patch": "actions.apply_custom_patch",
+        "compatible_patches": "actions.compatible_patches",
+        "open_rebuild": "actions.open_rebuild",
+        "clone_app": "actions.clone",
+        "backup": "actions.backup",
+        "launch": "actions.launch",
+        "info": "actions.info",
+    }
+
+    def _describe(self, action: str) -> str:
+        key = self._DESC_KEYS.get(action)
+        if not key:
+            return ""
+        text = t(key)
+        # ``t`` returns the key itself when a translation is missing.
+        return "" if text == key else text
 
     def _has_finding(self, ftype: str) -> bool:
         return any(
@@ -297,7 +371,7 @@ class MenuOfPatchesTreeDialog(QDialog):
         self, item: QTreeWidgetItem, _col: int,
     ) -> None:
         action = item.data(0, Qt.ItemDataRole.UserRole)
-        if not action:
+        if not action or action == _DESC_SENTINEL:
             return
         self.action_requested.emit(action)
         self.accept()

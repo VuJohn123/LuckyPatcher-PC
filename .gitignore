@@ -80,6 +80,9 @@ tools/bin/GDA/
 !tools/scripts/*.py
 !tools/scripts/*.ps1
 
+# Tool updater cache (runtime, machine-local) — never commit
+tools/.update_cache.json
+
 # Keep README + reorganize helper
 !tools/README.md
 !tools/reorganize.py

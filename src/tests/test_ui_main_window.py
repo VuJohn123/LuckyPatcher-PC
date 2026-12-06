@@ -309,6 +309,37 @@ class TestSettingsPage:
         # Must be nested, never a literal "safety.enabled" key.
         assert calls[0] == {"auto_tune": {"safety": {"enabled": False}}}
 
+    def test_list_value_is_editable_and_parses(self, window, monkeypatch, tmp_path):
+        """Regression: list leaves used to be read-only. They must now be
+        editable and parse back to a typed list (comma-separated)."""
+        import core.settings_io as sio
+
+        cfg = tmp_path / "default.yaml"
+        monkeypatch.setattr(sio, "config_path", lambda: cfg)
+        calls = []
+        monkeypatch.setattr(
+            sio, "update_config_values",
+            lambda updates: (calls.append(updates) or (True, str(cfg), [])),
+        )
+        page = window.settings_page
+        page.reload_config({"ui": {"flags": [1, 2, 3]}})
+
+        edited = False
+        for i in range(page.config_tree.topLevelItemCount()):
+            section = page.config_tree.topLevelItem(i)
+            for j in range(section.childCount()):
+                child = section.child(j)
+                if child.text(0) == "flags":
+                    from PyQt6.QtCore import Qt
+                    assert child.flags() & Qt.ItemFlag.ItemIsEditable
+                    child.setText(1, "4, 5, 6")
+                    edited = True
+        assert edited, "list child not found in config tree"
+
+        page._on_config_save()
+        assert calls, "save did not emit config_changed"
+        assert calls[0] == {"ui": {"flags": [4, 5, 6]}}
+
 
 # ============================================================
 # Toolbar layout

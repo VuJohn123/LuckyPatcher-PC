@@ -1,6 +1,20 @@
 # Changelog
 
-## Unreleased
+## 5.6.0 — 2026-12-06
+
+### Added
+- **MCP streamable-HTTP transport** (`src/mcp/http_server.py`, `python -m src.mcp --http`): binds `127.0.0.1:8765/mcp` so remote MCP clients (e.g. OpenCode `{"type":"remote","url":...}`) connect instead of getting `ECONNREFUSED`. The GUI "Start MCP" now launches this transport; stdio remains the default.
+- **Per-mode descriptions in the Menu of Patches**: each leaf now shows a collapsible, grey "Explanation" row (expand the ▶ arrow). Signature labels unshortened ("Sig Disable" → "Signature Disable", etc.).
+- **Editable Settings config editor**: every scalar *and* list value is now editable (double-click; lists are comma-separated). Root cause was that `QTreeWidgetItem` defaults omit `ItemIsEditable`; editable cells are now tinted and badged.
+- **Real APK icons**: imported APKs extract their own launcher icon (`core/apk_icon.py`, androguard `get_app_icon`) and show it in the detail header and app list (emoji only as fallback).
+- **Device-connect wizard** (`ui/device_connect_dialog.py`, `core/adb_connect.py`): installed-apps empty state ("No devices connected?") with a Setup wizard — `ip:port` connect, common-port quick scan, and a green-tick readiness checklist.
+- **Online update check** (`core/update_checker.py`, Toolbox → "Check for Updates"): cached (12h) check of `version.json` + a remote `patches.json` index; non-blocking check at startup; honest Report+Warn offline.
+
+### Changed
+- **Tool updater correctness**: `_is_newer` no longer flags an *unknown* local version as an update (fixed "1.3.0 → 1.3.0" false positives when `java` wasn't on PATH); equal versions are never "newer"; the 24h cache self-heals stale false positives.
+- **Update-All crash fixed** (exit `0xC0000005`): worker threads now marshal log output through a `pyqtSignal` instead of touching Qt widgets off the UI thread.
+- **Docs merged**: `DEPLOYMENT.md` → `PRODUCTION.md` (§11), `RESEARCH.md` → `KNOW.md` (§19 research appendix); MCP `file://research` now serves the merged appendix. `mcp_started` i18n text no longer says "(stdio)".
+- i18n: new keys added and translated across all 16 locales (menu descriptions, settings editor, device-connect wizard, update check).
 
 ## 5.5.0 — 2026-12-05
 

@@ -390,7 +390,17 @@ class MCPServer:
 
 
 async def run_mcp_server(config: MCPServerConfig | None = None):
-    """Run MCP server with default tools/resources/prompts."""
+    """Run MCP server with default tools/resources/prompts (stdio transport)."""
+    server = build_server(config)
+    await server.run_stdio()
+
+
+def build_server(config: MCPServerConfig | None = None) -> MCPServer:
+    """Construct an MCPServer with all default tools/resources/prompts.
+
+    Shared by both transports (stdio + HTTP) so they expose an identical
+    capability set.
+    """
     from .prompts import register_prompts
     from .resources import register_resources
     from .tools import register_tools
@@ -399,13 +409,19 @@ async def run_mcp_server(config: MCPServerConfig | None = None):
     register_tools(server)
     register_resources(server)
     register_prompts(server)
-
-    await server.run_stdio()
+    return server
 
 
 # Synchronous wrapper for CLI entry point
-def main():
-    """Synchronous entry point for MCP server."""
+def main(argv: list[str] | None = None):
+    """Synchronous entry point for MCP server.
+
+    Default transport is stdio (``python -m src.mcp``), unchanged. Pass
+    ``--http`` to bind a streamable-HTTP endpoint instead, e.g.::
+
+        python -m src.mcp --http --host 127.0.0.1 --port 8765 --path /mcp
+    """
+    import argparse
     import contextlib
     import logging
 
@@ -420,10 +436,33 @@ def main():
             with contextlib.suppress(Exception):
                 _reconfigure(encoding="utf-8", errors="replace")
 
+    parser = argparse.ArgumentParser(prog="src.mcp", description="Lucky Patcher PC MCP server")
+    parser.add_argument(
+        "--http",
+        action="store_true",
+        help="Serve over streamable HTTP instead of stdio.",
+    )
+    parser.add_argument("--host", default=None, help="HTTP bind host (default 127.0.0.1).")
+    parser.add_argument("--port", type=int, default=None, help="HTTP bind port (default 8765).")
+    parser.add_argument("--path", default=None, help="HTTP path (default /mcp).")
+    args = parser.parse_args(argv)
+
     logging.basicConfig(level=logging.INFO, format='%(name)s: %(message)s')
 
     config = MCPServerConfig()
-    asyncio.run(run_mcp_server(config))
+    server = build_server(config)
+
+    if args.http:
+        from .http_server import DEFAULT_HOST, DEFAULT_PATH, DEFAULT_PORT, run_http
+
+        run_http(
+            server,
+            host=args.host or DEFAULT_HOST,
+            port=args.port or DEFAULT_PORT,
+            path=args.path or DEFAULT_PATH,
+        )
+    else:
+        asyncio.run(server.run_stdio())
 
 
 if __name__ == "__main__":

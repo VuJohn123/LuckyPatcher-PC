@@ -98,6 +98,22 @@ class TestAddApp:
         widget.add_app("A", "com.a", [])
         assert widget.count() == 1
 
+    def test_real_icon_path_accepted(self, widget, tmp_path):
+        """A real APK icon path must be accepted and shown (no crash); the
+        emoji fallback is used only when the path is missing/empty."""
+        icon = tmp_path / "icon.png"
+        icon.write_bytes(b"\x89PNG\r\n\x1a\n")  # not a valid image -> null pixmap
+        widget.add_app("A", "com.a", ["green"], icon_path=str(icon))
+        item = widget.item(0)
+        data = item.data(Qt.ItemDataRole.UserRole)
+        assert data["package"] == "com.a"
+        assert isinstance(widget.itemWidget(item), _AppItemWidget)
+
+    def test_icon_pixmap_loader_handles_missing(self):
+        assert _AppItemWidget._load_icon_pixmap(None) is None
+        assert _AppItemWidget._load_icon_pixmap("") is None
+        assert _AppItemWidget._load_icon_pixmap("/no/such/file.png") is None
+
 
 # ============================================================
 # _colors_to_findings mapping

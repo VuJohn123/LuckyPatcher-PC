@@ -17,7 +17,7 @@ memory of the current conversation and points at the canonical files.
 |---|---|
 | What changed & why | `CHANGELOG.md` (top = newest) |
 | Current handoff snapshot | `HANDOFF.md` |
-| Deep research notes | `RESEARCH.md`, `KNOW.md` |
+| Deep research notes | `KNOW.md` (research appendix §19) |
 | Runtime limit detection | `src/scanner/checks/integrity_limit_check.py` |
 | Ads blocklist (maxed) | `assets/AdsBlockList.txt` |
 | Blocklist validator | `tools/scripts/blocklist_check.py` |

@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "MCP 서버 시작됨 — AI 에이전트 대기 중",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ 모두 업데이트",
     "tools_updating": "도구 업데이트 중…",
-    "tools_applied": "도구 {count}개 업데이트됨"
+    "tools_applied": "도구 {count}개 업데이트됨",
+    "updates_checking": "업데이트 확인 중...",
+    "updates_check_failed": "업데이트 확인 실패: {reason}",
+    "updates_new_version": "새 버전 사용 가능: {version}",
+    "updates_new_patches": "새 사용자 지정 패치 {count}개 사용 가능.",
+    "updates_up_to_date": "최신 상태입니다."
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍 APK 세부정보",
     "tools": "⚙️ 도구",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 앱 검색...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋 둘 다 복사하세요(이름 + Package)",
     "context_copy_apk_path": "📋 APK 경로 복사",
     "odex_changed": "ODEX가 변경되었습니다.",
-    "context_reinstall": "♻️ 재설치"
+    "context_reinstall": "♻️ 재설치",
+    "empty_title": "연결된 기기가 없나요?",
+    "empty_hint": "USB로 전화를 연결(USB 디버깅 활성화)하거나 무선 기기를 추가해 설치된 앱을 나열하세요.",
+    "empty_setup": "연결 방법을 모르시나요? 설정"
   },
   "detail_panel": {
     "title": "APK 세부 정보",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "값을 두 번 클릭하여 편집합니다. 목록은 쉼표로 구분합니다(예: 1, 2, 3).",
+    "config_value_editable": "이 값을 편집하려면 두 번 클릭하세요.",
+    "config_value_readonly": "이 값은 구조가 복잡하여 여기서 편집할 수 없습니다."
   },
   "toolbox": {
     "title": "도구 상자",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "설정 I/O 실패",
     "settings_io_warn_title": "경고와 함께 가져온 설정",
     "download_patch_url": "🌐 URL에서 패치 다운로드",
-    "search_community": "🔍 커뮤니티 패치 검색"
+    "search_community": "🔍 커뮤니티 패치 검색",
+    "check_updates": "업데이트 확인"
   },
   "ui_mode": {
     "label": "방법",
@@ -724,7 +736,22 @@
     "backup": "💾 백업 앱",
     "launch": "▶ 앱 실행",
     "app_info": "ℹ 앱 정보",
-    "compatible_patches": "🌐 이 앱의 맞춤 패치"
+    "compatible_patches": "🌐 이 앱의 맞춤 패치",
+    "license_amazon": "Amazon Market",
+    "license_samsung": "Samsung Apps",
+    "sig_disable": "서명 비활성화",
+    "sig_integrity": "서명 무결성",
+    "sig_fake_archive": "가짜 서명(아카이브)",
+    "sig_killer": "서명 킬러",
+    "desc_license_dex": "DEX 바이트코드에서 라이선스 검사를 직접 패치(검증 방식 자동 감지).",
+    "desc_license_reverse": "라이선스 판정을 반전하여 실패한 검사를 유효로 처리합니다(그 반대도 마찬가지).",
+    "desc_license_extreme": "완강하거나 난독화된 검사를 위한 공격적 다중 패턴 라이선스 제거. 앱 동작에 영향을 줄 수 있습니다.",
+    "desc_license_amazon": "Amazon Appstore(LVL) 라이선스 검증을 무력화합니다.",
+    "desc_license_samsung": "Samsung Apps 라이선스 검증을 무력화합니다.",
+    "desc_ads_offline": "광고/네트워크 검사가 오프라인으로 보고하도록 강제해 광고 활동을 건너뜁니다.",
+    "desc_ads_links": "앱에 포함된 광고 네트워크 URL과 도메인을 제거합니다.",
+    "desc_ads_full_offline": "오프라인 + URL 제거를 결합해 가장 광범위한 클라이언트 측 광고 차단을 수행합니다.",
+    "desc_iap_proxy": "구매 응답을 위조하는 로컬 프록시를 실행합니다. 클라이언트 측 전용 - 서버 검증 구매(SSV)는 영향을 받지 않습니다."
   },
   "preview_dialog": {
     "title": "변경사항 미리보기",
@@ -1079,5 +1106,22 @@
     "title": "조정 및 네트워크 - {name}",
     "summary": "선택됨: {count}개 조정",
     "build": "🛠 조정 적용"
+  },
+  "device_connect": {
+    "title": "기기 연결",
+    "intro": "기기의 ip:port(무선 디버깅)를 입력하거나 일반 포트를 스캔한 후 연결하세요.",
+    "connect": "연결",
+    "quick_scan": "빠른 스캔",
+    "check_adb": "ADB 설치됨",
+    "check_authorized": "기기가 인증됨",
+    "check_visible": "기기가 adb에 표시됨",
+    "already_connected": "이미 연결됨: {devices}",
+    "invalid_addr": "잘못된 주소입니다. host:port를 사용하세요(예: 192.168.1.10:5555).",
+    "connecting": "{target}에 연결 중...",
+    "connect_ok": "연결됨.",
+    "connect_failed": "연결할 수 없습니다. 주소와 무선 디버깅이 켜져 있는지 확인하세요.",
+    "scanning": "{host}에서 일반 포트 스캔 중...",
+    "scan_none": "{host}에서 열린 ADB 포트를 찾을 수 없습니다.",
+    "scan_found": "열린 포트: {found}. 첫 번째를 사용하려면 연결을 클릭하세요."
   }
 }

@@ -1,11 +1,17 @@
 {
-  "version": "5.5.0",
-  "release_date": "2026-12-05",
+  "version": "5.6.0",
+  "release_date": "2026-12-06",
   "min_python": "3.11",
   "changelog": [
-    "New modes: net:offline (app-wide offline), privacy:strip_dangerous_perms, integrity:disable_crc",
-    "Strengthened every detector: anti:analysis cloner/VirtualApp category, expanded root/emulator/frida sets, sig_integrity cloner+CRC, license Samsung/Huawei/Microsoft, iap Huawei/Samsung/Xiaomi/Amazon, ssl_pinning TrustRootIndex/RN/netty, pairip extra gates, trackers OpenTelemetry/PostHog/Umeng, ads_reward Meta/Xiaomi/Amazon, force_update/rating extra names",
-    "Shared detector_patterns.py registry keeps anti:analysis and sig_integrity in sync"
+    "MCP streamable-HTTP transport (python -m src.mcp --http) binds 127.0.0.1:8765/mcp so remote clients connect instead of ECONNREFUSED",
+    "Fixed Update-All crash (0xC0000005): worker threads marshal logs via a Qt signal instead of touching widgets off-thread",
+    "Tool updater no longer flags equal/unknown versions as updates (fixes 1.3.0 -> 1.3.0 false positive); cache self-heals",
+    "Menu of Patches: unshortened Signature labels + collapsible per-mode Explanation rows",
+    "Settings config editor is now fully editable (scalars + comma-separated lists)",
+    "Real APK launcher icons extracted on import and shown in the detail header and app list",
+    "Installed-apps empty state + ADB connect wizard (ip:port, quick port scan, green-tick checklist)",
+    "Online update check (Toolbox -> Check for Updates): cached version + remote patch index",
+    "Docs merged: DEPLOYMENT.md -> PRODUCTION.md, RESEARCH.md -> KNOW.md"
   ],
   "download_url": "https://github.com/VuJohn123/LuckyPatcher-PC/releases"
 }

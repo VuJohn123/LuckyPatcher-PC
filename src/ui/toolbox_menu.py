@@ -22,6 +22,7 @@ class ToolboxMenu(QMenu):
     iap_manager_requested = pyqtSignal()
     download_patch_requested = pyqtSignal()
     system_tool_requested = pyqtSignal(str)
+    check_updates_requested = pyqtSignal()
 
     def __init__(self, parent=None):
         super().__init__(t("toolbox_menu.title"), parent)
@@ -212,6 +213,11 @@ class ToolboxMenu(QMenu):
             self,
             "toolbox_menu.search_community",
             lambda: self.system_tool_requested.emit("search_community"),
+        )
+        self._action(
+            self,
+            "toolbox_menu.check_updates",
+            self.check_updates_requested.emit,
         )
 
     def retranslate(self) -> None:

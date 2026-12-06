@@ -24,12 +24,12 @@ def register_resources(server):
             return f"Error reading CHANGELOG: {e}"
 
     def get_research() -> str:
-        """Get RESEARCH.md content."""
+        """Get the research appendix (merged into KNOW.md)."""
         try:
-            with open("RESEARCH.md", encoding="utf-8") as f:
+            with open("KNOW.md", encoding="utf-8") as f:
                 return f.read()
         except Exception as e:
-            return f"Error reading RESEARCH: {e}"
+            return f"Error reading research (KNOW.md): {e}"
 
     def get_know() -> str:
         """Get KNOW.md content."""
@@ -119,8 +119,8 @@ def register_resources(server):
     })
 
     server.register_resource("file://research", get_research, {
-        "name": "RESEARCH.md",
-        "description": "Deep research on Lucky Patcher internals",
+        "name": "KNOW.md (research appendix)",
+        "description": "Deep research on Lucky Patcher internals (merged into KNOW.md)",
         "mimeType": "text/markdown",
     })
 

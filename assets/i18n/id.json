@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "Server MCP dimulai — menunggu agen AI",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ Perbarui Semua",
     "tools_updating": "Memperbarui alat…",
-    "tools_applied": "{count} alat diperbarui"
+    "tools_applied": "{count} alat diperbarui",
+    "updates_checking": "Memeriksa pembaruan...",
+    "updates_check_failed": "Pemeriksaan pembaruan gagal: {reason}",
+    "updates_new_version": "Versi baru tersedia: {version}",
+    "updates_new_patches": "{count} tambalan kustom baru tersedia.",
+    "updates_up_to_date": "Sudah versi terbaru."
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍  Detail APK",
     "tools": "⚙️  Alat",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Cari aplikasi...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋  Salin Keduanya (Nama + Paket)",
     "context_copy_apk_path": "📋  Salin Path APK",
     "odex_changed": "ODEX diubah",
-    "context_reinstall": "♻️ Pasang Ulang"
+    "context_reinstall": "♻️ Pasang Ulang",
+    "empty_title": "Tidak ada perangkat terhubung?",
+    "empty_hint": "Hubungkan ponsel via USB (aktifkan debug USB) atau tambahkan perangkat nirkabel untuk menampilkan aplikasi terpasang.",
+    "empty_setup": "Tidak tahu cara menghubungkan? Atur"
   },
   "detail_panel": {
     "title": "Detail APK",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "Klik dua kali nilai untuk mengedit. Daftar dipisahkan koma (mis. 1, 2, 3).",
+    "config_value_editable": "Klik dua kali untuk mengedit nilai ini.",
+    "config_value_readonly": "Nilai ini memiliki struktur kompleks dan tidak dapat diedit di sini."
   },
   "toolbox": {
     "title": "Kotak Alat",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "I/O Pengaturan Gagal",
     "settings_io_warn_title": "Pengaturan Diimpor dengan Peringatan",
     "download_patch_url": "🌐 Unduh Patch dari URL",
-    "search_community": "🔍 Cari Patch Komunitas"
+    "search_community": "🔍 Cari Patch Komunitas",
+    "check_updates": "Periksa Pembaruan"
   },
   "ui_mode": {
     "label": "Mode",
@@ -724,7 +736,22 @@
     "backup": "💾 Cadangkan Aplikasi",
     "launch": "▶ Jalankan Aplikasi",
     "app_info": "ℹ Info Aplikasi",
-    "compatible_patches": "🌐 Patch Kustom untuk Aplikasi Ini"
+    "compatible_patches": "🌐 Patch Kustom untuk Aplikasi Ini",
+    "license_amazon": "Amazon Market",
+    "license_samsung": "Samsung Apps",
+    "sig_disable": "Nonaktifkan Tanda Tangan",
+    "sig_integrity": "Integritas Tanda Tangan",
+    "sig_fake_archive": "Tanda Tangan Palsu (arsip)",
+    "sig_killer": "Pembunuh Tanda Tangan",
+    "desc_license_dex": "Menambal pemeriksaan lisensi langsung di bytecode DEX (mendeteksi metode verifikasi otomatis).",
+    "desc_license_reverse": "Membalik hasil lisensi sehingga pemeriksaan gagal dianggap valid (dan sebaliknya).",
+    "desc_license_extreme": "Penghapusan lisensi multi-pola agresif untuk pemeriksaan yang keras atau ter混淆. Dapat memengaruhi perilaku aplikasi.",
+    "desc_license_amazon": "Menetralkan verifikasi lisensi Amazon Appstore (LVL).",
+    "desc_license_samsung": "Menetralkan verifikasi lisensi Samsung Apps.",
+    "desc_ads_offline": "Memaksa pemeriksaan iklan/jaringan melaporkan offline agar aktivitas iklan dilewati.",
+    "desc_ads_links": "Menghapus URL dan domain jaringan iklan yang tertanam dari aplikasi.",
+    "desc_ads_full_offline": "Menggabungkan offline + penghapusan URL untuk pemblokiran iklan sisi klien paling luas.",
+    "desc_iap_proxy": "Menjalankan proxy lokal yang memalsukan respons pembelian. Hanya sisi klien - pembelian terverifikasi server (SSV) tidak terpengaruh."
   },
   "preview_dialog": {
     "title": "Pratinjau Perubahan",
@@ -1079,5 +1106,22 @@
     "title": "Penyetelan & Jaringan - {name}",
     "summary": "Dipilih: {count} penyetelan",
     "build": "🛠 Terapkan penyetelan"
+  },
+  "device_connect": {
+    "title": "Hubungkan Perangkat",
+    "intro": "Masukkan ip:port perangkat (debug nirkabel) atau pindai port umum, lalu Hubungkan.",
+    "connect": "Hubungkan",
+    "quick_scan": "Pindai cepat",
+    "check_adb": "ADB terpasang",
+    "check_authorized": "Perangkat diotorisasi",
+    "check_visible": "Perangkat terlihat oleh adb",
+    "already_connected": "Sudah terhubung: {devices}",
+    "invalid_addr": "Alamat tidak valid. Gunakan host:port, mis. 192.168.1.10:5555.",
+    "connecting": "Menghubungkan ke {target}...",
+    "connect_ok": "Terhubung.",
+    "connect_failed": "Tidak dapat terhubung. Periksa alamat dan pastikan debug nirkabel aktif.",
+    "scanning": "Memindai port umum di {host}...",
+    "scan_none": "Tidak ada port ADB terbuka di {host}.",
+    "scan_found": "Port terbuka: {found}. Klik Hubungkan untuk yang pertama."
   }
 }

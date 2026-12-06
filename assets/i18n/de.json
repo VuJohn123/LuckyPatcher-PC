@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "MCP-Server gestartet — warte auf KI-Agent",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ Alle aktualisieren",
     "tools_updating": "Tools werden aktualisiert…",
-    "tools_applied": "{count} Tool(s) aktualisiert"
+    "tools_applied": "{count} Tool(s) aktualisiert",
+    "updates_checking": "Suche nach Updates...",
+    "updates_check_failed": "Update-Prüfung fehlgeschlagen: {reason}",
+    "updates_new_version": "Neue Version verfügbar: {version}",
+    "updates_new_patches": "{count} neue benutzerdefinierte Patches verfügbar.",
+    "updates_up_to_date": "Sie sind auf dem neuesten Stand."
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍 APK Detail",
     "tools": "⚙️ Werkzeuge",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 Apps suchen...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋 Kopieren Sie beide (Name + Package)",
     "context_copy_apk_path": "📋 Kopieren Sie den APK-Pfad",
     "odex_changed": "ODEX geändert",
-    "context_reinstall": "♻️ Neu installieren"
+    "context_reinstall": "♻️ Neu installieren",
+    "empty_title": "Keine Geräte verbunden?",
+    "empty_hint": "Verbinden Sie ein Telefon per USB (USB-Debugging aktivieren) oder fügen Sie ein drahtloses Gerät hinzu, um installierte Apps aufzulisten.",
+    "empty_setup": "Sie wissen nicht, wie Sie verbinden? Einrichten"
   },
   "detail_panel": {
     "title": "APK Details",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "Doppelklicken Sie auf einen Wert zum Bearbeiten. Listen sind kommagetrennt (z. B. 1, 2, 3).",
+    "config_value_editable": "Doppelklicken Sie, um diesen Wert zu bearbeiten.",
+    "config_value_readonly": "Dieser Wert hat eine komplexe Struktur und kann hier nicht bearbeitet werden."
   },
   "toolbox": {
     "title": "Werkzeugkasten",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "Einstellungs-E/A fehlgeschlagen",
     "settings_io_warn_title": "Mit Warnungen importierte Einstellungen",
     "download_patch_url": "🌐 Laden Sie den Patch von URL herunter",
-    "search_community": "🔍 Durchsuchen Sie Community-Patches"
+    "search_community": "🔍 Durchsuchen Sie Community-Patches",
+    "check_updates": "Nach Updates suchen"
   },
   "ui_mode": {
     "label": "Modus",
@@ -724,7 +736,22 @@
     "backup": "💾 Backup-App",
     "launch": "▶ App starten",
     "app_info": "ℹ App-Info",
-    "compatible_patches": "🌐 Benutzerdefinierte Patches für diese App"
+    "compatible_patches": "🌐 Benutzerdefinierte Patches für diese App",
+    "license_amazon": "Amazon Market",
+    "license_samsung": "Samsung Apps",
+    "sig_disable": "Signatur deaktivieren",
+    "sig_integrity": "Signaturintegrität",
+    "sig_fake_archive": " Gefälschtes Archiv (Signatur)",
+    "sig_killer": "Signatur-Killer",
+    "desc_license_dex": "Patcht die Lizenzprüfung direkt im DEX-Bytecode (erkennt die Prüfmethode automatisch).",
+    "desc_license_reverse": "Kehrt das Lizenzurteil um: eine fehlgeschlagene Prüfung gilt als gültig (und umgekehrt).",
+    "desc_license_extreme": "Aggressive Multi-Pattern-Lizenzentfernung für hartnäckige/verschleierte Prüfungen. Kann das Verhalten beeinträchtigen.",
+    "desc_license_amazon": "Neutralisiert die Lizenzprüfung von Amazon Appstore (LVL).",
+    "desc_license_samsung": "Neutralisiert die Lizenzprüfung von Samsung Apps.",
+    "desc_ads_offline": "Zwingt Anzeigen-/Netzwerkprüfungen, offline zu melden, um Anzeigenaktivitäten zu überspringen.",
+    "desc_ads_links": "Entfernt eingebettete Anzeigennetzwerk-URLs und -Domains aus der App.",
+    "desc_ads_full_offline": "Kombiniert Offline + URL-Entfernung für die breiteste clientseitige Anzeigenblockierung.",
+    "desc_iap_proxy": "Führt einen lokalen Proxy aus, der Kaufantworten vortäuscht. Nur clientseitig - serverseitig verifizierte Käufe (SSV) bleiben unberührt."
   },
   "preview_dialog": {
     "title": "Vorschau der Änderungen",
@@ -1079,5 +1106,22 @@
     "title": "Anpassungen & Netzwerk - {name}",
     "summary": "Ausgewählt: {count} Anpassung(en)",
     "build": "🛠 Anpassungen anwenden"
+  },
+  "device_connect": {
+    "title": "Gerät verbinden",
+    "intro": "Geben Sie die ip:port des Geräts ein (drahtloses Debugging) oder scannen Sie gängige Ports und verbinden Sie.",
+    "connect": "Verbinden",
+    "quick_scan": "Schnellscan",
+    "check_adb": "ADB ist installiert",
+    "check_authorized": "Gerät ist autorisiert",
+    "check_visible": "Gerät ist für adb sichtbar",
+    "already_connected": "Bereits verbunden: {devices}",
+    "invalid_addr": "Ungültige Adresse. Verwenden Sie host:port, z. B. 192.168.1.10:5555.",
+    "connecting": "Verbindung zu {target}...",
+    "connect_ok": "Verbunden.",
+    "connect_failed": "Verbindung fehlgeschlagen. Prüfen Sie die Adresse und ob drahtloses Debugging aktiv ist.",
+    "scanning": "Scanne gängige Ports auf {host}...",
+    "scan_none": "Keine offenen ADB-Ports auf {host} gefunden.",
+    "scan_found": "Offene Ports: {found}. Klicken Sie auf Verbinden, um den ersten zu nutzen."
   }
 }

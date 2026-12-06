@@ -15,6 +15,7 @@ This keeps the widget testable and free of global side effects.
 from __future__ import annotations
 
 from PyQt6.QtCore import Qt, pyqtSignal
+from PyQt6.QtGui import QBrush, QColor
 from PyQt6.QtWidgets import (
     QAbstractItemView,
     QComboBox,
@@ -58,9 +59,10 @@ class SettingsPage(QWidget):
     def __init__(self, config: dict | None = None, parent: QWidget | None = None):
         super().__init__(parent)
         self._config: dict = config or {}
-        # (section, key) -> python type of the default value (for parsing)
-        self._config_types: dict[tuple[str, str], type] = {}
-        # (section, key) -> read-only leaf (lists / complex values)
+        # (section, key) -> default value (drives type-aware parsing on save)
+        self._config_defaults: dict[tuple[str, str], object] = {}
+        # (section, key) -> genuinely complex leaf (e.g. list of dicts) that
+        # cannot be safely edited as a flat string and stays read-only.
         self._config_readonly: set[tuple[str, str]] = set()
         self._build()
         self.reload_config(self._config)
@@ -164,6 +166,12 @@ class SettingsPage(QWidget):
         self.config_desc_label = desc
         layout.addWidget(desc)
 
+        hint = QLabel(t("settings.config_edit_hint"))
+        hint.setStyleSheet("color: #6e7681; font-style: italic;")
+        hint.setWordWrap(True)
+        self.config_hint_label = hint
+        layout.addWidget(hint)
+
         self.config_tree = QTreeWidget()
         self.config_tree.setColumnCount(2)
         self.config_tree.setHeaderLabels(["Key", "Value"])
@@ -240,7 +248,7 @@ class SettingsPage(QWidget):
         """Rebuild the config tree from ``config`` (defaults-guide the types)."""
         self._config = config or {}
         self.config_tree.clear()
-        self._config_types.clear()
+        self._config_defaults.clear()
         self._config_readonly.clear()
 
         sections: dict[str, list[tuple[str, object]]] = {}
@@ -254,13 +262,27 @@ class SettingsPage(QWidget):
             for key, value in sections[section]:
                 child = QTreeWidgetItem([key, _format_value(value)])
                 full = (section, key)
-                if isinstance(value, (list, tuple)):
+                self._config_defaults[full] = value
+                if _is_complex(value):
+                    # e.g. a list of dicts — no safe flat-string form.
                     self._config_readonly.add(full)
                     child.setFlags(
                         child.flags() & ~Qt.ItemFlag.ItemIsEditable
                     )
+                    child.setBackground(1, QBrush(QColor("#21262d")))
+                    child.setToolTip(1, t("settings.config_value_readonly"))
                 else:
-                    self._config_types[full] = type(value)
+                    # Editable value cell: the default QTreeWidgetItem flags do
+                    # NOT include ItemIsEditable, which is why the editor looked
+                    # read-only. Add it explicitly and tint the cell so it's
+                    # discoverable.
+                    child.setFlags(
+                        child.flags() | Qt.ItemFlag.ItemIsEditable
+                    )
+                    child.setBackground(1, QBrush(QColor("#1f6feb22")))
+                    child.setToolTip(
+                        1, t("settings.config_value_editable")
+                    )
                 parent.addChild(child)
             self.config_tree.addTopLevelItem(parent)
         self.config_tree.expandToDepth(0)
@@ -280,7 +302,8 @@ class SettingsPage(QWidget):
                 if (section, key) in self._config_readonly:
                     continue
                 raw = child.text(1)
-                value = _parse_value(raw, self._config_types.get((section, key)))
+                default = self._config_defaults.get((section, key))
+                value = _parse_value(raw, default)
                 if value is None:
                     continue
                 # ``key`` may itself be a dotted path (e.g. "safety.enabled")
@@ -310,6 +333,8 @@ class SettingsPage(QWidget):
             labels["theme"].setText(t("settings.theme"))
         self.btn_apply_appearance.setText(t("settings.apply"))
         self.config_desc_label.setText(t("settings.config_desc"))
+        if hasattr(self, "config_hint_label"):
+            self.config_hint_label.setText(t("settings.config_edit_hint"))
         self.btn_mcp_refresh.setText(t("settings.mcp_refresh"))
         self.btn_config_save.setText(t("settings.config_save"))
         self.btn_config_reload.setText(t("settings.config_reload"))
@@ -342,6 +367,13 @@ def _flatten(data: dict, prefix: str = ""):
             yield path, value
 
 
+def _is_complex(value: object) -> bool:
+    """True for values with no safe flat-string edit form (list of dicts, etc.)."""
+    if isinstance(value, (list, tuple)):
+        return any(isinstance(v, (dict, list, tuple)) for v in value)
+    return isinstance(value, dict)
+
+
 def _format_value(value: object) -> str:
     if value is None:
         return ""
@@ -352,25 +384,34 @@ def _format_value(value: object) -> str:
     return str(value)
 
 
-def _parse_value(raw: str, default_type: type | None) -> object | None:
+def _parse_value(raw: str, default: object) -> object | None:
     """Parse an edited string back to the type of its default value.
 
-    Returns ``None`` to signal "no change / unparseable" so the caller can skip
-    the key rather than writing a wrong-typed value.
+    ``default`` is the original config value (not just its type) so lists can be
+    parsed element-by-element. Returns ``None`` to signal "no change /
+    unparseable" so the caller can skip the key rather than write a wrong-typed
+    value.
     """
     text = raw.strip()
-    if default_type is bool:
+    if isinstance(default, bool):
         return text.lower() in ("true", "1", "yes", "on")
-    if default_type is int:
+    if isinstance(default, int):
         try:
             return int(text)
         except ValueError:
             return None
-    if default_type is float:
+    if isinstance(default, float):
         try:
             return float(text)
         except ValueError:
             return None
+    if isinstance(default, (list, tuple)):
+        if text == "":
+            return []
+        parts = [p.strip() for p in text.split(",") if p.strip() != ""]
+        # Parse each element using the type of the first default element.
+        elem_default = default[0] if default else ""
+        return [_parse_value(p, elem_default) for p in parts]
     # str / None default: empty -> None, otherwise the literal string.
     if text == "":
         return None

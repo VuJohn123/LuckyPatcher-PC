@@ -49,6 +49,12 @@ class MainWindow(QMainWindow):
     # Worker → UI thread marshalling for the tools update check (Issue #2).
     _tools_updates_ready = pyqtSignal(list)
     _tools_applied = pyqtSignal(list)
+    # Worker → UI thread log marshalling. Worker threads MUST NOT touch Qt
+    # widgets directly (that caused a 0xC0000005 access violation on "Update
+    # All"); they emit here and the UI thread appends to the log.
+    _tools_log = pyqtSignal(str)
+    # Worker → UI thread marshalling for the online update check (WS5).
+    _updates_checked = pyqtSignal(object)
 
     def __init__(self):
         super().__init__()
@@ -76,11 +82,37 @@ class MainWindow(QMainWindow):
         self._install_shortcuts()
         self._tools_updates_ready.connect(self._tools_update_done)
         self._tools_applied.connect(self._tools_apply_done)
+        self._tools_log.connect(self._on_log)
+        self._updates_checked.connect(self._on_updates_checked)
 
         self._on_log(t("main_window.startup_log", version=VERSION))
         self._on_log(t("main_window.ready_log"))
         self.controller.load_device_apps()
+        self._update_apps_empty_state()
         self._refresh_device_gate()
+        self._startup_update_check()
+
+    def _startup_update_check(self) -> None:
+        """Cached, non-blocking online check at launch (WS5).
+
+        Uses the 12h cache so a normal launch does not hit the network; only
+        logs when something new is actually available.
+        """
+        import threading
+
+        def _worker():
+            try:
+                from core.update_checker import check_online
+
+                result = check_online(
+                    force=False, log_callback=lambda _m: None
+                )
+                if result.has_updates:
+                    self._updates_checked.emit(result)
+            except Exception:  # noqa: BLE001 - never block startup
+                pass
+
+        threading.Thread(target=_worker, daemon=True).start()
 
     # ============================================================
     # TITLE / ICON
@@ -360,7 +392,75 @@ class MainWindow(QMainWindow):
             self._on_app_double_click
         )
         layout.addWidget(self.app_list)
+
+        # Empty-state panel: shown instead of a blank list when no device is
+        # connected, with a one-click path to the ADB connect wizard.
+        self.apps_empty_panel = self._build_apps_empty_panel()
+        self.apps_empty_panel.setVisible(False)
+        layout.addWidget(self.apps_empty_panel)
         return page
+
+    def _build_apps_empty_panel(self) -> QWidget:
+        from PyQt6.QtCore import Qt as _Qt
+
+        panel = QWidget()
+        panel.setObjectName("appsEmptyPanel")
+        panel.setStyleSheet(
+            "QWidget#appsEmptyPanel { background:#0d1117;"
+            " border:1px dashed #30363d; border-radius:10px; }"
+        )
+        v = QVBoxLayout(panel)
+        v.setContentsMargins(24, 24, 24, 24)
+        v.setSpacing(10)
+        v.addStretch()
+
+        title = QLabel(t("app_list.empty_title"))
+        title.setAlignment(_Qt.AlignmentFlag.AlignCenter)
+        title.setStyleSheet(
+            "color:#f0f6fc; font-size:15px; font-weight:600;"
+            " background:transparent;"
+        )
+        v.addWidget(title)
+
+        hint = QLabel(t("app_list.empty_hint"))
+        hint.setAlignment(_Qt.AlignmentFlag.AlignCenter)
+        hint.setWordWrap(True)
+        hint.setStyleSheet("color:#8b949e; background:transparent;")
+        v.addWidget(hint)
+
+        setup = QPushButton(t("app_list.empty_setup"))
+        setup.setStyleSheet(
+            "QPushButton { background:#1f6feb; color:white; border:none;"
+            " border-radius:6px; padding:8px 16px; font-weight:600; }"
+            "QPushButton:hover { background:#388bfd; }"
+        )
+        setup.clicked.connect(self._on_open_device_connect)
+        row = QHBoxLayout()
+        row.addStretch()
+        row.addWidget(setup)
+        row.addStretch()
+        v.addLayout(row)
+        v.addStretch()
+        return panel
+
+    def _on_open_device_connect(self) -> None:
+        from .device_connect_dialog import DeviceConnectDialog
+
+        dlg = DeviceConnectDialog(self)
+        dlg.devices_connected.connect(
+            lambda _count: self.controller.load_device_apps()
+        )
+        dlg.exec()
+        self._update_apps_empty_state()
+
+    def _update_apps_empty_state(self) -> None:
+        """Toggle the empty-state panel based on whether any apps are listed."""
+        panel = getattr(self, "apps_empty_panel", None)
+        if panel is None:
+            return
+        empty = self.app_list.count() == 0
+        panel.setVisible(empty)
+        self.app_list.setVisible(not empty)
 
     def _build_detail_page(self) -> QWidget:
         page = QWidget()
@@ -756,7 +856,7 @@ class MainWindow(QMainWindow):
                     for info in updates:
                         tool_updater.apply_tool_update(
                             info, tools_dir,
-                            log_callback=self._on_log,
+                            log_callback=self._tools_log.emit,
                         )
                     updates = []  # refreshed; nothing left to flag
             except Exception as e:  # pragma: no cover - defensive
@@ -835,7 +935,7 @@ class MainWindow(QMainWindow):
                 )
                 for info in updates:
                     if tool_updater.apply_tool_update(
-                        info, tools_dir, log_callback=self._on_log
+                        info, tools_dir, log_callback=self._tools_log.emit
                     ):
                         applied.append(info.name)
             except Exception as e:  # pragma: no cover - defensive
@@ -965,6 +1065,45 @@ class MainWindow(QMainWindow):
         self.toolbox.patch_requested.connect(
             self._on_system_patch
         )
+        self.toolbox.check_updates_requested.connect(
+            self._on_check_updates
+        )
+
+    def _on_check_updates(self) -> None:
+        """Manual "Check for updates" — version + remote patch index (WS5)."""
+        import threading
+
+        self._on_log(t("main_window.updates_checking"))
+
+        def _worker():
+            from core.update_checker import check_online
+
+            result = check_online(
+                force=True, log_callback=lambda _m: None
+            )
+            self._updates_checked.emit(result)
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _on_updates_checked(self, result) -> None:
+        if getattr(result, "error", ""):
+            self._on_log(
+                t("main_window.updates_check_failed",
+                  reason=result.error)
+            )
+        if result.new_version is not None:
+            self._on_log(
+                t("main_window.updates_new_version",
+                  version=result.new_version.version)
+            )
+        if result.new_patches:
+            self._on_log(
+                t("main_window.updates_new_patches",
+                  count=len(result.new_patches))
+            )
+        if not result.has_updates:
+            self._on_log(t("main_window.updates_up_to_date"))
+        self.status_bar.showMessage(t("main_window.updates_up_to_date"))
 
     def _install_shortcuts(self) -> None:
         QShortcut(QKeySequence("Ctrl+O"), self, self._on_browse_clicked)
@@ -1039,6 +1178,7 @@ class MainWindow(QMainWindow):
         self.status_bar.showMessage(t("status.ready"))
         # Rebuild app list to refresh localized text
         self.controller.load_device_apps()
+        self._update_apps_empty_state()
         # Re-render the open detail page with the new language (findings are
         # localized at display time from the raw English analysis).
         self.controller.reemit_analysis()
@@ -1074,6 +1214,7 @@ class MainWindow(QMainWindow):
     def _on_reload_clicked(self) -> None:
         self.app_list.clear_all()
         self.controller.load_device_apps()
+        self._update_apps_empty_state()
         self._refresh_device_gate()
 
     def _refresh_device_gate(self) -> None:
@@ -1325,8 +1466,18 @@ class MainWindow(QMainWindow):
         # needs the *repo root* on sys.path (that is where the ``src`` package
         # lives); using ``.../src`` as cwd made the module unresolvable
         # ("No module named 'src'") so the server never started.
+        #
+        # Launch the streamable-HTTP transport so remote MCP clients (e.g. an
+        # OpenCode ``{"type":"remote","url":"http://127.0.0.1:8765/mcp"}``
+        # entry) can actually connect. The stdio transport has no TCP listener,
+        # which is why the remote URL used to fail with ECONNREFUSED.
         project_root = Path(__file__).resolve().parent.parent.parent
-        cmd = [sys.executable, "-m", "src.mcp"]
+        from mcp.http_server import DEFAULT_HOST, DEFAULT_PATH, DEFAULT_PORT
+
+        self._mcp_url = f"http://{DEFAULT_HOST}:{DEFAULT_PORT}{DEFAULT_PATH}"
+        cmd = [sys.executable, "-m", "src.mcp", "--http",
+               "--host", DEFAULT_HOST, "--port", str(DEFAULT_PORT),
+               "--path", DEFAULT_PATH]
         try:
             creation = 0
             if sys.platform == "win32":
@@ -1347,6 +1498,7 @@ class MainWindow(QMainWindow):
             )
             return
         self._on_log(t("main_window.mcp_started"))
+        self._on_log(self._mcp_url)
         self.status_bar.showMessage(t("main_window.mcp_started"))
         if hasattr(self, "settings_page"):
             self.settings_page.set_mcp_running(True)

@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "เซิร์ฟเวอร์ MCP เริ่มต้นแล้ว — รอเอเจนต์ AI",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ อัปเดตทั้งหมด",
     "tools_updating": "กำลังอัปเดตเครื่องมือ…",
-    "tools_applied": "อัปเดตเครื่องมือ {count} รายการ"
+    "tools_applied": "อัปเดตเครื่องมือ {count} รายการ",
+    "updates_checking": "กำลังตรวจสอบการอัปเดต...",
+    "updates_check_failed": "ตรวจสอบการอัปเดตล้มเหลว: {reason}",
+    "updates_new_version": "มีรุ่นใหม่: {version}",
+    "updates_new_patches": "มีแพตช์กำหนดเองใหม่ {count} รายการ",
+    "updates_up_to_date": "คุณอัปเดตแล้ว"
   },
   "sidebar": {
     "logo": "🛠Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍 APK รายละเอียด",
     "tools": "⚙️เครื่องมือ",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 ค้นหาแอป...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋 คัดลอกทั้งสองอย่าง (ชื่อ + Package)",
     "context_copy_apk_path": "📋 คัดลอกเส้นทาง APK",
     "odex_changed": "ODEX เปลี่ยนไป",
-    "context_reinstall": "♻️ติดตั้งใหม่"
+    "context_reinstall": "♻️ติดตั้งใหม่",
+    "empty_title": "ไม่มีอุปกรณ์ที่เชื่อมต่ออยู่?",
+    "empty_hint": "เชื่อมต่อโทรศัพท์ผ่าน USB (เปิดการดีบัก USB) หรือเพิ่มอุปกรณ์ไร้สายเพื่อแสดงแอปที่ติดตั้ง",
+    "empty_setup": "ไม่รู้ว่าจะเชื่อมต่ออย่างไร? ตั้งค่า"
   },
   "detail_panel": {
     "title": "รายละเอียด APK",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "ดับเบิลคลิกที่ค่าเพื่อแก้ไข รายการแยกด้วยจุลภาค (เช่น 1, 2, 3)",
+    "config_value_editable": "ดับเบิลคลิกเพื่อแก้ไขค่านี้",
+    "config_value_readonly": "ค่านี้มีโครงสร้างซับซ้อนและไม่สามารถแก้ไขได้ที่นี่"
   },
   "toolbox": {
     "title": "กล่องเครื่องมือ",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "การตั้งค่า I/O ล้มเหลว",
     "settings_io_warn_title": "การตั้งค่าที่นำเข้าพร้อมคำเตือน",
     "download_patch_url": "🌐 ดาวน์โหลดแพตช์จาก URL",
-    "search_community": "🔍 ค้นหาแพตช์ชุมชน"
+    "search_community": "🔍 ค้นหาแพตช์ชุมชน",
+    "check_updates": "ตรวจสอบการอัปเดต"
   },
   "ui_mode": {
     "label": "โหมด",
@@ -724,7 +736,22 @@
     "backup": "💾 แอพสำรอง",
     "launch": "▶ เปิดแอป",
     "app_info": "ℹ ข้อมูลแอป",
-    "compatible_patches": "🌐 แพตช์แบบกำหนดเองสำหรับแอปนี้"
+    "compatible_patches": "🌐 แพตช์แบบกำหนดเองสำหรับแอปนี้",
+    "license_amazon": "Amazon Market",
+    "license_samsung": "Samsung Apps",
+    "sig_disable": "ปิดการใช้งานลายเซ็น",
+    "sig_integrity": "ความสมบูรณ์ของลายเซ็น",
+    "sig_fake_archive": "ลายเซ็นปลอม (คลัง)",
+    "sig_killer": "ตัวฆ่าลายเซ็น",
+    "desc_license_dex": "แพตช์การตรวจสอบใบอนุญาตในไบต์โค้ด DEX โดยตรง (ตรวจจับวิธีการยืนยันอัตโนมัติ)।",
+    "desc_license_reverse": "พลิกผลการอนุญาตให้การตรวจสอบที่ล้มเหลวถือเป็นถูกต้อง (และในทางกลับกัน)।",
+    "desc_license_extreme": "การลบใบอนุญาตแบบหลายรูปแบบอย่างรุนแรงสำหรับการตรวจสอบที่ยืดหยุ่นหรือแบบสับสน อาจส่งผลต่อพฤติกรรมแอป",
+    "desc_license_amazon": "ปิดการยืนยันใบอนุญาต Amazon Appstore (LVL)。",
+    "desc_license_samsung": "ปิดการยืนยันใบอนุญาต Samsung Apps",
+    "desc_ads_offline": "บังคับให้การตรวจสอบโฆษณา/เครือข่ายรายงานออฟไลน์เพื่อข้ามกิจกรรมโฆษณา",
+    "desc_ads_links": "ลบ URL และโดเมนของเครือข่ายโฆษณาที่ฝังในแอป",
+    "desc_ads_full_offline": "รวมออฟไลน์ + การนำ URL ออกเพื่อบล็อกโฆษณาฝั่งไคลเอนต์อย่างกว้างที่สุด",
+    "desc_iap_proxy": "รันโพร็อกซ์โลคอลที่ปลอมการตอบกลับการซื้อในแอป เฉพาะไคลเอนต์ - การซื้อที่ยืนยันจากเซิร์ฟเวอร์ (SSV) ไม่ได้รับผลกระทบ"
   },
   "preview_dialog": {
     "title": "ดูตัวอย่างการเปลี่ยนแปลง",
@@ -1079,5 +1106,22 @@
     "title": "การปรับแต่งและเครือข่าย - {name}",
     "summary": "เลือกแล้ว: {count} การปรับแต่ง",
     "build": "🛠 ใช้การปรับแต่ง"
+  },
+  "device_connect": {
+    "title": "เชื่อมต่ออุปกรณ์",
+    "intro": "ป้อน ip:port ของอุปกรณ์ (ดีบักไร้สาย) หรือสแกนพอร์ตทั่วไปแล้วกดเชื่อมต่อ",
+    "connect": "เชื่อมต่อ",
+    "quick_scan": "สแกนเร็ว",
+    "check_adb": "ติดตั้ง ADB แล้ว",
+    "check_authorized": "อุปกรณ์ได้รับอนุญาต",
+    "check_visible": "อุปกรณ์มองเห็นโดย adb",
+    "already_connected": "เชื่อมต่อแล้ว: {devices}",
+    "invalid_addr": "ที่อยู่ไม่ถูกต้อง ใช้ host:port เช่น 192.168.1.10:5555",
+    "connecting": "กำลังเชื่อมต่อไปยัง {target}...",
+    "connect_ok": "เชื่อมต่อแล้ว",
+    "connect_failed": "เชื่อมต่อไม่ได้ ตรวจสอบที่อยู่และว่าเปิดดีบักไร้สายอยู่",
+    "scanning": "กำลังสแกนพอร์ตทั่วไปบน {host}...",
+    "scan_none": "ไม่พบพอร์ต ADB ที่เปิดบน {host}",
+    "scan_found": "พอร์ตที่เปิด: {found} คลิกเชื่อมต่อเพื่อใช้รายการแรก"
   }
 }

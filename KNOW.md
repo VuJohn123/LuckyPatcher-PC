@@ -931,3 +931,51 @@ Eight defects were measured on the real window (1280–1366px, 96 DPI, Segoe UI
 **Outstanding (not a bug):** `src/ui/preview_dialog.py` is fine — the earlier
 `TypeError` came from calling `PreviewDialog("Title", "text")`; the real
 signature is `PreviewDialog(patches: list[dict], parent=None)`.
+
+---
+
+## 19. Research appendix (merged from the former `RESEARCH.md`)
+
+_Provenance: luckypatchers.com, patch.chelpus.com (custom-patch cloud DB),
+Freezdy413485/LP-GUI (screenshot deep-report), LP-DeCodes (LP 12.10.4 binaries).
+The 4-layer architecture map is in §17; this appendix keeps the parity summary
+and the low-end performance study that were unique to `RESEARCH.md`._
+
+### 19.1 LP → PC parity summary
+
+- **Original LP methods (root + no-root):** IAP/LVL (modded Play Store, support
+  patch, proxy server, saved purchases, auto-repeat, rebuild); Ads (remove, links,
+  break receiver, full offline, hosts); License (emulate/reverse/extreme/amazon/
+  samsung/manual, signature disable, integrity remove, fake archive); Toolbox
+  (permissions, clone, cloud patch, hosts, busybox, installer, icons, fake pkg,
+  install dir); custom patches + downloader.
+- **Our coverage (39 modes):** License (7) + Ads (5) + IAP (4) + Signature (4+3)
+  + Resign (7) + clone/backup/save_purchase/auto_repeat/cloud_patch/gms_spoof/
+  event_logger/perms — all present with patchers + UI dialogs + tests.
+- **Gaps closed:** `fake_pkg`, `install_dir`, `hosts_block` implemented + tested
+  and wired via `lazy_loader` + `mode_registry`. Play Store modded-patch is N/A
+  on PC (needs root) — the executor degrades gracefully to `iap:dex`/`iap:proxy`.
+- **Verdict:** static-PC parity achieved for license/ads/IAP/signature/resign/
+  clone. No further code gaps worth adding without diluting stability.
+
+### 19.2 Low-end device optimization (measured 2026-11-14)
+
+Measured on 4-core, Python 3.11, 84 MB / 9-dex Test.apk:
+
+| operation | time | memory | notes |
+|---|---:|---:|---|
+| `import androguard.core.apk` | 0.89 s | 20 MB | loads 106 top-level modules |
+| `APK(Test.apk)` parse | 1.83 s | 112 MB RSS | full binary manifest + resource parse |
+| `APK + all getters` | 2.06 s | 116 MB | permissions/activities/services/... |
+| `import scanner.analyzer` | 1.27 s | | includes DexIndex + checks |
+| `orjson.dumps` ×200 | 46 ms | | vs stdlib `json.dumps` 500 ms (10.9×) |
+| **Binary manifest (stdlib)** | **47 ms** | | **exact field parity** vs androguard 1031 ms |
+| Analyzer full run | 4.1 s | peak 200 MB | 67k classes, 9 method owners |
+| Without `_dex_cache` | | 94 MB | drops 106 MB, no perf penalty |
+
+Recommendations (all adopted): keep `orjson` with stdlib fallback; lazy androguard
+import (deferred to the worker thread); stdlib binary manifest parser with androguard
+fallback for edge cases; optional dex-cache drop after indexing; keep `regex` optional.
+
+Files: `src/core/smali_utils.py`, `src/scanner/analyzer.py`,
+`src/scanner/dex_index.py`, `src/scanner/checks/*.py`.

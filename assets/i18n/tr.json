@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "MCP sunucusu başladı — AI ajanı bekleniyor",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ Tümünü güncelle",
     "tools_updating": "Araçlar güncelleniyor…",
-    "tools_applied": "{count} araç güncellendi"
+    "tools_applied": "{count} araç güncellendi",
+    "updates_checking": "Güncellemeler kontrol ediliyor...",
+    "updates_check_failed": "Güncelleme kontrolü başarısız: {reason}",
+    "updates_new_version": "Yeni sürüm mevcut: {version}",
+    "updates_new_patches": "{count} yeni özel yama mevcut.",
+    "updates_up_to_date": "Güncelsiniz."
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍  APK Detayları",
     "tools": "⚙️  Araçlar",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Uygulama ara...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋  İkisini Kopyala (Ad + Paket)",
     "context_copy_apk_path": "📋  APK Yolunu Kopyala",
     "odex_changed": "ODEX değişti",
-    "context_reinstall": "♻️ Yeniden Yükle"
+    "context_reinstall": "♻️ Yeniden Yükle",
+    "empty_title": "Bağlı cihaz yok mu?",
+    "empty_hint": "Yüklü uygulamaları listelemek için bir telefonu USB ile bağlayın (USB hata ayıklamayı açın) veya kablosuz cihaz ekleyin.",
+    "empty_setup": "Nasıl bağlanacağını bilmiyor musun? Kurulum"
   },
   "detail_panel": {
     "title": "APK Detayları",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "Düzenlemek için bir değere çift tıklayın. Listeler virgülle ayrılır (örn. 1, 2, 3).",
+    "config_value_editable": "Bu değeri düzenlemek için çift tıklayın.",
+    "config_value_readonly": "Bu değer karmaşık bir yapıya sahip ve burada düzenlenemez."
   },
   "toolbox": {
     "title": "Araç Kutusu",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "Ayar G/Ç Başarısız",
     "settings_io_warn_title": "Ayarlar uyarılarla içe aktarıldı",
     "download_patch_url": "🌐 URL'den Yama İndir",
-    "search_community": "🔍 Topluluk Yamalarını Ara"
+    "search_community": "🔍 Topluluk Yamalarını Ara",
+    "check_updates": "Güncellemeleri Denetle"
   },
   "ui_mode": {
     "label": "Mod",
@@ -724,7 +736,22 @@
     "backup": "💾 Uygulamayı Yedekle",
     "launch": "▶ Uygulamayı Aç",
     "app_info": "ℹ Uygulama Bilgisi",
-    "compatible_patches": "🌐 Bu Uygulama için Özel Yamalar"
+    "compatible_patches": "🌐 Bu Uygulama için Özel Yamalar",
+    "license_amazon": "Amazon Market",
+    "license_samsung": "Samsung Apps",
+    "sig_disable": "İmza Devre Dışı",
+    "sig_integrity": "İmza Bütünlüğü",
+    "sig_fake_archive": "Sahte İmza (arşiv)",
+    "sig_killer": "İmza Katili",
+    "desc_license_dex": "Lisans denetimini doğrudan DEX bayt kodunda yamalar (doğrulama yöntemini otomatik algılar).",
+    "desc_license_reverse": "Lisans sonucunu tersine çevirir; başarısız denetim geçerli sayılır (ve tersi).",
+    "desc_license_extreme": "İnatçı veya gizlenmiş denetimler için agresif çok kalıplı lisans kaldırma. Uygulama davranışını etkileyebilir.",
+    "desc_license_amazon": "Amazon Appstore (LVL) lisans doğrulamasını etkisizleştirir.",
+    "desc_license_samsung": "Samsung Apps lisans doğrulamasını etkisizleştirir.",
+    "desc_ads_offline": "Reklam/ağ denetimlerini çevrimdışı bildirmeye zorlar, reklam etkinliklerini atlar.",
+    "desc_ads_links": "Uygulamadaki gömülü reklam ağı URL'lerini ve alan adlarını kaldırır.",
+    "desc_ads_full_offline": "En geniş istemci taraflı reklam engelleme için çevrimdışı + URL kaldırmayı birleştirir.",
+    "desc_iap_proxy": "Satın alma yanıtlarını taklit eden yerel proxy çalıştırır. Yalnızca istemci - sunucu doğrulamalı (SSV) etkilenmez."
   },
   "preview_dialog": {
     "title": "Değişiklikleri Önizle",
@@ -1079,5 +1106,22 @@
     "title": "Ayarlar ve Ağ - {name}",
     "summary": "Seçilen: {count} ayar",
     "build": "🛠 Ayarları uygula"
+  },
+  "device_connect": {
+    "title": "Cihaz Bağla",
+    "intro": "Cihazın ip:port değerini girin (kablosuz hata ayıklama) veya yaygın portları tarayın, sonra Bağla.",
+    "connect": "Bağla",
+    "quick_scan": "Hızlı tarama",
+    "check_adb": "ADB yüklü",
+    "check_authorized": "Cihaz yetkili",
+    "check_visible": "Cihaz adb'ye görünür",
+    "already_connected": "Zaten bağlı: {devices}",
+    "invalid_addr": "Geçersiz adres. host:port kullanın, örn. 192.168.1.10:5555.",
+    "connecting": "{target} adresine bağlanıyor...",
+    "connect_ok": "Bağlandı.",
+    "connect_failed": "Bağlanılamadı. Adresi ve kablosuz hata ayıklamanın açık olduğunu kontrol edin.",
+    "scanning": "{host} üzerinde yaygın portlar taranıyor...",
+    "scan_none": "{host} üzerinde açık ADB portu bulunamadı.",
+    "scan_found": "Açık portlar: {found}. İlkini kullanmak için Bağla'ya tıklayın."
   }
 }

@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "MCP सर्वर प्रारंभ — AI एजेंट की प्रतीक्षा",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ सभी अपडेट करें",
     "tools_updating": "टूल अपडेट हो रहे हैं…",
-    "tools_applied": "{count} टूल अपडेट किए गए"
+    "tools_applied": "{count} टूल अपडेट किए गए",
+    "updates_checking": "अपडेट जाँचे जा रहे हैं...",
+    "updates_check_failed": "अपडेट जाँच विफल: {reason}",
+    "updates_new_version": "नया संस्करण उपलब्ध: {version}",
+    "updates_new_patches": "{count} नए कस्टम पैच उपलब्ध।",
+    "updates_up_to_date": "आप अद्यतन हैं।"
   },
   "sidebar": {
     "logo": "🛠Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍 APK विवरण",
     "tools": "⚙️ उपकरण",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 ऐप्स खोजें...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋 दोनों को कॉपी करें (नाम + Package)",
     "context_copy_apk_path": "📋 APK पथ कॉपी करें",
     "odex_changed": "ODEX बदल गया",
-    "context_reinstall": "♻️ पुनः स्थापित करें"
+    "context_reinstall": "♻️ पुनः स्थापित करें",
+    "empty_title": "कोई डिवाइस कनेक्ट नहीं है?",
+    "empty_hint": "USB के माध्यम से फ़ोन जोड़ें (USB डिबगिंग सक्षम करें) या इंस्टalled ऐप्स सूचीबद्ध करने के लिए वायरलेस डिवाइस जोड़ें।",
+    "empty_setup": "कनेक्ट करना नहीं पता? सेटअप"
   },
   "detail_panel": {
     "title": "APK विवरण",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "संपादित करने के लिए किसी मान पर डबल-क्लिक करें। सूचियाँ अल्पविराम से अलग होती हैं (जैसे 1, 2, 3)।",
+    "config_value_editable": "इस मान को संपादित करने के लिए डबल-क्लिक करें।",
+    "config_value_readonly": "इस मान की संरचना जटिल है और इसे यहाँ संपादित नहीं किया जा सकता।"
   },
   "toolbox": {
     "title": "उपकरण बॉक्स",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "सेटिंग्स I/O विफल",
     "settings_io_warn_title": "चेतावनियों के साथ सेटिंग्स आयात की गईं",
     "download_patch_url": "🌐 URL से पैच डाउनलोड करें",
-    "search_community": "🔍 सामुदायिक पैच खोजें"
+    "search_community": "🔍 सामुदायिक पैच खोजें",
+    "check_updates": "अपडेट जाँचें"
   },
   "ui_mode": {
     "label": "तरीका",
@@ -724,7 +736,22 @@
     "backup": "💾 बैकअप ऐप",
     "launch": "▶ ऐप लॉन्च करें",
     "app_info": "ℹ ऐप की जानकारी",
-    "compatible_patches": "🌐इस ऐप के लिए कस्टम पैच"
+    "compatible_patches": "🌐इस ऐप के लिए कस्टम पैच",
+    "license_amazon": "Amazon Market",
+    "license_samsung": "Samsung Apps",
+    "sig_disable": "हस्ताक्षर निष्क्रिय",
+    "sig_integrity": "हस्ताक्षर अखंडता",
+    "sig_fake_archive": "नकली हस्ताक्षर (संग्रह)",
+    "sig_killer": "हस्ताक्षर किलर",
+    "desc_license_dex": "DEX बाइटकोड में सीधे लाइसेंस जाँच को पैच करता है (सत्यापन विधि स्वतः पहचानता है)।",
+    "desc_license_reverse": "लाइसेंस निर्णय को उलट देता है ताकि विफल जाँच मान्य मानी जाए (और इसके विपरीत)।",
+    "desc_license_extreme": "जिद्दी या अस्पष्ट जाँचों के लिए आक्रामक बहु-पैटर्न लाइसेंस हटाना। ऐप व्यवहार को प्रभावित कर सकता है।",
+    "desc_license_amazon": "Amazon Appstore (LVL) लाइसेंस सत्यापन को निष्क्रिय करता है।",
+    "desc_license_samsung": "Samsung Apps लाइसेंस सत्यापन को निष्क्रिय करता है।",
+    "desc_ads_offline": "विज्ञापन/नेटवर्क जाँचों को ऑफ़लाइन रिपोर्ट करने पर मजबूर करता है ताकि विज्ञापन गतिविधियाँ छूट जाएँ।",
+    "desc_ads_links": "ऐप से निहित विज्ञापन नेटवर्क URL और डोमेन हटाता है।",
+    "desc_ads_full_offline": "सबसे व्यापक क्लाइंट-साइड विज्ञापन अवरोधन के लिए ऑफ़लाइन + URL हटाना जोड़ता है।",
+    "desc_iap_proxy": "एक स्थानीय प्रॉक्सी चलाता है जो इन-ऐप खरीद प्रतिक्रियाओं को नकली बनाता है। केवल क्लाइंट-साइड - सर्वर-सत्यापित खरीद (SSV) प्रभावित नहीं होती।"
   },
   "preview_dialog": {
     "title": "परिवर्तनों का पूर्वावलोकन करें",
@@ -1079,5 +1106,22 @@
     "title": "समायोजन और नेटवर्क - {name}",
     "summary": "चयनित: {count} समायोजन",
     "build": "🛠 समायोजन लागू करें"
+  },
+  "device_connect": {
+    "title": "डिवाइस कनेक्ट करें",
+    "intro": "डिवाइस का ip:port (वायरलेस डिबगिंग) दर्ज करें या सामान्य पोर्ट स्कैन करें, फिर कनेक्ट करें।",
+    "connect": "कनेक्ट करें",
+    "quick_scan": "त्वरित स्कैन",
+    "check_adb": "ADB इंस्टalled है",
+    "check_authorized": "डिवाइस अधिकृत है",
+    "check_visible": "डिवाइस adb को दिखाई देता है",
+    "already_connected": "पहले से कनेक्टेड: {devices}",
+    "invalid_addr": "अमान्य पता। host:port प्रयोग करें, जैसे 192.168.1.10:5555।",
+    "connecting": "{target} से कनेक्ट हो रहा है...",
+    "connect_ok": "कनेक्ट हो गया।",
+    "connect_failed": "कनेक्ट नहीं हो सका। पता और वायरलेस डिबगिंग चालू है या नहीं जाँचें।",
+    "scanning": "{host} पर सामान्य पोर्ट स्कैन हो रहे हैं...",
+    "scan_none": "{host} पर कोई खुला ADB पोर्ट नहीं मिला।",
+    "scan_found": "खुले पोर्ट: {found}। पहला उपयोग करने के लिए कनेक्ट करें क्लिक करें।"
   }
 }

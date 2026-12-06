@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "MCPサーバー起動 — AIエージェントを待機中",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ すべて更新",
     "tools_updating": "ツールを更新中…",
-    "tools_applied": "{count} 個のツールを更新しました"
+    "tools_applied": "{count} 個のツールを更新しました",
+    "updates_checking": "更新を確認中...",
+    "updates_check_failed": "更新の確認に失敗しました: {reason}",
+    "updates_new_version": "新しいバージョンがあります: {version}",
+    "updates_new_patches": "新しいカスタムパッチが {count} 件利用できます。",
+    "updates_up_to_date": "最新です。"
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍 APK 詳細",
     "tools": "⚙️ツール",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍 アプリを検索...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋 両方コピー (名前 + Package)",
     "context_copy_apk_path": "📋 APK パスをコピー",
     "odex_changed": "ODEX が変更されました",
-    "context_reinstall": "♻️再インストール"
+    "context_reinstall": "♻️再インストール",
+    "empty_title": "デバイスが接続されていませんか？",
+    "empty_hint": "USBで携帯を接続（USBデバッグを有効化）するか、無線デバイスを追加してインストール済みアプリを表示します。",
+    "empty_setup": "接続方法が分かりませんか？セットアップ"
   },
   "detail_panel": {
     "title": "APK の詳細",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "値をダブルクリックして編集します。リストはカンマ区切り（例: 1, 2, 3）。",
+    "config_value_editable": "この値を編集するにはダブルクリックします。",
+    "config_value_readonly": "この値は複雑な構造で、ここでは編集できません。"
   },
   "toolbox": {
     "title": "ツールボックス",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "設定 I/O に失敗しました",
     "settings_io_warn_title": "警告付きでインポートされた設定",
     "download_patch_url": "🌐 URL からパッチをダウンロード",
-    "search_community": "🔍 コミュニティパッチを検索"
+    "search_community": "🔍 コミュニティパッチを検索",
+    "check_updates": "更新を確認"
   },
   "ui_mode": {
     "label": "モード",
@@ -724,7 +736,22 @@
     "backup": "💾バックアップアプリ",
     "launch": "▶ アプリを起動",
     "app_info": "ℹ アプリ情報",
-    "compatible_patches": "🌐 このアプリのカスタムパッチ"
+    "compatible_patches": "🌐 このアプリのカスタムパッチ",
+    "license_amazon": "Amazon Market",
+    "license_samsung": "Samsung Apps",
+    "sig_disable": "署名を無効化",
+    "sig_integrity": "署名の整合性",
+    "sig_fake_archive": "偽装署名（アーカイブ）",
+    "sig_killer": "署名キラー",
+    "desc_license_dex": "ライセンスチェックをDEXバイトコード内で直接パッチ（検証方法を自動検出）。",
+    "desc_license_reverse": "ライセンス判定を反転し、失敗したチェックを有効として扱います（逆も同様）。",
+    "desc_license_extreme": "厄介または難読化されたチェック向けの強力な複数パターンによるライセンス除去。アプリの動作に影響する場合があります。",
+    "desc_license_amazon": "Amazon Appstore（LVL）のライセンス検証を無効化します。",
+    "desc_license_samsung": "Samsung Apps のライセンス検証を無効化します。",
+    "desc_ads_offline": "広告/ネットワークチェックをオフラインと報告させ、広告アクティビティをスキップします。",
+    "desc_ads_links": "アプリに埋め込まれた広告ネットワークのURLとドメインを削除します。",
+    "desc_ads_full_offline": "オフラインとURL削除を組み合わせて、最も広範なクライアント側の広告ブロックを実現します。",
+    "desc_iap_proxy": "購入応答を偽装するローカルプロキシを実行します。クライアント側のみ - サーバー検証購入（SSV）は影響を受けません。"
   },
   "preview_dialog": {
     "title": "変更のプレビュー",
@@ -1079,5 +1106,22 @@
     "title": "調整とネットワーク - {name}",
     "summary": "選択中: {count} 件の調整",
     "build": "🛠 調整を適用"
+  },
+  "device_connect": {
+    "title": "デバイスを接続",
+    "intro": "デバイスのip:port（ワイヤレスデバッグ）を入力するか、一般的なポートをスキャンして接続します。",
+    "connect": "接続",
+    "quick_scan": "クイックスキャン",
+    "check_adb": "ADB がインストール済み",
+    "check_authorized": "デバイスが認証済み",
+    "check_visible": "デバイスが adb に表示される",
+    "already_connected": "接続済み: {devices}",
+    "invalid_addr": "無効なアドレスです。host:port を使用してください（例: 192.168.1.10:5555）。",
+    "connecting": "{target} に接続中...",
+    "connect_ok": "接続しました。",
+    "connect_failed": "接続できませんでした。アドレスとワイヤレスデバッグがオンか確認してください。",
+    "scanning": "{host} の一般的なポートをスキャン中...",
+    "scan_none": "{host} に開いた ADB ポートが見つかりません。",
+    "scan_found": "開放ポート: {found}。最初のものを使うには接続をクリック。"
   }
 }

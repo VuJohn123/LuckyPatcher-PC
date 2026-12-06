@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "MCP server started — awaiting AI agent",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ Update All",
     "tools_updating": "Updating tools…",
-    "tools_applied": "{count} tool(s) updated"
+    "tools_applied": "{count} tool(s) updated",
+    "updates_checking": "Checking for updates...",
+    "updates_check_failed": "Update check failed: {reason}",
+    "updates_new_version": "New version available: {version}",
+    "updates_new_patches": "{count} new custom patch(es) available.",
+    "updates_up_to_date": "You're up to date."
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍  APK Detail",
     "tools": "⚙️  Tools",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Search apps...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋  Copy Both (Name + Package)",
     "context_copy_apk_path": "📋  Copy APK Path",
     "odex_changed": "ODEX changed",
-    "context_reinstall": "♻️ Reinstall"
+    "context_reinstall": "♻️ Reinstall",
+    "empty_title": "No devices connected?",
+    "empty_hint": "Connect a phone via USB (enable USB debugging) or add a wireless device to list its installed apps.",
+    "empty_setup": "Don't know how to connect? Setup"
   },
   "detail_panel": {
     "title": "APK Details",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "Double-click a value to edit it. Lists are comma-separated (e.g. 1, 2, 3).",
+    "config_value_editable": "Double-click to edit this value.",
+    "config_value_readonly": "This value has a complex structure and cannot be edited here."
   },
   "toolbox": {
     "title": "Toolbox",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "Settings I/O Failed",
     "settings_io_warn_title": "Settings Imported with Warnings",
     "download_patch_url": "🌐 Download Patch from URL",
-    "search_community": "🔍 Search Community Patches"
+    "search_community": "🔍 Search Community Patches",
+    "check_updates": "Check for Updates"
   },
   "ui_mode": {
     "label": "Mode",
@@ -724,7 +736,22 @@
     "backup": "💾 Backup App",
     "launch": "▶ Launch App",
     "app_info": "ℹ App Info",
-    "compatible_patches": "🌐 Custom Patches for this App"
+    "compatible_patches": "🌐 Custom Patches for this App",
+    "license_amazon": "Amazon Market",
+    "license_samsung": "Samsung Apps",
+    "sig_disable": "Signature Disable",
+    "sig_integrity": "Signature Integrity",
+    "sig_fake_archive": "Signature Fake Archive",
+    "sig_killer": "Signature Killer",
+    "desc_license_dex": "Patch the license check directly in the DEX bytecode (auto-detects the verification method).",
+    "desc_license_reverse": "Reverse the license verdict so a failed check is treated as valid (and vice-versa).",
+    "desc_license_extreme": "Aggressive multi-pattern license removal for stubborn or obfuscated checks. May affect app behaviour.",
+    "desc_license_amazon": "Neutralize Amazon Appstore (LVL) license verification.",
+    "desc_license_samsung": "Neutralize Samsung Apps license verification.",
+    "desc_ads_offline": "Force ad/network checks to report offline so ad activities are skipped.",
+    "desc_ads_links": "Remove embedded ad network URLs and domains from the app.",
+    "desc_ads_full_offline": "Combine offline + URL removal for the broadest client-side ad blocking.",
+    "desc_iap_proxy": "Run a local proxy that fakes in-app purchase responses. Client-side only - server-verified purchases (SSV) are not affected."
   },
   "preview_dialog": {
     "title": "Preview Changes",
@@ -1079,5 +1106,22 @@
     "title": "Tweaks & Network - {name}",
     "summary": "Selected: {count} tweak(s)",
     "build": "🛠 Apply Tweaks"
+  },
+  "device_connect": {
+    "title": "Connect a Device",
+    "intro": "Enter the device's ip:port (wireless debugging) or quick-scan common ports, then Connect.",
+    "connect": "Connect",
+    "quick_scan": "Quick scan",
+    "check_adb": "ADB is installed",
+    "check_authorized": "Device is authorized",
+    "check_visible": "Device is visible to adb",
+    "already_connected": "Already connected: {devices}",
+    "invalid_addr": "Invalid address. Use host:port, e.g. 192.168.1.10:5555.",
+    "connecting": "Connecting to {target}...",
+    "connect_ok": "Connected.",
+    "connect_failed": "Could not connect. Check the address and that wireless debugging is on.",
+    "scanning": "Scanning common ports on {host}...",
+    "scan_none": "No open ADB ports found on {host}.",
+    "scan_found": "Open ports: {found}. Click Connect to use the first."
   }
 }

@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "MCP-сервер запущен — ожидание AI-агента",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ Обновить все",
     "tools_updating": "Обновление инструментов…",
-    "tools_applied": "Обновлено инструментов: {count}"
+    "tools_applied": "Обновлено инструментов: {count}",
+    "updates_checking": "Проверка обновлений...",
+    "updates_check_failed": "Ошибка проверки обновлений: {reason}",
+    "updates_new_version": "Доступна новая версия: {version}",
+    "updates_new_patches": "Доступно новых пользовательских патчей: {count}.",
+    "updates_up_to_date": "У вас последняя версия."
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍  Детали APK",
     "tools": "⚙️  Инструменты",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Поиск приложений...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋  Копировать оба (имя + пакет)",
     "context_copy_apk_path": "📋  Копировать путь APK",
     "odex_changed": "ODEX изменён",
-    "context_reinstall": "♻️ Переустановить"
+    "context_reinstall": "♻️ Переустановить",
+    "empty_title": "Нет подключённых устройств?",
+    "empty_hint": "Подключите телефон по USB (включите отладку по USB) или добавьте беспроводное устройство, чтобы увидеть установленные приложения.",
+    "empty_setup": "Не знаете, как подключить? Настройка"
   },
   "detail_panel": {
     "title": "Детали APK",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "Дважды щёлкните значение для правки. Списки разделяются запятыми (напр. 1, 2, 3).",
+    "config_value_editable": "Дважды щёлкните, чтобы изменить это значение.",
+    "config_value_readonly": "Это значение имеет сложную структуру и не редактируется здесь."
   },
   "toolbox": {
     "title": "Ящик инструментов",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "Ошибка операций с настройками",
     "settings_io_warn_title": "Настройки импортированы с предупреждениями",
     "download_patch_url": "🌐 Скачать патч по URL",
-    "search_community": "🔍 Поиск патчей сообщества"
+    "search_community": "🔍 Поиск патчей сообщества",
+    "check_updates": "Проверить обновления"
   },
   "ui_mode": {
     "label": "Режим",
@@ -724,7 +736,22 @@
     "backup": "💾 Резервная копия",
     "launch": "▶ Запустить приложение",
     "app_info": "ℹ Информация о приложении",
-    "compatible_patches": "🌐 Пользовательские патчи для этого приложения"
+    "compatible_patches": "🌐 Пользовательские патчи для этого приложения",
+    "license_amazon": "Amazon Market",
+    "license_samsung": "Samsung Apps",
+    "sig_disable": "Отключение подписи",
+    "sig_integrity": "Целостность подписи",
+    "sig_fake_archive": "Поддельная подпись (архив)",
+    "sig_killer": "Убийца подписи",
+    "desc_license_dex": "Патчит проверку лицензии прямо в байткоде DEX (автоопределение метода проверки).",
+    "desc_license_reverse": "Инвертирует вердикт лицензии: неудачная проверка считается успешной (и наоборот).",
+    "desc_license_extreme": "Агрессивное удаление лицензии по нескольким шаблонам для устойчивых/обфусцированных проверок. Может влиять на поведение.",
+    "desc_license_amazon": "Нейтрализует проверку лицензии Amazon Appstore (LVL).",
+    "desc_license_samsung": "Нейтрализует проверку лицензии Samsung Apps.",
+    "desc_ads_offline": "Заставляет проверки рекламы/сети сообщать об офлайне, пропуская рекламные активности.",
+    "desc_ads_links": "Удаляет встроенные URL и домены рекламных сетей из приложения.",
+    "desc_ads_full_offline": "Сочетает офлайн + удаление URL для самого широкого клиентского блокирования рекламы.",
+    "desc_iap_proxy": "Запускает локальный прокси, подделывающий ответы о покупках. Только клиент - серверные покупки (SSV) не затрагиваются."
   },
   "preview_dialog": {
     "title": "Предпросмотр изменений",
@@ -1079,5 +1106,22 @@
     "title": "Настройки и сеть - {name}",
     "summary": "Выбрано: {count} настройк(и)",
     "build": "🛠 Применить настройки"
+  },
+  "device_connect": {
+    "title": "Подключить устройство",
+    "intro": "Введите ip:port устройства (беспроводная отладка) или просканируйте常见 порты, затем подключите.",
+    "connect": "Подключить",
+    "quick_scan": "Быстрое сканирование",
+    "check_adb": "ADB установлен",
+    "check_authorized": "Устройство авторизовано",
+    "check_visible": "Устройство видно adb",
+    "already_connected": "Уже подключено: {devices}",
+    "invalid_addr": "Неверный адрес. Используйте host:port, напр. 192.168.1.10:5555.",
+    "connecting": "Подключение к {target}...",
+    "connect_ok": "Подключено.",
+    "connect_failed": "Не удалось подключиться. Проверьте адрес и включён ли беспроводной режим.",
+    "scanning": "Сканирование常见 портов на {host}...",
+    "scan_none": "На {host} не найдено открытых ADB-портов.",
+    "scan_found": "Открытые порты: {found}. Нажмите «Подключить» для первого."
   }
 }

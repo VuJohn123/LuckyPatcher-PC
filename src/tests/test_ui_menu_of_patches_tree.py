@@ -70,9 +70,12 @@ class TestLeaves:
         assert item.data(0, Qt.ItemDataRole.UserRole) == "remove_license"
 
     def test_all_leaves_have_action(self, dialog):
+        from ui.menu_of_patches_tree import _DESC_SENTINEL
         for item in _iter_all_items(dialog.tree):
             if item.childCount() == 0:  # leaf
                 action = item.data(0, Qt.ItemDataRole.UserRole)
+                if action == _DESC_SENTINEL:
+                    continue  # informational "Explanation" row, not an action
                 assert action, f"Leaf without action: {item.text(0)}"
 
 

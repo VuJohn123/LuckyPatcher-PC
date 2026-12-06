@@ -6,8 +6,8 @@ emit signal nếu có update mới. Non-blocking, chạy trong thread riêng.
 
 Format version.json (served from this repo's main branch):
 {
-  "version": "5.5.0",
-  "release_date": "2026-12-03",
+  "version": "5.6.0",
+  "release_date": "2026-12-06",
   "min_python": "3.11",
   "changelog": ["Fix X", "Add Y"],
   "download_url": "https://github.com/VuJohn123/LuckyPatcher-PC/releases"

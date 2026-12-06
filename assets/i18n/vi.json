@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "MCP server đã khởi động — chờ AI agent",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ Cập nhật tất cả",
     "tools_updating": "Đang cập nhật công cụ…",
-    "tools_applied": "Đã cập nhật {count} công cụ"
+    "tools_applied": "Đã cập nhật {count} công cụ",
+    "updates_checking": "Đang kiểm tra cập nhật...",
+    "updates_check_failed": "Kiểm tra cập nhật lỗi: {reason}",
+    "updates_new_version": "Có phiên bản mới: {version}",
+    "updates_new_patches": "Có {count} bản vá tùy chỉnh mới.",
+    "updates_up_to_date": "Bạn đã dùng bản mới nhất."
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍  Chi tiết APK",
     "tools": "⚙️  Công cụ",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  Tìm ứng dụng...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋  Sao chép cả hai (Tên + Package)",
     "context_copy_apk_path": "📋  Sao chép đường dẫn APK",
     "odex_changed": "Đã đổi ODEX",
-    "context_reinstall": "♻️ Cài lại"
+    "context_reinstall": "♻️ Cài lại",
+    "empty_title": "Chưa kết nối thiết bị?",
+    "empty_hint": "Kết nối điện thoại qua USB (bật gỡ lỗi USB) hoặc thêm thiết bị không dây để liệt kê ứng dụng đã cài.",
+    "empty_setup": "Không biết cách kết nối? Thiết lập"
   },
   "detail_panel": {
     "title": "Chi tiết APK",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "Nhấp đúp vào giá trị để sửa. Danh sách cách nhau bằng dấu phẩy (vd: 1, 2, 3).",
+    "config_value_editable": "Nhấp đúp để sửa giá trị này.",
+    "config_value_readonly": "Giá trị này có cấu trúc phức tạp và không thể sửa ở đây."
   },
   "toolbox": {
     "title": "Hộp công cụ",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "Thao tác cài đặt thất bại",
     "settings_io_warn_title": "Đã nhập cài đặt kèm cảnh báo",
     "download_patch_url": "🌐 Tải bản vá từ URL",
-    "search_community": "🔍 Tìm bản vá cộng đồng"
+    "search_community": "🔍 Tìm bản vá cộng đồng",
+    "check_updates": "Kiểm tra cập nhật"
   },
   "ui_mode": {
     "label": "Chế độ",
@@ -724,7 +736,22 @@
     "backup": "💾 Sao lưu ứng dụng",
     "launch": "▶ Mở ứng dụng",
     "app_info": "ℹ Thông tin ứng dụng",
-    "compatible_patches": "🌐 Bản vá tùy chỉnh cho ứng dụng này"
+    "compatible_patches": "🌐 Bản vá tùy chỉnh cho ứng dụng này",
+    "license_amazon": "Amazon Market",
+    "license_samsung": "Samsung Apps",
+    "sig_disable": "Vô hiệu chữ ký",
+    "sig_integrity": "Toàn vẹn chữ ký",
+    "sig_fake_archive": "Chữ ký giả (lưu trữ)",
+    "sig_killer": "Sát thủ chữ ký",
+    "desc_license_dex": "Vá trực tiếp kiểm tra license trong bytecode DEX (tự nhận diện phương thức xác minh).",
+    "desc_license_reverse": "Đảo ngược kết quả license để lần kiểm tra thất bại được coi là hợp lệ (và ngược lại).",
+    "desc_license_extreme": "Gỡ license đa mẫu mạnh cho các kiểm tra cứng đầu hoặc bị che. Có thể ảnh hưởng hành vi app.",
+    "desc_license_amazon": "Vô hiệu xác minh license Amazon Appstore (LVL).",
+    "desc_license_samsung": "Vô hiệu xác minh license Samsung Apps.",
+    "desc_ads_offline": "Buộc kiểm tra quảng cáo/mạng báo offline để bỏ qua các activity quảng cáo.",
+    "desc_ads_links": "Xóa các URL và tên miền mạng quảng cáo nhúng trong app.",
+    "desc_ads_full_offline": "Kết hợp offline + xóa URL để chặn quảng cáo phía client rộng nhất.",
+    "desc_iap_proxy": "Chạy proxy cục bộ giả phản hồi mua trong app. Chỉ phía client - giao dịch xác minh máy chủ (SSV) không bị ảnh hưởng."
   },
   "preview_dialog": {
     "title": "Xem trước thay đổi",
@@ -1079,5 +1106,22 @@
     "title": "Tinh chỉnh & Mạng - {name}",
     "summary": "Đã chọn: {count} tinh chỉnh",
     "build": "🛠 Áp dụng tinh chỉnh"
+  },
+  "device_connect": {
+    "title": "Kết nối thiết bị",
+    "intro": "Nhập ip:port của thiết bị (gỡ lỗi không dây) hoặc quét nhanh các cổng phổ biến, rồi Kết nối.",
+    "connect": "Kết nối",
+    "quick_scan": "Quét nhanh",
+    "check_adb": "ADB đã được cài",
+    "check_authorized": "Thiết bị đã được ủy quyền",
+    "check_visible": "Thiết bị hiển thị với adb",
+    "already_connected": "Đã kết nối: {devices}",
+    "invalid_addr": "Địa chỉ không hợp lệ. Dùng host:port, vd: 192.168.1.10:5555.",
+    "connecting": "Đang kết nối tới {target}...",
+    "connect_ok": "Đã kết nối.",
+    "connect_failed": "Không thể kết nối. Kiểm tra địa chỉ và bật gỡ lỗi không dây.",
+    "scanning": "Đang quét các cổng phổ biến trên {host}...",
+    "scan_none": "Không tìm thấy cổng ADB mở trên {host}.",
+    "scan_found": "Cổng mở: {found}. Nhấn Kết nối để dùng cổng đầu."
   }
 }

@@ -206,9 +206,15 @@ def _fetch_latest_release(repo: str, timeout_sec: float) -> dict | None:
 
 
 def _is_newer(latest: str, installed: str) -> bool:
-    """True nếu latest > installed. installed="" → True (coi như cần update)."""
-    if not installed:
-        return True
+    """True only when ``latest`` is strictly newer than ``installed``.
+
+    An empty/unknown ``installed`` is NOT treated as "needs update" — that
+    caused equal versions (e.g. uber-apk-signer 1.3.0 → 1.3.0) to be flagged
+    whenever the local ``--version`` probe failed (java not on PATH). Unknown
+    is surfaced as "unknown" status instead of a false update.
+    """
+    if not installed or not latest:
+        return False
     try:
         def _parts(v):
             return tuple(int(x) for x in v.split(".")[:4])
@@ -225,7 +231,12 @@ def _load_cache(cache_path: Path) -> list[ToolUpdateInfo] | None:
         if age > _CACHE_HOURS * 3600:
             return None
         data = json.loads(cache_path.read_text(encoding="utf-8"))
-        return [ToolUpdateInfo(**d) for d in data]
+        entries = [ToolUpdateInfo(**d) for d in data]
+        # Self-heal: drop any cached "update" that is no longer strictly newer
+        # (e.g. the tool was already updated, or the flag was a false positive
+        # from an unknown local version). This avoids a stale 24h cache showing
+        # an update that no longer applies.
+        return [e for e in entries if _is_newer(e.latest, e.installed)]
     except Exception:
         return None
 

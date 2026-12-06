@@ -177,8 +177,13 @@ class TestFetchLatestRelease:
 # _is_newer
 # ============================================================
 class TestIsNewer:
-    def test_empty_installed_returns_true(self):
-        assert _is_newer("2.0.0", "") is True
+    def test_empty_installed_returns_false(self):
+        # Regression: an unknown local version must NOT be flagged as an update
+        # (caused "1.3.0 → 1.3.0" false positives when java was not on PATH).
+        assert _is_newer("2.0.0", "") is False
+
+    def test_empty_latest_returns_false(self):
+        assert _is_newer("", "2.0.0") is False
 
     def test_newer_latest_returns_true(self):
         assert _is_newer("2.9.4", "2.9.3") is True
@@ -213,6 +218,26 @@ class TestCache:
         assert result is not None
         assert len(result) == 1
         assert result[0].name == "apktool"
+
+    def test_load_drops_stale_non_newer_entries(self, tmp_path):
+        # Self-heal: a cached "update" that is no longer strictly newer (equal
+        # versions, or an unknown local version) must be dropped on load so a
+        # stale false positive does not persist for the full 24h cache window.
+        cache = tmp_path / "cache.json"
+        payload = [
+            {"name": "equal", "installed": "1.3.0", "latest": "1.3.0",
+             "update_available": True, "download_url": "x"},
+            {"name": "unknown", "installed": "", "latest": "2.0.0",
+             "update_available": True, "download_url": "x"},
+            {"name": "real", "installed": "2.8.0", "latest": "2.9.3",
+             "update_available": True, "download_url": "x"},
+        ]
+        cache.write_text(json.dumps(payload), encoding="utf-8")
+
+        result = _load_cache(cache)
+        assert result is not None
+        names = {e.name for e in result}
+        assert names == {"real"}, names
 
     def test_load_expired_returns_none(self, tmp_path):
         cache = tmp_path / "cache.json"

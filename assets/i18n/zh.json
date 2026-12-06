@@ -55,11 +55,16 @@
     "tools_up_to_date": "All tools are up to date",
     "tools_updates_found": "{count} tool update(s) available",
     "mcp_start": "🤖 Start AI Agent (MCP)",
-    "mcp_started": "MCP server started (stdio) — awaiting AI agent",
+    "mcp_started": "MCP server 已启动 — 等待 AI agent",
     "mcp_failed": "Failed to start MCP server: {reason}",
     "tools_update_all": "⬇️ 全部更新",
     "tools_updating": "正在更新工具…",
-    "tools_applied": "已更新 {count} 个工具"
+    "tools_applied": "已更新 {count} 个工具",
+    "updates_checking": "正在检查更新...",
+    "updates_check_failed": "检查更新失败：{reason}",
+    "updates_new_version": "有新版本可用：{version}",
+    "updates_new_patches": "有 {count} 个新的自定义补丁可用。",
+    "updates_up_to_date": "已是最新版本。"
   },
   "sidebar": {
     "logo": "🛠 Lucky Patcher PC",
@@ -67,7 +72,7 @@
     "detail": "🔍  APK 详情",
     "tools": "⚙️  工具",
     "settings": "🛠  Settings",
-    "version": "v5.5.0"
+    "version": "v5.6.0"
   },
   "toolbar": {
     "search_placeholder": "🔍  搜索应用...",
@@ -128,7 +133,10 @@
     "context_copy_both": "📋  复制两者（名称 + 包名）",
     "context_copy_apk_path": "📋  复制 APK 路径",
     "odex_changed": "ODEX 已更改",
-    "context_reinstall": "♻️ 重新安装"
+    "context_reinstall": "♻️ 重新安装",
+    "empty_title": "没有连接设备？",
+    "empty_hint": "通过 USB 连接手机（启用 USB 调试）或添加无线设备以列出其已安装的应用。",
+    "empty_setup": "不知道如何连接？设置向导"
   },
   "detail_panel": {
     "title": "APK 详细信息",
@@ -275,7 +283,10 @@
     "config_reload": "Reload",
     "config_saved": "Configuration saved",
     "config_save_failed": "Configuration save failed: {reason}",
-    "config_saved_warnings": "Configuration saved with {count} warning(s)"
+    "config_saved_warnings": "Configuration saved with {count} warning(s)",
+    "config_edit_hint": "双击值即可编辑。列表用逗号分隔（例如 1, 2, 3）。",
+    "config_value_editable": "双击编辑此值。",
+    "config_value_readonly": "此值结构复杂，无法在此处编辑。"
   },
   "toolbox": {
     "title": "工具箱",
@@ -525,7 +536,8 @@
     "settings_io_failed_title": "设置读写失败",
     "settings_io_warn_title": "设置已导入（有警告）",
     "download_patch_url": "🌐 从 URL 下载补丁",
-    "search_community": "🔍 搜索社区补丁"
+    "search_community": "🔍 搜索社区补丁",
+    "check_updates": "检查更新"
   },
   "ui_mode": {
     "label": "模式",
@@ -724,7 +736,22 @@
     "backup": "💾 备份应用",
     "launch": "▶ 启动应用",
     "app_info": "ℹ 应用信息",
-    "compatible_patches": "🌐 此应用的自定义补丁"
+    "compatible_patches": "🌐 此应用的自定义补丁",
+    "license_amazon": "Amazon 市场",
+    "license_samsung": "Samsung 应用",
+    "sig_disable": "禁用签名",
+    "sig_integrity": "签名完整性",
+    "sig_fake_archive": "伪造签名归档",
+    "sig_killer": "签名杀手",
+    "desc_license_dex": "直接在 DEX 字节码中修补许可检查（自动检测验证方式）。",
+    "desc_license_reverse": "反转许可结果，使失败的检查被视为有效（反之亦然）。",
+    "desc_license_extreme": "针对顽固或混淆检查的强力多模式许可移除。可能影响应用行为。",
+    "desc_license_amazon": "中和 Amazon Appstore（LVL）许可验证。",
+    "desc_license_samsung": "中和 Samsung Apps 许可验证。",
+    "desc_ads_offline": "强制广告/网络检查报告离线，从而跳过广告活动。",
+    "desc_ads_links": "从应用中移除嵌入的广告网络 URL 和域名。",
+    "desc_ads_full_offline": "结合离线与 URL 移除，实现最广的客户端广告拦截。",
+    "desc_iap_proxy": "运行本地代理伪造应用内购买响应。仅限客户端 - 服务器验证的购买（SSV）不受影响。"
   },
   "preview_dialog": {
     "title": "预览更改",
@@ -1079,5 +1106,22 @@
     "title": "调整与网络 - {name}",
     "summary": "已选择：{count} 项调整",
     "build": "🛠 应用调整"
+  },
+  "device_connect": {
+    "title": "连接设备",
+    "intro": "输入设备的 ip:port（无线调试）或快速扫描常见端口，然后连接。",
+    "connect": "连接",
+    "quick_scan": "快速扫描",
+    "check_adb": "已安装 ADB",
+    "check_authorized": "设备已授权",
+    "check_visible": "设备对 adb 可见",
+    "already_connected": "已连接：{devices}",
+    "invalid_addr": "地址无效。使用 host:port，例如 192.168.1.10:5555。",
+    "connecting": "正在连接到 {target}...",
+    "connect_ok": "已连接。",
+    "connect_failed": "无法连接。请检查地址并确认已开启无线调试。",
+    "scanning": "正在扫描 {host} 上的常见端口...",
+    "scan_none": "在 {host} 上未找到开放的 ADB 端口。",
+    "scan_found": "开放端口：{found}。点击连接使用第一个。"
   }
 }

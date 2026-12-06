@@ -166,9 +166,27 @@ class AppController(QObject):
             analyzer = AppDeepAnalyzer(file)
             findings = analyzer.analyze()
             summary = analyzer.get_summary()
-            # Carry the downloaded store icon through to the detail header.
+            # Carry the downloaded store icon through to the detail header; if
+            # there is none (e.g. a locally-imported APK), extract the APK's own
+            # launcher icon so the header shows the real package icon instead of
+            # the default fallback. Best-effort, off the UI thread.
+            if not self._current_icon_path:
+                try:
+                    from core.apk_icon import extract_icon
+
+                    self._current_icon_path = extract_icon(file)
+                except Exception:  # noqa: BLE001 - cosmetic
+                    self._current_icon_path = None
             if self._current_icon_path:
                 summary["icon_path"] = self._current_icon_path
+                try:
+                    from core.apk_icon import cache_for_package
+
+                    cache_for_package(
+                        summary.get("package", ""), self._current_icon_path
+                    )
+                except Exception:  # noqa: BLE001 - cosmetic
+                    pass
             from core.color_scheme import lp_colors_enabled, remap_findings
 
             lp_mode = lp_colors_enabled()
@@ -978,8 +996,15 @@ class AppController(QObject):
 
         for app in apps:
             colors = self._quick_classify(app["package"])
+            icon_path = None
+            try:
+                from core.apk_icon import cached_for_package
+
+                icon_path = cached_for_package(app["package"])
+            except Exception:  # noqa: BLE001 - cosmetic
+                icon_path = None
             self.window.app_list.add_app(
-                app["name"], app["package"], colors
+                app["name"], app["package"], colors, icon_path=icon_path
             )
 
         self.log_message.emit(

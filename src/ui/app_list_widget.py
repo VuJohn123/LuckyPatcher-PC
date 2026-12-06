@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QAction, QKeySequence
+from PyQt6.QtGui import QAction, QKeySequence, QPixmap
 from PyQt6.QtWidgets import (
     QApplication,
     QFrame,
@@ -61,7 +61,7 @@ class _AppItemWidget(QWidget):
 
     def __init__(self, name: str, package: str, colors: list[str],
                  is_patched: bool = False, is_odex: bool = False,
-                 parent=None):
+                 icon_path: str | None = None, parent=None):
         super().__init__(parent)
         self.setObjectName("appItem")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
@@ -110,16 +110,26 @@ class _AppItemWidget(QWidget):
         content_layout.setContentsMargins(14, 8, 16, 8)
         content_layout.setSpacing(14)
 
-        # Icon 42x42
-        icon = QLabel(emoji)
+        # Icon 42x42 — real APK icon when available, emoji fallback otherwise.
+        icon = QLabel()
         icon.setFixedSize(42, 42)
         icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        icon.setStyleSheet(
-            f"background-color: {primary_hex}22;"
-            f"border: 1px solid {primary_hex}55;"
-            "border-radius: 10px;"
-            "font-size: 20px;"
-        )
+        pixmap = self._load_icon_pixmap(icon_path)
+        if pixmap is not None:
+            icon.setPixmap(pixmap)
+            icon.setStyleSheet(
+                f"background-color: {primary_hex}22;"
+                f"border: 1px solid {primary_hex}55;"
+                "border-radius: 10px;"
+            )
+        else:
+            icon.setText(emoji)
+            icon.setStyleSheet(
+                f"background-color: {primary_hex}22;"
+                f"border: 1px solid {primary_hex}55;"
+                "border-radius: 10px;"
+                "font-size: 20px;"
+            )
         content_layout.addWidget(icon, 0, Qt.AlignmentFlag.AlignVCenter)
 
         # Text column (VERTICAL CENTER)
@@ -202,6 +212,20 @@ class _AppItemWidget(QWidget):
             tooltip.append(t("app_list.tooltip_patched"))
         self.setToolTip("<br>".join(tooltip))
 
+    @staticmethod
+    def _load_icon_pixmap(icon_path: str | None) -> QPixmap | None:
+        """Load and scale an APK icon to fit 42×42 (keep aspect ratio)."""
+        if not icon_path:
+            return None
+        pm = QPixmap(icon_path)
+        if pm.isNull():
+            return None
+        return pm.scaled(
+            42, 42,
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation,
+        )
+
     def _badge(self, text: str, color: str) -> QLabel:
         lbl = QLabel(text)
         lbl.setStyleSheet(f"""
@@ -281,10 +305,13 @@ class AppListWidget(QListWidget):
 
     # ------------------------------------------------------------------
     def add_app(self, name: str, package: str, colors: list[str],
-                is_patched: bool = False, is_odex: bool = False) -> None:
+                is_patched: bool = False, is_odex: bool = False,
+                icon_path: str | None = None) -> None:
         findings = self._colors_to_findings(colors)
         item = QListWidgetItem()
-        widget = _AppItemWidget(name, package, colors, is_patched, is_odex)
+        widget = _AppItemWidget(
+            name, package, colors, is_patched, is_odex, icon_path
+        )
         # sizeHint() ignores the widget's minimumHeight, so the row would be
         # 58px while the card needs 64px and got clipped by 6px at the bottom.
         hint = widget.sizeHint()
