@@ -12,14 +12,15 @@ device visible to ADB, in one of two modes:
 A live checklist ticks green as each prerequisite is satisfied (adb present →
 device authorized → visible to ``adb devices``).
 
-All ADB work runs on a worker thread and is marshalled back via signals, so the
-UI never blocks and never touches Qt off-thread.
+All ADB work (connect / scan / special run / status probe) runs on worker
+threads and is marshalled back via signals, so the UI never blocks and never
+touches Qt off-thread. Closing the dialog cancels any in-flight subnet scan.
 """
 from __future__ import annotations
 
 import threading
 
-from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtCore import QEvent, pyqtSignal
 from PyQt6.QtWidgets import (
     QComboBox,
     QDialog,
@@ -42,10 +43,11 @@ class DeviceConnectDialog(QDialog):
     # Emitted with the new device count once a connection succeeds, so the host
     # window can refresh the installed-apps list.
     devices_connected = pyqtSignal(int)
-    # Worker → UI thread marshalling (connect / scan / special run off-thread).
+    # Worker → UI thread marshalling (connect / scan / special / status).
     _connect_done = pyqtSignal(bool, str)
     _scan_done = pyqtSignal(list)
     _special_done = pyqtSignal(bool, str)
+    _status_done = pyqtSignal(dict)
 
     _DONE = "✅"
     _TODO = "⬜"
@@ -63,11 +65,17 @@ class DeviceConnectDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle(t("device_connect.title"))
-        self.setMinimumWidth(480)
+        # Fixed minimum that fits the taller (special) mode so switching modes
+        # never triggers a rejected setGeometry (the Qt/Windows warning).
+        self.setMinimumSize(500, 640)
+        self.resize(500, 640)
+        self._closed = False
+        self._cancel_scan = threading.Event()
         self._build()
         self._connect_done.connect(self._on_connect_done)
         self._scan_done.connect(self._on_scan_done)
         self._special_done.connect(self._on_special_done)
+        self._status_done.connect(self._on_status_done)
         self.refresh_status()
 
     # ------------------------------------------------------------------ #
@@ -127,7 +135,9 @@ class DeviceConnectDialog(QDialog):
         special.addWidget(hint)
 
         self.cmd_edit = QTextEdit()
-        self.cmd_edit.setPlaceholderText("ssh -fN -L6000:localhost:5601 ... && adb connect localhost:6000")
+        self.cmd_edit.setPlaceholderText(
+            "ssh -fN -L6000:localhost:5601 ... && adb connect localhost:6000"
+        )
         self.cmd_edit.setMinimumHeight(64)
         self.cmd_edit.setStyleSheet(
             "QTextEdit { background:#0d1117; color:#c9d1d9;"
@@ -166,7 +176,7 @@ class DeviceConnectDialog(QDialog):
         # --- output ---
         self.output = QTextEdit()
         self.output.setReadOnly(True)
-        self.output.setMinimumHeight(120)
+        self.output.setMinimumHeight(110)
         self.output.setStyleSheet(
             "QTextEdit { background:#0d1117; color:#8b949e;"
             " border:1px solid #21262d; border-radius:6px; padding:6px; }"
@@ -202,19 +212,27 @@ class DeviceConnectDialog(QDialog):
         )
 
     def refresh_status(self) -> None:
-        """Re-probe ADB state and update the checklist (runs on the UI thread)."""
-        status = adb_connect.device_status()
-        self._set_check("adb", bool(status["adb_available"]))
-        connected = bool(status["device_connected"])
+        """Probe ADB state on a worker thread (never blocks the UI)."""
+        def _worker():
+            self._status_done.emit(adb_connect.device_status())
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _on_status_done(self, status: dict) -> None:
+        if self._closed:
+            return
+        self._set_check("adb", bool(status.get("adb_available")))
+        connected = bool(status.get("device_connected"))
         self._set_check("authorized", connected)
         self._set_check("visible", connected)
         if connected:
-            devices = ", ".join(status["devices"])  # type: ignore[arg-type]
+            devices = ", ".join(status.get("devices", []))
             self._append(t("device_connect.already_connected", devices=devices))
-            self.devices_connected.emit(len(status["devices"]))  # type: ignore[arg-type]
+            self.devices_connected.emit(len(status.get("devices", [])))
 
     def _append(self, text: str) -> None:
-        self.output.append(text)
+        if not self._closed:
+            self.output.append(text)
 
     # ------------------------------------------------------------------ #
     # Direct mode
@@ -234,16 +252,19 @@ class DeviceConnectDialog(QDialog):
         threading.Thread(target=_worker, daemon=True).start()
 
     def _on_connect_done(self, ok: bool, msg: str) -> None:
+        if self._closed:
+            return
         self.btn_connect.setEnabled(True)
         self._append(msg)
-        if ok:
-            self._append(t("device_connect.connect_ok"))
-        else:
-            self._append(t("device_connect.connect_failed"))
+        self._append(
+            t("device_connect.connect_ok") if ok
+            else t("device_connect.connect_failed")
+        )
         self.refresh_status()
 
     def _on_scan(self) -> None:
         self.btn_scan.setEnabled(False)
+        self._cancel_scan.clear()
         # If the user already typed a host, scan just that host's common ports;
         # otherwise scan the whole local subnet (optimized, concurrent).
         parsed = adb_connect.parse_ip_port(self.addr_edit.text().strip())
@@ -253,8 +274,7 @@ class DeviceConnectDialog(QDialog):
 
             def _worker_one():
                 ports = adb_connect.scan_common_ports(host)
-                found = [f"{host}:{p}" for p in ports]
-                self._scan_done.emit(found)
+                self._scan_done.emit([f"{host}:{p}" for p in ports])
 
             threading.Thread(target=_worker_one, daemon=True).start()
             return
@@ -262,19 +282,20 @@ class DeviceConnectDialog(QDialog):
         self._append(t("device_connect.scan_subnet"))
 
         def _worker():
-            found = adb_connect.scan_subnet()
+            found = adb_connect.scan_subnet(cancel_event=self._cancel_scan)
             self._scan_done.emit(found)
 
         threading.Thread(target=_worker, daemon=True).start()
 
     def _on_scan_done(self, found: list) -> None:
+        if self._closed:
+            return
         self.btn_scan.setEnabled(True)
         if not found:
             self._append(t("device_connect.scan_none", host=t("device_connect.no_subnet")))
             self.refresh_status()
             return
-        pretty = ", ".join(found)
-        self._append(t("device_connect.scan_found_multi", found=pretty))
+        self._append(t("device_connect.scan_found_multi", found=", ".join(found)))
         # Pre-fill the first candidate so one more click connects.
         self.addr_edit.setText(found[0])
         self.refresh_status()
@@ -297,8 +318,18 @@ class DeviceConnectDialog(QDialog):
         threading.Thread(target=_worker, daemon=True).start()
 
     def _on_special_done(self, ok: bool, msg: str) -> None:
+        if self._closed:
+            return
         self.btn_run.setEnabled(True)
         if msg:
             self._append(msg)
-        self._append(t("device_connect.run_ok") if ok else t("device_connect.run_failed"))
+        self._append(
+            t("device_connect.run_ok") if ok else t("device_connect.run_failed")
+        )
         self.refresh_status()
+
+    # ------------------------------------------------------------------ #
+    def closeEvent(self, event: QEvent) -> None:  # noqa: N802 (Qt override)
+        self._closed = True
+        self._cancel_scan.set()
+        super().closeEvent(event)

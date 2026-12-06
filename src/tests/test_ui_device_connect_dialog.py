@@ -15,8 +15,8 @@ def dialog(qtbot):
                       return_value={"adb_available": True, "device_connected": False,
                                     "devices": []}):
         dlg = DeviceConnectDialog()
-    qtbot.addWidget(dlg)
-    return dlg
+        qtbot.addWidget(dlg)
+        yield dlg
 
 
 class TestModeSwitch:

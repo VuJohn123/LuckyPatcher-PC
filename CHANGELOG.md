@@ -4,6 +4,10 @@
 
 ### Changed
 - **Device-connect wizard — subnet scan + cloud providers**: Quick scan now sweeps the *whole local subnet* (default /24) concurrently (optimized thread pool) instead of only `127.0.0.1`, and no longer suggests the ADB server port `5037` (it is not a device). Added a **Cloud / special command** mode that runs a pasted provider command (Appetize.io SSH tunnel, Genymotion, Corellium, BrowserStack, custom) and then `adb connect`s the target. New i18n keys × 16 locales.
+- **Device-connect wizard — no more UI freeze**: the ADB status probe (`adb devices`) now runs on a worker thread instead of blocking the UI thread, and the subnet scan is cancellable (closing the dialog aborts it) with a lighter, bounded thread pool.
+
+### Fixed
+- **MCP `initialize` rejected by strict clients**: `capabilities.tools/resources/prompts` were emitted as booleans (`true`) but the MCP spec (and OpenCode's schema) requires objects. They are now proper capability objects (`{"listChanged": true}`, etc.), so the server connects instead of failing with `Invalid result for initialize`.
 
 ## 5.6.0 — 2026-12-06
 

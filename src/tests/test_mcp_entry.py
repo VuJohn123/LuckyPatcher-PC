@@ -57,6 +57,11 @@ async def test_initialize_handshake():
     })
     assert response["result"]["protocolVersion"]
     assert response["result"]["serverInfo"]["name"] == "Lucky Patcher PC"
+    # Each capability must be an object (not a boolean) — strict clients reject
+    # booleans (e.g. OpenCode's zod schema for initialize).
+    caps = response["result"]["capabilities"]
+    for key in ("tools", "resources", "prompts"):
+        assert isinstance(caps[key], dict), f"capability {key!r} must be an object"
 
 
 def _run_stdio(requests: list[dict]) -> list[dict]:

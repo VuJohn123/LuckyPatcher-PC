@@ -157,8 +157,9 @@ def subnet_hosts(ip: str, prefix: int = 24) -> list[str]:
 def scan_subnet(
     ports: tuple[int, ...] = COMMON_ADB_PORTS,
     prefix: int = 24,
-    timeout: float = 0.15,
-    max_workers: int = 256,
+    timeout: float = 0.12,
+    max_workers: int = 128,
+    cancel_event=None,
 ) -> list[str]:
     """Optimized concurrent scan of the local subnet for open ADB ports.
 
@@ -166,6 +167,9 @@ def scan_subnet(
     bounded thread pool, and returns a sorted list of ``host:port`` strings that
     accepted a TCP connection. The adb server port (5037) is excluded so the
     result only contains *connectable* device endpoints.
+
+    ``cancel_event`` (optional ``threading.Event``) lets the caller abort early —
+    the pool is torn down without waiting for the remaining probes.
     """
     targets: list[tuple[str, int]] = []
     seen: set[str] = set()
@@ -181,15 +185,20 @@ def scan_subnet(
         return []
 
     found: list[str] = []
-    with ThreadPoolExecutor(max_workers=max_workers) as ex:
+    ex = ThreadPoolExecutor(max_workers=max_workers)
+    try:
         futures = {ex.submit(_probe, h, p, timeout): (h, p) for h, p in targets}
         for fut in as_completed(futures):
+            if cancel_event is not None and cancel_event.is_set():
+                break
             h, p = futures[fut]
             try:
                 if fut.result():
                     found.append(f"{h}:{p}")
             except OSError:
                 pass
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
     return sorted(found)
 
 

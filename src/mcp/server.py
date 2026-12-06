@@ -26,9 +26,12 @@ class MCPServerConfig:
     version: str = _VERSION
     description: str = "Lucky Patcher PC MCP Server"
     capabilities: dict[str, Any] = field(default_factory=lambda: {
-        "tools": True,
-        "resources": True,
-        "prompts": True,
+        # Per the MCP spec each capability is an *object* (not a boolean), e.g.
+        # {"listChanged": true}. Some clients (e.g. OpenCode) validate this with
+        # a strict schema and reject booleans outright.
+        "tools": {"listChanged": True},
+        "resources": {"subscribe": False, "listChanged": True},
+        "prompts": {"listChanged": True},
     })
     log_level: str = "INFO"
 
