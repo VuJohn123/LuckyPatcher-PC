@@ -12,6 +12,7 @@
 - **Device-connect wizard — subnet scan + cloud providers**: Quick scan sweeps the *whole local subnet* (default /24) concurrently and no longer suggests the ADB server port `5037`. New i18n keys × 16 locales (952 → 953 keys).
 
 ### Fixed
+- **MCP `prompts/get` now spec-compliant (prompts load)**: the handler returned each message's `content` as a raw string and passed through the helpers' `"role": "system"`, but MCP only allows role ∈ {user, assistant} and a content-block **object**. Strict clients (e.g. OpenCode) rejected every prompt with `Invalid result for prompts/get` before the workflow could start. The handler now normalises each message (system→user, string→`{"type":"text","text":…}`) for all 8 prompts, preserving their names and text. (Restart the GUI MCP once so the new server process is used.)
 - **MCP `tools/call` now spec-compliant (real tool use)**: the handler returned the raw tool dict as the JSON-RPC `result`, but MCP requires a content-block list. It now returns `{"content": [{"type":"text","text": …}], "isError": …}`, so strict clients (e.g. OpenCode) can actually consume tool output — the `initialize` handshake worked but real use did not. (Restart the GUI MCP once so the new server process is used.)
 - **MCP `initialize` rejected by strict clients**: `capabilities.tools/resources/prompts` were emitted as booleans but the spec (and OpenCode's schema) requires objects — now proper capability objects, so the server connects instead of failing with `Invalid result for initialize`.
 

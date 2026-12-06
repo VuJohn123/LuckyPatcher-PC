@@ -64,6 +64,27 @@ async def test_initialize_handshake():
         assert isinstance(caps[key], dict), f"capability {key!r} must be an object"
 
 
+@pytest.mark.parametrize(
+    "message",
+    [
+        "just a string",
+        {"role": "system", "content": "you are helpful"},
+        {"role": "user", "content": {"type": "text", "text": "already a block"}},
+        {"role": "assistant", "content": ["a", "b"]},
+        {"content": None},
+        None,
+    ],
+)
+def test_normalize_prompt_message_is_spec_compliant(message):
+    from src.mcp.server import MCPServer
+
+    norm = MCPServer._normalize_prompt_message(message)
+    assert norm["role"] in ("user", "assistant"), norm
+    assert isinstance(norm["content"], dict), norm
+    assert norm["content"].get("type") == "text", norm
+    assert isinstance(norm["content"].get("text"), str), norm
+
+
 def _run_stdio(requests: list[dict]) -> list[dict]:
     """Spawn ``python -m src.mcp`` and return the JSON-RPC responses.
 

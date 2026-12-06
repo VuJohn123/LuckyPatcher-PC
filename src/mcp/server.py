@@ -296,10 +296,55 @@ class MCPServer:
         except Exception as e:
             raise JSONRPCError(INTERNAL_ERROR, f"Prompt execution failed: {e}") from e
 
+        # MCP ``prompts/get`` requires each message to have role ∈ {user,
+        # assistant} and ``content`` as a content-block OBJECT (e.g.
+        # ``{"type":"text","text":…}``), not a raw string. The prompt helpers
+        # return role "system" + string content, which strict clients (e.g.
+        # OpenCode) reject with ``Invalid result for prompts/get``. Normalise
+        # here so every prompt is spec-compliant without changing its text.
+        raw_messages = result if isinstance(result, list) else [
+            {"role": "user", "content": result}
+        ]
+        messages = [self._normalize_prompt_message(m) for m in raw_messages]
+
         return self._success_response(request_id, {
             "description": self._prompt_schemas.get(name, {}).get("description", ""),
-            "messages": result if isinstance(result, list) else [{"role": "user", "content": str(result)}],
+            "messages": messages,
         })
+
+    @staticmethod
+    def _normalize_prompt_message(message: Any) -> dict[str, Any]:
+        """Coerce a prompt message into the MCP ``PromptMessage`` shape.
+
+        MCP only accepts role ``user``/``assistant`` and a single content-block
+        object. Map any other role (e.g. ``system``) to ``user`` and wrap raw
+        string content as a ``text`` block.
+        """
+        if not isinstance(message, dict):
+            return {"role": "user", "content": {"type": "text", "text": str(message)}}
+
+        role = message.get("role")
+        if role not in ("user", "assistant"):
+            role = "user"
+
+        content = message.get("content")
+        if isinstance(content, str):
+            content = {"type": "text", "text": content}
+        elif isinstance(content, list):
+            # A list of blocks/strings is not a valid single content value;
+            # collapse to the first block (or an empty text block).
+            first = content[0] if content else ""
+            content = (
+                {"type": "text", "text": first}
+                if isinstance(first, str)
+                else first
+                if isinstance(first, dict)
+                else {"type": "text", "text": ""}
+            )
+        elif not isinstance(content, dict):
+            content = {"type": "text", "text": "" if content is None else str(content)}
+
+        return {"role": role, "content": content}
 
     def _validate_arguments(self, args: dict, schema: dict, tool_name: str):
         """Validate arguments against JSON schema (basic validation)."""

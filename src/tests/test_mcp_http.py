@@ -81,6 +81,37 @@ def test_http_tool_call_list_devices():
         httpd.server_close()
 
 
+def test_http_prompt_get_is_spec_compliant():
+    """prompts/get must return role ∈ {user,assistant} + content-block objects.
+
+    Regression: prompt helpers return role "system" + raw string content, which
+    strict clients (OpenCode) reject with ``Invalid result for prompts/get``.
+    """
+    server = build_server()
+    httpd, url = _start(server)
+    try:
+        status, resp = _post(url, {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "prompts/get",
+            "params": {"name": "analyze_apk", "arguments": {"apk_path": "C:/x.apk"}},
+        })
+        assert status == 200, resp
+        assert resp is not None
+        result = resp["result"]
+        messages = result["messages"]
+        assert isinstance(messages, list) and messages
+        for msg in messages:
+            assert msg["role"] in ("user", "assistant"), msg
+            content = msg["content"]
+            assert isinstance(content, dict), content
+            assert content.get("type") == "text", content
+            assert isinstance(content.get("text"), str), content
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
 def test_http_notification_returns_202():
     server = build_server()
     httpd, url = _start(server)
