@@ -1199,7 +1199,8 @@
       "title": "ネイティブ保護を検出",
       "desc": "ネイティブ ライブラリに保護マーカーがあります。クライアント側の smali パッチではネイティブ チェックを変更できません。"
     },
-    "remaining": "引き続き有効です"
+    "remaining": "引き続き有効です",
+    "view": "表示"
   },
   "notifications": {
     "strong_recommendation": "推奨: {patch}"

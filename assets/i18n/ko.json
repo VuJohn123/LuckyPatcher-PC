@@ -1199,7 +1199,8 @@
       "title": "네이티브 보호 감지됨",
       "desc": "네이티브 라이브러리에 보호 표지가 있습니다. 클라이언트 측 smali 패치로는 네이티브 검사를 변경할 수 없습니다."
     },
-    "remaining": "여전히 유효합니다"
+    "remaining": "여전히 유효합니다",
+    "view": "보기"
   },
   "notifications": {
     "strong_recommendation": "권장: {patch}"

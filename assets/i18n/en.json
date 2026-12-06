@@ -1199,7 +1199,8 @@
       "title": "Native Protection Detected",
       "desc": "Native libraries contain protection markers; client-side smali patches cannot change native checks."
     },
-    "remaining": "Will remain authoritative"
+    "remaining": "Will remain authoritative",
+    "view": "View"
   },
   "notifications": {
     "strong_recommendation": "Recommended: {patch}"

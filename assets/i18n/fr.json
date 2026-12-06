@@ -1199,7 +1199,8 @@
       "title": "Protection native détectée",
       "desc": "Les bibliothèques natives contiennent des marqueurs de protection ; les correctifs smali côté client ne peuvent pas modifier les vérifications natives."
     },
-    "remaining": "Restera faisant autorité"
+    "remaining": "Restera faisant autorité",
+    "view": "Afficher"
   },
   "notifications": {
     "strong_recommendation": "Recommandé : {patch}"

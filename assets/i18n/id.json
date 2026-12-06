@@ -1199,7 +1199,8 @@
       "title": "Perlindungan Native Terdeteksi",
       "desc": "Pustaka native mengandung penanda perlindungan; patch smali sisi klien tidak dapat mengubah pemeriksaan native."
     },
-    "remaining": "Akan tetap berwibawa"
+    "remaining": "Akan tetap berwibawa",
+    "view": "Lihat"
   },
   "notifications": {
     "strong_recommendation": "Direkomendasikan: {patch}"

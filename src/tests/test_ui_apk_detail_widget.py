@@ -351,7 +351,7 @@ class TestPrimarySignals:
 # Recommended Patches panel (v5.7.0)
 # ============================================================
 class TestRecommendations:
-    def test_set_recommendations_inserts_panel(self, widget):
+    def test_set_recommendations_shows_banner(self, widget):
         from core.patch_recommender import recommend
 
         widget.populate(_sample_result())
@@ -364,16 +364,16 @@ class TestRecommendations:
         widget.set_recommendations(plan)
         assert widget._rec_panel is not None
         labels = _collect_label_texts(widget)
-        assert any("Remove License Verification" in t for t in labels)
+        assert any("Recommended Patches" in t for t in labels)
 
-    def test_empty_plan_adds_no_panel(self, widget):
+    def test_empty_plan_adds_no_banner(self, widget):
         from core.patch_recommender import recommend
 
         widget.populate(_sample_result())
         widget.set_recommendations(recommend([]))
         assert widget._rec_panel is None
 
-    def test_select_button_emits_keys(self, widget, qtbot):
+    def test_banner_button_emits_plan(self, widget, qtbot):
         from core.patch_recommender import recommend
 
         widget.populate(_sample_result())
@@ -382,15 +382,15 @@ class TestRecommendations:
             "description": "x", "details": ["x"], "action": "remove_license",
         }])
         widget.set_recommendations(plan)
-        btn = _find_button(widget, "Select these modes")
+        btn = _find_button(widget, "View")
         assert btn is not None
         with qtbot.waitSignal(
-            widget.select_recommended_requested, timeout=1000
+            widget.recommendations_requested, timeout=1000
         ) as blocker:
             btn.click()
-        assert blocker.args == [["license:auto"]]
+        assert blocker.args[0] is plan
 
-    def test_repopulate_clears_stale_panel(self, widget):
+    def test_repopulate_clears_stale_banner(self, widget):
         from core.patch_recommender import recommend
 
         widget.populate(_sample_result())

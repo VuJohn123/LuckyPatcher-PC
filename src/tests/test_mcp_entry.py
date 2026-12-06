@@ -118,10 +118,13 @@ def test_tool_call_end_to_end_headless():
     assert 2 in by_id, responses
 
     result = by_id[2].get("result", {})
+    # tools/call returns an MCP content-block list, not the raw dict.
+    assert result.get("isError") is False, result
+    payload = json.loads(result["content"][0]["text"])
     # The tool executed (no import failure); adb presence is irrelevant.
-    assert "No module named" not in json.dumps(result), result
-    assert result.get("success") is True, result
-    assert isinstance(result.get("devices"), list)
+    assert "No module named" not in json.dumps(payload), payload
+    assert payload.get("success") is True, payload
+    assert isinstance(payload.get("devices"), list)
 
 
 def test_write_stdout_emits_utf8(monkeypatch):

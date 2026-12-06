@@ -1199,7 +1199,8 @@
       "title": "Rilevata protezione nativa",
       "desc": "Le librerie native contengono marcatori di protezione; le patch smali lato client non possono modificare i controlli nativi."
     },
-    "remaining": "Rimarrà autoritativo"
+    "remaining": "Rimarrà autoritativo",
+    "view": "Visualizza"
   },
   "notifications": {
     "strong_recommendation": "Consigliato: {patch}"

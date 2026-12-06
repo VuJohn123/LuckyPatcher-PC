@@ -70,9 +70,12 @@ def test_http_tool_call_list_devices():
         assert status == 200, resp
         assert resp is not None
         result = resp.get("result", {})
-        assert "No module named" not in json.dumps(result)
-        assert result.get("success") is True
-        assert isinstance(result.get("devices"), list)
+        # tools/call returns an MCP content-block list, not the raw dict.
+        assert result.get("isError") is False, result
+        payload = json.loads(result["content"][0]["text"])
+        assert "No module named" not in json.dumps(payload)
+        assert payload.get("success") is True
+        assert isinstance(payload.get("devices"), list)
     finally:
         httpd.shutdown()
         httpd.server_close()

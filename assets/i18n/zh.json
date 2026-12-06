@@ -1199,7 +1199,8 @@
       "title": "检测到原生保护",
       "desc": "原生库包含保护标记；客户端 smali 补丁无法更改原生检查。"
     },
-    "remaining": "将仍然有效"
+    "remaining": "将仍然有效",
+    "view": "查看"
   },
   "notifications": {
     "strong_recommendation": "推荐：{patch}"

@@ -207,7 +207,18 @@ class MCPServer:
         except Exception as e:
             raise JSONRPCError(INTERNAL_ERROR, f"Tool execution failed: {e}") from e
 
-        return self._success_response(request_id, result)
+        # MCP ``tools/call`` MUST return a content-block list (+ optional
+        # ``isError``), not the raw tool dict. Returning the dict is why the
+        # initialize handshake succeeded but real tool use failed in strict
+        # clients (e.g. OpenCode): they cannot consume a non-conforming result.
+        is_error = isinstance(result, dict) and result.get("success") is False
+        text = result if isinstance(result, str) else json.dumps(
+            result, ensure_ascii=False, indent=2, default=str
+        )
+        return self._success_response(request_id, {
+            "content": [{"type": "text", "text": text}],
+            "isError": is_error,
+        })
 
     async def _handle_resources_list(self, request_id: Any) -> dict[str, Any]:
         """Handle resources/list request."""

@@ -503,8 +503,8 @@ class MainWindow(QMainWindow):
         self.apk_detail.menu_of_patches_requested.connect(
             self._on_menu_of_patches_clicked
         )
-        self.apk_detail.select_recommended_requested.connect(
-            self._on_select_recommended
+        self.apk_detail.recommendations_requested.connect(
+            self._on_show_recommendations
         )
         layout.addWidget(self.apk_detail, 1)
         return page
@@ -1647,8 +1647,14 @@ class MainWindow(QMainWindow):
                 t("notifications.strong_recommendation", patch=label)
             )
 
-    def _on_select_recommended(self, keys: list) -> None:
-        self.controller.open_recommended_patches(list(keys))
+    def _on_show_recommendations(self, plan) -> None:
+        from .recommendation_dialog import RecommendationDialog
+
+        dlg = RecommendationDialog(plan, self)
+        dlg.select_requested.connect(
+            self.controller.open_recommended_patches
+        )
+        dlg.exec()
 
     def _on_progress(self, current: int, total: int) -> None:
         if total > 0:

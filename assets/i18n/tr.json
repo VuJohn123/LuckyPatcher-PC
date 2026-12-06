@@ -1199,7 +1199,8 @@
       "title": "Yerel Koruması Algılandı",
       "desc": "Yerel kitaplıklar koruma işaretleri içerir; istemci tarafı smali yamaları yerel denetimleri değiştiremez."
     },
-    "remaining": "Geçerli olmaya devam edecek"
+    "remaining": "Geçerli olmaya devam edecek",
+    "view": "Görüntüle"
   },
   "notifications": {
     "strong_recommendation": "Önerilen: {patch}"

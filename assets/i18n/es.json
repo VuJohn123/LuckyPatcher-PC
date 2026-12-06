@@ -1199,7 +1199,8 @@
       "title": "Protección nativa detectada",
       "desc": "Las bibliotecas nativas contienen marcadores de protección; los parches smali del cliente no pueden cambiar las comprobaciones nativas."
     },
-    "remaining": "Seguirá siendo autoritativo"
+    "remaining": "Seguirá siendo autoritativo",
+    "view": "Ver"
   },
   "notifications": {
     "strong_recommendation": "Recomendado: {patch}"

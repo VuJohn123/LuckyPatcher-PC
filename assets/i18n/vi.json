@@ -1199,7 +1199,8 @@
       "title": "Phát hiện bảo vệ gốc",
       "desc": "Thư viện gốc chứa dấu hiệu bảo vệ; bản vá smali phía client không thể thay đổi kiểm tra gốc."
     },
-    "remaining": "Sẽ vẫn có hiệu lực"
+    "remaining": "Sẽ vẫn có hiệu lực",
+    "view": "Xem"
   },
   "notifications": {
     "strong_recommendation": "Đề xuất: {patch}"

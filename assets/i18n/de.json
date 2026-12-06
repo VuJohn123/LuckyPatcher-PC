@@ -1199,7 +1199,8 @@
       "title": "Native Schutz erkannt",
       "desc": "Native Bibliotheken enthalten Schutzmarker; clientseitige Smali-Patches können native Prüfungen nicht ändern."
     },
-    "remaining": "Bleibt maßgeblich"
+    "remaining": "Bleibt maßgeblich",
+    "view": "Anzeigen"
   },
   "notifications": {
     "strong_recommendation": "Empfohlen: {patch}"
