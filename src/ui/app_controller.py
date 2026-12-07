@@ -50,6 +50,9 @@ class AppController(QObject):
     compatible_patches_ready = pyqtSignal(list)
     download_ready = pyqtSignal(str)
     download_error = pyqtSignal(str)
+    # Worker → UI thread: device apps (ADB list) fetched off the UI thread so
+    # the 15s `adb shell pm list packages` call never blocks startup.
+    device_apps_ready = pyqtSignal(list)
 
     def __init__(self, window):
         super().__init__(window)
@@ -73,6 +76,7 @@ class AppController(QObject):
         )
         self.download_ready.connect(self._on_download_ready)
         self.download_error.connect(self._on_download_error)
+        self.device_apps_ready.connect(self._apply_device_apps)
 
     def get_language(self) -> str:
         """Get current language."""
@@ -824,24 +828,29 @@ class AppController(QObject):
         return AppIdentity(package=package, name=name, version=version)
 
     def open_compatible_patches(self) -> None:
-        """Discover compatible custom patches for the loaded APK."""
+        """Discover compatible custom patches for the loaded APK.
+
+        Identity resolution (``APK.get_package()`` reads the APK from disk) is
+        deferred to a worker thread so the local-file androguard parse never
+        blocks the UI thread.
+        """
         if not self.apk_path:
             QMessageBox.warning(
                 self.window, t("app_controller.no_apk_title"),
                 t("app_controller.no_apk_msg"),
             )
             return
-        identity = self._current_identity()
-        if not identity.package and not identity.name:
-            self.log_message.emit(t("compatible_patches.no_identity"))
-            return
         self.log_message.emit(t("compatible_patches.searching"))
         threading.Thread(
-            target=self._compatible_worker, args=(identity,), daemon=True
+            target=self._compatible_worker, daemon=True
         ).start()
 
-    def _compatible_worker(self, identity) -> None:
+    def _compatible_worker(self) -> None:
         try:
+            identity = self._current_identity()
+            if not identity.package and not identity.name:
+                self.log_message.emit(t("compatible_patches.no_identity"))
+                return
             from patcher.patch_index import PatchIndex
 
             index = PatchIndex(log_callback=self._safe_log)
@@ -1006,20 +1015,28 @@ class AppController(QObject):
     # APP LIST
     # ============================================================
     def load_device_apps(self) -> None:
+        """Kick off an off-UI-thread ADB package list, then apply on UI thread."""
+        threading.Thread(target=self._device_apps_worker, daemon=True).start()
+
+    def _device_apps_worker(self) -> None:
         try:
             apps = get_installed_apps()
         except Exception as e:
             self.log_message.emit(t("app_controller.load_apps_failed", error=e))
             apps = []
 
-        # Issue #5: drop entries with a blank name or package so the list never
-        # shows empty/placeholder rows.
+        # Drop entries with a blank name or package so the list never shows
+        # empty/placeholder rows.
         apps = [
             app for app in apps
             if str(app.get("name", "")).strip()
             and str(app.get("package", "")).strip()
         ]
+        # Marshal back to the UI thread (widget access must happen there).
+        self.device_apps_ready.emit(apps)
 
+    def _apply_device_apps(self, apps: list[dict]) -> None:
+        """Runs on the UI thread: populate the app list from fetched apps."""
         if not apps:
             self.log_message.emit(
                 t("app_controller.no_adb_demo")

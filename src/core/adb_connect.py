@@ -31,7 +31,7 @@ import re
 import shutil
 import socket
 import subprocess
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 
 logger = logging.getLogger(__name__)
@@ -187,16 +187,35 @@ def scan_subnet(
     found: list[str] = []
     ex = ThreadPoolExecutor(max_workers=max_workers)
     try:
-        futures = {ex.submit(_probe, h, p, timeout): (h, p) for h, p in targets}
-        for fut in as_completed(futures):
+        # Submit probes in small batches instead of all at once. That way a
+        # cancel stops promptly: we stop submitting new probes as soon as the
+        # event is set and only the (bounded) in-flight batch needs to drain.
+        batch = 64
+        idx = 0
+        futures: dict = {}
+        while idx < len(targets) or futures:
+            while len(futures) < min(batch, max_workers) and idx < len(targets):
+                if cancel_event is not None and cancel_event.is_set():
+                    break
+                target = targets[idx]
+                idx += 1
+                futures[ex.submit(_probe, target[0], target[1], timeout)] = target
             if cancel_event is not None and cancel_event.is_set():
                 break
-            h, p = futures[fut]
-            try:
-                if fut.result():
-                    found.append(f"{h}:{p}")
-            except OSError:
-                pass
+            if not futures:
+                break
+            done, _ = wait(futures.keys(), return_when=FIRST_COMPLETED)
+            for fut in done:
+                target = futures.pop(fut, None)
+                if target is None:
+                    continue
+                try:
+                    if fut.result():
+                        found.append(f"{target[0]}:{target[1]}")
+                except OSError:
+                    pass
+            if cancel_event is not None and cancel_event.is_set():
+                break
     finally:
         ex.shutdown(wait=False, cancel_futures=True)
     return sorted(found)

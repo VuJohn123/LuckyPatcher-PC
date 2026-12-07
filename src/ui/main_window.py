@@ -44,6 +44,23 @@ from .switches_panel import SwitchesPanel
 from .toolbox_menu import ToolboxMenu
 
 
+class _ExternalMCPProc:
+    """Sentinel stand-in for an MCP server already listening on the port.
+
+    When a previous run (or another process) is already serving the MCP
+    endpoint we cannot ``terminate()`` it — we don't own the process. This
+    sentinel keeps the running-state bookkeeping consistent so Stop actually
+    clears the handle instead of leaving a dead `_mcp_proc = None` that makes
+    Start/Stop loop forever.
+    """
+
+    def poll(self) -> None:
+        return None  # pretend still running
+
+    def terminate(self) -> None:
+        pass  # we don't own it; nothing to terminate
+
+
 class MainWindow(QMainWindow):
 
     # Worker → UI thread marshalling for the tools update check (Issue #2).
@@ -164,7 +181,8 @@ class MainWindow(QMainWindow):
         self.stacked = QStackedWidget()
         self.stacked.addWidget(self._build_apps_page())
         self.stacked.addWidget(self._build_detail_page())
-        self.stacked.addWidget(self._build_tools_page())
+        self.tools_page = self._build_tools_page()
+        self.stacked.addWidget(self.tools_page)
         self.stacked.addWidget(self._build_settings_page())
 
         # === SPLITTER giữa content và log (RESIZABLE) ===
@@ -1097,6 +1115,9 @@ class MainWindow(QMainWindow):
                 t("main_window.updates_check_failed",
                   reason=result.error)
             )
+            self.status_bar.showMessage(t("main_window.updates_check_failed",
+                                          reason=result.error))
+            return
         if result.new_version is not None:
             self._on_log(
                 t("main_window.updates_new_version",
@@ -1109,7 +1130,48 @@ class MainWindow(QMainWindow):
             )
         if not result.has_updates:
             self._on_log(t("main_window.updates_up_to_date"))
-        self.status_bar.showMessage(t("main_window.updates_up_to_date"))
+            self.status_bar.showMessage(t("main_window.updates_up_to_date"))
+            return
+
+        # Report+Warn: notify via dialog, opt-in — never silent auto-apply.
+        from PyQt6.QtWidgets import QMessageBox
+        title = t("main_window.updates_available_title")
+        lines = []
+        if result.new_version is not None:
+            lines.append(
+                t("main_window.updates_new_version",
+                  version=result.new_version.version)
+            )
+        if result.new_patches:
+            lines.append(
+                t("main_window.updates_new_patches",
+                  count=len(result.new_patches))
+            )
+            for p in result.new_patches:
+                lines.append(
+                    f"  • {p.get('name', '?')}: {p.get('installed', '?')} → "
+                    f"{p.get('latest', '?')}"
+                )
+        body = "\n".join(lines)
+        reply = QMessageBox.question(
+            self,
+            title,
+            body,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if reply == QMessageBox.StandardButton.Yes:
+            self._on_log(
+                "Updates: user opted in — opened Tools page for manual review."
+            )
+            # User explicitly opted in — open the tools page so they can
+            # review and apply each update manually (never silent auto-apply).
+            self.stacked.setCurrentWidget(self.tools_page)
+        else:
+            self._on_log("Updates: user declined to apply updates.")
+        self.status_bar.showMessage(t("main_window.updates_new_patches",
+                                      count=len(result.new_patches)
+                                      if result.new_patches else 0))
 
     def _install_shortcuts(self) -> None:
         QShortcut(QKeySequence("Ctrl+O"), self, self._on_browse_clicked)
@@ -1494,7 +1556,9 @@ class MainWindow(QMainWindow):
             s.settimeout(0.3)
             in_use = s.connect_ex((DEFAULT_HOST, DEFAULT_PORT)) == 0
         if in_use:
-            self._mcp_proc = None
+            # Reuse an externally-running server: record it as "running" via a
+            # sentinel so Stop clears the handle (no dead-handle loop).
+            self._mcp_proc = _ExternalMCPProc()
             self._on_log(t("main_window.mcp_already_running", url=self._mcp_url))
             self.status_bar.showMessage(t("main_window.mcp_already_running", url=self._mcp_url))
             if hasattr(self, "settings_page"):

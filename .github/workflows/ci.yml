@@ -9,129 +9,38 @@ on:
 jobs:
   test:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.11'}
-      - run: pip install -r requirements.txt
-      - run: pip install pytest pytest-cov pytest-timeout pytest-qt pytest-asyncio
-      # pytest is a SOFT gate (matches tools/scripts/ci_gate.py): a few tests are
-      # environment-dependent on CI runners (network downloads, ADB absent,
-      # cross-drive temp moves, font-less toolbar layout) and pass locally. They
-      # are reported but must not block a release. Hard gates are ruff + i18n.
-      - name: pytest (soft — env-dependent tests may fail on runners)
-        continue-on-error: true
-        run: pytest src/tests -q
-      - run: python tools/scripts/i18n_sync.py check
-      - run: pip install ruff==0.16.8 mypy==2.3.1
-      - run: ruff check src
-      - name: mypy (soft — pre-existing errors tolerated)
-        continue-on-error: true
-        run: mypy src
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  release:
-    name: Create Release
-    needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: windows-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          fetch-depth: 0  # Need full history + tags for the idempotency check
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.11'}
+          python-version: "3.11"
+          cache: "pip"
 
-      # The `test` job already ran pytest + ruff + i18n; this job only needs
-      # Python for the inline release steps below (no redundant test/lint run).
-
-      # Single source of truth for the version is src/core/version.py.
-      - name: Read version
-        id: version
-        shell: python
+      - name: Install dependencies
         run: |
-          import os, re
-          src = open('src/core/version.py', encoding='utf-8').read()
-          m = re.search(r'VERSION\s*=\s*["\']([^"\']+)["\']', src)
-          ver = m.group(1) if m else '0.0.0'
-          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
-              f.write(f'version={ver}\n')
-          print('version', ver)
+          python -m pip install --upgrade pip
+          pip install -e ".[test,dev]"
 
-      # Idempotency: skip if this version's tag/release already exists, so a
-      # new commit without a version bump does NOT create a duplicate release.
-      - name: Check for existing release
-        id: check
-        shell: python
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set UTF-8 mode (non-ASCII i18n)
         run: |
-          import os, urllib.request
-          ver = '${{ steps.version.outputs.version }}'
-          repo = os.environ['GITHUB_REPOSITORY']
-          url = f'https://api.github.com/repos/{repo}/releases/tags/v{ver}'
-          req = urllib.request.Request(url, headers={
-              'User-Agent': 'ci',
-              'Accept': 'application/vnd.github+json',
-              'Authorization': 'token ' + os.environ['GITHUB_TOKEN'],
-          })
-          try:
-              urllib.request.urlopen(req, timeout=15)
-              exists = 'true'
-          except Exception:
-              exists = 'false'
-          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
-              f.write(f'exists={exists}\n')
-          print('exists', exists)
+          $env:PYTHONUTF8 = "1"
+          echo "PYTHONUTF8=1" >> $env:GITHUB_ENV
 
-      - name: Generate changelog
-        id: changelog
-        if: steps.check.outputs.exists != 'true'
-        shell: python
-        run: |
-          import re
-          content = open('CHANGELOG.md', encoding='utf-8').read()
-          # Prefer the '## Unreleased' section body; fall back to first section.
-          m = re.search(r'## Unreleased\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
-          if not m:
-              m = re.search(r'## [^\n]*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
-          changes = (m.group(1).strip() if m else content.strip())
-          # Keep release notes concise: cap length so a verbose changelog
-          # section can never bloat the release body.
-          lines = changes.splitlines()
-          if len(lines) > 60:
-              lines = lines[:60] + ['', '_…full changelog in CHANGELOG.md_']
-          changes = '\n'.join(lines)
-          if len(changes) > 4000:
-              changes = changes[:4000].rstrip() + '\n\n_…full changelog in CHANGELOG.md_'
-          open('changelog.txt', 'w', encoding='utf-8').write(changes)
-          print('wrote', len(changes), 'chars')
+      - name: Run ruff (hard gate)
+        run: python -m ruff check src
 
-      - name: Build release zip
-        if: steps.check.outputs.exists != 'true'
-        shell: python
-        run: |
-          import os, subprocess
-          version = '${{ steps.version.outputs.version }}'
-          zip_name = f'LuckyPatcher-PC-v{version}.zip'
-          # git archive = tracked files at HEAD only (fast, no history walk),
-          # and honors .gitattributes `export-ignore` (excludes Test.apk).
-          subprocess.run(
-              ['git', 'archive', '--format=zip', '--output=' + zip_name, 'HEAD'],
-              check=True,
-          )
-          print('Created', zip_name, os.path.getsize(zip_name), 'bytes')
+      - name: Run i18n sync check (hard gate)
+        run: python tools/scripts/i18n_sync.py check
 
-      - name: Create Release
-        if: steps.check.outputs.exists != 'true'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v${{ steps.version.outputs.version }}
-          name: Lucky Patcher PC v${{ steps.version.outputs.version }}
-          body_path: changelog.txt
-          files: LuckyPatcher-PC-v${{ steps.version.outputs.version }}.zip
-          draft: false
-          prerelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run blocklist check (hard gate)
+        run: python tools/scripts/blocklist_check.py check
+
+      - name: Run pytest (soft gate)
+        run: python -m pytest -q
+        continue-on-error: true

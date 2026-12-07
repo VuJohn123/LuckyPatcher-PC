@@ -85,6 +85,10 @@ _TYPE_TO_ACTION = {
     "permissions":  "manage_permissions",
 }
 
+# Decoded header icons memoized by path so re-rendering the detail page
+# (e.g. language switch) doesn't re-decode the same 64×64 icon.
+_DETAIL_ICON_CACHE: dict[str, QPixmap] = {}
+
 
 class APKDetailWidget(QWidget):
     patch_action_requested = pyqtSignal(str)
@@ -316,20 +320,29 @@ class APKDetailWidget(QWidget):
 
     @staticmethod
     def _load_icon_pixmap(icon_path: str) -> QPixmap | None:
-        """Load and scale a downloaded icon to fit 64×64 (keep aspect ratio)."""
+        """Load and scale a downloaded icon to fit 64×64 (keep aspect ratio).
+
+        The decoded pixmap is memoized by ``icon_path`` so re-renders don't
+        re-decode the same icon from disk.
+        """
         if not icon_path:
             return None
+        cached = _DETAIL_ICON_CACHE.get(icon_path)
+        if cached is not None:
+            return cached
         try:
             pm = QPixmap(icon_path)
             if pm.isNull():
                 return None
-            return pm.scaled(
+            scaled = pm.scaled(
                 64, 64,
                 Qt.AspectRatioMode.KeepAspectRatio,
                 Qt.TransformationMode.SmoothTransformation,
             )
         except Exception:  # pragma: no cover - cosmetic
             return None
+        _DETAIL_ICON_CACHE[icon_path] = scaled
+        return scaled
 
     def _add_header(self, summary: dict, is_homebrew: bool = False) -> None:
         header = QWidget()

@@ -1,6 +1,5 @@
 """Test smali_utils — các phần chưa được cover."""
 
-import pytest
 
 from core.smali_utils import (
     JSON_FAST,
@@ -191,8 +190,13 @@ def test_apk_cache_corrupted_json(tmp_path):
 
 def test_apk_cache_save_handles_oserror(tmp_path):
     cache = APKCache(str(tmp_path / "cache"))
-    with pytest.raises((FileNotFoundError, OSError)):
-        cache.get_cache_path("/nonexistent.apk")
+    # get_cache_path now keys by (path, size, mtime) and degrades gracefully
+    # when the APK is missing instead of reading the whole file / raising.
+    path = cache.get_cache_path("/nonexistent.apk")
+    assert path.endswith(".json")
+    assert path.startswith(str(tmp_path / "cache"))
+    # Same input → same output (deterministic).
+    assert cache.get_cache_path("/nonexistent.apk") == path
 
 
 # ============================================================

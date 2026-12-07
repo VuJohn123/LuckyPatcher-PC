@@ -65,6 +65,7 @@
     "updates_new_version": "Versi baru tersedia: {version}",
     "updates_new_patches": "{count} tambalan kustom baru tersedia.",
     "updates_up_to_date": "Sudah versi terbaru.",
+    "updates_available_title": "Pembaruan tersedia",
     "mcp_already_running": "MCP sudah berjalan di {url} — menggunakan ulang"
   },
   "sidebar": {

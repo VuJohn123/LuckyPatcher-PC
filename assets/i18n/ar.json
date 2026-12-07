@@ -65,6 +65,7 @@
     "updates_new_version": "يتوفر إصدار جديد: {version}",
     "updates_new_patches": "يتوفر {count} رقعة مخصصة جديدة.",
     "updates_up_to_date": "أنت على أحدث إصدار.",
+    "updates_available_title": "تحديثات متاحة",
     "mcp_already_running": "MCP يعمل بالفعل على {url} — يُعاد استخدامه"
   },
   "sidebar": {

@@ -55,6 +55,10 @@ _FILTER_ALIASES = {
     "hệ thống": "System",
 }
 
+# Decoded APK icons memoized by path so the same icon isn't re-decoded from
+# disk for every row (the list can show hundreds of apps).
+_ICON_CACHE: dict[str, QPixmap] = {}
+
 
 class _AppItemWidget(QWidget):
     """Card-style item — stripe màu + icon + text vertical-center."""
@@ -214,17 +218,26 @@ class _AppItemWidget(QWidget):
 
     @staticmethod
     def _load_icon_pixmap(icon_path: str | None) -> QPixmap | None:
-        """Load and scale an APK icon to fit 42×42 (keep aspect ratio)."""
+        """Load and scale an APK icon to fit 42×42 (keep aspect ratio).
+
+        The decoded pixmap is memoized by ``icon_path`` so decoding the same
+        icon for every list row only happens once.
+        """
         if not icon_path:
             return None
+        cached = _ICON_CACHE.get(icon_path)
+        if cached is not None:
+            return cached
         pm = QPixmap(icon_path)
         if pm.isNull():
             return None
-        return pm.scaled(
+        scaled = pm.scaled(
             42, 42,
             Qt.AspectRatioMode.KeepAspectRatio,
             Qt.TransformationMode.SmoothTransformation,
         )
+        _ICON_CACHE[icon_path] = scaled
+        return scaled
 
     def _badge(self, text: str, color: str) -> QLabel:
         lbl = QLabel(text)

@@ -65,6 +65,7 @@
     "updates_new_version": "Yeni sürüm mevcut: {version}",
     "updates_new_patches": "{count} yeni özel yama mevcut.",
     "updates_up_to_date": "Güncelsiniz.",
+    "updates_available_title": "Güncellemeler mevcut",
     "mcp_already_running": "MCP zaten {url} üzerinde çalışıyor — yeniden kullanılıyor"
   },
   "sidebar": {

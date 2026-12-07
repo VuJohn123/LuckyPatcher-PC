@@ -65,6 +65,7 @@
     "updates_new_version": "Доступна новая версия: {version}",
     "updates_new_patches": "Доступно новых пользовательских патчей: {count}.",
     "updates_up_to_date": "У вас последняя версия.",
+    "updates_available_title": "Доступны обновления",
     "mcp_already_running": "MCP уже работает на {url} — повторно используем"
   },
   "sidebar": {

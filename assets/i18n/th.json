@@ -65,6 +65,7 @@
     "updates_new_version": "มีรุ่นใหม่: {version}",
     "updates_new_patches": "มีแพตช์กำหนดเองใหม่ {count} รายการ",
     "updates_up_to_date": "คุณอัปเดตแล้ว",
+    "updates_available_title": "มีอัปเดตให้ใช้งาน",
     "mcp_already_running": "MCP ทำงานอยู่บน {url} แล้ว — กำลังนำมาใช้ซ้ำ"
   },
   "sidebar": {

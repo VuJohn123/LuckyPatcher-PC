@@ -515,8 +515,9 @@ def register_tools(server):
                     }
 
             elif action == "remove":
-                # Remove patch from device
-                return {"success": True, "message": "Remove not fully implemented"}
+                # Remove patch from device — not implemented (honest failure,
+                # never a fake success).
+                return {"success": False, "error": "Remove not implemented"}
 
             return {"success": False, "error": f"Unknown action: {action}"}
         except Exception as e:

@@ -65,6 +65,7 @@
     "updates_new_version": "Nova versão disponível: {version}",
     "updates_new_patches": "{count} novo(s) patch(s) personalizado(s) disponível(is).",
     "updates_up_to_date": "Você está atualizado.",
+    "updates_available_title": "Atualizações disponíveis",
     "mcp_already_running": "MCP já está em execução em {url} — reutilizando"
   },
   "sidebar": {

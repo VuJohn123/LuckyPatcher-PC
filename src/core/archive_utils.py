@@ -252,7 +252,7 @@ def archive_via_7z(
                 os.remove(tmp_path)
         except OSError:
             pass
-        return True
+        return False
 
     try:
         os.replace(tmp_path, archive_path)
@@ -288,14 +288,14 @@ def extract_via_7z(
         os.makedirs(tmp_dir, exist_ok=True)
     except OSError as e:
         log_callback(f"[!] [{label}] mkdir tmp fail: {e}")
-        return True
+        return False
 
     cmd = [exe, "x", archive_path, f"-o{tmp_dir}", "-y", "-mmt"]
     rc = run_7z_with_progress(cmd, log_callback, label, timeout_sec=1800)
 
     if rc != 0:
         remove_dst(tmp_dir)
-        return True
+        return False
 
     if os.path.exists(dst_dir):
         remove_dst(dst_dir)
@@ -304,7 +304,7 @@ def extract_via_7z(
     except OSError as e:
         log_callback(f"[!] [{label}] Rename fail: {e}")
         remove_dst(tmp_dir)
-        return True
+        return False
 
     try:
         fc = sum(len(f) for _, _, f in os.walk(dst_dir))

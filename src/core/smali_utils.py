@@ -20,6 +20,7 @@ v3 fixes:
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import logging
 import mmap
@@ -316,7 +317,16 @@ class APKCache:
         get_cached_analysis(apk, min_version=N) → None nếu cache cũ.
         Cho phép invalidate tự động khi analyzer logic thay đổi
         (chỉ cần bump _ANALYZER_CACHE_VERSION trong analyzer.py).
+
+    v3:
+        - Cache key is (path, size, mtime) instead of a full-file MD5, so
+          lookup no longer reads the whole APK from disk.
+        - cache_dir is capped at _MAX_CACHE_ENTRIES entries; oldest are
+          evicted on save.
     """
+
+    # Cap the cache directory so it can't grow unboundedly.
+    _MAX_CACHE_ENTRIES = 500
 
     def __init__(self, cache_dir: str | None = None):
         if cache_dir is None:
@@ -328,11 +338,36 @@ class APKCache:
         os.makedirs(self.cache_dir, exist_ok=True)
 
     def get_cache_path(self, apk_path: str) -> str:
-        hasher = hashlib.md5()
-        with open(apk_path, "rb") as f:
-            for chunk in iter(lambda: f.read(4096), b""):
-                hasher.update(chunk)
-        return os.path.join(self.cache_dir, f"{hasher.hexdigest()}.json")
+        # Key by (path, size, mtime) instead of a full-file MD5: stats are
+        # cheap (no disk read of the APK), and mtime/size change when the APK
+        # is modified so the cache self-invalidates.
+        try:
+            st = os.stat(apk_path)
+            key = f"{apk_path}|{st.st_size}|{int(st.st_mtime)}"
+        except OSError:
+            key = apk_path
+        digest = hashlib.md5(key.encode("utf-8")).hexdigest()
+        return os.path.join(self.cache_dir, f"{digest}.json")
+
+    def _enforce_cap(self) -> None:
+        """Evict oldest cache entries once the dir exceeds _MAX_CACHE_ENTRIES."""
+        try:
+            entries: list[tuple[float, str]] = []
+            for name in os.listdir(self.cache_dir):
+                if not name.endswith(".json"):
+                    continue
+                p = os.path.join(self.cache_dir, name)
+                try:
+                    entries.append((os.path.getmtime(p), p))
+                except OSError:
+                    continue
+            entries.sort()  # oldest first
+            while len(entries) > self._MAX_CACHE_ENTRIES:
+                _, old = entries.pop(0)
+                with contextlib.suppress(OSError):
+                    os.remove(old)
+        except OSError:
+            pass
 
     def get_cached_analysis(
         self, apk_path: str, min_version: int = 0,
@@ -392,6 +427,8 @@ class APKCache:
                 f.write(data)
         except OSError:
             pass
+        # Keep the cache dir bounded so it can't grow unboundedly.
+        self._enforce_cap()
 
     def is_expired(self, apk_path: str, ttl_days: int = 30) -> bool:
         cache_path = self.get_cache_path(apk_path)

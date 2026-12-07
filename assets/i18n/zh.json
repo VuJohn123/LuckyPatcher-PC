@@ -65,6 +65,7 @@
     "updates_new_version": "有新版本可用：{version}",
     "updates_new_patches": "有 {count} 个新的自定义补丁可用。",
     "updates_up_to_date": "已是最新版本。",
+    "updates_available_title": "有可用更新",
     "mcp_already_running": "MCP 已在 {url} 上运行 — 正在复用"
   },
   "sidebar": {

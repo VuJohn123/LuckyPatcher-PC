@@ -65,6 +65,7 @@
     "updates_new_version": "Có phiên bản mới: {version}",
     "updates_new_patches": "Có {count} bản vá tùy chỉnh mới.",
     "updates_up_to_date": "Bạn đã dùng bản mới nhất.",
+    "updates_available_title": "Cập nhật có sẵn",
     "mcp_already_running": "MCP đã chạy trên {url} — đang tái sử dụng"
   },
   "sidebar": {

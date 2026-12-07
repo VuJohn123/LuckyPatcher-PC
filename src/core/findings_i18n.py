@@ -17,8 +17,36 @@ Design:
 from __future__ import annotations
 
 import re
+from threading import Lock
 
-from core.i18n import t
+from core.i18n import get_language
+from core.i18n import t as _real_t
+
+# Per-(key, lang) memoization of ``t()`` lookups. A detail page can issue
+# 2–5 ``t()`` calls per finding across dozens of findings; caching the raw
+# translated string (formatting applied after) avoids repeated dict traversals
+# and translation-file hits. Keyed by the current language so a runtime
+# language switch automatically misses and recomputes.
+_T_CACHE: dict[tuple[str, str], str] = {}
+_T_LOCK = Lock()
+
+
+def t(key: str, **fmt) -> str:
+    """i18n lookup (shadows ``core.i18n.t``) memoized per (key, lang)."""
+    lang = get_language()
+    ck = (key, lang)
+    with _T_LOCK:
+        value = _T_CACHE.get(ck)
+    if value is None:
+        value = _real_t(key)
+        with _T_LOCK:
+            _T_CACHE[ck] = value
+    if fmt:
+        try:
+            return value.format(**fmt)
+        except (KeyError, ValueError):
+            return value
+    return value
 
 # "Activities: 3, Services: 1, Receivers: 2, Providers: 0"
 _COMPONENT_RE = re.compile(r"(\w+):\s*(\d+)")

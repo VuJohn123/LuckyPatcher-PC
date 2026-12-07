@@ -65,6 +65,7 @@
     "updates_new_version": "नया संस्करण उपलब्ध: {version}",
     "updates_new_patches": "{count} नए कस्टम पैच उपलब्ध।",
     "updates_up_to_date": "आप अद्यतन हैं।",
+    "updates_available_title": "अपडेट उपलब्ध हैं",
     "mcp_already_running": "MCP पहले से {url} पर चल रहा है — पुनः उपयोग किया जा रहा है"
   },
   "sidebar": {

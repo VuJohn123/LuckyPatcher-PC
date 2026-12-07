@@ -65,6 +65,7 @@
     "updates_new_version": "New version available: {version}",
     "updates_new_patches": "{count} new custom patch(es) available.",
     "updates_up_to_date": "You're up to date.",
+    "updates_available_title": "Updates available",
     "mcp_already_running": "MCP already running on {url} — reusing it"
   },
   "sidebar": {

@@ -65,6 +65,7 @@
     "updates_new_version": "新しいバージョンがあります: {version}",
     "updates_new_patches": "新しいカスタムパッチが {count} 件利用できます。",
     "updates_up_to_date": "最新です。",
+    "updates_available_title": "更新が利用可能です",
     "mcp_already_running": "MCP はすでに {url} で実行中 — 再利用します"
   },
   "sidebar": {

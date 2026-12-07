@@ -65,6 +65,7 @@
     "updates_new_version": "새 버전 사용 가능: {version}",
     "updates_new_patches": "새 사용자 지정 패치 {count}개 사용 가능.",
     "updates_up_to_date": "최신 상태입니다.",
+    "updates_available_title": "사용 가능한 업데이트",
     "mcp_already_running": "MCP가 이미 {url}에서 실행 중 — 재사용합니다"
   },
   "sidebar": {
