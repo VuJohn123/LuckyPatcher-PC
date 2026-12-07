@@ -1,6 +1,6 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.7.0 · **Last commit:** `ab6b74b` (origin/main)  
+**Version:** 5.8.0 · **Last commit:** `f3e7089` (origin/main)  
 **Previous key commits:** `cf2811b` (MCP prompts/get normalization), `a2f2fa8` (v5.7.0 base), `7ec4a14` (v5.7.0 tooling)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
 **Test suite:** see run below (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  

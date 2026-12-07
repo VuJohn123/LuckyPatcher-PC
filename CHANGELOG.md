@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.8.0 — 2026-12-07
+
+- **Version bump**: v5.7.0 → v5.8.0. No user-facing changes; aligns `src/core/version.py` (single source of truth) and `pyproject.toml` with the production-readiness release.
+
 ## 5.7.0 — 2026-12-06
 
 ### Added
