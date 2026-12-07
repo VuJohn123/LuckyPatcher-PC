@@ -1,11 +1,11 @@
 # HANDOFF.md — LuckyPatcher-PC Suite
 
-**Version:** 5.7.0 · **Last commit:** `a2f2fa8` (origin/main)  
-**Previous key commits:** `10979cc` (MCP capabilities objects + dialog no-freeze), `05ef1ef` (subnet scan + cloud connect), `b17e48f` (pass 6 / v5.6.0)  
+**Version:** 5.7.0 · **Last commit:** `ab6b74b` (origin/main)  
+**Previous key commits:** `cf2811b` (MCP prompts/get normalization), `a2f2fa8` (v5.7.0 base), `7ec4a14` (v5.7.0 tooling)  
 **Python:** 3.11 · **Platform:** Windows (win32), cp1252 console  
 **Test suite:** see run below (one pre-existing font-less UI test fails; a frida access-violation traceback is pre-existing noise)  
 **Lint:** `ruff check src/` clean · **Types:** `mypy src/` — 8 pre-existing errors in `ui/settings_page.py` + `ui/rebuild_tree_dialog.py` (untouched here; newer mypy is stricter), none in changed files  
-**i18n:** 16 locales × 953 keys, `i18n_sync.py check` OK
+**i18n:** 16 locales × 955 keys, `i18n_sync.py check` OK
 
 **Latest work — pass 7 (this commit, v5.7.0):** four-item pass (GUI-only behaviours need a manual pass).
 1. **MCP `initialize` fix + hardening** — `capabilities` are objects (done earlier); now `protocolVersion 2025-06-18` + `logging`/`completions` capability objects; **`tools/call` now returns spec-compliant `content` blocks** and **`prompts/get` now normalises messages** (system→user, string→text block) so all 8 prompts load in strict clients (OpenCode) — previously handshake worked but real tool use / prompt loading failed; "Start MCP" pre-probes `127.0.0.1:8765` and reuses an already-running server (no doomed spawn); HTTP server logs name/version/capabilities. **Operational:** restart the GUI MCP once so any stale pre-fix server on 8765 is gone.

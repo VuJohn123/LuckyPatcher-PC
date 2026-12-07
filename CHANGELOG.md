@@ -16,6 +16,23 @@
 - **MCP `tools/call` now spec-compliant (real tool use)**: the handler returned the raw tool dict as the JSON-RPC `result`, but MCP requires a content-block list. It now returns `{"content": [{"type":"text","text": …}], "isError": …}`, so strict clients (e.g. OpenCode) can actually consume tool output — the `initialize` handshake worked but real use did not. (Restart the GUI MCP once so the new server process is used.)
 - **MCP `initialize` rejected by strict clients**: `capabilities.tools/resources/prompts` were emitted as booleans but the spec (and OpenCode's schema) requires objects — now proper capability objects, so the server connects instead of failing with `Invalid result for initialize`.
 
+### Fixed (v5.7.0 production-readiness follow-up)
+- **MCP start/stop loop fixed**: "Start MCP" reusing an already-running server previously set `_mcp_proc = None` while reporting running=True, so "Stop" never terminated the external server — Start/Stop looped forever. The reuse path now tracks the server via an `_ExternalMCPProc` sentinel so Stop clears the handle correctly.
+- **`manage_patches` remove no longer fake-succeeds**: returned `{"success": True, "message": "Remove not fully implemented"}`; now returns an honest `{"success": False, "error": "Remove not implemented"}`.
+- **`archive_utils` no longer swallows failures**: `archive_via_7z`/`extract_via_7z` returned `True` on 7z failure / rename failure / missing archive; now return `False` so callers detect and report errors honestly.
+
+### Changed (v5.7.0 production-readiness follow-up)
+- **Device apps load off the UI thread**: `load_device_apps()` ran `adb shell pm list packages` (15s timeout) on the UI thread, blocking startup; it now runs on a worker thread and marshals results back via a `device_apps_ready` signal. `APK.get_package()` identity resolution (`open_compatible_patches`) is likewise deferred to a worker thread so the local-file androguard parse never blocks the UI.
+- **Subnet scan cancel-responsive**: `scan_subnet()` submitted every probe upfront, so cancelling couldn't stop in-flight work; probes are now submitted in batches of 64 with the cancel event checked between batches, so cancel stops promptly.
+- **Icon pixmap memoized by path**: `QPixmap` decode cached by icon path in the app list (`_ICON_CACHE`) and detail header (`_DETAIL_ICON_CACHE`), avoiding re-decoding the same icon once per row/render.
+- **APKCache hash by (path, size, mtime)**: `get_cache_path()` previously read the whole APK for a full-file MD5 on every check/save; now keys by cheap `os.stat()` (self-invalidates on size/mtime change). Cache dir is capped at 500 entries with oldest-first eviction on save.
+- **`t()` memoized per (key, lang)**: `findings_i18n` cached translated strings so a detail page issuing 2–5 `t()` calls per finding across dozens of findings skips repeated dict traversal; keyed by current language so a runtime language switch recomputes.
+- **pyproject.toml version drift fixed**: project `version` was `1.5.0` while `core/version.py` says `5.7.0`; now `5.7.0` (single source of truth remains `core/version.py`).
+
+### Added (v5.7.0 production-readiness follow-up)
+- **GitHub Actions CI workflow**: `.github/workflows/ci.yml` runs ruff + `i18n_sync.py check` + `blocklist_check.py check` as hard gates and pytest as a soft gate on Windows (push/PR to main).
+- **Startup update-check dialog notifies via Report+Warn**: the cached online check (`update_checker.check_online`) now surfaces available updates in an opt-in `QMessageBox` dialog instead of only logging; choosing Yes opens the Tools page for manual review (never silent auto-apply). New `updates_available_title` i18n key translated across all 16 locales.
+
 ## 5.6.0 — 2026-12-06
 
 ### Added
