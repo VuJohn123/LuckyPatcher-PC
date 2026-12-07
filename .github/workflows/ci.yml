@@ -44,3 +44,75 @@ jobs:
       - name: Run pytest (soft gate)
         run: python -m pytest -q
         continue-on-error: true
+
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: test
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version from src/core/version.py
+        id: version
+        run: |
+          $line = Get-Content "src/core/version.py" | Select-String '^VERSION\s*='
+          $ver = ($line -replace '^VERSION\s*=\s*"(.*)"$', '$1').Trim()
+          echo "VERSION=$ver" >> $env:GITHUB_OUTPUT
+          echo "TAG=v$ver" >> $env:GITHUB_OUTPUT
+
+      - name: Check if tag already exists
+        id: tagcheck
+        run: |
+          if (git rev-parse --verify --quiet "refs/tags/${{ steps.version.outputs.TAG }}" 2>$null) {
+            echo "EXISTS=true" >> $env:GITHUB_OUTPUT
+          } else {
+            echo "EXISTS=false" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: Create and push tag
+        if: steps.tagcheck.outputs.EXISTS == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a "${{ steps.version.outputs.TAG }}" -m "Release ${{ steps.version.outputs.TAG }}"
+          git push origin "${{ steps.version.outputs.TAG }}"
+
+      - name: Extract changelog notes
+        id: notes
+        run: |
+          $c = Get-Content "CHANGELOG.md" -Raw
+          $pattern = '(?ms)^## ${{ steps.version.outputs.VERSION }}[^\r\n]*\r?\n(.*?)(?=\r?\n## |\Z)'
+          if ($c -match $pattern) {
+            $notes = $matches[1].Trim()
+            $notes | Set-Content -Path "$env:RUNNER_TEMP/release-notes.md" -Encoding utf8
+            echo "NOTES_PATH=$env:RUNNER_TEMP/release-notes.md" >> $env:GITHUB_OUTPUT
+          } else {
+            echo "NOTES_PATH=" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: Create GitHub release
+        if: steps.tagcheck.outputs.EXISTS == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $args = @(
+            "release", "create", "${{ steps.version.outputs.TAG }}",
+            "--title", "Release ${{ steps.version.outputs.TAG }}",
+            "--repo", "${{ github.repository }}"
+          )
+          $np = "${{ steps.notes.outputs.NOTES_PATH }}"
+          if ($np -and (Test-Path $np)) {
+            $args += "--notes-file"
+            $args += $np
+          } else {
+            $args += "--generate-notes"
+          }
+          gh $args
