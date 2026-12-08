@@ -57,4 +57,4 @@ try:  # Single source of truth for the project version.
     from core import version as _version
     __version__ = _version.VERSION
 except Exception:  # pragma: no cover - standalone import fallback
-    __version__ = "5.7.0"
+    __version__ = "5.8.0"
