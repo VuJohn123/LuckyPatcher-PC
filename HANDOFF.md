@@ -310,7 +310,9 @@ Four real AOSP keys from LP-DeCodes: `testkey`, `platform`, `media`, `shared`. E
 
 ### 3.3 ADB Orchestration Layer (`src/adb/`)
 
-Mobile-only features ported through ADB. **Import-verified only** — never exercised against a real device (none available).
+Mobile-only features ported through ADB. **Import-verified only** — never exercised against a real device (none available). Known Issue #1 (still open).
+
+Every module carries a module-level `REAL_DEVICE_TESTED = False` flag (set to `True` only after end-to-end exercise on a real Android device) plus a prominent "⚠ Device testing status: NOT TESTED" docstring section. Features degrade honestly (Report+Warn) when no device is reachable — they never fake success.
 
 | Module | Purpose |
 |--------|---------|
@@ -452,7 +454,15 @@ py -3.11 src/main.py --apk Test.apk --output workspace/output
 - Machine: 4 logical CPUs, 7.9 GB RAM; avoid concurrent pytest runs
 
 ### 7.3 CI (`.github/workflows/ci.yml`)
-GitHub Actions: ruff check + mypy + pytest + `i18n_sync.py check`. Release automation is **idempotent** — it reads the version from `src/core/version.py`, generates .zip + changelog, and publishes a GitHub release only when the `v<version>` tag does not already exist (a commit without a version bump makes no duplicate release).
+GitHub Actions on Windows: hard gates `ruff check src`, `i18n_sync.py check`,
+`blocklist_check.py check`, `audit_security.py`, `audit_quality.py`; soft gates
+`mypy src` (pre-existing errors in untouched UI) and `pytest` (one pre-existing
+font-less UI test fails). A reported `python -m pip audit` dependency-vulnerability
+scan runs non-fatally. Release automation is **idempotent** — reads the version
+from `src/core/version.py`, generates `.zip` + changelog, publishes a GitHub
+release only when the `v<version>` tag does not already exist (a commit without a
+version bump makes no duplicate release). `Create-Release.bat`/`.cmd` are the
+local fallback.
 
 ---
 
@@ -460,7 +470,7 @@ GitHub Actions: ruff check + mypy + pytest + `i18n_sync.py check`. Release autom
 
 | # | Issue | Location | Suggested Fix |
 |---|-------|----------|---------------|
-| 1 | **No ADB device** — ADB modules import-verified but never functionally exercised | `src/adb/` | Exercise against a real device; add device-gated tests |
+| 1 | **No ADB device** — ADB modules import-verified but never functionally exercised (Known Issue #1 — still open) | `src/adb/` | `REAL_DEVICE_TESTED = False` flag + docstring warning added to every module; exercise against a real device and add device-gated tests before flipping to `True` |
 | 2 | ~~**Tools table missing**~~ **RESOLVED** — Tools page now has a real Tool/Installed/Latest/Status `QTableWidget` + "Check Updates" button (runs `tool_updater.check_all_updates()` off the UI thread) | `src/ui/main_window.py` `_build_tools_page` / `_populate_tools_table` / `_on_check_tools_updates` | Done |
 | 3 | ~~**Download results not a table**~~ **RESOLVED** — results now render in a 7-column `QTableWidget` (App \| Package \| Version \| Developer \| Size \| Score \| Source); info fetch fills the row | `src/ui/download_apk_dialog.py` | Done |
 | 4 | ~~**Custom patch button rendered when hidden**~~ **RESOLVED** — `_add_button(..., visible=...)` skips `apply_custom_patch` entirely when `not has_custom` | `src/ui/menu_of_patches.py` `_add_button` | Done |

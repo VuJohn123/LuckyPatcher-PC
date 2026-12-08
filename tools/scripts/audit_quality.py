@@ -8,7 +8,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import ast
+import contextlib
 import re
 import sys
 from pathlib import Path
@@ -32,12 +32,17 @@ PATTERNS = {
 
 SKIP_DIRS = {"tests", "__pycache__", ".venv", "venv", "tools", "scripts"}
 
-# Files allowed to call print() — CLI entry, diagnostics
+# Files allowed to call print() — CLI entry, diagnostics, progress bars
 CLI_PRINT_FILES = {
     "main.py",
     "run_gui.py",
     "gui.py",
+    "transfer.py",   # progress-bar printing (legitimate CLI output)
 }
+
+# shell=True is intentionally used in these controlled paths:
+#   adb_connect.py — runs user-configured provider setup commands (ssh tunnels)
+SHELL_TRUE_ALLOWED_FILES = {"adb_connect.py"}
 
 # print() with these markers is legit
 PRINT_WHITELIST_MARKERS = (
@@ -49,12 +54,17 @@ PRINT_WHITELIST_MARKERS = (
 
 
 def _has_abstract_decorator(lines: list[str], idx: int) -> bool:
-    """Check if line idx is inside a method decorated with @abstractmethod."""
-    for j in range(idx - 1, max(idx - 6, -1), -1):
+    """Check if line idx is inside a method decorated with @abstractmethod.
+
+    Scans upward up to 8 lines; returns True if @abstractmethod appears before
+    any class boundary (the decorator sits directly above the enclosing `def`,
+    so we keep scanning past `def ` lines to reach it).
+    """
+    for j in range(idx - 1, max(idx - 8, -1), -1):
         stripped = lines[j].strip()
         if stripped.startswith("@abstractmethod"):
             return True
-        if stripped.startswith("def ") or stripped.startswith("class "):
+        if stripped.startswith("class "):
             break
     return False
 
@@ -69,6 +79,11 @@ def _iter_py_files() -> list[Path]:
 
 
 def main() -> int:
+    # Ensure UTF-8 output on Windows consoles (cp1252 cannot encode ✓/emoji).
+    if hasattr(sys.stdout, "reconfigure"):
+        with contextlib.suppress(OSError, ValueError):
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
@@ -133,6 +148,8 @@ def main() -> int:
             # --- Other patterns ---
             for name, pat in PATTERNS.items():
                 if not pat.search(line):
+                    continue
+                if name == "shell_true" and py.name in SHELL_TRUE_ALLOWED_FILES:
                     continue
                 rel = py.relative_to(ROOT)
                 print(

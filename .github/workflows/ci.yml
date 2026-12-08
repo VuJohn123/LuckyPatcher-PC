@@ -41,8 +41,22 @@ jobs:
       - name: Run blocklist check (hard gate)
         run: python tools/scripts/blocklist_check.py check
 
+      - name: Run security audit (hard gate)
+        run: python tools/scripts/audit_security.py
+
+      - name: Run quality audit (hard gate)
+        run: python tools/scripts/audit_quality.py
+
       - name: Run pytest (soft gate)
         run: python -m pytest -q
+        continue-on-error: true
+
+      - name: Run pip-audit (reported; needs network to vuln DB)
+        run: python -m pip audit || true
+        continue-on-error: true
+
+      - name: Run coverage gate (reported; baseline TBD)
+        run: python tools/scripts/coverage_gate.py --fast || true
         continue-on-error: true
 
   release:

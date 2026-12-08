@@ -1,5 +1,9 @@
 """
 ADB File Transfer — push/pull with progress, verification, and streaming.
+
+⚠ Device testing status: NOT TESTED against a real Android device.
+Import-verified only — no ADB binary / device available (Known Issue #1).
+Degrades honestly (Report+Warn); never fakes success. See HANDOFF.md.
 """
 from __future__ import annotations
 
@@ -13,6 +17,9 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
+
+# Set to True only after end-to-end exercise on a real Android device.
+REAL_DEVICE_TESTED = False
 
 logger = logging.getLogger(__name__)
 

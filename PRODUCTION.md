@@ -117,8 +117,13 @@ Run before shipping:
 python tools\scripts\ci_gate.py --fast
 ```
 
-Checks: `ruff`, i18n parity (`i18n_sync check`), blocklist, and mypy (soft).
-Full test suite: `pytest src/tests`.
+Hard gates: `ruff`, i18n parity (`i18n_sync check`), blocklist (`blocklist_check
+check`), secret/unsafe-pattern scan (`audit_security.py`), code-quality scan
+(`audit_quality.py`). Soft: `mypy`, `pytest`. Full test suite: `pytest src/tests`.
+
+CI (`.github/workflows/ci.yml`) runs the same hard gates on Windows plus a
+reported (non-fatal) `pip-audit` dependency-vulnerability scan, and auto-creates
+an idempotent GitHub release on every version bump pushed to `main`.
 
 ## 10. Security notes
 

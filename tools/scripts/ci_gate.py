@@ -6,10 +6,15 @@ Runs the checks from UPDATES.md §5 in order and reports a single pass/fail:
     * ruff check src
     * i18n_sync.py check        (16 locales, per-locale translated)
     * blocklist_check.py check  (AdsBlockList hygiene)
+    * audit_security.py         (secrets + unsafe patterns, hard gate)
+    * audit_quality.py          (TODO/bare-except/print-spam/stubs, hard gate)
 
   Soft checks (reported; fatal only with --strict):
     * mypy src                  (a few pre-existing errors live in untouched UI)
     * pytest -q                 (one pre-existing font-less UI test fails)
+
+  Coverage gate (standalone; run separately to get the coverage number):
+    * coverage_gate.py          (minimum coverage on src/; threshold default 70%)
 
 Usage:
     python tools/scripts/ci_gate.py            # hard gates + soft report
@@ -32,6 +37,10 @@ HARD = [
     ("i18n", [PY, str(ROOT / "tools" / "scripts" / "i18n_sync.py"), "check"], True),
     ("blocklist",
      [PY, str(ROOT / "tools" / "scripts" / "blocklist_check.py"), "check"], True),
+    ("audit_security",
+     [PY, str(ROOT / "tools" / "scripts" / "audit_security.py")], True),
+    ("audit_quality",
+     [PY, str(ROOT / "tools" / "scripts" / "audit_quality.py")], True),
 ]
 SOFT = [
     ("mypy", [PY, "-m", "mypy", "src"], False),
@@ -58,7 +67,7 @@ def main(argv: list[str] | None = None) -> int:
 
     failures: list[str] = []
 
-    for label, cmd, fatal in HARD:
+    for label, cmd, _fatal in HARD:
         ok = _run(label, cmd)
         if not ok:
             failures.append(label)

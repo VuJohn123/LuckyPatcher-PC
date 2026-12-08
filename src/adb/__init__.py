@@ -22,6 +22,11 @@ References:
 - patch.chelpus.com protocol (custom patch cloud)
 - Xposed min version 82 (API level 23+)
 - Package: ru.aaaaaban.installer → obfuscated ru.hhklsyty.wlkllqrcq
+
+⚠ Device testing status: NOT TESTED against a real Android device.
+Every module in this package is import-verified only (no ADB binary, no device,
+no `adb devices` output). These features degrade honestly (Report+Warn) when no
+device is reachable — they never fake success. See Known Issue #1 in HANDOFF.md.
 """
 from __future__ import annotations
 
@@ -88,3 +93,7 @@ __all__ = [
 ]
 
 __version__ = "1.0.0"
+
+# Flag: set to True only after the module has been exercised end-to-end against
+# a real Android device (adb connect/install/pull/push/shell). Currently False.
+REAL_DEVICE_TESTED = False

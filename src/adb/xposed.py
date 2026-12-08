@@ -11,6 +11,9 @@ from dataclasses import dataclass, field
 from .orchestrator import ADBOperation, ADBOrchestrator, ADBResult
 from .shell import ADBShell
 
+# Set to True only after end-to-end exercise on a real Android device.
+REAL_DEVICE_TESTED = False
+
 logger = logging.getLogger(__name__)
 
 

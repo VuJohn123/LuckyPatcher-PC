@@ -109,11 +109,25 @@ tools/                     downloaded binaries + keys
 ## Test / Lint
 
 ```bat
+python tools/scripts/ci_gate.py          # hard + soft gates (--fast skips pytest)
 pytest -v                 src/tests
 ruff check src
 mypy src --ignore-missing-imports
 python tools/scripts/i18n_sync.py check
+python tools/scripts/blocklist_check.py check
+python tools/scripts/audit_security.py
+python tools/scripts/audit_quality.py
+python tools/scripts/coverage_gate.py    # coverage gate
 ```
+
+## Docs
+
+- `PRODUCTION.md` — operational reference, honest-degradation contract, CI gate, release/versioning
+- `SECURITY.md` — scope, ADB not-tested status (Known Issue #1), supply chain & signing, audits
+- `CONTRIBUTING.md` — getting started, ship gate, i18n, ADB device-feature contribution
+- `HANDOFF.md` — canonical architecture reference
+- `CHANGELOG.md` — per-version change log
+- `KNOW.md` — deep reference on LP mechanics, packer detection, pipeline internals
 
 ## Disclaimer
 
