@@ -6,6 +6,7 @@ Runs the checks from UPDATES.md §5 in order and reports a single pass/fail:
     * ruff check src
     * i18n_sync.py check        (16 locales, per-locale translated)
     * blocklist_check.py check  (AdsBlockList hygiene)
+    * verify_version.py         (all version artifacts match src/core/version.py)
     * audit_security.py         (secrets + unsafe patterns, hard gate)
     * audit_quality.py          (TODO/bare-except/print-spam/stubs, hard gate)
 
@@ -37,6 +38,8 @@ HARD = [
     ("i18n", [PY, str(ROOT / "tools" / "scripts" / "i18n_sync.py"), "check"], True),
     ("blocklist",
      [PY, str(ROOT / "tools" / "scripts" / "blocklist_check.py"), "check"], True),
+    ("verify_version",
+     [PY, str(ROOT / "tools" / "scripts" / "verify_version.py")], True),
     ("audit_security",
      [PY, str(ROOT / "tools" / "scripts" / "audit_security.py")], True),
     ("audit_quality",
