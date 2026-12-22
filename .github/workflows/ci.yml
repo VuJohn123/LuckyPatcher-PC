@@ -75,6 +75,10 @@ jobs:
         run: python tools/scripts/memory_benchmarks.py || true
         continue-on-error: true
 
+      - name: Run reproducible-build check (reported; no hard thresholds)
+        run: python tools/scripts/reproducible_check.py || true
+        continue-on-error: true
+
   release:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: test

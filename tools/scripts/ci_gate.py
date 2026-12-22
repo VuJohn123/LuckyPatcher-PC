@@ -19,6 +19,8 @@ Runs the checks from UPDATES.md §5 in order and reports a single pass/fail:
 
   Reported memory benchmarks (W4; never hard-fail — memory varies by machine):
     * memory_benchmarks.py      (tracemalloc + psutil baselines)
+    * reproducible_check.py     (W7; version consistency + artifact
+      determinism; never hard-fails)
 
 Usage:
     python tools/scripts/ci_gate.py            # hard gates + soft report
@@ -55,6 +57,8 @@ SOFT = [
     ("pytest", [PY, "-m", "pytest", "-q"], False),
     ("memory_benchmarks",
      [PY, str(ROOT / "tools" / "scripts" / "memory_benchmarks.py")], False),
+    ("reproducible_check",
+     [PY, str(ROOT / "tools" / "scripts" / "reproducible_check.py")], False),
 ]
 
 
