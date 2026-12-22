@@ -47,6 +47,9 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
+      - name: Fetch Java tools (apktool, smali, baksmali, uber-apk-signer)
+        run: python tools/scripts/fetch_tools.py
+
       - name: Run version consistency check (hard gate)
         run: python tools/scripts/verify_version.py
 

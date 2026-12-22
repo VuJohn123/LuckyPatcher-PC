@@ -215,11 +215,14 @@ def main() -> int:
 
     # 0. Prerequisites
     java = _find_java()
-    if not java or not UBER.exists() or not FIXTURE.exists():
+    if (not java or not UBER.exists() or not FIXTURE.exists()
+            or not PK8.exists() or not PEM.exists()):
         if not java:
             _skip("java not found — signing gate skipped")
         if not UBER.exists():
             _skip(f"{UBER.name} not found — signing gate skipped")
+        if not PK8.exists() or not PEM.exists():
+            _skip(f"testkey pk8/pem not provisioned in {KEYS_DIR} — signing gate skipped")
         if not FIXTURE.exists():
             _fail(f"missing fixture {FIXTURE}")
         print()
