@@ -71,6 +71,10 @@ jobs:
         run: python tools/scripts/coverage_gate.py --fast || true
         continue-on-error: true
 
+      - name: Run memory benchmarks (reported; no hard thresholds)
+        run: python tools/scripts/memory_benchmarks.py || true
+        continue-on-error: true
+
   release:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: test

@@ -17,6 +17,9 @@ Runs the checks from UPDATES.md §5 in order and reports a single pass/fail:
   Coverage gate (standalone; run separately to get the coverage number):
     * coverage_gate.py          (minimum coverage on src/; threshold default 70%)
 
+  Reported memory benchmarks (W4; never hard-fail — memory varies by machine):
+    * memory_benchmarks.py      (tracemalloc + psutil baselines)
+
 Usage:
     python tools/scripts/ci_gate.py            # hard gates + soft report
     python tools/scripts/ci_gate.py --fast     # skip the slow pytest run
@@ -50,6 +53,8 @@ HARD = [
 SOFT = [
     ("mypy", [PY, "-m", "mypy", "src"], False),
     ("pytest", [PY, "-m", "pytest", "-q"], False),
+    ("memory_benchmarks",
+     [PY, str(ROOT / "tools" / "scripts" / "memory_benchmarks.py")], False),
 ]
 
 
