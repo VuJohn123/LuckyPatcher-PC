@@ -40,6 +40,8 @@ HARD = [
      [PY, str(ROOT / "tools" / "scripts" / "blocklist_check.py"), "check"], True),
     ("verify_version",
      [PY, str(ROOT / "tools" / "scripts" / "verify_version.py")], True),
+    ("verify_signing",
+     [PY, str(ROOT / "tools" / "scripts" / "verify_signing.py")], True),
     ("audit_security",
      [PY, str(ROOT / "tools" / "scripts" / "audit_security.py")], True),
     ("audit_quality",

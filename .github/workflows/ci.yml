@@ -41,8 +41,17 @@ jobs:
       - name: Run blocklist check (hard gate)
         run: python tools/scripts/blocklist_check.py check
 
+      - name: Set up Java (for uber-apk-signer signing gate)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
       - name: Run version consistency check (hard gate)
         run: python tools/scripts/verify_version.py
+
+      - name: Run code-signing verification (hard gate)
+        run: python tools/scripts/verify_signing.py
 
       - name: Run security audit (hard gate)
         run: python tools/scripts/audit_security.py
