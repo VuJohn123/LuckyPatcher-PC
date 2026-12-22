@@ -21,6 +21,8 @@ Runs the checks from UPDATES.md §5 in order and reports a single pass/fail:
     * memory_benchmarks.py      (tracemalloc + psutil baselines)
     * reproducible_check.py     (W7; version consistency + artifact
       determinism; never hard-fails)
+    * build_installer.py        (W8; PyInstaller spec validation + installer
+      build; --no-build validates the spec fast in CI)
 
 Usage:
     python tools/scripts/ci_gate.py            # hard gates + soft report
@@ -59,6 +61,8 @@ SOFT = [
      [PY, str(ROOT / "tools" / "scripts" / "memory_benchmarks.py")], False),
     ("reproducible_check",
      [PY, str(ROOT / "tools" / "scripts" / "reproducible_check.py")], False),
+    ("build_installer",
+     [PY, str(ROOT / "tools" / "scripts" / "build_installer.py"), "--no-build"], False),
 ]
 
 

@@ -150,3 +150,31 @@ jobs:
             $args += "--generate-notes"
           }
           gh $args
+
+  package:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: test
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test,dev]"
+          pip install pyinstaller
+
+      - name: Build installer (reported; full PyInstaller build, continue-on-error)
+        run: python tools/scripts/build_installer.py || true
+        continue-on-error: true
+        timeout-minutes: 30
